@@ -1,0 +1,116 @@
+import csv
+import unittest
+from audit import REFERENCE
+from server import CARDS, session, resolve, simulate, allocation
+
+
+def vote(ids=(), keep=(), fallback=None, n=5):
+    return dict(
+        proposal=list(ids),
+        keep=list(keep),
+        votes=[fallback is None] * n,
+        fallback=list(fallback or []),
+    )
+
+
+def play(*history, n=5):
+    return session(dict(tables=n, order=list(range(n)), history=history))
+
+
+class Workshop(unittest.TestCase):
+    def test_native_reference(self):
+        with REFERENCE.open() as f:
+            reference = list(csv.DictReader(f))[5::5]
+        for row, ref in zip(simulate(()), reference):
+            for key, source in [
+                ("temp", "temperature_c"),
+                ("bio", "extinction_rate"),
+                ("mood", "outlook"),
+                ("emissions", "emissions_gtco2eq"),
+            ]:
+                self.assertAlmostEqual(row[key], float(ref[source]), delta=0.0001)
+        self.assertEqual([x["year"] for x in simulate(())], list(range(2027, 2053, 5)))
+
+    def test_rules(self):
+        self.assertEqual([allocation(i) for i in [-10, 10, 20, 30]], [80, 90, 100, 110])
+        decision = dict(votes=[True, False, True, False], proposal=[9], fallback=[1])
+        self.assertEqual(
+            [resolve(4, [0, 1, 2, 3], i, decision)[1] for i in range(3)],
+            [[1], [9], [1]],
+        )
+        self.assertEqual(play(vote([9], fallback=[10, 1, 3]))["reserve"], 10)
+        self.assertEqual(play(vote([], keep=[1]))["deck"][0], 1)
+        with self.assertRaisesRegex(ValueError, "retention"):
+            play(vote([], keep=[1]), vote([], keep=[1]))
+        with self.assertRaisesRegex(ValueError, "exceeds"):
+            play(vote([9, 10, 5]))
+        with self.assertRaisesRegex(ValueError, "exceeded"):
+            play(vote([1], fallback=[9, 10, 6]))
+
+    def test_deferred(self):
+        start = vote([9, 1])
+        self.assertIn(48, play(start)["deck"])
+        self.assertNotIn(48, play(vote())["deck"])
+        self.assertEqual(play(start, vote([48]))["pending"], [48])
+        self.assertEqual(play(start, vote([48]), vote())["online"], [48])
+        self.assertEqual(len(CARDS), 50)
+
+    def test_sessions(self):
+        examples = [
+            (
+                5,
+                [
+                    [9, 10, 6, 1],
+                    [48, 15, 19],
+                    [4, 17, 26],
+                    [43, 47, 38, 31],
+                    [46, 50, 44],
+                ],
+                {},
+                {},
+            ),
+            (
+                4,
+                [
+                    [2, 3, 33, 1, 6],
+                    [13, 16, 5],
+                    [17, 26, 36],
+                    [23, 38, 43, 31],
+                    [44, 45, 41, 29],
+                ],
+                {0: [5], 2: [23]},
+                {},
+            ),
+            (
+                5,
+                [
+                    [6, 3, 1, 9, 2],
+                    [9, 10, 11],
+                    [15, 13, 35],
+                    [20, 35, 43],
+                    [34, 32, 49, 8],
+                ],
+                {0: [9, 10], 1: [15, 13], 2: [35, 17], 3: [34, 32]},
+                {0: [6, 3, 1, 33], 2: [15, 13]},
+            ),
+        ]
+        for n, plan, holds, failed in examples:
+            with self.subTest(plan=plan):
+                result = play(
+                    *(
+                        vote(ids, holds.get(i, []), failed.get(i), n)
+                        for i, ids in enumerate(plan)
+                    ),
+                    n=n
+                )
+                self.assertEqual((result["year"], result["deck"]), (2052, []))
+                print(
+                    [
+                        round(result["rows"][-1][k], 2)
+                        for k in ("temp", "emissions", "bio", "mood", "food", "power")
+                    ]
+                )
+
+
+if __name__ == "__main__":
+    unittest.main()

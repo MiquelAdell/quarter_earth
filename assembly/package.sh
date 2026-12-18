@@ -1,0 +1,16 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+dest="${1:?Supply an output directory}"
+mkdir -p "$dest/app"
+cp ../target/release/examples/assembly_2027 ../LICENSE cards.json app.js style.css index.html print.css print.py server.py "$dest/app/"
+cp README.md "$dest/"
+cat > "$dest/Quarter Earth.command" <<'LAUNCH'
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/app"
+exec /usr/bin/python3 server.py 8727 --open
+LAUNCH
+chmod +x "$dest/Quarter Earth.command"
+python3 print.py
+node export.cjs "$dest"

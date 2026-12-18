@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Quarter Earth · Assembly</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <small>QUARTER EARTH</small>
+        <h1 data-i="title">The Assembly</h1>
+      </div>
+      <div class="tools">
+        <select id="lang" aria-label="Language">
+          <option value="0">English</option>
+          <option value="1">Català</option>
+          <option value="2">Español</option></select
+        ><button id="timer">18:00 ▶</button
+        ><button id="resetTimer" data-i="resetTimer">Reset timer</button>
+      </div>
+    </header>
+    <main>
+      <div id="error" role="alert"></div>
+      <section id="setup">
+        <h2 data-i="setup">Start an assembly</h2>
+        <label
+          ><span data-i="tables">Tables</span>
+          <select id="tables">
+            <option>4</option>
+            <option>5</option>
+          </select></label
+        >
+        <button id="start" data-i="start">Start · randomise presidency</button>
+      </section>
+      <div id="game" hidden>
+        <section id="summary"></section>
+        <section>
+          <div class="sectionhead">
+            <h2 data-i="projects">Available projects</h2>
+            <span data-i="hint">Select cards for the proposal</span>
+          </div>
+          <div id="deck" class="deck"></div>
+        </section>
+        <section class="panel">
+          <h2 data-i="vote">Assembly vote</h2>
+          <div id="proposal"></div>
+          <div id="votes" class="votes"></div>
+          <div id="fallbackWrap">
+            <h3 data-i="fallback">
+              If the vote fails, select the funded projects
+            </h3>
+            <div id="fallback"></div>
+          </div>
+          <h3 data-i="retain">
+            Keep up to two unselected projects for next round
+          </h3>
+          <div id="keep"></div>
+          <button id="advance" class="primary" data-i="advance">
+            Confirm vote and advance
+          </button>
+        </section>
+        <section>
+          <h2 data-i="history">Decision history and replay</h2>
+          <div id="history"></div>
+        </section>
+        <section id="ending"></section>
+      </div>
+      <footer>
+        <a href="/kit-en.html">English kit</a> ·
+        <a href="/kit-ca.html">Kit català</a> ·
+        <a href="/kit-es.html">Kit español</a>
+        <button id="new" data-i="new">New session</button>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

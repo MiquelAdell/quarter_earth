@@ -1,0 +1,1622 @@
+[
+  {
+    "id": 1,
+    "round": 1,
+    "cost": 15,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Energy Conservation Campaign",
+      "Campanya d’estalvi energètic",
+      "Campaña de ahorro energético"
+    ],
+    "text": [
+      "Reduces electricity demand by 10%.",
+      "Redueix la demanda elèctrica un 10%.",
+      "Reduce la demanda eléctrica un 10%."
+    ],
+    "source": "Energy Conservation Campaign",
+    "effects": [
+      {
+        "Demand": [
+          "Electricity",
+          -0.1
+        ]
+      }
+    ],
+    "rank": 5
+  },
+  {
+    "id": 2,
+    "round": 1,
+    "cost": 10,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Ban Outdoor Cats",
+      "Prohibició dels gats a l’exterior",
+      "Prohibición de gatos en el exterior"
+    ],
+    "text": [
+      "Reduces extinction pressure. Raises animal welfare questions.",
+      "Redueix la pressió sobre l’extinció. Planteja qüestions de benestar animal.",
+      "Reduce la presión sobre la extinción. Plantea cuestiones de bienestar animal."
+    ],
+    "source": "Ban Outdoor Cats",
+    "effects": [
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -0.5
+        ]
+      }
+    ],
+    "rank": 6
+  },
+  {
+    "id": 3,
+    "round": 1,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Food Waste Campaign",
+      "Campanya contra el malbaratament alimentari",
+      "Campaña contra el desperdicio alimentario"
+    ],
+    "text": [
+      "Increases plant food output and reduces emissions.",
+      "Augmenta la producció vegetal i redueix les emissions.",
+      "Aumenta la producción vegetal y reduce las emisiones."
+    ],
+    "source": "Food Waste Campaign",
+    "effects": [
+      {
+        "Output": [
+          "PlantCalories",
+          0.05
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Emissions",
+          -3.0
+        ]
+      }
+    ],
+    "rank": 2
+  },
+  {
+    "id": 4,
+    "round": 3,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Energy Quotas",
+      "Quotes d’energia",
+      "Cuotas de energía"
+    ],
+    "text": [
+      "Cut electricity demand 20%. Wellbeing falls.",
+      "Redueix la demanda elèctrica un 20%. Baixa el benestar.",
+      "Reduce la demanda eléctrica un 20%. Baja el bienestar."
+    ],
+    "source": "Energy Quotas",
+    "effects": [
+      {
+        "DemandOutlookChange": [
+          "Electricity",
+          -1.0
+        ]
+      },
+      {
+        "Demand": [
+          "Electricity",
+          -0.2
+        ]
+      }
+    ],
+    "rank": 8
+  },
+  {
+    "id": 5,
+    "round": 1,
+    "cost": 40,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Expand Nature Preserves",
+      "Ampliar les reserves naturals",
+      "Ampliar las reservas naturales"
+    ],
+    "text": [
+      "Protect another 30% of land. Can farms still feed everyone?",
+      "Reserva un 30% més de terra. Hi haurà prou aliments?",
+      "Protege otro 30% de tierra. ¿Habrá alimentos suficientes?"
+    ],
+    "source": "Expand Nature Preserves",
+    "effects": [
+      {
+        "ProtectLand": 0.3
+      }
+    ],
+    "rank": 4
+  },
+  {
+    "id": 6,
+    "round": 1,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Expand Public Transit",
+      "Ampliar el transport públic",
+      "Ampliar el transporte público"
+    ],
+    "text": [
+      "Increases public outlook and reduces transport fuel use.",
+      "Millora el benestar i redueix l’ús de combustible en el transport.",
+      "Mejora el bienestar y reduce el uso de combustible en el transporte."
+    ],
+    "source": "Expand Public Transit",
+    "effects": [
+      {
+        "WorldVariable": [
+          "Outlook",
+          3.0
+        ]
+      },
+      {
+        "ModifyIndustryResources": [
+          "6d5d8b53-9fbc-4721-91d6-c021e41ee519",
+          "Fuel",
+          -0.25
+        ]
+      }
+    ],
+    "rank": 3
+  },
+  {
+    "id": 7,
+    "round": 1,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Open-Ocean Fish Farms",
+      "Aqüicultura en mar obert",
+      "Acuicultura en mar abierto"
+    ],
+    "text": [
+      "Increases animal food output and extinction pressure.",
+      "Augmenta la producció animal i la pressió sobre l’extinció.",
+      "Aumenta la producción animal y la presión sobre la extinción."
+    ],
+    "source": "Open-Ocean Fish Farms",
+    "effects": [
+      {
+        "Output": [
+          "AnimalCalories",
+          0.05
+        ]
+      },
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          4.0
+        ]
+      }
+    ],
+    "rank": 8
+  },
+  {
+    "id": 8,
+    "round": 5,
+    "cost": 30,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Cloud Brightening",
+      "Blanqueig de núvols",
+      "Blanqueamiento de nubes"
+    ],
+    "text": [
+      "Lowers simulated temperature. Long-term risks are not represented.",
+      "Redueix la temperatura simulada. Els riscos a llarg termini no estan representats.",
+      "Reduce la temperatura simulada. Los riesgos a largo plazo no están representados."
+    ],
+    "source": "Cloud Brightening",
+    "effects": [
+      {
+        "WorldVariable": [
+          "Temperature",
+          -0.25
+        ]
+      }
+    ],
+    "rank": 1
+  },
+  {
+    "id": 9,
+    "round": 1,
+    "cost": 35,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Solar Push",
+      "Impuls solar",
+      "Impulso solar"
+    ],
+    "text": [
+      "Electricity mix · 20 points of coal to solar.",
+      "Mix elèctric · 20 punts de carbó a solar.",
+      "Mix eléctrico · 20 puntos de carbón a solar."
+    ],
+    "source": "Solar Push",
+    "effects": [
+      {
+        "TransferMixShare": [
+          "98c7946e-bcac-403a-b3ed-23bb2af6c7bb",
+          "17845046-c2c9-4862-88dd-abe0964e54e8",
+          4
+        ]
+      }
+    ],
+    "rank": 0
+  },
+  {
+    "id": 10,
+    "round": 1,
+    "cost": 30,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Wind Push",
+      "Impuls eòlic",
+      "Impulso eólico"
+    ],
+    "text": [
+      "Electricity mix · 20 points of gas to wind.",
+      "Mix elèctric · 20 punts de gas a eòlica.",
+      "Mix eléctrico · 20 puntos de gas a eólica."
+    ],
+    "source": "Wind Push",
+    "effects": [
+      {
+        "TransferMixShare": [
+          "a889227c-784e-4b7d-8d13-93cab8ffde4a",
+          "92b188fc-1461-4ea0-9aef-7f38eab7a76d",
+          4
+        ]
+      }
+    ],
+    "rank": 1
+  },
+  {
+    "id": 11,
+    "round": 2,
+    "cost": 40,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Nuclear Expansion",
+      "Expansió nuclear",
+      "Expansión nuclear"
+    ],
+    "text": [
+      "Electricity mix · 15 points of coal to nuclear.",
+      "Mix elèctric · 15 punts de carbó a nuclear.",
+      "Mix eléctrico · 15 puntos de carbón a nuclear."
+    ],
+    "source": "Nuclear Expansion",
+    "effects": [
+      {
+        "TransferMixShare": [
+          "98c7946e-bcac-403a-b3ed-23bb2af6c7bb",
+          "c0e2a590-0165-4957-ad7e-eb81749a4223",
+          3
+        ]
+      }
+    ],
+    "rank": 1
+  },
+  {
+    "id": 12,
+    "round": 2,
+    "cost": 30,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Organic Transition",
+      "Transició ecològica agrícola",
+      "Transición ecológica agrícola"
+    ],
+    "text": [
+      "Shift crop production to organic farming, which needs more land.",
+      "Passa conreus a agricultura ecològica, que necessita més terra.",
+      "Pasa cultivos a agricultura ecológica, que necesita más tierra."
+    ],
+    "source": "Organic Transition",
+    "effects": [
+      {
+        "TransferMixShare": [
+          "f6d43b60-8ec3-4735-9ccd-1f8f7a41dbfc",
+          "a6321414-cfff-4f90-b11a-676edf0f9389",
+          4
+        ]
+      }
+    ],
+    "rank": 7
+  },
+  {
+    "id": 13,
+    "round": 2,
+    "cost": 30,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Vegetarian Mandate",
+      "Mandat vegetarià",
+      "Mandato vegetariano"
+    ],
+    "text": [
+      "Replace 75% of animal calories with plant foods. Wellbeing falls.",
+      "Substitueix el 75% de les calories animals per vegetals. Baixa el benestar.",
+      "Sustituye el 75% de las calorías animales por vegetales. Baja el bienestar."
+    ],
+    "source": "Vegetarian Mandate",
+    "effects": [
+      {
+        "DemandOutlookChange": [
+          "AnimalCalories",
+          -0.5
+        ]
+      },
+      {
+        "AddFlag": "Vegetarian"
+      },
+      {
+        "WorldVariable": [
+          "Outlook",
+          -1.0
+        ]
+      }
+    ],
+    "rank": 3
+  },
+  {
+    "id": 14,
+    "round": 3,
+    "cost": 25,
+    "requires": [
+      13
+    ],
+    "delay": 5,
+    "name": [
+      "Vegan Mandate",
+      "Mandat vegà",
+      "Mandato vegano"
+    ],
+    "text": [
+      "Shift 90% of animal calories to plants. Wellbeing falls.",
+      "Passa el 90% de les calories animals a vegetals. Baixa el benestar.",
+      "Sustituye el 90% de las calorías animales por vegetales. Baja el bienestar."
+    ],
+    "source": "Vegan Mandate",
+    "effects": [
+      {
+        "DemandOutlookChange": [
+          "AnimalCalories",
+          -1.0
+        ]
+      },
+      {
+        "AddFlag": "Vegan"
+      }
+    ],
+    "rank": 0
+  },
+  {
+    "id": 15,
+    "round": 2,
+    "cost": 35,
+    "requires": [
+      1
+    ],
+    "delay": 5,
+    "name": [
+      "Mass Electrification",
+      "Electrificació general",
+      "Electrificación general"
+    ],
+    "text": [
+      "Shift 80% of fuel demand to electricity. Can the grid cope?",
+      "Passa el 80% de la demanda de combustible a electricitat. Hi haurà prou potència?",
+      "Pasa el 80% de la demanda de combustible a electricidad. ¿Bastará la red?"
+    ],
+    "source": "Mass Electrification",
+    "effects": [
+      {
+        "AddFlag": "Electrified"
+      }
+    ],
+    "rank": 2
+  },
+  {
+    "id": 16,
+    "round": 2,
+    "cost": 40,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Degrowth in Developed Regions",
+      "Decreixement a les regions riques",
+      "Decrecimiento en las regiones ricas"
+    ],
+    "text": [
+      "Slow development in richer regions to reduce resource demand.",
+      "Frena el desenvolupament a les regions riques per reduir la demanda de recursos.",
+      "Frena el desarrollo en las regiones ricas para reducir la demanda de recursos."
+    ],
+    "source": "Degrowth in Developed Regions",
+    "effects": [
+      {
+        "AddFlag": "Degrowth"
+      }
+    ],
+    "rank": 4
+  },
+  {
+    "id": 17,
+    "round": 3,
+    "cost": 35,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "A shorter working week",
+      "Més temps lliure",
+      "Más tiempo libre"
+    ],
+    "text": [
+      "Increase leisure and wellbeing while reducing energy demand.",
+      "Augmenta l'oci i el benestar i redueix la demanda energètica.",
+      "Aumenta el ocio y el bienestar y reduce la demanda energética."
+    ],
+    "source": "Rien Faire Comme une Bête",
+    "effects": [
+      {
+        "WorldVariable": [
+          "Outlook",
+          4.0
+        ]
+      },
+      {
+        "AddFlag": "MoreLeisure"
+      },
+      {
+        "Demand": [
+          "Fuel",
+          -0.2
+        ]
+      },
+      {
+        "Demand": [
+          "Electricity",
+          -0.2
+        ]
+      }
+    ],
+    "rank": 1
+  },
+  {
+    "id": 18,
+    "round": 2,
+    "cost": 50,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Luxury for All",
+      "Luxe per a tothom",
+      "Lujo para todas las personas"
+    ],
+    "text": [
+      "Raise wellbeing and double electricity and fuel demand.",
+      "Augmenta el benestar i duplica la demanda d'electricitat i combustible.",
+      "Aumenta el bienestar y duplica la demanda de electricidad y combustible."
+    ],
+    "source": "Luxury for All",
+    "effects": [
+      {
+        "Demand": [
+          "Electricity",
+          1.0
+        ]
+      },
+      {
+        "Demand": [
+          "Fuel",
+          1.0
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Outlook",
+          20.0
+        ]
+      }
+    ],
+    "rank": 5
+  },
+  {
+    "id": 19,
+    "round": 2,
+    "cost": 30,
+    "requires": [],
+    "delay": 10,
+    "name": [
+      "Direct Air Capture",
+      "Captura directa de carboni",
+      "Captura directa de carbono"
+    ],
+    "text": [
+      "Remove 1.5 Gt CO₂ a year. Requires 4,700 TWh a year.",
+      "Retira 1,5 Gt de CO₂ anuals. Consumeix 4.700 TWh anuals.",
+      "Retira 1,5 Gt de CO₂ al año. Consume 4.700 TWh anuales."
+    ],
+    "source": "Direct Air Capture",
+    "effects": [
+      {
+        "WorldVariable": [
+          "Emissions",
+          -1.5
+        ]
+      },
+      {
+        "DemandAmount": [
+          "Electricity",
+          4700000000000.0
+        ]
+      }
+    ],
+    "rank": 6
+  },
+  {
+    "id": 20,
+    "round": 4,
+    "cost": 50,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Solar Radiation Management (SRM)",
+      "Gestió de la radiació solar",
+      "Gestión de la radiación solar"
+    ],
+    "text": [
+      "Cool by 0.5 °C. Solar output falls 10%. Other risks are outside the model.",
+      "Refreda 0,5 °C. La producció solar cau un 10%. El model omet altres riscos.",
+      "Enfría 0,5 °C. La producción solar cae un 10%. El modelo omite otros riesgos."
+    ],
+    "source": "Solar Radiation Management (SRM)",
+    "effects": [
+      {
+        "OutputForFeature": [
+          "IsSolar",
+          -0.1
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Temperature",
+          -0.5
+        ]
+      }
+    ],
+    "rank": 1
+  },
+  {
+    "id": 21,
+    "round": 3,
+    "cost": 30,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Coastal Wetland Protection and Restoration",
+      "Protecció de zones humides costaneres",
+      "Protección de humedales costeros"
+    ],
+    "text": [
+      "Protect coastal land, reducing extinction pressure and emissions.",
+      "Protegeix terra costanera i redueix la pressió sobre l'extinció i les emissions.",
+      "Protege tierra costera y reduce la presión sobre la extinción y las emisiones."
+    ],
+    "source": "Coastal Wetland Protection and Restoration",
+    "effects": [
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -2.0
+        ]
+      },
+      {
+        "ProtectLand": 0.07
+      },
+      {
+        "WorldVariable": [
+          "Emissions",
+          -0.05
+        ]
+      }
+    ],
+    "rank": 6
+  },
+  {
+    "id": 22,
+    "round": 1,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Ban High-Seas Fishing",
+      "Prohibir la pesca en alta mar",
+      "Prohibir la pesca en alta mar"
+    ],
+    "text": [
+      "Ban high-seas fishing to reduce extinction pressure and emissions.",
+      "Prohibeix la pesca en alta mar per reduir la pressió sobre l'extinció i les emissions.",
+      "Prohíbe la pesca en alta mar para reducir la presión sobre la extinción y las emisiones."
+    ],
+    "source": "Ban High-Seas Fishing",
+    "effects": [
+      {
+        "WorldVariable": [
+          "Emissions",
+          -0.0179
+        ]
+      },
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -3.0
+        ]
+      }
+    ],
+    "rank": 9
+  },
+  {
+    "id": 23,
+    "round": 3,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Marine Protected Areas",
+      "Àrees marines protegides",
+      "Áreas marinas protegidas"
+    ],
+    "text": [
+      "Protect marine ecosystems, reducing animal food demand and emissions.",
+      "Protegeix ecosistemes marins i redueix la demanda d'aliments animals i les emissions.",
+      "Protege ecosistemas marinos y reduce la demanda de alimentos animales y las emisiones."
+    ],
+    "source": "Marine Protected Areas",
+    "effects": [
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -3.0
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Emissions",
+          -1.2
+        ]
+      },
+      {
+        "Demand": [
+          "AnimalCalories",
+          -0.033
+        ]
+      }
+    ],
+    "rank": 7
+  },
+  {
+    "id": 24,
+    "round": 4,
+    "cost": 30,
+    "requires": [
+      23
+    ],
+    "delay": 5,
+    "name": [
+      "Phase Out Commercial Fishing",
+      "Eliminar la pesca comercial",
+      "Eliminar la pesca comercial"
+    ],
+    "text": [
+      "End commercial fishing, reducing extinction pressure and animal food demand.",
+      "Elimina la pesca comercial i redueix la pressió sobre l'extinció i la demanda d'aliments animals.",
+      "Elimina la pesca comercial y reduce la presión sobre la extinción y la demanda de alimentos animales."
+    ],
+    "source": "Phase Out Commercial Fishing",
+    "effects": [
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -5.0
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Emissions",
+          -0.15
+        ]
+      },
+      {
+        "Demand": [
+          "AnimalCalories",
+          -0.1
+        ]
+      }
+    ],
+    "rank": 5
+  },
+  {
+    "id": 25,
+    "round": 4,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Reintroduce Apex Predators",
+      "Reintroduir grans depredadors",
+      "Reintroducir grandes depredadores"
+    ],
+    "text": [
+      "Reintroduce predators, reducing extinction pressure and emissions.",
+      "Reintrodueix depredadors i redueix la pressió sobre l'extinció i les emissions.",
+      "Reintroduce depredadores y reduce la presión sobre la extinción y las emisiones."
+    ],
+    "source": "Reintroduce Apex Predators",
+    "effects": [
+      {
+        "WorldVariable": [
+          "Emissions",
+          -2.0
+        ]
+      },
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -4.0
+        ]
+      }
+    ],
+    "rank": 6
+  },
+  {
+    "id": 26,
+    "round": 3,
+    "cost": 25,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Indigenous Sovereignty",
+      "Sobirania indígena",
+      "Soberanía indígena"
+    ],
+    "text": [
+      "Support Indigenous sovereignty and reduce extinction pressure.",
+      "Dona suport a la sobirania indígena i redueix la pressió sobre l'extinció.",
+      "Apoya la soberanía indígena y reduce la presión sobre la extinción."
+    ],
+    "source": "Indigenous Sovereignty",
+    "effects": [
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -3.0
+        ]
+      }
+    ],
+    "rank": 2
+  },
+  {
+    "id": 27,
+    "round": 5,
+    "cost": 30,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Restore Desert Habitats",
+      "Restaurar hàbitats desèrtics",
+      "Restaurar hábitats desérticos"
+    ],
+    "text": [
+      "Restore desert habitats to reduce extinction pressure.",
+      "Restaura hàbitats desèrtics per reduir la pressió sobre l'extinció.",
+      "Restaura hábitats desérticos para reducir la presión sobre la extinción."
+    ],
+    "source": "Restore Desert Habitats",
+    "effects": [
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -3.0
+        ]
+      }
+    ],
+    "rank": 7
+  },
+  {
+    "id": 28,
+    "round": 4,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Multistrata Agroforestry",
+      "Agrosilvicultura multiestrat",
+      "Agrosilvicultura multiestrato"
+    ],
+    "text": [
+      "Combine trees and farming to reduce extinction pressure and emissions.",
+      "Combina arbres i agricultura per reduir la pressió sobre l'extinció i les emissions.",
+      "Combina árboles y agricultura para reducir la presión sobre la extinción y las emisiones."
+    ],
+    "source": "Multistrata Agroforestry",
+    "effects": [
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -2.0
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Emissions",
+          -0.5
+        ]
+      }
+    ],
+    "rank": 9
+  },
+  {
+    "id": 29,
+    "round": 5,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Ban Exotic Animal Trade",
+      "Prohibir el comerç d’animals exòtics",
+      "Prohibir el comercio de animales exóticos"
+    ],
+    "text": [
+      "Ban trade in exotic animals to reduce extinction pressure.",
+      "Prohibeix el comerç d'animals exòtics per reduir la pressió sobre l'extinció.",
+      "Prohíbe el comercio de animales exóticos para reducir la presión sobre la extinción."
+    ],
+    "source": "Ban Exotic Animal Trade",
+    "effects": [
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -2.0
+        ]
+      }
+    ],
+    "rank": 8
+  },
+  {
+    "id": 30,
+    "round": 2,
+    "cost": 25,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Agricultural Robotics",
+      "Robòtica agrícola",
+      "Robótica agrícola"
+    ],
+    "text": [
+      "Increase crop output and public wellbeing through automation.",
+      "Augmenta la producció vegetal i el benestar mitjançant l'automatització.",
+      "Aumenta la producción vegetal y el bienestar mediante la automatización."
+    ],
+    "source": "Agricultural Robotics",
+    "effects": [
+      {
+        "Output": [
+          "PlantCalories",
+          0.05
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Outlook",
+          2.0
+        ]
+      }
+    ],
+    "rank": 8
+  },
+  {
+    "id": 31,
+    "round": 4,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Biochar",
+      "Biocarbó",
+      "Biocarbón"
+    ],
+    "text": [
+      "Improve crop output and reduce emissions with biochar.",
+      "Millora la producció vegetal i redueix les emissions amb biocarbó.",
+      "Mejora la producción vegetal y reduce las emisiones con biocarbón."
+    ],
+    "source": "Biochar",
+    "effects": [
+      {
+        "WorldVariable": [
+          "Emissions",
+          -0.15
+        ]
+      },
+      {
+        "Output": [
+          "PlantCalories",
+          0.1
+        ]
+      }
+    ],
+    "rank": 2
+  },
+  {
+    "id": 32,
+    "round": 4,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Compost",
+      "Compostatge",
+      "Compostaje"
+    ],
+    "text": [
+      "Compost waste to improve crop output and reduce emissions.",
+      "Composta residus per millorar la producció vegetal i reduir les emissions.",
+      "Composta residuos para mejorar la producción vegetal y reducir las emisiones."
+    ],
+    "source": "Compost",
+    "effects": [
+      {
+        "WorldVariable": [
+          "Emissions",
+          -0.042
+        ]
+      },
+      {
+        "Output": [
+          "PlantCalories",
+          0.05
+        ]
+      }
+    ],
+    "rank": 8
+  },
+  {
+    "id": 33,
+    "round": 1,
+    "cost": 15,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Meatless Mondays",
+      "Dilluns sense carn",
+      "Lunes sin carne"
+    ],
+    "text": [
+      "Replace some animal calories with plant calories.",
+      "Substitueix una part de les calories animals per calories vegetals.",
+      "Sustituye parte de las calorías animales por calorías vegetales."
+    ],
+    "source": "Meatless Mondays",
+    "effects": [
+      {
+        "Demand": [
+          "AnimalCalories",
+          -0.14
+        ]
+      },
+      {
+        "Demand": [
+          "PlantCalories",
+          0.14
+        ]
+      }
+    ],
+    "rank": 7
+  },
+  {
+    "id": 34,
+    "round": 4,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Flexitarian",
+      "Política flexitariana",
+      "Política flexitariana"
+    ],
+    "text": [
+      "Reduce demand for animal products.",
+      "Redueix la demanda de productes animals.",
+      "Reduce la demanda de productos animales."
+    ],
+    "source": "Flexitarian",
+    "effects": [
+      {
+        "Demand": [
+          "AnimalCalories",
+          -0.2
+        ]
+      }
+    ],
+    "rank": 7
+  },
+  {
+    "id": 35,
+    "round": 3,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Factory Farming Reform",
+      "Reforma de la ramaderia industrial",
+      "Reforma de la ganadería industrial"
+    ],
+    "text": [
+      "Reduce factory-farm output and improve public wellbeing.",
+      "Redueix la producció de granges industrials i millora el benestar.",
+      "Reduce la producción de granjas industriales y mejora el bienestar."
+    ],
+    "source": "Factory Farming Reform",
+    "effects": [
+      {
+        "OutputForProcess": [
+          "c0045e2a-e1d7-4cb7-9d36-870525b46c54",
+          -0.2
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Outlook",
+          1.0
+        ]
+      }
+    ],
+    "rank": 9
+  },
+  {
+    "id": 36,
+    "round": 3,
+    "cost": 35,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Reconcile Town and Country",
+      "Reconciliar el camp i la ciutat",
+      "Reconciliar el campo y la ciudad"
+    ],
+    "text": [
+      "Increase food output and public wellbeing by reconnecting town and country.",
+      "Augmenta la producció alimentària i el benestar connectant camp i ciutat.",
+      "Aumenta la producción alimentaria y el bienestar conectando campo y ciudad."
+    ],
+    "source": "Reconcile Town and Country",
+    "effects": [
+      {
+        "Output": [
+          "PlantCalories",
+          0.1
+        ]
+      },
+      {
+        "Output": [
+          "AnimalCalories",
+          0.1
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Outlook",
+          2.0
+        ]
+      },
+      {
+        "ProcessLimit": [
+          "8609da2d-a3a0-479a-a8fa-a0d37d5b3535",
+          1026000000000000.0
+        ]
+      }
+    ],
+    "rank": 5
+  },
+  {
+    "id": 37,
+    "round": 2,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Soil Fertility AI",
+      "Intel·ligència artificial per a la fertilitat del sòl",
+      "Inteligencia artificial para la fertilidad del suelo"
+    ],
+    "text": [
+      "Use soil modelling to increase crop output.",
+      "Utilitza models del sòl per augmentar la producció vegetal.",
+      "Usa modelos del suelo para aumentar la producción vegetal."
+    ],
+    "source": "Soil Fertility AI",
+    "effects": [
+      {
+        "Output": [
+          "PlantCalories",
+          0.05
+        ]
+      }
+    ],
+    "rank": 9
+  },
+  {
+    "id": 38,
+    "round": 4,
+    "cost": 25,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Expand Recycling",
+      "Ampliar el reciclatge",
+      "Ampliar el reciclaje"
+    ],
+    "text": [
+      "Expand recycling to improve wellbeing and reduce industrial resource use and extinction pressure.",
+      "Amplia el reciclatge per millorar el benestar i reduir recursos industrials i pressió sobre l'extinció.",
+      "Amplía el reciclaje para mejorar el bienestar y reducir recursos industriales y presión sobre la extinción."
+    ],
+    "source": "Expand Recycling",
+    "effects": [
+      {
+        "WorldVariable": [
+          "Outlook",
+          2.0
+        ]
+      },
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -1.0
+        ]
+      },
+      {
+        "ModifyIndustryResources": [
+          "d630701f-8c2d-4a1f-b5fb-d92ad9199d57",
+          "Fuel",
+          -0.25
+        ]
+      },
+      {
+        "ModifyIndustryResources": [
+          "d630701f-8c2d-4a1f-b5fb-d92ad9199d57",
+          "Electricity",
+          -0.25
+        ]
+      },
+      {
+        "ModifyIndustryResources": [
+          "baad588c-5f84-47f3-8476-95cc20786e6a",
+          "Fuel",
+          -0.25
+        ]
+      },
+      {
+        "ModifyIndustryResources": [
+          "baad588c-5f84-47f3-8476-95cc20786e6a",
+          "Electricity",
+          -0.25
+        ]
+      }
+    ],
+    "rank": 3
+  },
+  {
+    "id": 39,
+    "round": 3,
+    "cost": 25,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Restrict Air Travel",
+      "Restringir els vols",
+      "Restringir los vuelos"
+    ],
+    "text": [
+      "Reduce aviation fuel use. Public outlook falls.",
+      "Redueix el combustible de l'aviació. Baixa el benestar.",
+      "Reduce el combustible de la aviación. Baja el bienestar."
+    ],
+    "source": "Restrict Air Travel",
+    "effects": [
+      {
+        "ModifyIndustryResources": [
+          "4e1cb2c2-14b0-4917-b0b2-137c614b273b",
+          "Fuel",
+          -0.3
+        ]
+      },
+      {
+        "IncomeOutlookChange": -1.0
+      }
+    ],
+    "rank": 3
+  },
+  {
+    "id": 40,
+    "round": 3,
+    "cost": 40,
+    "requires": [
+      6
+    ],
+    "delay": 5,
+    "name": [
+      "Ban Cars",
+      "Prohibir els cotxes",
+      "Prohibir los coches"
+    ],
+    "text": [
+      "Reduce car fuel and industrial demand. Public outlook falls.",
+      "Redueix el combustible dels cotxes i la demanda industrial. Baixa el benestar.",
+      "Reduce el combustible de los coches y la demanda industrial. Baja el bienestar."
+    ],
+    "source": "Ban Cars",
+    "effects": [
+      {
+        "ModifyIndustryResources": [
+          "6d5d8b53-9fbc-4721-91d6-c021e41ee519",
+          "Fuel",
+          -0.45
+        ]
+      },
+      {
+        "ModifyIndustryDemand": [
+          "d630701f-8c2d-4a1f-b5fb-d92ad9199d57",
+          -0.12
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Outlook",
+          -4.0
+        ]
+      },
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -0.5
+        ]
+      }
+    ],
+    "rank": 4
+  },
+  {
+    "id": 41,
+    "round": 5,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Pedestrian and Bike-Friendly Cities",
+      "Ciutats per a vianants i bicicletes",
+      "Ciudades para peatones y bicicletas"
+    ],
+    "text": [
+      "Build walkable and cycle-friendly cities to reduce emissions.",
+      "Construeix ciutats caminables i ciclables per reduir emissions.",
+      "Construye ciudades caminables y ciclables para reducir emisiones."
+    ],
+    "source": "Pedestrian and Bike-Friendly Cities",
+    "effects": [
+      {
+        "WorldVariable": [
+          "Emissions",
+          -0.23
+        ]
+      }
+    ],
+    "rank": 6
+  },
+  {
+    "id": 42,
+    "round": 5,
+    "cost": 30,
+    "requires": [
+      15
+    ],
+    "delay": 5,
+    "name": [
+      "Electrify Road Vehicles",
+      "Electrificar els vehicles de carretera",
+      "Electrificar los vehículos de carretera"
+    ],
+    "text": [
+      "Replace road transport fuel with electricity, increasing electricity demand.",
+      "Substitueix combustible del transport per electricitat i augmenta la demanda elèctrica.",
+      "Sustituye combustible del transporte por electricidad y aumenta la demanda eléctrica."
+    ],
+    "source": "Electrify Road Vehicles",
+    "effects": [
+      {
+        "ModifyIndustryResourcesAmount": [
+          "6d5d8b53-9fbc-4721-91d6-c021e41ee519",
+          "Electricity",
+          171.6475
+        ]
+      },
+      {
+        "ModifyIndustryResources": [
+          "6d5d8b53-9fbc-4721-91d6-c021e41ee519",
+          "Fuel",
+          -1.0
+        ]
+      },
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -0.5
+        ]
+      }
+    ],
+    "rank": 0
+  },
+  {
+    "id": 43,
+    "round": 4,
+    "cost": 30,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Passive Building Mandate & Retrofit",
+      "Rehabilitació i edificis passius",
+      "Rehabilitación y edificios pasivos"
+    ],
+    "text": [
+      "Retrofit buildings to reduce electricity and fuel use.",
+      "Rehabilita edificis per reduir el consum elèctric i de combustible.",
+      "Rehabilita edificios para reducir el consumo eléctrico y de combustible."
+    ],
+    "source": "Passive Building Mandate & Retrofit",
+    "effects": [
+      {
+        "ModifyIndustryResources": [
+          "0cf72412-48f3-4f1c-b9e5-b69e398e59a5",
+          "Electricity",
+          -0.4
+        ]
+      },
+      {
+        "ModifyIndustryResources": [
+          "0cf72412-48f3-4f1c-b9e5-b69e398e59a5",
+          "Fuel",
+          -0.4
+        ]
+      }
+    ],
+    "rank": 4
+  },
+  {
+    "id": 44,
+    "round": 5,
+    "cost": 35,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Global Demilitarization",
+      "Desmilitarització global",
+      "Desmilitarización global"
+    ],
+    "text": [
+      "Demilitarise globally and improve public wellbeing.",
+      "Desmilitaritza el món i millora el benestar.",
+      "Desmilitariza el mundo y mejora el bienestar."
+    ],
+    "source": "Global Demilitarization",
+    "effects": [
+      {
+        "WorldVariable": [
+          "Outlook",
+          5.0
+        ]
+      }
+    ],
+    "rank": 2
+  },
+  {
+    "id": 45,
+    "round": 5,
+    "cost": 30,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Abolish Prisons",
+      "Abolir les presons",
+      "Abolir las prisiones"
+    ],
+    "text": [
+      "Abolish prisons and improve public wellbeing.",
+      "Abolix les presons i millora el benestar.",
+      "Abolir las prisiones mejora el bienestar."
+    ],
+    "source": "Abolish Prisons",
+    "effects": [
+      {
+        "WorldVariable": [
+          "Outlook",
+          3.0
+        ]
+      }
+    ],
+    "rank": 3
+  },
+  {
+    "id": 46,
+    "round": 5,
+    "cost": 30,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Desalination Plants",
+      "Plantes dessalinitzadores",
+      "Plantas desalinizadoras"
+    ],
+    "text": [
+      "Increase water supply at the cost of electricity.",
+      "Augmenta el subministrament d'aigua a costa d'electricitat.",
+      "Aumenta el suministro de agua a costa de electricidad."
+    ],
+    "source": "Desalination Plants",
+    "effects": [
+      {
+        "DemandAmount": [
+          "Electricity",
+          750000000000.0
+        ]
+      },
+      {
+        "Resource": [
+          "Water",
+          250000000000000.0
+        ]
+      }
+    ],
+    "rank": 4
+  },
+  {
+    "id": 47,
+    "round": 4,
+    "cost": 25,
+    "requires": [],
+    "delay": 10,
+    "name": [
+      "Carbon-Negative Concrete",
+      "Formigó de carboni negatiu",
+      "Hormigón de carbono negativo"
+    ],
+    "text": [
+      "Reduce cement industry carbon emissions.",
+      "Redueix les emissions de carboni de la indústria del ciment.",
+      "Reduce las emisiones de carbono de la industria del cemento."
+    ],
+    "source": "Carbon-Negative Concrete",
+    "effects": [
+      {
+        "ModifyIndustryByproducts": [
+          "070740c0-de99-462a-9217-7b29495fba09",
+          "Co2",
+          -0.5
+        ]
+      }
+    ],
+    "rank": 0
+  },
+  {
+    "id": 48,
+    "round": 2,
+    "cost": 20,
+    "requires": [
+      9
+    ],
+    "delay": 10,
+    "name": [
+      "Solar cell research",
+      "Recerca en cèl·lules solars",
+      "Investigación en células solares"
+    ],
+    "text": [
+      "Research higher yields per solar panel. Benefits arrive in ten years.",
+      "Investiga com millorar el rendiment de les plaques solars. Resultats en deu anys.",
+      "Investiga cómo mejorar el rendimiento de las placas solares. Resultados en diez años."
+    ],
+    "source": "Next-Gen Solar PV",
+    "effects": [
+      {
+        "OutputForProcess": [
+          "17845046-c2c9-4862-88dd-abe0964e54e8",
+          3.0
+        ]
+      }
+    ],
+    "rank": 0
+  },
+  {
+    "id": 49,
+    "round": 5,
+    "cost": 20,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Alternative Refrigerants",
+      "Refrigerants alternatius",
+      "Refrigerantes alternativos"
+    ],
+    "text": [
+      "Reduce electricity use in buildings with alternative refrigerants.",
+      "Redueix el consum elèctric dels edificis amb refrigerants alternatius.",
+      "Reduce el consumo eléctrico de los edificios con refrigerantes alternativos."
+    ],
+    "source": "Alternative Refrigerants",
+    "effects": [
+      {
+        "ModifyIndustryResources": [
+          "0cf72412-48f3-4f1c-b9e5-b69e398e59a5",
+          "Electricity",
+          -0.056
+        ]
+      }
+    ],
+    "rank": 9
+  },
+  {
+    "id": 50,
+    "round": 5,
+    "cost": 25,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Biofabrication",
+      "Biofabricació",
+      "Biofabricación"
+    ],
+    "text": [
+      "Reduce emissions from industrial production through biofabrication.",
+      "Redueix les emissions de la producció industrial amb biofabricació.",
+      "Reduce las emisiones de la producción industrial mediante biofabricación."
+    ],
+    "source": "Biofabrication",
+    "effects": [
+      {
+        "ModifyIndustryByproducts": [
+          "71f7ead6-2ad7-4434-be8d-5b32f43f2f02",
+          "Co2",
+          -0.5
+        ]
+      }
+    ],
+    "rank": 5
+  }
+]
