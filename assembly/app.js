@@ -159,8 +159,8 @@ function render() {
     const c = cards.find((x) => x.id === id);
     if (!c) return;
     const el = document.createElement("article");
-    el.className = "card";
-    el.innerHTML = `<small>#${id} · ${c.cost} PC · ${c.delay} ${tr(["years", "anys", "años"])}</small><strong>${escapeHTML(tr(c.name))}</strong><p>${escapeHTML(tr(c.text))}</p>`;
+    el.className = "card "+c.category;
+    el.innerHTML = `<div class="poster"><img alt="" src="/art/${c.art}.svg"><span>#${String(id).padStart(2,"0")}</span></div><small>${escapeHTML(tr(c.theme))} · ${c.cost} PC · ${c.delay} ${tr(["years", "anys", "años"])}</small><strong>${escapeHTML(tr(c.name))}</strong><p>${escapeHTML(tr(c.text))}</p>`;
     el.append(
       btn(id, draft.proposal, (x) => {
         draft.proposal = toggle(draft.proposal, x);

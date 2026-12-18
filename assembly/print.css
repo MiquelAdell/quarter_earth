@@ -104,3 +104,25 @@ b {
     margin: 1rem auto;
   }
 }
+article.project {
+  border:.2mm solid #233b42;
+  background:#fffbef;
+  padding:0;
+  color:#112f39;
+}
+.project .poster{height:30mm}
+.project small {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1mm 2.8mm;
+  background:var(--hill);
+  color:white;
+  font:700 9pt/1.2 Arial,sans-serif;
+}
+.project h3 {margin:2.2mm 3mm 1.2mm;font:900 12.5pt/1.04 "Avenir Next Condensed","Arial Narrow",sans-serif}
+.project p {margin:0 3mm;font:10pt/1.13 Arial,sans-serif}
+.project b {bottom:2.2mm;left:3mm;right:3mm;font:700 8.5pt/1 Arial,sans-serif;color:var(--hill)}
+.press .project{box-shadow:0 0 0 3mm var(--hill)}
+.credit {position:absolute;bottom:4mm;left:11mm;font:8pt Arial}
+section{position:relative}

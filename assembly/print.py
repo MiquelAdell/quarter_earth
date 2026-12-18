@@ -1,5 +1,6 @@
 """Generate printable player materials from the shared project catalogue."""
 
+import base64
 import html
 import json
 from pathlib import Path
@@ -305,15 +306,17 @@ def render(lang, press=False):
                 if x["requires"]
                 else ""
             )
+            icon = (HERE / 'art' / (x['art'] + '.svg')).read_bytes()
+            data=base64.b64encode(icon).decode()
             items.append(
-                card(
-                    x["name"][i],
-                    x["text"][i],
-                    f'#{x["id"]:02d}     /     {x["cost"]} PC',
-                    f'{x["delay"]} {c["years"]}' + req,
-                )
+                f'<article class="project {x["category"]}">'
+                f'<div class="poster"><img alt="" src="data:image/svg+xml;base64,{data}"></div>'
+                f'<small><span>#{x["id"]:02d}</span>{esc(x["theme"][i])}<span>{x["cost"]} PC</span></small>'
+                f'<h3>{esc(x["name"][i])}</h3><p>{esc(x["text"][i])}</p>'
+                f'<b>{x["delay"]} {esc(c["years"])}{esc(req)}</b></article>'
             )
-        out.append(page(c["projects"] + f"    /    {offset//9+1}", grid(items)))
+        credit='<div class="credit">© OpenMoji contributors · openmoji.org · CC BY-SA 4.0 · creativecommons.org/licenses/by-sa/4.0/</div>'
+        out.append(page(c["projects"] + f"    /    {offset//9+1}", grid(items)+credit))
     for group, names, descs in [
         ("regions", "region_names", "region_text"),
         ("roles", "role_names", "role_text"),
@@ -372,7 +375,7 @@ def render(lang, press=False):
             ),
         )
     )
-    style = (HERE / "print.css").read_text()
+    style = (HERE / "poster.css").read_text() + (HERE / "print.css").read_text()
     return (
         f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>{esc(c["title"])}</title><style>{style}</style><body class="{"press" if press else "home"}">'
         + "".join(out)

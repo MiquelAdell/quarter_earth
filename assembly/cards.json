@@ -24,7 +24,14 @@
         ]
       }
     ],
-    "rank": 5
+    "rank": 5,
+    "art": "1F4A1",
+    "category": "ene",
+    "theme": [
+      "Energy",
+      "Energia",
+      "Energía"
+    ]
   },
   {
     "id": 2,
@@ -51,7 +58,14 @@
         ]
       }
     ],
-    "rank": 6
+    "rank": 6,
+    "art": "1F408",
+    "category": "bio",
+    "theme": [
+      "Biodiversity",
+      "Biodiversitat",
+      "Biodiversidad"
+    ]
   },
   {
     "id": 3,
@@ -84,7 +98,14 @@
         ]
       }
     ],
-    "rank": 2
+    "rank": 2,
+    "art": "1F372",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ]
   },
   {
     "id": 4,
@@ -117,7 +138,14 @@
         ]
       }
     ],
-    "rank": 8
+    "rank": 8,
+    "art": "1F50C",
+    "category": "ene",
+    "theme": [
+      "Energy",
+      "Energia",
+      "Energía"
+    ]
   },
   {
     "id": 5,
@@ -141,7 +169,14 @@
         "ProtectLand": 0.3
       }
     ],
-    "rank": 4
+    "rank": 4,
+    "art": "1F3DE",
+    "category": "bio",
+    "theme": [
+      "Biodiversity",
+      "Biodiversitat",
+      "Biodiversidad"
+    ]
   },
   {
     "id": 6,
@@ -175,7 +210,14 @@
         ]
       }
     ],
-    "rank": 3
+    "rank": 3,
+    "art": "1F684",
+    "category": "cit",
+    "theme": [
+      "Infrastructure",
+      "Infraestructures",
+      "Infraestructuras"
+    ]
   },
   {
     "id": 7,
@@ -208,7 +250,14 @@
         ]
       }
     ],
-    "rank": 8
+    "rank": 8,
+    "art": "1F41F",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ]
   },
   {
     "id": 8,
@@ -235,7 +284,14 @@
         ]
       }
     ],
-    "rank": 1
+    "rank": 1,
+    "art": "1F324",
+    "category": "cli",
+    "theme": [
+      "Climate",
+      "Clima",
+      "Clima"
+    ]
   },
   {
     "id": 9,
@@ -263,7 +319,14 @@
         ]
       }
     ],
-    "rank": 0
+    "rank": 0,
+    "art": "E2CD",
+    "category": "ene",
+    "theme": [
+      "Energy",
+      "Energia",
+      "Energía"
+    ]
   },
   {
     "id": 10,
@@ -291,7 +354,14 @@
         ]
       }
     ],
-    "rank": 1
+    "rank": 1,
+    "art": "E2D1",
+    "category": "ene",
+    "theme": [
+      "Energy",
+      "Energia",
+      "Energía"
+    ]
   },
   {
     "id": 11,
@@ -319,7 +389,14 @@
         ]
       }
     ],
-    "rank": 1
+    "rank": 1,
+    "art": "E2D4",
+    "category": "ene",
+    "theme": [
+      "Energy",
+      "Energia",
+      "Energía"
+    ]
   },
   {
     "id": 12,
@@ -347,7 +424,14 @@
         ]
       }
     ],
-    "rank": 7
+    "rank": 7,
+    "art": "1F33E",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ]
   },
   {
     "id": 13,
@@ -383,7 +467,14 @@
         ]
       }
     ],
-    "rank": 3
+    "rank": 3,
+    "art": "1F957",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ]
   },
   {
     "id": 14,
@@ -415,7 +506,14 @@
         "AddFlag": "Vegan"
       }
     ],
-    "rank": 0
+    "rank": 0,
+    "art": "1F331",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ]
   },
   {
     "id": 15,
@@ -441,7 +539,14 @@
         "AddFlag": "Electrified"
       }
     ],
-    "rank": 2
+    "rank": 2,
+    "art": "26A1",
+    "category": "ene",
+    "theme": [
+      "Energy",
+      "Energia",
+      "Energía"
+    ]
   },
   {
     "id": 16,
@@ -465,7 +570,14 @@
         "AddFlag": "Degrowth"
       }
     ],
-    "rank": 4
+    "rank": 4,
+    "art": "1F3ED",
+    "category": "soc",
+    "theme": [
+      "Society",
+      "Societat",
+      "Sociedad"
+    ]
   },
   {
     "id": 17,
@@ -507,7 +619,14 @@
         ]
       }
     ],
-    "rank": 1
+    "rank": 1,
+    "art": "1F6F6",
+    "category": "soc",
+    "theme": [
+      "Society",
+      "Societat",
+      "Sociedad"
+    ]
   },
   {
     "id": 18,
@@ -546,7 +665,14 @@
         ]
       }
     ],
-    "rank": 5
+    "rank": 5,
+    "art": "1F3D9",
+    "category": "soc",
+    "theme": [
+      "Society",
+      "Societat",
+      "Sociedad"
+    ]
   },
   {
     "id": 19,
@@ -579,7 +705,14 @@
         ]
       }
     ],
-    "rank": 6
+    "rank": 6,
+    "art": "E2CC",
+    "category": "cli",
+    "theme": [
+      "Climate",
+      "Clima",
+      "Clima"
+    ]
   },
   {
     "id": 20,
@@ -612,7 +745,14 @@
         ]
       }
     ],
-    "rank": 1
+    "rank": 1,
+    "art": "2600",
+    "category": "cli",
+    "theme": [
+      "Climate",
+      "Clima",
+      "Clima"
+    ]
   },
   {
     "id": 21,
@@ -648,7 +788,14 @@
         ]
       }
     ],
-    "rank": 6
+    "rank": 6,
+    "art": "1F9A9",
+    "category": "bio",
+    "theme": [
+      "Biodiversity",
+      "Biodiversitat",
+      "Biodiversidad"
+    ]
   },
   {
     "id": 22,
@@ -681,7 +828,14 @@
         ]
       }
     ],
-    "rank": 9
+    "rank": 9,
+    "art": "1F3A3",
+    "category": "bio",
+    "theme": [
+      "Biodiversity",
+      "Biodiversitat",
+      "Biodiversidad"
+    ]
   },
   {
     "id": 23,
@@ -720,7 +874,14 @@
         ]
       }
     ],
-    "rank": 7
+    "rank": 7,
+    "art": "1FAB8",
+    "category": "bio",
+    "theme": [
+      "Biodiversity",
+      "Biodiversitat",
+      "Biodiversidad"
+    ]
   },
   {
     "id": 24,
@@ -761,7 +922,14 @@
         ]
       }
     ],
-    "rank": 5
+    "rank": 5,
+    "art": "1F6A2",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ]
   },
   {
     "id": 25,
@@ -794,7 +962,14 @@
         ]
       }
     ],
-    "rank": 6
+    "rank": 6,
+    "art": "1F43A",
+    "category": "bio",
+    "theme": [
+      "Biodiversity",
+      "Biodiversitat",
+      "Biodiversidad"
+    ]
   },
   {
     "id": 26,
@@ -821,7 +996,14 @@
         ]
       }
     ],
-    "rank": 2
+    "rank": 2,
+    "art": "1F30E",
+    "category": "soc",
+    "theme": [
+      "Society",
+      "Societat",
+      "Sociedad"
+    ]
   },
   {
     "id": 27,
@@ -848,7 +1030,14 @@
         ]
       }
     ],
-    "rank": 7
+    "rank": 7,
+    "art": "1F335",
+    "category": "bio",
+    "theme": [
+      "Biodiversity",
+      "Biodiversitat",
+      "Biodiversidad"
+    ]
   },
   {
     "id": 28,
@@ -881,7 +1070,14 @@
         ]
       }
     ],
-    "rank": 9
+    "rank": 9,
+    "art": "1F333",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ]
   },
   {
     "id": 29,
@@ -908,7 +1104,14 @@
         ]
       }
     ],
-    "rank": 8
+    "rank": 8,
+    "art": "1F99C",
+    "category": "bio",
+    "theme": [
+      "Biodiversity",
+      "Biodiversitat",
+      "Biodiversidad"
+    ]
   },
   {
     "id": 30,
@@ -941,7 +1144,14 @@
         ]
       }
     ],
-    "rank": 8
+    "rank": 8,
+    "art": "1F916",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ]
   },
   {
     "id": 31,
@@ -974,7 +1184,14 @@
         ]
       }
     ],
-    "rank": 2
+    "rank": 2,
+    "art": "1FAB5",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ]
   },
   {
     "id": 32,
@@ -1007,7 +1224,14 @@
         ]
       }
     ],
-    "rank": 8
+    "rank": 8,
+    "art": "1FAB1",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ]
   },
   {
     "id": 33,
@@ -1040,7 +1264,14 @@
         ]
       }
     ],
-    "rank": 7
+    "rank": 7,
+    "art": "1F96C",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ]
   },
   {
     "id": 34,
@@ -1067,7 +1298,14 @@
         ]
       }
     ],
-    "rank": 7
+    "rank": 7,
+    "art": "1F345",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ]
   },
   {
     "id": 35,
@@ -1100,7 +1338,14 @@
         ]
       }
     ],
-    "rank": 9
+    "rank": 9,
+    "art": "1F404",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ]
   },
   {
     "id": 36,
@@ -1145,7 +1390,14 @@
         ]
       }
     ],
-    "rank": 5
+    "rank": 5,
+    "art": "1F3E1",
+    "category": "soc",
+    "theme": [
+      "Society",
+      "Societat",
+      "Sociedad"
+    ]
   },
   {
     "id": 37,
@@ -1172,7 +1424,14 @@
         ]
       }
     ],
-    "rank": 9
+    "rank": 9,
+    "art": "1F52C",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ]
   },
   {
     "id": 38,
@@ -1233,7 +1492,14 @@
         ]
       }
     ],
-    "rank": 3
+    "rank": 3,
+    "art": "267B",
+    "category": "cit",
+    "theme": [
+      "Infrastructure",
+      "Infraestructures",
+      "Infraestructuras"
+    ]
   },
   {
     "id": 39,
@@ -1264,7 +1530,14 @@
         "IncomeOutlookChange": -1.0
       }
     ],
-    "rank": 3
+    "rank": 3,
+    "art": "2708",
+    "category": "cit",
+    "theme": [
+      "Infrastructure",
+      "Infraestructures",
+      "Infraestructuras"
+    ]
   },
   {
     "id": 40,
@@ -1312,7 +1585,14 @@
         ]
       }
     ],
-    "rank": 4
+    "rank": 4,
+    "art": "E2CF",
+    "category": "cit",
+    "theme": [
+      "Infrastructure",
+      "Infraestructures",
+      "Infraestructuras"
+    ]
   },
   {
     "id": 41,
@@ -1339,7 +1619,14 @@
         ]
       }
     ],
-    "rank": 6
+    "rank": 6,
+    "art": "1F6B2",
+    "category": "cit",
+    "theme": [
+      "Infrastructure",
+      "Infraestructures",
+      "Infraestructuras"
+    ]
   },
   {
     "id": 42,
@@ -1382,7 +1669,14 @@
         ]
       }
     ],
-    "rank": 0
+    "rank": 0,
+    "art": "1F697",
+    "category": "cit",
+    "theme": [
+      "Infrastructure",
+      "Infraestructures",
+      "Infraestructuras"
+    ]
   },
   {
     "id": 43,
@@ -1417,7 +1711,14 @@
         ]
       }
     ],
-    "rank": 4
+    "rank": 4,
+    "art": "1F3E2",
+    "category": "cit",
+    "theme": [
+      "Infrastructure",
+      "Infraestructures",
+      "Infraestructuras"
+    ]
   },
   {
     "id": 44,
@@ -1444,7 +1745,14 @@
         ]
       }
     ],
-    "rank": 2
+    "rank": 2,
+    "art": "1F54A",
+    "category": "soc",
+    "theme": [
+      "Society",
+      "Societat",
+      "Sociedad"
+    ]
   },
   {
     "id": 45,
@@ -1471,7 +1779,14 @@
         ]
       }
     ],
-    "rank": 3
+    "rank": 3,
+    "art": "1F513",
+    "category": "soc",
+    "theme": [
+      "Society",
+      "Societat",
+      "Sociedad"
+    ]
   },
   {
     "id": 46,
@@ -1504,7 +1819,14 @@
         ]
       }
     ],
-    "rank": 4
+    "rank": 4,
+    "art": "1F4A7",
+    "category": "cli",
+    "theme": [
+      "Climate",
+      "Clima",
+      "Clima"
+    ]
   },
   {
     "id": 47,
@@ -1532,7 +1854,14 @@
         ]
       }
     ],
-    "rank": 0
+    "rank": 0,
+    "art": "1F3D7",
+    "category": "cit",
+    "theme": [
+      "Infrastructure",
+      "Infraestructures",
+      "Infraestructuras"
+    ]
   },
   {
     "id": 48,
@@ -1561,7 +1890,14 @@
         ]
       }
     ],
-    "rank": 0
+    "rank": 0,
+    "art": "E1D6",
+    "category": "ene",
+    "theme": [
+      "Energy",
+      "Energia",
+      "Energía"
+    ]
   },
   {
     "id": 49,
@@ -1589,7 +1925,14 @@
         ]
       }
     ],
-    "rank": 9
+    "rank": 9,
+    "art": "2744",
+    "category": "cli",
+    "theme": [
+      "Climate",
+      "Clima",
+      "Clima"
+    ]
   },
   {
     "id": 50,
@@ -1617,6 +1960,13 @@
         ]
       }
     ],
-    "rank": 5
+    "rank": 5,
+    "art": "1F9EC",
+    "category": "cit",
+    "theme": [
+      "Infrastructure",
+      "Infraestructures",
+      "Infraestructuras"
+    ]
   }
 ]

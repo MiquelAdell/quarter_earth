@@ -1,0 +1,54 @@
+# Quarter Earth artwork
+
+Unmodified [OpenMoji](https://openmoji.org/) SVG illustrations by the OpenMoji contributors, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The same licence applies to the poster designs incorporating these graphics. The browser and print editions use the same local files.
+
+- #01 [light bulb](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F4A1.svg) · 1F4A1.svg
+- #02 [cat](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F408.svg) · 1F408.svg
+- #03 [pot of food](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F372.svg) · 1F372.svg
+- #04 [electric plug](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F50C.svg) · 1F50C.svg
+- #05 [national park](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F3DE.svg) · 1F3DE.svg
+- #06 [high-speed train](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F684.svg) · 1F684.svg
+- #07 [fish](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F41F.svg) · 1F41F.svg
+- #08 [sun behind small cloud](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F324.svg) · 1F324.svg
+- #09 [solar energy](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/E2CD.svg) · E2CD.svg
+- #10 [wind energy](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/E2D1.svg) · E2D1.svg
+- #11 [nuclear power plant](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/E2D4.svg) · E2D4.svg
+- #12 [sheaf of rice](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F33E.svg) · 1F33E.svg
+- #13 [green salad](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F957.svg) · 1F957.svg
+- #14 [seedling](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F331.svg) · 1F331.svg
+- #15 [high voltage](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/26A1.svg) · 26A1.svg
+- #16 [factory](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F3ED.svg) · 1F3ED.svg
+- #17 [canoe](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F6F6.svg) · 1F6F6.svg
+- #18 [cityscape](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F3D9.svg) · 1F3D9.svg
+- #19 [exhaust gases factory](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/E2CC.svg) · E2CC.svg
+- #20 [sun](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/2600.svg) · 2600.svg
+- #21 [flamingo](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F9A9.svg) · 1F9A9.svg
+- #22 [fishing pole](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F3A3.svg) · 1F3A3.svg
+- #23 [coral](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1FAB8.svg) · 1FAB8.svg
+- #24 [ship](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F6A2.svg) · 1F6A2.svg
+- #25 [wolf](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F43A.svg) · 1F43A.svg
+- #26 [globe showing Americas](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F30E.svg) · 1F30E.svg
+- #27 [cactus](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F335.svg) · 1F335.svg
+- #28 [deciduous tree](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F333.svg) · 1F333.svg
+- #29 [parrot](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F99C.svg) · 1F99C.svg
+- #30 [robot](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F916.svg) · 1F916.svg
+- #31 [wood](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1FAB5.svg) · 1FAB5.svg
+- #32 [worm](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1FAB1.svg) · 1FAB1.svg
+- #33 [leafy green](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F96C.svg) · 1F96C.svg
+- #34 [tomato](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F345.svg) · 1F345.svg
+- #35 [cow](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F404.svg) · 1F404.svg
+- #36 [house with garden](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F3E1.svg) · 1F3E1.svg
+- #37 [microscope](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F52C.svg) · 1F52C.svg
+- #38 [recycling symbol](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/267B.svg) · 267B.svg
+- #39 [airplane](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/2708.svg) · 2708.svg
+- #40 [exhaust gases car](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/E2CF.svg) · E2CF.svg
+- #41 [bicycle](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F6B2.svg) · 1F6B2.svg
+- #42 [automobile](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F697.svg) · 1F697.svg
+- #43 [office building](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F3E2.svg) · 1F3E2.svg
+- #44 [dove](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F54A.svg) · 1F54A.svg
+- #45 [unlocked](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F513.svg) · 1F513.svg
+- #46 [droplet](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F4A7.svg) · 1F4A7.svg
+- #47 [building construction](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F3D7.svg) · 1F3D7.svg
+- #48 [solar cell](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/E1D6.svg) · E1D6.svg
+- #49 [snowflake](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/2744.svg) · 2744.svg
+- #50 [dna](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F9EC.svg) · 1F9EC.svg
