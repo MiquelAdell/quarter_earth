@@ -143,7 +143,7 @@ function render() {
     row.mood?.toFixed(1),
   ];
   $("summary").innerHTML =
-    `<h2>${state.year} · ${state.budget} PC ${state.reserve ? "· " + tr(["Carryover", "Romanent", "Remanente"]) + " " + state.reserve : ""}</h2><p>${tr(["Presidency", "Presidència", "Presidencia"])}: ${state.president < 0 ? tr(["Moderator", "Moderació", "Moderación"]) : tr(regions[state.president])} · ${tr(["Agenda", "Agenda", "Agenda"])}: ${(state.agenda || []).map((i) => tr(regions[i])).join(", ")}</p><div class="metrics">${names.map((n, i) => `<div class="metric">${tr(n)}<strong>${vals[i]}</strong></div>`).join("")}</div>${[
+    `<h2>${state.year} · ${state.budget} PC ${state.reserve ? "· " + tr(["Carryover", "Romanent", "Remanente"]) + " " + state.reserve : ""}</h2><p>${tr(["Presidency", "Presidència", "Presidencia"])}: ${state.president < 0 ? tr(["Moderator", "Moderació", "Moderación"]) : tr(regions[state.president])} · ${tr(["Agenda", "Agenda", "Agenda"])}: ${(state.agenda || []).map((i) => tr(regions[i])).join(", ")}</p><div class="metrics">${names.map((n, i) => `<div class="metric"><label>${tr(n)}</label><strong>${vals[i]}</strong></div>`).join("")}</div>${[
       "food",
       "power",
       "fuel",
@@ -159,8 +159,8 @@ function render() {
     const c = cards.find((x) => x.id === id);
     if (!c) return;
     const el = document.createElement("article");
-    el.className = "card "+c.category;
-    el.innerHTML = `<div class="poster"><img alt="" src="/art/${c.art}.svg"><span>#${String(id).padStart(2,"0")}</span></div><small>${escapeHTML(tr(c.theme))} · ${c.cost} PC · ${c.delay} ${tr(["years", "anys", "años"])}</small><strong>${escapeHTML(tr(c.name))}</strong><p>${escapeHTML(tr(c.text))}</p>`;
+    el.className = "card " + c.category;
+    el.innerHTML = `<div class="poster"><img alt="" src="/photos/${id}.jpg"><span>#${String(id).padStart(2, "0")}</span></div><small><b>${escapeHTML(tr(c.theme))}</b><span>${c.cost} PC</span><span>${c.delay} ${tr(["years", "anys", "años"])}</span></small><strong>${escapeHTML(tr(c.name))}</strong><p>${escapeHTML(tr(c.text))}</p>`;
     el.append(
       btn(id, draft.proposal, (x) => {
         draft.proposal = toggle(draft.proposal, x);

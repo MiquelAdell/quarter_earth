@@ -10,9 +10,10 @@
   <body>
     <header>
       <div>
-        <small>QUARTER EARTH</small>
+        <div class="brand"><i aria-hidden="true"></i>Quarter Earth</div>
         <h1 data-i="title">The Assembly</h1>
       </div>
+      <div class="spectrum" aria-hidden="true"></div>
       <div class="tools">
         <select id="lang" aria-label="Language">
           <option value="0">English</option>
@@ -25,15 +26,22 @@
     <main>
       <div id="error" role="alert"></div>
       <section id="setup">
-        <h2 data-i="setup">Start an assembly</h2>
-        <label
-          ><span data-i="tables">Tables</span>
-          <select id="tables">
-            <option>4</option>
-            <option>5</option>
-          </select></label
-        >
-        <button id="start" data-i="start">Start · randomise presidency</button>
+        <div class="landscape bio">
+          <div class="poster"><img src="/photos/26.jpg" alt="" /></div>
+        </div>
+        <div class="entry">
+          <h2 data-i="setup">Start an assembly</h2>
+          <label
+            ><span data-i="tables">Tables</span>
+            <select id="tables">
+              <option>4</option>
+              <option>5</option>
+            </select></label
+          >
+          <button id="start" data-i="start">
+            Start · randomise presidency
+          </button>
+        </div>
       </section>
       <div id="game" hidden>
         <section id="summary"></section>
@@ -72,7 +80,7 @@
         <a href="/kit-en.html">English kit</a> ·
         <a href="/kit-ca.html">Kit català</a> ·
         <a href="/kit-es.html">Kit español</a>
-        · <a href="https://openmoji.org/">© OpenMoji contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+        · <a href="/photos/credits.html">© Wikimedia Commons · Credits</a>
         <button id="new" data-i="new">New session</button>
       </footer>
     </main>

@@ -105,24 +105,124 @@ b {
   }
 }
 article.project {
-  border:.2mm solid #233b42;
-  background:#fffbef;
-  padding:0;
-  color:#112f39;
+  border: 0.2mm solid #233b42;
+  background: #fffbef;
+  padding: 0;
+  color: #112f39;
 }
-.project .poster{height:30mm}
+.project .poster {
+  height: 30mm;
+}
 .project small {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:1mm 2.8mm;
-  background:var(--hill);
-  color:white;
-  font:700 9pt/1.2 Arial,sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1mm 2.8mm;
+  background: var(--paper);
+  color: #102641;
+  border-block: 0.3mm solid #102641;
+  font:
+    700 9pt/1.2 Arial,
+    sans-serif;
 }
-.project h3 {margin:2.2mm 3mm 1.2mm;font:900 12.5pt/1.04 "Avenir Next Condensed","Arial Narrow",sans-serif}
-.project p {margin:0 3mm;font:10pt/1.13 Arial,sans-serif}
-.project b {bottom:2.2mm;left:3mm;right:3mm;font:700 8.5pt/1 Arial,sans-serif;color:var(--hill)}
-.press .project{box-shadow:0 0 0 3mm var(--hill)}
-.credit {position:absolute;bottom:4mm;left:11mm;font:8pt Arial}
-section{position:relative}
+.project h3 {
+  margin: 2.2mm 3mm 1.2mm;
+  font:
+    900 12.5pt/1.04 "Avenir Next Condensed",
+    "Arial Narrow",
+    sans-serif;
+}
+.project p {
+  margin: 0 3mm;
+  font:
+    10pt/1.13 Arial,
+    sans-serif;
+}
+.project b {
+  bottom: 2.2mm;
+  left: 3mm;
+  right: 3mm;
+  font:
+    700 8.5pt/1 Arial,
+    sans-serif;
+  color: var(--hill);
+}
+.press .project {
+  box-shadow: 0 0 0 3mm var(--hill);
+}
+.credit {
+  position: absolute;
+  bottom: 4mm;
+  left: 11mm;
+  font: 8pt Arial;
+}
+section {
+  position: relative;
+}
+.sources {
+  font:
+    9.5pt/1.1 Arial,
+    sans-serif;
+}
+.sources p {
+  margin: 0 0 1.65mm;
+}
+.sources a {
+  color: #174152;
+  text-decoration: underline;
+}
+
+section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  color: #102641;
+  font:
+    900 17pt/1.1 "Avenir Next Condensed",
+    sans-serif;
+}
+section > h2::before {
+  content: "";
+  width: 8mm;
+  height: 8mm;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(
+    #ffbf26 25%,
+    #ff7152 25% 50%,
+    #91e982 50% 75%,
+    #6ccdf9 75%
+  );
+}
+section > h2::after {
+  content: "";
+  width: 20mm;
+  height: 6mm;
+  transform: skew(-22deg);
+  margin-left: auto;
+  background: repeating-linear-gradient(
+    90deg,
+    #ff7152 0 2.5mm,
+    #ffbf26 2.5mm 5mm,
+    #91e982 5mm 7.5mm,
+    #6ccdf9 7.5mm 10mm
+  );
+}
+article:not(.project) h3 {
+  font:
+    900 13pt/1.08 "Avenir Next Condensed",
+    sans-serif;
+  color: #102641;
+}
+article:not(.project):not(.write) {
+  border-top: 1.5mm solid #ffbf26;
+}
+article:not(.project):nth-child(4n + 2) {
+  border-top-color: #ff7152;
+}
+article:not(.project):nth-child(4n + 3) {
+  border-top-color: #91e982;
+}
+article:not(.project):nth-child(4n + 4) {
+  border-top-color: #6ccdf9;
+}

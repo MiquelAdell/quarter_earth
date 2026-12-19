@@ -188,7 +188,8 @@ class Handler(BaseHTTPRequestHandler):
             "/cards.json": "application/json",
         }
         types["/poster.css"]="text/css"
-        types.update({"/art/"+c["art"]+".svg":"image/svg+xml" for c in CARDS.values()})
+        types.update({f"/photos/{i}.jpg":"image/jpeg" for i in CARDS})
+        types["/photos/credits.html"]="text/html"
         if path not in types:
             return self.send_error(404)
         self.send((HERE / (path[1:] or "index.html")).read_bytes(), types[path])
