@@ -44,6 +44,12 @@ const words = {
     "Historial i repetició",
     "Historial y repetición",
   ],
+  mandates: ["Regional mandates", "Mandats regionals", "Mandatos regionales"],
+  mandateHint: [
+    "Current world value (2052 condition) → 2052 without intervention. Verdicts come in 2052.",
+    "Valor actual del món (condició per al 2052) → 2052 sense intervenció. El resultat es decideix el 2052.",
+    "Valor actual del mundo (condición para 2052) → 2052 sin intervención. El resultado se decide en 2052.",
+  ],
   new: ["New session", "Nova sessió", "Nueva sesión"],
 };
 const regions = [
@@ -59,6 +65,7 @@ const regions = [
 ];
 let language = Number(localStorage.getItem("qe-language") || 0),
   cards = [],
+  mandates = null,
   session = JSON.parse(localStorage.getItem("qe-session") || "null"),
   state = null,
   draft = { proposal: [], votes: [], fallback: [], keep: [] },
@@ -203,6 +210,7 @@ function render() {
   $("deck").parentElement.hidden = session.history.length === 5;
   $("keep").previousElementSibling.hidden = session.history.length >= 4;
   report(row);
+  renderMandates(row);
   renderControls();
   $("history").replaceChildren();
   session.history.forEach((h, i) => {
@@ -427,10 +435,13 @@ $("resetTimer").onclick = () => {
   seconds = 1080;
   timerText();
 };
-fetch("/cards.json")
-  .then((r) => r.json())
+Promise.all(
+  ["/cards.json", "/mandates.json"].map((url) =>
+    fetch(url).then((r) => r.json()),
+  ),
+)
   .then((data) => {
-    cards = data;
+    [cards, mandates] = data;
     localise();
     if (session) update();
   })
@@ -481,6 +492,42 @@ function renderControls() {
     };
     controls.append(practice);
   }
+}
+function renderMandates(row) {
+  // Early values can look safe and still fail by 2052, so verdicts wait.
+  const final = state.year === 2052;
+  const mark = (ok) => (final ? (ok ? "✓ " : "✗ ") : "");
+  const head = [
+    ["Region", "Regió", "Región"],
+    ["2052 conditions", "Condicions per al 2052", "Condiciones para 2052"],
+    ["Red line", "Línia vermella", "Línea roja"],
+  ];
+  const body = mandates.regions.map((region, i) => {
+    const status = state.mandates[i];
+    const goals = [
+      ...Object.entries(region.max).map((goal) => [...goal, "≤"]),
+      ...Object.entries(region.min).map((goal) => [...goal, "≥"]),
+    ].map(([key, target, sign]) => {
+      const [value, idle] = [row, state.baseline].map((r) =>
+        r[key].toFixed(key === "temp" ? 2 : 1),
+      );
+      return `<div>${mark(status.goals[key])}${escapeHTML(tr(mandates.labels[key]))} ${value} (${sign} ${key === "temp" ? target.toFixed(1) : target}${mandates.units[key]}) → ${idle}</div>`;
+    });
+    const lines = region.avoid.map((id) => {
+      const crossed = status.crossed.includes(id);
+      const label = crossed
+        ? ["Funded", "Finançat", "Financiado"]
+        : ["Not funded", "No finançat", "No financiado"];
+      return `<div${crossed ? ' class="crossed"' : ""}>#${id} ${escapeHTML(tr(cards.find((c) => c.id === id).name))} · ${tr(label)}</div>`;
+    });
+    const shared =
+      i >= session.tables
+        ? `<br><small>${tr(["Shared by all tables", "Compartit per totes les taules", "Compartido por todas las mesas"])}</small>`
+        : "";
+    return `<tr data-met="${status.met}"><th scope="row">${status.crossed.length ? "✗ " : mark(status.met)}${escapeHTML(tr(regions[i]))}${shared}</th><td>${goals.join("")}</td><td>${lines.join("")}</td></tr>`;
+  });
+  $("mandates").innerHTML =
+    `<thead><tr>${head.map((h) => `<th scope="col">${tr(h)}</th>`).join("")}</tr></thead><tbody>${body.join("")}</tbody>`;
 }
 function report(row) {
   const n = session.tables,

@@ -25,6 +25,16 @@ Choose one language. Use the plain A4 file for home printing at actual size, or 
 | 13 | Markers and ballots | One sheet |
 | 14 | Political capital | One shared bank, extra per table if desired |
 
+## Regional mandates
+
+Each region has public 2052 conditions and one or two projects it does not want funded. mandates.json holds the values for the kit, app and tests. Conditions use world indicators. They make no claim about conditions inside a region, and votes, budgets and projects are the same for everyone. A red line records a political cost. It does not block a project. At four tables everyone shares the Emerging Republics’ mandate.
+
+No intervention fulfils none of the mandates. In 24,000 random legal games, run with a fitted temperature emulator, none fulfilled all five. A directed search found games that do. Ten of these were replayed on the native climate model and held, including one at four tables. Another 15 replayed solutions each targeted a single region.
+
+The Coastal Alliance’s warming limit is 2.0 °C so that all five mandates can be met without geoengineering. With both geoengineering projects removed, four of 13 searches succeeded, and the three replayed natively held. At 1.8 °C and 1.9 °C the same searches found none, and every all-five game found at 1.8 °C funds Cloud Brightening. A failed search does not prove that a game is impossible. The higher limit makes this the easiest mandate. Random play meets it in 29% of games, against 3% to 6% for the others. The temp value in mandates.json sets the limit.
+
+Regions disagree most in rounds two and three. This shows that the mandates compete and can be reconciled. It does not show how people will negotiate. The choice of red lines is a political judgement and needs review. The app withholds verdicts until 2052 because early values can look safe and still fail later.
+
 ## What the numbers mean
 
 The opening world is a scenario. The native driver advances the 2022 workshop world through 2027 without player intervention and carries the emissions history forward. This preserves the fork’s climate and resource relationships. No independent 2027 observations were inserted. The no-intervention column extends the same scenario to 2052. None of these trajectories is a forecast.

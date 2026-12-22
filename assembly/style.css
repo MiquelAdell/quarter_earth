@@ -521,3 +521,11 @@ a {
 .votes label:has(:checked) {
   box-shadow: 0 3px var(--ink);
 }
+#mandates tbody td:last-child {
+  background: none;
+  font-weight: normal;
+}
+#mandates .crossed {
+  font-weight: bold;
+  text-decoration: underline;
+}

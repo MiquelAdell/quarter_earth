@@ -12,6 +12,7 @@ const assert = require("node:assert/strict");
     await p.waitForSelector(".card", { timeout: 10000 });
     assert.equal(await p.locator(".card").count(), 8);
     assert.equal(await p.locator("#summary .warn").count(), 0);
+    assert.doesNotMatch(await p.locator("#mandates").innerText(), /[✓✗]/);
     for (const lang of ["1", "2", "0"]) {
       await p.selectOption("#lang", lang);
       console.log(lang, await p.locator("#deck").boundingBox());
@@ -32,6 +33,8 @@ const assert = require("node:assert/strict");
     }
     await p.waitForSelector("#ending table");
     assert.equal(await p.locator("#ending tbody tr").count(), 7);
+    assert.equal(await p.locator("#mandates tbody tr").count(), 5);
+    assert.match(await p.locator("#mandates").innerText(), /[✓✗]/);
     await p.locator("#history button").first().click();
     await p.waitForFunction(() =>
       document.querySelector("#summary h2").textContent.startsWith("2027"),

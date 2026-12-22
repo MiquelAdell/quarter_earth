@@ -242,6 +242,24 @@ BRIEF = [
     ],
 ]
 
+MANDATE = {
+    "en": {
+        "by": "IN 2052",
+        "never": "RED LINE · NEVER FUND",
+        "rules": "Mandates are public. A region fulfils its mandate if the world meets every condition in 2052 and no red-line project was ever funded, including by contingency. Red lines do not forbid a project. They show what a region would be giving up. Ask for something in return. All five mandates can be fulfilled together, but it is difficult. At four tables everyone shares the Emerging Republics’ mandate. The app tracks all five. Discuss which promises were broken and why. Nobody wins alone.",
+    },
+    "ca": {
+        "by": "EL 2052",
+        "never": "LÍNIA VERMELLA · NO FINANCEU",
+        "rules": "Els mandats són públics. Una regió compleix el mandat si el 2052 el món assoleix totes les condicions i mai no s’ha finançat cap projecte de la seva línia vermella, tampoc per contingència. Les línies vermelles no prohibeixen cap projecte. Mostren a què renunciaria la regió. Demaneu alguna cosa a canvi. Es poden complir tots cinc mandats alhora, però és difícil. Amb quatre taules, tothom comparteix el mandat de les Repúbliques Emergents. L’aplicació els segueix tots cinc. Debateu quines promeses s’han trencat i per què. Ningú no guanya sol.",
+    },
+    "es": {
+        "by": "EN 2052",
+        "never": "LÍNEA ROJA · NO FINANCIÉIS",
+        "rules": "Los mandatos son públicos. Una región cumple su mandato si en 2052 el mundo alcanza todas las condiciones y nunca se ha financiado ningún proyecto de su línea roja, tampoco por contingencia. Las líneas rojas no prohíben ningún proyecto. Muestran a qué renunciaría la región. Pedid algo a cambio. Se pueden cumplir los cinco mandatos a la vez, pero es difícil. Con cuatro mesas, todas comparten el mandato de las Repúblicas Emergentes. La aplicación sigue los cinco. Debatid qué promesas se han roto y por qué. Nadie gana en solitario.",
+    },
+}
+
 
 def render(lang, press=False, bw=False):
     c = COPY[lang]
@@ -291,6 +309,7 @@ def render(lang, press=False, bw=False):
                     c["keep"],
                     keys,
                     c["summit"],
+                    MANDATE[lang]["rules"],
                     extra["debrief_detail"],
                     c["debrief"],
                 ]
@@ -316,8 +335,38 @@ def render(lang, press=False, bw=False):
                 f'<b>{x["delay"]} {esc(c["years"])}{esc(req)}</b></article>'
             )
         out.append(page(c["projects"] + f"    /    {offset//9+1}", grid(items)))
+    terms = json.loads((HERE / "mandates.json").read_text())
+    titles = {x["id"]: x["name"][i] for x in projects}
+
+    def mandate(region):
+        goals = [
+            f'{terms["labels"][k][i]} {sign}\u00a0{v}{terms["units"][k]}'
+            for sign, bound in (("≤", "max"), ("≥", "min"))
+            for k, v in region[bound].items()
+        ]
+        avoid = [f"#{n} {titles[n]}" for n in region["avoid"]]
+        return "".join(
+            f"<h4>{esc(MANDATE[lang][k])}</h4><ul>"
+            + "".join(f"<li>{esc(t)}</li>" for t in items)
+            + "</ul>"
+            for k, items in (("by", goals), ("never", avoid))
+        )
+
+    out.append(
+        page(
+            c["regions"],
+            grid(
+                [
+                    f'<article class="region"><h3>{esc(name)}</h3><p>{esc(desc)}</p>{mandate(region)}</article>'
+                    for name, desc, region in zip(
+                        c["region_names"], c["region_text"], terms["regions"]
+                    )
+                ]
+            )
+            + f'<p>{esc(MANDATE[lang]["rules"])}</p>',
+        )
+    )
     for group, names, descs in [
-        ("regions", "region_names", "region_text"),
         ("roles", "role_names", "role_text"),
     ]:
         items = [card(name, desc, c[group]) for name, desc in zip(c[names], c[descs])]

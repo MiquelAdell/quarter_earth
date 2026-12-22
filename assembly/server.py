@@ -12,6 +12,7 @@ ENGINE = HERE / "assembly_2027"
 if not ENGINE.exists():
     ENGINE = HERE.parent / "target/release/examples/assembly_2027"
 CARDS = {c["id"]: c for c in json.loads((HERE / "cards.json").read_text())}
+MANDATES = json.loads((HERE / "mandates.json").read_text())["regions"]
 
 
 def check(condition, message):
@@ -96,6 +97,23 @@ def resolve(tables, order, index, decision):
     return passed, decision["proposal" if passed else "fallback"]
 
 
+def mandates(row, funded):
+    """Compare world indicators with each regional mandate, at displayed precision."""
+
+    def shown(key):
+        return round(row[key], 2 if key == "temp" else 1)
+
+    result = []
+    for region in MANDATES:
+        goals = {k: shown(k) <= v for k, v in region["max"].items()}
+        goals.update({k: shown(k) >= v for k, v in region["min"].items()})
+        crossed = [i for i in region["avoid"] if i in funded]
+        result.append(
+            dict(goals=goals, crossed=crossed, met=all(goals.values()) and not crossed)
+        )
+    return result
+
+
 def session(data, model=simulate):
     n, order, history = data["tables"], data["order"], data["history"]
     check(
@@ -163,6 +181,7 @@ def session(data, model=simulate):
         agenda=[agenda_order[(2 * index + j) % n] for j in (0, 1)] if index < 4 else [],
         president=order[index - (5 - n)] if 5 - n <= index < 5 else -1,
         baseline=model(())[-1],
+        mandates=mandates(row, [i for _, i in funded]),
     )
 
 
@@ -186,6 +205,7 @@ class Handler(BaseHTTPRequestHandler):
             "/app.js": "text/javascript",
             "/style.css": "text/css",
             "/cards.json": "application/json",
+            "/mandates.json": "application/json",
         }
         types["/poster.css"]="text/css"
         types.update({f"/photos/{i}.jpg":"image/jpeg" for i in CARDS})

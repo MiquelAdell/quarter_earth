@@ -1,7 +1,7 @@
 import csv
 import unittest
 from audit import REFERENCE
-from server import CARDS, session, resolve, simulate, allocation
+from server import CARDS, MANDATES, session, resolve, simulate, allocation, mandates
 
 
 def vote(ids=(), keep=(), fallback=None, n=5):
@@ -54,6 +54,39 @@ class Workshop(unittest.TestCase):
         self.assertEqual(play(start, vote([48]))["pending"], [48])
         self.assertEqual(play(start, vote([48]), vote())["online"], [48])
         self.assertEqual(len(CARDS), 50)
+
+    def test_mandates(self):
+        edge = dict(temp=2.004, emissions=45, bio=85, mood=30, food=98, power=98, fuel=98, land=75)
+        self.assertEqual([m["met"] for m in mandates(edge, [])], [True] * 5)
+        red = sorted(i for r in MANDATES for i in r["avoid"])
+        self.assertEqual(red, [4, 5, 13, 16, 18, 20, 40])
+        self.assertEqual(
+            [m["crossed"] for m in mandates(edge, red)],
+            [[16, 40], [20], [18], [5, 13], [4]],
+        )
+        failed = mandates({**edge, "temp": 2.006, "mood": 29.9}, [])
+        self.assertEqual([m["met"] for m in failed], [True, True, False, True, False])
+        # Funded by contingency still crosses the line. Doing nothing satisfies nobody.
+        self.assertEqual(play(vote([], fallback=[5]))["mandates"][3]["crossed"], [5])
+        idle = play(*[vote()] * 5)["mandates"]
+        self.assertEqual([m["met"] for m in idle], [False] * 5)
+
+    def test_all_mandates_can_be_met(self):
+        # The first game funds Cloud Brightening. The second funds no geoengineering.
+        games = [
+            (
+                [[1, 6, 3, 9], [11, 19, 12], [17, 36, 23, 48], [25, 31, 38, 24], [8, 45, 50, 34]],
+                [[], [48], [], [34, 43], []],
+            ),
+            (
+                [[10, 3, 1, 9], [12, 15], [36, 23, 17], [43, 24, 38, 34], [44, 42, 45, 25]],
+                [[], [], [], [25], []],
+            ),
+        ]
+        for plan, holds in games:
+            with self.subTest(plan=plan):
+                result = play(*(vote(p, k) for p, k in zip(plan, holds)))
+                self.assertEqual([m["met"] for m in result["mandates"]], [True] * 5)
 
     def test_sessions(self):
         examples = [
