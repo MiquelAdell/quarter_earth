@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 dest="${1:?Supply an output directory}"
 mkdir -p "$dest/app"
-cp ../target/release/examples/assembly_2027 ../LICENSE cards.json app.js style.css index.html print.css print.py server.py "$dest/app/"
+cp ../target/release/examples/assembly_2027 ../LICENSE cards.json app.js style.css index.html print.css bw.css print.py server.py "$dest/app/"
 cp -R photos poster.css "$dest/app/"
 cp README.md "$dest/"
 cat > "$dest/Quarter Earth.command" <<'LAUNCH'

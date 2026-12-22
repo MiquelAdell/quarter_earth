@@ -1,0 +1,41 @@
+/* Black-and-white laser variant: category patterns replace colour. */
+.bw,
+.bw * {
+  color: #000 !important;
+}
+.bw article,
+.bw article.project,
+.bw .write {
+  background-color: #fff;
+  border-color: #000;
+}
+.bw article:not(.project):not(.write) {
+  border-top: 1.5mm solid #000;
+}
+.bw .write {
+  background: repeating-linear-gradient(#fff 0 9.7mm, #888 9.7mm 10mm)
+    bottom/100% 60mm no-repeat;
+}
+.bw section > h2::before {
+  background: conic-gradient(#000 25%, #fff 25% 50%, #000 50% 75%, #fff 75%);
+  border: 0.3mm solid #000;
+}
+.bw section > h2::after {
+  background: repeating-linear-gradient(90deg, #000 0 1mm, #fff 1mm 2.5mm);
+}
+.bw .project small {
+  background: #fff;
+  border-color: #000;
+}
+.bw .poster {
+  background: #fff;
+}
+.bw .poster::before {
+  display: none;
+}
+.bw .poster img {
+  filter: grayscale(100%) contrast(1.1) brightness(1.15);
+}
+.bw .poster::after {
+  display: none;
+}

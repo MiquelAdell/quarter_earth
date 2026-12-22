@@ -243,7 +243,7 @@ BRIEF = [
 ]
 
 
-def render(lang, press=False):
+def render(lang, press=False, bw=False):
     c = COPY[lang]
     extra = SUPPLEMENT[lang]
     i = ["en", "ca", "es"].index(lang)
@@ -315,8 +315,7 @@ def render(lang, press=False):
                 f'<h3>{esc(x["name"][i])}</h3><p>{esc(x["text"][i])}</p>'
                 f'<b>{x["delay"]} {esc(c["years"])}{esc(req)}</b></article>'
             )
-        credit='<div class="credit">Wikimedia Commons · © 15–16</div>'
-        out.append(page(c["projects"] + f"    /    {offset//9+1}", grid(items)+credit))
+        out.append(page(c["projects"] + f"    /    {offset//9+1}", grid(items)))
     for group, names, descs in [
         ("regions", "region_names", "region_text"),
         ("roles", "role_names", "role_text"),
@@ -375,10 +374,11 @@ def render(lang, press=False):
             ),
         )
     )
-    out.append((HERE / "photos/credits.html").read_text())
     style = (HERE / "poster.css").read_text() + (HERE / "print.css").read_text()
+    if bw:
+        style += (HERE / "bw.css").read_text()
     return (
-        f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>{esc(c["title"])}</title><style>{style}</style><body class="{"press" if press else "home"}">'
+        f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>{esc(c["title"])}</title><style>{style}</style><body class="{"press" if press else "home"}{" bw" if bw else ""}">'
         + "".join(out)
         + "</body></html>"
     )
@@ -386,5 +386,7 @@ def render(lang, press=False):
 
 if __name__ == "__main__":
     for lang in COPY:
-        for mode in ("", "-press"):
-            (HERE / f"kit-{lang}{mode}.html").write_text(render(lang, bool(mode)))
+        for mode in ("", "-press", "-bw"):
+            (HERE / f"kit-{lang}{mode}.html").write_text(
+                render(lang, mode == "-press", mode == "-bw")
+            )

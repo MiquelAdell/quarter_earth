@@ -7,7 +7,7 @@ const { pathToFileURL } = require("node:url");
     const p = await b.newPage();
     await p.emulateMedia({ media: "print" });
     for (const lang of ["ca", "en", "es"])
-      for (const suffix of ["", "-press"]) {
+      for (const suffix of ["", "-press", "-bw"]) {
         const base = "kit-" + lang + suffix;
         await p.goto(
           pathToFileURL(path.resolve(__dirname, base + ".html")).href,
