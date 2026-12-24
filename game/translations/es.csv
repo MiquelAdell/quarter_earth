@@ -1250,7 +1250,7 @@ They're extremists!,¡Son unos extremistas!
 "Look, you look like someone who's more...reasonable than these other parties.",Pareces alguien más... Razonable que el resto de miembros de los otros partidos.
 Otherwise I fear what they're going to take next.,"Por lo demás, me da miedo pensar en qué va a ser lo siguiente que se lleven."
 "My party is joining your coalition, so we can keep them in check together.","Mi partido va a unirse a tu coalición, de manera que podremos mantenerlos juntos bajo control."
-The Consumerist is now an [ally] ally. The contentedness of upper-middle and upper income regions will recover more quickly.,El/la Consumista se ha aliado contigo. El nivel de aceptación de las regiones con ingresos medio-altos se recuperará más rápido.
+The Consumerist is now an [ally] ally. The contentedness of upper-middle and upper income regions will recover more quickly.,El/la Consumista se ha [ally] aliado contigo. El nivel de aceptación de las regiones con ingresos medio-altos se recuperará más rápido.
 "I'm a socialist, but these people are extreme!","¡Soy socialista, pero esa gente me parecen unos extemistas!"
 Urban Farming,Agricultura urbana
 Food Sovereignty,Sobiranía alimentaria
@@ -1268,7 +1268,7 @@ Crucible Earth,Crisol terrenal
 Nemesis - The Consumerist,Némesis - El/la Consumista
 Making Enemies,Haciendo enemigos
 You are *killing* me with these plans!,"¡Me estás ""matando"" con esos planes!"
-The Consumerist is now a [nemesis] nemesis.,El/la Consumista es ahora tu némesis.
+The Consumerist is now a [nemesis] nemesis.,El/la Consumista es ahora tu [nemesis] némesis.
 I almost miss the days before the revolution.,Casi echo de menos la época anterior a la revolución.
 My life has only gotten worse.,Mi vida solo ha ido a peor.
 I won't let you drag me down with you!,¡No dejaré que me hundas contigo!
@@ -1416,7 +1416,7 @@ Ally - The Accelerationist,Aliado - El/la Aceleracionista
 Making Friends,Haciendo amigos
 ...you've been doing great as planner...,...estás planificando muy bien...
 ...I feel like we're on the same wavelength...,...siento que estamos en la misma onda...
-The Accelerationist is now an [ally] ally. [research] Research points cost less [political_capital] political capital.,El/la Aceleracionista es ahora tu [aliado] aliado/a. [Investigación] Los puntos de investigación cuestan menos [capital_político] capital político.
+The Accelerationist is now an [ally] ally. [research] Research points cost less [political_capital] political capital.,El/la Aceleracionista es ahora tu [ally] aliado/a. [research] Los puntos de investigación cuestan menos [political_capital] capital político.
 ...together we can manifest a world of incredible material abundance and luxury for everyone...,...juntos podemos dar lugar a un mundo de increíble abundancia material y lujo al alcance de todos...
 ..my party will join your coalition...,...mi partido se unirá a tu coalición...
 Plan Intro 2,Segunda introducción al plan
@@ -1473,7 +1473,7 @@ Ally - The Posadist,Aliado - El/la Posadista
 Making Friends,Haciendo amigos
 Our dolphin friends have so much to teach us.,Nuestros amigos los delfines tienen mucho que enseñarnos.
 "For example, their method of water-birthing unlocks the secret of how humans can be birthed in space.","Por ejemplo, cómo dan a luz en el agua nos permite revelar el secreto de cómo pueden los humanos nacer en el espacio."
-The Posadist is now an [ally] ally. Nuclear projects are substantially cheaper.,El/la Posadista es ahora un [aliado] aliado. Los proyectos nucleares se abaratan.
+The Posadist is now an [ally] ally. Nuclear projects are substantially cheaper.,El/la Posadista es ahora un [ally] aliado. Los proyectos nucleares se abaratan.
 Heatwaves - Intro,Olas de calor - Introducción
 Crucible Earth,Crisol terrenal
 "This is obvious now, but it's getting quite a bit warmer.","Ahora resulta obvio, pero el ambiente es cada vez más cálido."
@@ -1512,7 +1512,7 @@ Hold on!,¡Espera un momento!
 But they can only help you this one time...,Pero solo pueden ayudarte esta vez...
 Wow.,¡Guau!
 If they're vouching for you then you'll have a bit more political capital to work with.,"Si te avalan, contarás con más capital político con el que trabajar."
-I'll vouch for you. My word matters a lot to this generation. (+50[political_capital]),Te avalaré. Mi palabra significa mucho para la presente generación. (+50 [capital político])
+I'll vouch for you. My word matters a lot to this generation. (+50[political_capital]),Te avalaré. Mi palabra significa mucho para la presente generación. (+50 [political_capital])
 That was an important hero from the revolution.,Fue uno de los héroes más importantes de la revolución.
 Your enemies will see this as an opportunity to push you out of government.,Tus enemigos lo verá como una oportunidad para expulsarte del gobierno.
 Blood-Red Sunsets,Puestas de sol rojo sangre
@@ -1541,7 +1541,7 @@ Making Enemies,Haciendo enemigos
 "I see that patriarchy didn't die with the revolution, but rather transformed.",Veo que el patriarcado no acabó con la revolución sino que se transformó.
 The same dynamics and attitudes that got us into these crises have found a way to persist in you and your disastrous plans.,Las mismas dinámicas y actitudes que condujeron a estas crisis han logrado perpetuarse a través de ti y de tus desastrosos planes.
 It's time we stamp them out for good.,Va siendo hora de erradicarlas para siempre.
-The Ecofeminist is now a [nemesis] nemesis.,El/la Ecofeminista es ahora tu [némesis] némesis.
+The Ecofeminist is now a [nemesis] nemesis.,El/la Ecofeminista es ahora tu [nemesis] némesis.
 Panama Disease Destroys Banana Harvest,"El ""mal de Panamá"" destruye la cosecha de bananas"
 "A Sick, Sick World","Un enfermo, enfermo mundo"
 These monoculture crop systems...,Estos sistemas de monocultivo...
@@ -1552,7 +1552,7 @@ Making Enemies,Haciendo enemigos
 Your reckless disregard for life is going to ruin us all!,¡Tu desprecio por la vida va a llevarnos a todos a la ruina!
 We have such a unique opportunity to actually make things better for everyone.,Se abre una oportunidad única de mejorar las cosas para todo el mundo.
 Just to keep the party going a little longer for some?,¿Solo por alargar la fiesta para unos pocos?
-The Utopian is now a [nemesis] nemesis.,El/la Utopistaa es ahora tu [némesis] némesis.
+The Utopian is now a [nemesis] nemesis.,El/la Utopista es ahora tu [nemesis] némesis.
 But you're squandering it...for what?,Pero lo estás desperdiciando... ¿Con qué fin?
 I can't stand by while you do that.,No puedo quedarme de brazos cruzados.
 Migrations - No Borders,Migraciones - Sin fronteras
@@ -1578,7 +1578,7 @@ de las máximas de nuestro tiempo, hay una era de paz reservada al
 mundo, cuando la supremacía sea cambiada en fraternidad"""
 "Before I go, let me leave you a favorite quote from William Morris:",Quiero dejaros con una de mis citas preferidas de William Morris:
 I look forward to working together.,Estoy deseando trabajar contigo.
-"The Utopian is now an [ally] ally. Limits, Protection, and Restoration projects are cheaper.","El/la Utopista es ahora tu [aliado] aliado. Se reduce el coste de los proyectos de Límites, Protección y Restauración."
+"The Utopian is now an [ally] ally. Limits, Protection, and Restoration projects are cheaper.","El/la Utopista es ahora tu [ally] aliado. Se reduce el coste de los proyectos de Límites, Protección y Restauración."
 Severe Heatwaves,Olas de calor intensas
 Methane 'Bomb' Released in Arctic,"Lanzada ""bomba"" de metano en el Ártico"
 Ice Melting,Deshielo Polar
@@ -1601,7 +1601,7 @@ You better abandon that cozy relationship with the Accelerationist or else we'll
 Nemesis - The Fanonist,Némesis - El/la Fanonista
 Making Enemies,Haciendo enemigos
 Your plans have shown nothing but contempt for the people of the Global South.,Tus planes no muestran más que desprecio hacia los habitantes del Sur global
-The Fanonist is now a [nemesis] nemesis.,El/la Fanonista es ahora tu [némesis] némesis
+The Fanonist is now a [nemesis] nemesis.,El/la Fanonista es ahora tu [nemesis] némesis
 I won't let that happen again.,No permitiré que algo así vuelva a suceder.
 I should have known that the promises of the revolution were just more lies to get us to play along.,Debería haber supuesto que las promesas de revolución no eran sino más mentiras mediante las que manipularnos para que te sigamos la corriente.
 "Once again, we are just fuel to burn on the altar of progress.","Una vez más, no somos más que combustible que quemar en el altar del progreso"
@@ -1658,7 +1658,7 @@ Wide-ranging changes are needed to put us on a long-term path towards sustainabi
 Just swipe a card into the scanner and presto! It's added to your plan.,Arrastra una de las tarjetas hasta el escáner y ¡tachán! Esta se añadirá a tu plan.
 "If you change your mind, you can swipe it down to remove it from the plan.","Si cambias de opinión, puedes arrastrarla hacia abajo para retirarla del plan."
 It takes regional governments one planning cycle to implement policies.,Los gobiernos regionales necesitan un ciclo de planificación para implementar políticas.
-Here you can use your [political_capital] political capital to wrangle support for policies to implement worldwide.,Aquí puedes usar tu [capital_político] capital político para obtener apoyo a las políticas que implementarás a escala mundial.
+Here you can use your [political_capital] political capital to wrangle support for policies to implement worldwide.,Aquí puedes usar tu [political_capital] capital político para obtener apoyo a las políticas que implementarás a escala mundial.
 Plan Intro 3,Tercera introducción al plan
 Tutorial,Tutorial
 And that's all there is to it!,¡Y eso es todo!
@@ -1690,12 +1690,12 @@ Hello.,Hola.
 Let's get straight to it!,¡Manos a la obra!
 Got it?,¿Lo entiendes?
 Good luck!,¡Buena suerte!
-And if the people are [nemesis] unhappy with your performance you will be removed from your position.,"Y si la población está [némesis] descontenta con tu desempeño, se te cesará."
+And if the people are [nemesis] unhappy with your performance you will be removed from your position.,"Y si la población está [nemesis] descontenta con tu desempeño, se te cesará."
 "If you get stuck, you can tap on most things for more details and reminders.","Si te atascas, puedes pulsar en cualquier parte para obtener más detalles y recordatorios."
-You'll need to spend [political_capital] political capital if you want something to happen.,Deberás gastar [capital_político] si quieres que suceda algo.
+You'll need to spend [political_capital] political capital if you want something to happen.,Deberás gastar [political_capital] capital político si quieres que suceda algo.
 It's your job to guide us all safely through the next century.,Tu trabajo consiste en llevarnos sanos y salvos hacia el siguiente siglo.
 But you don't have complete authority to make decisions unilaterally.,Pero no cuentas con autoridad suficiente como para tomar decisiones de forma unilateral.
-You'll need to spend [political_capital] political capital if you want something to happen.,Deberás gastar [capital_político] si quieres que suceda algo.
+You'll need to spend [political_capital] political capital if you want something to happen.,Deberás gastar [political_capital] capital político si quieres que suceda algo.
 Got it?,¿Lo entiendes?
 Got it.,Lo tengo.
 Could you repeat that?,¿Podrías repetírmelo?
@@ -1704,12 +1704,12 @@ Could you repeat that?,¿Podrías repetírmelo?
 "...Anyways, just click the ""Add"" button there to start making your plan.","...Pulsa el botón ""Añadir"" para empezar a diseñar tu plan."
 Got it?,¿Lo entiendes?
 This planning application lets you make your plan.,La aplicación de planificación te permite diseñar tu plan.
-"You can set [research] research priorities, initiate large-scale [initiative] projects, implement [policy] policies, or ban certain production processes.","Puedes fijar las prioridades de [investigación] investigación, iniciar proyecto a gran escala [iniciativa], implementar [política] políticas o inhabilitar determinados procesos de producción."
+"You can set [research] research priorities, initiate large-scale [initiative] projects, implement [policy] policies, or ban certain production processes.","Puedes fijar las prioridades de [research] investigación, iniciar proyectos a gran escala [initiative], implementar [policy] políticas o inhabilitar determinados procesos de producción."
 Good luck!,¡Buena suerte!
-"You can set [research] research priorities, initiate large-scale [initiative] projects, implement [policy] policies, or ban certain production processes.","Puedes fijar las prioridades de [investigación] investigación, iniciar proyecto a gran escala [iniciativa], implementar [política] políticas o inhabilitar determinados procesos de producción."
+"You can set [research] research priorities, initiate large-scale [initiative] projects, implement [policy] policies, or ban certain production processes.","Puedes fijar las prioridades de [research] investigación, iniciar proyectos a gran escala [initiative], implementar [policy] políticas o inhabilitar determinados procesos de producción."
 "Following the recent revolution, you've been elected as the lead planner.","Tras la reciente revolución, has sido escogido planificador jefe."
 This planning application lets you make your plan.,La aplicación de planificación te permite diseñar tu plan.
-And if the people are [nemesis] unhappy with your performance you will be removed from your position.,"Y si la población está [némesis] descontenta con tu desempeño, se te cesará."
+And if the people are [nemesis] unhappy with your performance you will be removed from your position.,"Y si la población está [nemesis] descontenta con tu desempeño, se te cesará."
 SRM - Respiratory Problems,GRS - Afecciones respiratorias
 Under a White Sky,Bajo un cielo blanco
 We're seeing elevated rates of respiratory disease in populations across the world.,Se están dando altas tasas de enfermedades respiratorias en poblaciones de todo el mundo.
@@ -1768,13 +1768,13 @@ Intro Cutscene,Escena de corte
 In 2022 a socialist revolution swept the globe.,"En 2022, una revolución socialista sacudió el mundo."
 "It's a sunny day in Havana, where the first planning session will take place...","Es un día soleado en la Havana, donde va a tener lugar la primera sesión de planificación..."
 You have been elected as [gosplant]'s first lead planner.,Has sido escogido primer planificador jefe de [gosplant].
-"And you must do so without letting your [political_capital][w]political capital dip below 0[/w]...","Debes ejercer sin que tu [capital_político][w] capital político caiga por debajo de 0 [/w]..."
-"You must do so without letting people's [contentedness][w]contentedness dip below 0[/w]...","Debes ejercer sin que la [satisfacción][w] satisfacción de la población caiga por debajo de 0 [/w]"
+"And you must do so without letting your [political_capital][w]political capital dip below 0[/w]...","Debes ejercer sin que tu [political_capital][w] capital político caiga por debajo de 0 [/w]..."
+"You must do so without letting people's [contentedness][w]contentedness dip below 0[/w]...","Debes ejercer sin que la [contentedness][w] satisfacción de la población caiga por debajo de 0 [/w]"
 "The regions of the world united to establish [gosplant], a global planning authority.","Las regiones del mundo se unieron para formar [gosplant], un organismo de planificación global."
 [gosplant] was tasked with undoing the myriad harms that centuries of capitalism had unleashed on the planet and its people.,Se encargó a [gosplant] la tarea de enmendar la infinidad de daños que siglos de capitalismo habían infligido sobre el planeta y sus habitantes
 Otherwise your adversaries may take the opportunity to replace you.,"De otro modo, tus adversarios aprovecharán la oportundad para sustituirte."
 Otherwise they will vote you out of office.,"De otro modo, votarán a favor de expulsarte del gobierno."
-"It's your duty to bring [warming][g]warming to below 1°C[/g], the [extinction_rate][g]extinction rate to below 20[/g], and [emissions][g]emissions to below 0[/g] while there's still time.","Es tu deber hacer que el [aumento de las temperaturas][g] aumento de las temperaturas se mantenga por debajo de 1ºC[/g] y las [emisiones][g] emisiones por debajo de 0[/g] mientras aún estamos a tiempo."
+"It's your duty to bring [warming][g]warming to below 1°C[/g], the [extinction_rate][g]extinction rate to below 20[/g], and [emissions][g]emissions to below 0[/g] while there's still time.","Es tu deber hacer que el [warming][g] aumento de las temperaturas se mantenga por debajo de 1ºC[/g], la [extinction_rate][g] tasa de extinción por debajo de 20[/g] y las [emissions][g] emisiones por debajo de 0[/g] mientras aún estamos a tiempo."
 SRM - Assassination,GRS - Asesinato
 Under a White Sky,Bajo un cielo blanco
 One of my colleagues was murdered last night!,¡Uno de mis compañeros fue asesinado anoche!
@@ -1798,7 +1798,7 @@ Making Enemies,Haciendo enemigos
 ...you're really misguided...,...estás muy equivocado...
 ...i'll do whatever i can to stop you.,..haré lo que sea con tal de detenerte.
 ...taking us away from limitless prosperity for everyone...,...nos niega la posibilidad de una prosperidad sin límites y para todo el mundo...
-The Accelerationist is now a [nemesis] nemesis.,El/la Aceleracionista es ahora tu [némesis] némesis.
+The Accelerationist is now a [nemesis] nemesis.,El/la Aceleracionista es ahora tu [nemesis] némesis.
 Lithium Running Out,El litio se agota
 Running Out,Se está acabando
 Our high quality lithium reserves are being depleted more rapidly than we thought.,Nuestras reservas de litio de gran calidad se están agotando más rápido de lo que creíamos.
@@ -1808,14 +1808,14 @@ Large Derecho Storm,"Gran tormenta ""Derecho"""
 Ally - The Ecofeminist,Aliado - El/la Ecofeminista
 Making Friends,Haciendo amigos
 Did you know that maitake farmers are a vital part of local food chains?,¿Sabías que los criadores de maitake son parte esencial de la cadena alimentaria local?
-"The Ecofeminist is now an [ally] ally. Food, Agriculture, and Protection projects are cheaper.","El/la Ecofeminista es ahora tu [aliado] aliado. Se abaratan los proyectos de Alimentación, Agricultura y Protección."
+"The Ecofeminist is now an [ally] ally. Food, Agriculture, and Protection projects are cheaper.","El/la Ecofeminista es ahora tu [ally] aliado. Se abaratan los proyectos de Alimentación, Agricultura y Protección."
 The greatest pleasures are only narrowly separated from disgust.,Una fina línea separa los mayores placeres de la repugnancia
 We welcome you.,Te damos la bienvenida.
 You seem like someone who understands this...so my party is willing to join your coalition.,"Parece que entiendes nuestra postura... Así pues, mi partido está dispuesto a unirse a tu coalición."
 We welcome you.,Te damos la bienvenida.
 It's almost as if a whole economy has come out of the burnt ruins in which the mushrooms grow.,Es como si la totalidad de la economía hubiese surgido de las mismas ruinas en las que crecen las setas.
 The greatest pleasures are only narrowly separated from disgust.,Una fina línea separa los mayores placeres de la repugnancia
-"The Ecofeminist is now an [ally] ally. Food, Agriculture, and Protection projects are cheaper.","El/la Ecofeminista es ahora tu [aliado] aliado. Se abaratan los proyectos de Alimentación, Agricultura y Protección."
+"The Ecofeminist is now an [ally] ally. Food, Agriculture, and Protection projects are cheaper.","El/la Ecofeminista es ahora tu [ally] aliado. Se abaratan los proyectos de Alimentación, Agricultura y Protección."
 Would you be interested in foraging for mushrooms?,¿Te interesaría el forrajeo de setas?
 "Ew, no mushrooms are gross.",Ninguna seta es asquerosa.
 "Yes, it will be my life's passion.","Sí, será la pasión a la que consagraré mi vida."
@@ -1857,7 +1857,7 @@ I don't think it's worth it.,No creo que merezca la pena.
 "Actually, it's not that significant.","De hecho, no es tan importante."
 Assassination Thwarted,Asesinato frustrado
 The End,El fin
-People's are not happy with your performance...[hud_contentedness] outlook is really low.,La población no está satisfecha con tu rendimiento... el pronóstico [hud_satifacción] es muy bajo.
+People's are not happy with your performance...[hud_contentedness] outlook is really low.,La población no está satisfecha con tu rendimiento... el pronóstico [hud_contentedness] es muy bajo.
 You need to get a handle on this situation or your career as a planner will come to an end one way or another.,Debes encargarte de la situación o tu carrera como planificador acabará de un modo u otro.
 This is a message from the people!,¡Este es un mensaje del pueblo!
 BOOM,BUM
@@ -1898,7 +1898,7 @@ Making Enemies,Haciendo enemigos
 I'm not going to let you ruin everything.,No permitiré que lo destruyas todo.
 "Sure, we'll be equal, but only in common misery.","Claro que seremos iguales, pero solo al compartir nuestra miseria."
 You really think we can all live on this Earth without torpedoing living standards?,¿De verdad crees que podemos vivir en este planeta sin torpedear los estándares de vida?
-The Malthusian is now a [nemesis] nemesis.,El/la Maltusiano/a es ahora tu [némesis] némesis.
+The Malthusian is now a [nemesis] nemesis.,El/la Maltusiano/a es ahora tu [nemesis] némesis.
 The natural world just cannot support this many people.,El mundo natural no puede sostener tanta población.
 River Restoration,Restauración de los ríos
 A New Life,Una nueva vida
@@ -1918,9 +1918,9 @@ Research Intro,Introducción a la investigación
 Tutorial,Tutorial
 We'll need help from various technologies and techniques to survive and flourish over the next century.,Necesitaremos servirnos de diversas tecnologías y técnicas mediante las cuales poder sobreviviry prosperar durante el siguiente siglo.
 Plan items are represented as these cards here.,Los ítems de planificación están representados por estas tarjetas.
-"Drag a card up into the scanner to add it to your plan, and hold it there to commit more [research] research points.",Arrastra una de las tarjetas hasta el escáner para añadirla a tu plan y mantenla ahí para destinar a ella más [investigación] puntos de investigación.
+"Drag a card up into the scanner to add it to your plan, and hold it there to commit more [research] research points.",Arrastra una de las tarjetas hasta el escáner para añadirla a tu plan y mantenla ahí para destinar a ella más [research] puntos de investigación.
 "If you change your mind, drag the card down to reset its points.","Si cambias de opinión, puedes arrastrarla hacia abajo y recuperar sus puntos."
-Here you can turn [political_capital] political capital into [research] research points and use that to set research priorities.,Aquí puedes convertir tu [capital_político] capital político en puntos de [investigación] investigación y usarlos para priorizar iniciativas.
+Here you can turn [political_capital] political capital into [research] research points and use that to set research priorities.,Aquí puedes convertir tu [political_capital] capital político en puntos de [research] investigación y usarlos para priorizar iniciativas.
 "Not only new ones, but also the re-introduction and refinement of older ones too.","No solo nuevas, sino también la recuperación y la mejora de las antiguas."
 Thwaites Glacier Collapses,Derrumbamiento del glaciar Thwaites
 A Rising Tide,Una marea creciente
@@ -1940,7 +1940,7 @@ Ally - The Malthusian,Aliado - El/la Maltuiano/a
 Making Friends,Haciendo amigos
 You get it! I can see it!,¡Lo entiendes! ¡Puedo ver que lo entiendes!
 "There are too many! A lot of people are scared of that reality, but I can see that you aren't.","¡Hay demasiados! A muchos les asusta afrontar esa realidad, pero veo que a ti no."
-The Malthusian is now an [ally] ally. Population projects are substantially cheaper.,El/la Maltuasiano/a es ahora tu [aliado] aliado. Los proyectos de Población son ahora mucho más baratos.
+The Malthusian is now an [ally] ally. Population projects are substantially cheaper.,El/la Maltusiano/a es ahora tu [ally] aliado. Los proyectos de Población son ahora mucho más baratos.
 My party will join your coalition.,Mi partido se unirá a tu coalición.
 We need more planners like you to do what needs to be done.,Necesitamos más planificadores como tú para llevar a cabo lo necesario.
 "We can chase all the new technologies we want, or try to live in peace with nature...",Podemos ir en busca de nuevas tecnologías o intentar vivir en paz con la naturaleza...
@@ -1956,7 +1956,7 @@ I feel like you're missing the bigger picture.,Tengo la impresión de que no est
 "You've kind of got tunnel vision with this whole earth stuff, don't you think?","Estás siendo algo estecho de mira en este asunto de la Tierra, ¿no crees?"
 The only way we can truly achieve communism is through first contact.,La única forma de que alcancemos el comunismo mediante un primer contacto.
 We need to reach out to other lifeforms and see what they can teach us.,Debemos acudir a otras formas de vida y comprobar qué podemos aprender de ellas.
-The Posadist is now a [nemesis] nemesis.,El/la Posadista es ahora tu [némesis] némesis.
+The Posadist is now a [nemesis] nemesis.,El/la Posadista es ahora tu [nemesis] némesis.
 Novel Disease,Nueva enfermedad
 "A Sick, Sick World","Un enfermo, enfermo mundo"
 "Well, it happened again. This new disease also appears zoonotic in origin.",Ha vuelto aa ocurrir. La nueva enfermedad también parece de origen zoonótico.
@@ -1980,12 +1980,12 @@ You seem like someone who loves nature.,Pareces alguien que ama la naturaleza.
 It's all about ~harmony~.,Todo es cuestión de ~armonía~
 "Anyway, my party is joining your coalition, since I think we feel the same way.","En cualquier caso, mi partido se unirá a tu coalición, ya que parece que pensamos lo mismo."
 You also seem like someone who still recognizes that we're not trying to drive ourselves to extinction just to save it.,Pareces alguien capaz de reconocer que nuestra intención no es conducirnos a la extinción para así salvar el planeta.
-The Environmentalist is now an [ally] ally. Restoration projects are substantially cheaper.,El/la Ecologista es ahora tu [aliado] aliado. Los proyectos de Restauración son ahora mucho más baratos.
+The Environmentalist is now an [ally] ally. Restoration projects are substantially cheaper.,El/la Ecologista es ahora tu [ally] aliado. Los proyectos de Restauración son ahora mucho más baratos.
 We gotta find a way to live ~harmoniously~ with nature.,Debemos dar con la forma de vivir ~en armonía~ con la naturaleza.
 Production Shortage,Déficit de producción
 Uh oh--it looks like there are some production shortages.,"Oh, oh... Parece que tenemos un descenso de la producción."
 You may need to change your production mixes to compensate for resource limitations.,Quizá deberías modificar las mezclas de producción para compensar la limitación de recursos.
-You can tap the pulsing [alert] alert icon for more information.,Pulsa el icono [alerta] de alerta para obtener más información.
+You can tap the pulsing [alert] alert icon for more information.,Pulsa el icono [alert] de alerta para obtener más información.
 Australian 'Dinosaur Trees' Destroyed in Wildfire,"Los ""Árboles dinosaurio"" australianos, destruidos durante un incendio"
 Wildfires,Incendios forestales
 "The Wollemi pines have existed for 200 millions years, but the last natural forest was recently destroyed in a wildfire.","Lo pinos Wollemia llevan 200 millones de años existiendo, pero el último bosque natural de estos ha sido recientemente destruido por un incendio."
@@ -1997,7 +1997,7 @@ Coup,Golpe de estado
 The End,El fin
 "I'm sorry, planner, but your access rights to the Gosplant planning interface have been revoked.","Lo siento, Planificador, pero tus derecho de acceso a la interfaz de planificación de Gosplant han sido revocados."
 They are replacing you with someone else.,Van a sustituirte por otra persona.
-You've run out of [political_capital] political capital...and lost the backing of members of parliament.,Se te ha agotado el [capital_político] capital político... Y has perdido tus apoyos en el parlamento.
+You've run out of [political_capital] political capital...and lost the backing of members of parliament.,Se te ha agotado el [political_capital] capital político... Y has perdido tus apoyos en el parlamento.
 NPC guidance - Ecologist,Guía de PNJ - Ecologista
 Commentary,Comentario
 The benefits of rewilding reduces the likelihood of more zoonotic disease.,Uno de los beneficios del retorno de la vida silvestre es la reducción de las probabilidades de que surjan otras enfermedades zoonóticas.
@@ -2024,7 +2024,7 @@ This is a betrayal of our primate family; a wound that can never be healed.,Es u
 Nemesis - The Environmentalist,Némesis - El Ecologista
 Making Enemies,Haciendo enemigos
 You need to do more to protect the natural world.,Debes esforzarte más en la protección del medio natural.
-The Environmentalist is now a [nemesis] nemesis.,El/la Ecologista es ahora tu [némesis] némesis.
+The Environmentalist is now a [nemesis] nemesis.,El/la Ecologista es ahora tu [nemesis] némesis.
 I don't like getting angry but you're really pushing it.,"No me gusta enfadarme, pero me estás obligando a hacerlo."
 I've gotta put my foot down.,Debo ponerme firme.
 Too Hot to Work,Demasiado calor como para trabajar
@@ -2055,14 +2055,14 @@ The mortality rate could be as high as 50%. We have estimates of one billion dea
 "As long as we have animal husbandry and a biodiversity crisis, these epidemics can keep on happening.","Mientras nos empeñemos en la cría de animales y estemos en crisis de biodiversidad, seguirán estallando epidemias como esta."
 Processes Intro,Introducción a los procesos
 Tutorial,Tutorial
-We have a wide array of processes to produce two critical resources: [food] food and [energy] energy.,Contamos con una amplia variedad de procesos mediante los cuales producir dos recursos clave: [alimento] alimento y [energía] energía.
+We have a wide array of processes to produce two critical resources: [food] food and [energy] energy.,Contamos con una amplia variedad de procesos mediante los cuales producir dos recursos clave: [food] alimento y [energy] energía.
 Why don't you try changing some process mixes now?,¿Por qué no pruebas a modificar algunas de las mezclas de procesos?
 Different processes have different benefits and drawbacks.,Cada proceso conlleva distintos beneficios y desventajas.
-"And some require certain feedstocks, like [oil] oil or [uranium] uranium, that could become degraded. So keep an eye on those.","Y algunos requieren de ciertas materias primas, como el [petróleo] petróleo o el [uranio] uranio, que pueden degradarse. Presta especial atención a estos."
+"And some require certain feedstocks, like [oil] oil or [uranium] uranium, that could become degraded. So keep an eye on those.","Y algunos requieren de ciertas materias primas, como el [oil] petróleo o el [uranium] uranio, que pueden degradarse. Presta especial atención a estos."
 "If you need any more information about a process, just tap on it to flip it.","Si necesitas más información sobre los procesos, pulsa en su tarjeta para darle la vuelta."
-"Some may require much more [land] land or more [energy] energy, for example.","Algunos requieren mucha más [tierra] tierra o [energía] energía, por ejemplo."
+"Some may require much more [land] land or more [energy] energy, for example.","Algunos requieren mucha más [land] tierra o [energy] energía, por ejemplo."
 "Of course, it will take time to make all of these changes.","Por supuesto, llevará un tiempo lograr esos cambios."
-Here you can change the [mix_token] production mix for each of these resources.,Aquí puedes modificar la [símbolo_mezcla] mezcla de producción para cada uno de esos recursos.
+Here you can change the [mix_token] production mix for each of these resources.,Aquí puedes modificar la [mix_token] mezcla de producción para cada uno de esos recursos.
 Wildfires - Intro,Incendios - Introducción
 Natural Disasters,Desastres naturales
 Wildfires are growing in frequency and severity.,Los incendios están siendo más frecuentes y severos.
@@ -2120,7 +2120,7 @@ Hm.,Hum.
 "Well, whatever you do, keep in mind that these people will come to love or hate you for it.","Hagas lo que hagas, ten presente que la población acabará amándote u odiándote por ello."
 Hello planner! What an exciting time.,"¡Hola, Planificador! Qué época tan interesante."
 Some parties have special abilities that can help as well.,Algunos partidos cuentan con habilidades especiales que te pueden ser de ayuda.
-"Other parties (shown here) may join your coalition as [ally] allies, depending on what you add to your plan.","Otros partidos (mostrados aquí) pueden unirse a tu coalición como [aliado] aliados, dependiendo de lo que añadas a tu plan."
+"Other parties (shown here) may join your coalition as [ally] allies, depending on what you add to your plan.","Otros partidos (mostrados aquí) pueden unirse a tu coalición como [ally] aliados, dependiendo de lo que añadas a tu plan."
 Hm.,Hum.
 "Anyways, let's head over to the ""Stats"" tab now.","Ve ahora a la pestaña de ""Estadísticas""."
 "Well, whatever you do, keep in mind that these people will come to love or hate you for it.","Hagas lo que hagas, ten presente que la población acabará amándote u odiándote por ello."
@@ -2169,7 +2169,7 @@ We will immediately begin shooting down the solar radiation management fleet tha
 The temperature effects from the solar radiation management project will be undone almost immediately...,Los efectos del proyecto de gestión de la radiación solar sobre la temeperatura se revertirán casi de inmediato...
 Torches and Pitchforks Outside Your Window...,Picas y antorchas frente a tu puerta
 The End,El fin
-People are not happy with your performance...[hud_contentedness] outlook is really low.,La población no está satisfecha con tu rendimiento... el pronóstico [hud_satifacción] es muy bajo.
+People are not happy with your performance...[hud_contentedness] outlook is really low.,La población no está satisfecha con tu rendimiento... el pronóstico [hud_contentedness] es muy bajo.
 A mob has raided our building! They're looking for you.,¡Una muchedumbre ha asaltado el edificio! Te están buscando.
 Any last words?,¿Últimas palabras?
 Scum! This is the only way to save the planet!,¡Basura! ¡Este es el único modo de salvar el planeta!
@@ -2279,9 +2279,9 @@ Surely there are better sites? How desperate are we for copper that we need to b
 Report Intro,Introducción al informe
 Tutorial,Tutorial
 We've come to the end of your first planning cycle.,Hemos llegado a término de tu ciclo de planificación.
-Improvements will foster confidence in your planning and gain you [political_capital] political capital.,Las mejoras harán que aumente la confianza en tu estrategia de planificación y te harán ganar [capital_político] capital político.
-To manage your [political_capital] political capital you'll need to balance short-term improvements with your long-term plans.,A fin de gestionar tu [capital_político] capital político deberás mantener el equilibrio entre las mejoras a corto plazo y los planes a largo plazo.
-"On the flip side, setbacks and worsening conditions will lose you [political_capital] political capital.","Por otra parte, los retrasos y el empeoramiento de las condiciones te harán perder [capital_político] capital político."
+Improvements will foster confidence in your planning and gain you [political_capital] political capital.,Las mejoras harán que aumente la confianza en tu estrategia de planificación y te harán ganar [political_capital] capital político.
+To manage your [political_capital] political capital you'll need to balance short-term improvements with your long-term plans.,A fin de gestionar tu [political_capital] capital político deberás mantener el equilibrio entre las mejoras a corto plazo y los planes a largo plazo.
+"On the flip side, setbacks and worsening conditions will lose you [political_capital] political capital.","Por otra parte, los retrasos y el empeoramiento de las condiciones te harán perder [political_capital] capital político."
 At the end of each cycle you'll be presented a report summarizing changes.,"Al final de cada ciclo, se te entregará un informe con un resumen de los cambios."
 Aurochs Return to the Eurasian Plains,Los aurochs regresan a las praderas de Eurasia
 A New Life,Una nueva vida
@@ -2343,7 +2343,7 @@ But those damn pigs never cleaned anything up! And now we're being poisoned beca
 Ally - The Animal Liberationist,Aliado - El/la Liberador/a animal
 Making Friends,Haciendo amigos
 I feel like you truly have the interest of non-human life at heart.,Tengo la impresión de que tu interés por la vida no humana es genuino.
-The Animal Liberationist is now an [ally] ally. Food projects are much cheaper.,El/la Liberador/a animal es ahora tu [aliado] aliado. Los proyectos de Alimentación son mucho más baratos.
+The Animal Liberationist is now an [ally] ally. Food projects are much cheaper.,El/la Liberador/a animal es ahora tu [ally] aliado. Los proyectos de Alimentación son mucho más baratos.
 Not many feel the same way...,No muchos están de acuerdo...
 My party will join your coalition.,Mi partido se unirá a tu coalición.
 Non-humans will finally have a voice in government!,¡Al fin los no humanos tendrán voz en el gobierno!
@@ -2356,7 +2356,7 @@ If we suspend parliament we could implement our plans without any obstruction.,"
 I have a proposal to take our relationship to the next level.,Tengo una propuesta que nos permitirá llevar nuestra relación al siguiente nivel.
 "I have an idea, something we tried back in the 2010s against the anti-frackers...","Tengo una idea, algo que probamos allá en 2010 contra los que se oponían al fracking..."
 Aren't your enemies so irritating? What can we do to restrict their reach?,¿No te irritan tus enemigos? ¿Qué podemos hacer para limitar sus capacidades'
-The Authoritarian is now an [ally] ally. You won't lose if contentedness dips below 0.,"El/la Autoritario/a es ahora tu [aliado]. Si el nivel de satifacción baja de 0, no perderás la partida."
+The Authoritarian is now an [ally] ally. You won't lose if contentedness dips below 0.,"El/la Autoritario/a es ahora tu [ally] aliado. Si el nivel de satisfacción baja de 0, no perderás la partida."
 Ocean Microorganisms,Microorganismos oceánicos
 A Dying Planet,Un planeta muriéndose
 Earth Liberation Front - Attacks,Frente de liberación de la Tierra - Ataques
@@ -2379,8 +2379,8 @@ Don't be a fool. It's their fault they didn't adapt or prove resilient in these 
 Initiatives Intro,Introducción a las iniciativas
 Tutorial,Tutorial
 "Large-scale projects, like mass electrification or geoengineering schemes, will help provide the foundation for a better world.","Los proyectos a gran escala, como la electrificación masiva o los planes de geoingeniería, asentarán los cimientos de un mundo mejor."
-"Just like with Research cards, swipe these up to scan them and add [initiative] infrastructure points.","Al igual que con las tarjetas de Investigación, arrastra estas hacia arriba para escanearlas y añadir [iniciativa] puntos de infraestructura."
-Here you can turn [political_capital] political capital into [initiative] infrastructure points and use that to set build these projects.,Aquí puedes transformar tu [capital_político] capital político en [iniciativa] puntos de infraestructura y usarlos para la construcción de proyectos.
+"Just like with Research cards, swipe these up to scan them and add [initiative] infrastructure points.","Al igual que con las tarjetas de Investigación, arrastra estas hacia arriba para escanearlas y añadir [initiative] puntos de infraestructura."
+Here you can turn [political_capital] political capital into [initiative] infrastructure points and use that to set build these projects.,Aquí puedes transformar tu [political_capital] capital político en [initiative] puntos de infraestructura y usarlos para la construcción de proyectos.
 Sabotage,Sabotaje
 Desperate Times,Tiempos desesperados
 People aren't happy with the way things are going...,La población no está contenta con cómo están yendo las cosas...
@@ -2405,7 +2405,7 @@ The ecofeminist movement is strong and will mobilize quickly against environment
 Nemesis - The Authoritarian,Némesis - El/la Autoritario/a
 Making Enemies,Haciendo enemigos
 You're digging your own grave.,Estás cavando tu propia tumba.
-The Authoritarian is now a [nemesis] nemesis.,El/la Autoritario/ es ahora tu [némesis] némesis.
+The Authoritarian is now a [nemesis] nemesis.,El/la Autoritario/a es ahora tu [nemesis] némesis.
 Without force we'll never save the planet.,No salvaremos el planeta sin hacer uso de la fuerza.
 Your plans mean nothing if you let people's ignorance and impulsiveness run loose.,"Tus planes no sirven para nada, si dejas que la ignorancia y la impulsividad de la gente campe a sus anchas."
 It's for the best.,Es lo mejor.
@@ -2478,7 +2478,7 @@ Making Friends,Haciendo amigos
 "And by ""world"", I do mean the *whole* world, and not just the wealthy regions like some mean with that term.","Y por ""mundo"" me refiero a *todo* el mundo, no solo las regiones ricas a las que algunos asocian el término."
 My party is happy to join your coalition.,Será un placer para mi partido unirse a tu coalición.
 I hope that together we can undo at least some part of centuries of injustices.,"Espero que, juntos, podamos reparar al menos parte de todos estos siglos de injusticias."
-The Fanonist is now an [ally] ally. The contentedness of lower and lower-middle income regions will recover more quickly.,El/la Fanonista es ahora tu [aliado] aliado. La satifacción de las regiones de ingresos bajos y medios-bajos se recuperará más rápido.
+The Fanonist is now an [ally] ally. The contentedness of lower and lower-middle income regions will recover more quickly.,El/la Fanonista es ahora tu [ally] aliado. La satisfacción de las regiones de ingresos bajos y medios-bajos se recuperará más rápido.
 Assassination,Asesinato
 The End,El fin
 We are tired of living under your reign of terror! Your time is up.,¡Estamos hartos de vivir en tu reinado del terror! Ha llegado tu hora.
