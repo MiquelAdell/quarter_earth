@@ -12,6 +12,14 @@ The output folder is the whole site. Open its `index.html` to try it. All its li
 
 `?lang=ca#14` after the address opens card 14 in Catalan. Use such an address for a QR code.
 
+## Publish
+
+```bash
+./publish.sh
+```
+
+It builds the site and pushes it to the `gh-pages` branch, which GitHub Pages serves at https://almosthalf.earth. That branch holds only the built site, so publishing does not push any other branch. The domain is registered at OVH, where its DNS records point to GitHub. `CNAME` holds the address.
+
 ## Text
 
 `info.json` holds the additional information for each card, always in the order English, Catalan, Spanish:

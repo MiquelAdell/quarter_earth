@@ -41,8 +41,9 @@ def build(out, cards_path):
         credits(page),
     )
     (out / "photos").mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "site.css", "site.js"):
+    for name in ("index.html", "site.css", "site.js", "CNAME"):
         shutil.copy(HERE / name, out)
+    shutil.copy(APP.parent / "LICENSE", out)
     for name in ("poster.css", "style.css"):
         shutil.copy(APP / name, out)
     for card in cards:
