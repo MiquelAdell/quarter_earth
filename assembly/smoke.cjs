@@ -234,6 +234,21 @@ const assert = require("node:assert/strict");
     await p.click(".replay-controls button");
     await p.waitForSelector(".replay-controls p");
     // A rejected plan cannot be confirmed until every region has three projects.
+    // The second click of a double click must not reach the page behind.
+    const choices = () => p.evaluate(() => JSON.stringify(draft));
+    for (let v = 0; v < 3; v++) await p.locator("#votes input").nth(v).check();
+    const before = await choices();
+    await p.click("#advance");
+    await p.evaluate(() => {
+      // Put a vote exactly behind the button.
+      const { left, top } = $("askCancel").getBoundingClientRect();
+      $("votes").firstChild.style.cssText =
+        `position:fixed;left:${left}px;top:${top}px;width:9rem;height:4rem;z-index:20`;
+    });
+    await p.dblclick("#askCancel");
+    assert.equal(await visible("#ask"), false);
+    assert.equal(await choices(), before);
+    for (let v = 0; v < 3; v++) await p.locator("#votes input").nth(v).uncheck();
     const rank = (region, position) =>
       p.locator("#rankings div").nth(region).locator("button").nth(position);
     assert.equal(await p.locator("#rankings div").count(), 5);
@@ -273,7 +288,12 @@ const assert = require("node:assert/strict");
       await p.locator("#verdictOutcome").textContent(),
       /funding for regional priorities\. Projects funded: [1-9]/,
     );
-    await seeVerdict("rejected", "Plan rejected");
+    // Holding Enter skips the vote but not the results behind it.
+    await p.waitForTimeout(600);
+    for (let i = 0; i < 3; i++) await p.keyboard.down("Enter");
+    await p.keyboard.up("Enter");
+    assert.equal(await visible("#verdict"), false);
+    assert.equal(await visible("#results"), true);
     assert.match(await p.locator("#resultsStage").innerText(), /Paid by Industrial Federation \+/);
     if (process.argv[3]) {
       await p.waitForSelector(".outcome li", { timeout: 20000 });

@@ -4,14 +4,27 @@
 // language. Both use a native modal, so the page behind cannot be operated.
 const modalOpen = () => !!document.querySelector("dialog[open]");
 // Shortcuts of the page, slides and results listen on the document. Stop keys
-// here, before they arrive. A held key must not answer or skip anything.
+// here, before they arrive. A held key must not answer or skip anything, nor
+// press the button that gets the focus once the modal closes.
+let modalClosedAt = 0;
 document.addEventListener(
   "keydown",
   (e) => {
+    if (e.repeat && e.key === "Enter") e.preventDefault();
     if (!modalOpen()) return;
     e.stopPropagation();
     if (e.repeat && e.key !== "Tab") e.preventDefault();
     else verdict.key(e);
+  },
+  true,
+);
+// The second click of a double click must not reach the page behind.
+document.addEventListener(
+  "click",
+  (e) => {
+    if (e.detail < 2 || modalOpen() || Date.now() - modalClosedAt > 500) return;
+    e.preventDefault();
+    e.stopPropagation();
   },
   true,
 );
@@ -32,7 +45,9 @@ const dialog = (() => {
   function answer(value) {
     settle?.(value);
     settle = question = null;
-    if ($("ask").open) $("ask").close();
+    if (!$("ask").open) return;
+    modalClosedAt = Date.now();
+    $("ask").close();
   }
   // Texts come in all three languages, because the language can rotate while
   // the question is open. careful puts the focus on Cancel.
@@ -45,7 +60,7 @@ const dialog = (() => {
     return new Promise((resolve) => (settle = resolve));
   }
   function setup() {
-    // The second click of a double click belongs to the button behind.
+    // The second click of a double click on the button that asked.
     const once = (value) => (e) => e.detail > 1 || answer(value);
     $("askConfirm").onclick = once(true);
     $("askCancel").onclick = once(false);
@@ -141,7 +156,9 @@ const verdict = (() => {
   function finish() {
     clearTimeout(timer);
     round = null;
-    if ($("verdict").open) $("verdict").close();
+    if (!$("verdict").open) return;
+    modalClosedAt = Date.now();
+    $("verdict").close();
   }
   // A double click or a second Enter should not jump over the result.
   function skip() {
