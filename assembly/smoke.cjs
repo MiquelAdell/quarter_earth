@@ -233,7 +233,7 @@ const assert = require("node:assert/strict");
         assert.equal(await animating(), 1);
         await p.selectOption("#lang", "1");
         assert.equal(await animating(), 0);
-        assert.match(await p.locator(".year-change").nth(1).innerText(), /\+0\.7 Gt des del 2027/);
+        assert.match(await p.locator(".year-change").nth(1).innerText(), /\+0,7 Gt des del 2027/);
         await p.selectOption("#lang", "0");
         assert.equal(await p.locator(".year-headlines svg").count(), 4);
         assert.equal(await p.locator(".year-supplies svg").count(), 5);

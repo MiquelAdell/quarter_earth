@@ -51,7 +51,7 @@ const year = (() => {
   const isOpen = () => document.body.classList.contains("year-open");
   const digitsOf = (key) => results.INDICATORS[key].digits ?? 1;
   const signed = (value, digits) =>
-    (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(value).toFixed(digits);
+    (value > 0 ? "+" : value < 0 ? "−" : "") + number(Math.abs(value), digits);
   // Subtract the displayed values so that the sum on screen adds up.
   const change = (key) => {
     const [from, to] = [state.rows[0], state.rows.at(-1)].map((row) =>
@@ -61,7 +61,7 @@ const year = (() => {
   };
   const count = (key) => {
     const to = state.rows.at(-1)[key];
-    return `<span data-from="${state.rows.at(-2)?.[key] ?? 0}" data-to="${to}" data-digits="${digitsOf(key)}">${to.toFixed(digitsOf(key))}</span>`;
+    return `<span data-from="${state.rows.at(-2)?.[key] ?? 0}" data-to="${to}" data-digits="${digitsOf(key)}">${number(to, digitsOf(key))}</span>`;
   };
 
   // Draws the rounds so far. The last segment is separate so it can animate.
@@ -87,13 +87,13 @@ const year = (() => {
     // Keep the reference label on the side the line has moved away from.
     const label = start + (values.at(-1) > values[0] ? 21 : -8);
     const years = [0, 1, 2, 3, 4, 5].map((i) => FIRST + i * 5);
-    const readout = (row) => `${row.year}: ${row[key].toFixed(digits)}${tr(unit)}`;
+    const readout = (row) => `${row.year}: ${number(row[key], digits)}${tr(unit)}`;
     return (
       `<svg viewBox="0 0 500 250" role="img" aria-label="${tr(name)}. ${state.rows.map(readout).join(", ")}">` +
       ticks
         .map(
           (tick) =>
-            `<path class="grid" d="M52 ${y(tick)}H470"/><text class="tick" x="42" y="${y(tick) + 6}">${tick}</text>`,
+            `<path class="grid" d="M52 ${y(tick)}H470"/><text class="tick" x="42" y="${y(tick) + 6}">${number(tick, tick % 1 ? 1 : 0)}</text>`,
         )
         .join("") +
       years
@@ -104,7 +104,7 @@ const year = (() => {
         .join("") +
       `<path class="start" d="M52 ${start}H470"/>` +
       lines(state.rows.map((row, i) => [x(row.year), y(values[i])])) +
-      `<text class="start-label" x="470" y="${label}">2027: ${values[0].toFixed(digits)}</text>` +
+      `<text class="start-label" x="470" y="${label}">2027: ${number(values[0], digits)}</text>` +
       state.rows
         .map(
           (row) =>
@@ -158,9 +158,9 @@ const year = (() => {
     const people = state.rows
       .at(-1)
       .regions.reduce((sum, region) => sum + region[2], 0);
-    // Dots are decimal points on this screen, so a thin space groups thousands.
+    // A thin space groups thousands, so it cannot be read as a decimal mark.
     const millions = Math.round(people / 1e6).toLocaleString("es").replace(".", "\u202f");
-    return `${language ? millions : (people / 1e9).toFixed(2)} ${tr(TEXT.people)}`;
+    return `${language ? millions : number(people / 1e9, 2)} ${tr(TEXT.people)}`;
   }
 
   // Always draws the final numbers. Only open() animates them.
@@ -200,10 +200,11 @@ const year = (() => {
       if (state.year > FIRST)
         hero.textContent = state.year - 5 + Math.min(5, Math.floor(elapsed / 170));
       for (const { el, from, to, order } of numbers)
-        el.textContent = (
+        el.textContent = number(
           from +
-          (to - from) * eased((elapsed - HERO - order * STAGGER) / COUNT)
-        ).toFixed(el.dataset.digits);
+            (to - from) * eased((elapsed - HERO - order * STAGGER) / COUNT),
+          el.dataset.digits,
+        );
       frame = requestAnimationFrame(step);
     };
     step(performance.now());

@@ -9,7 +9,7 @@ from guide import GUIDE, LANGS, PRINTING, render_guide, render_printing
 from print import CONFIG as PRINT_CONFIG
 from print import COPY, MANDATE, render
 from server import CARDS, MANDATES, session, simulate, allocation, mandates, effects
-from server import allocate, contingency, passes, preview
+from server import allocate, available, contingency, passes, preview
 
 
 def vote(ids=(), keep=(), fallback=None, n=5):
@@ -120,6 +120,17 @@ class Workshop(unittest.TestCase):
         self.assertEqual(play(start, vote([48]), vote())["online"], [48])
         self.assertEqual(len(CARDS), 50)
 
+    def test_remedies(self):
+        def deck(**change):
+            row = dict(land=70, food=100, power=100, bio=100)
+            return available(3, [], [], {**row, **change})
+
+        # Neither card relieves biodiversity pressure, so it does not bring them in.
+        self.assertIn(22, deck(bio=120))
+        self.assertNotIn(7, deck(bio=120))
+        self.assertNotIn(35, deck(bio=120))
+        self.assertEqual(deck(land=90)[0], 7)
+
     def test_round_effects(self):
         def shown(round_no, *history):
             data = dict(tables=5, order=list(range(5)), history=history)
@@ -132,8 +143,8 @@ class Workshop(unittest.TestCase):
         # Emissions fall at once. Temperature follows in later rounds.
         self.assertAlmostEqual(projects[9]["now"]["emissions"], -6.48, delta=0.01)
         self.assertNotIn("temp", projects[9]["now"])
-        # Protected land causes shortages only in the next period.
-        self.assertEqual({k: round(v) for k, v in projects[5]["now"].items()}, {"land": 30})
+        # Protected land helps nature at once and causes shortages in the next period.
+        self.assertEqual({k: round(v) for k, v in projects[5]["now"].items()}, {"bio": -8, "land": 30})
         self.assertEqual(projects[5]["later"], ["food", "power", "fuel"])
         # A ten-year project appears when funded and again when it is ready.
         rounds = [vote([9]), vote([48]), vote()]
@@ -210,11 +221,11 @@ class Workshop(unittest.TestCase):
                 [
                     [6, 3, 1, 9, 2],
                     [9, 10, 11],
-                    [15, 13, 35],
-                    [20, 35, 43],
-                    [34, 32, 49, 8],
+                    [15, 13, 26],
+                    [20, 31, 43],
+                    [38, 25, 49, 8],
                 ],
-                {0: [9, 10], 1: [15, 13], 2: [35, 17], 3: [34, 32]},
+                {0: [9, 10], 1: [15, 13], 2: [26, 17], 3: [38, 25]},
                 {0: [6, 3, 1, 33], 2: [15, 13]},
             ),
         ]

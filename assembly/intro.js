@@ -375,7 +375,7 @@ const intro = (() => {
       ]
         .map(
           ([key, value, sign]) =>
-            `<li>${escapeHTML(tr(mandates.labels[key]))} <b>${sign} ${key === "temp" ? value.toFixed(1) : value}${mandates.units[key]}</b></li>`,
+            `<li>${escapeHTML(tr(mandates.labels[key]))} <b>${sign} ${key === "temp" ? number(value) : value}${mandates.units[key]}</b></li>`,
         )
         .join("");
     const redLines = ({ avoid }) =>

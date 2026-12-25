@@ -112,7 +112,7 @@ const results = (() => {
       better: -1,
     },
   };
-  const percent = (key) => [(row) => row[key].toFixed(1), () => "%"];
+  const percent = (key) => [(row) => number(row[key]), () => "%"];
   const energy = (key) => [
     (row) =>
       Math.round(row[key] / 1e9).toLocaleString(["en", "ca", "es"][language]),
@@ -121,7 +121,7 @@ const results = (() => {
   const population = [
     (row) => {
       const people = row.regions.reduce((sum, region) => sum + region[2], 0);
-      return language ? (people / 1e6).toFixed(0) : (people / 1e9).toFixed(2);
+      return language ? (people / 1e6).toFixed(0) : number(people / 1e9, 2);
     },
     () => tr([" billion", " milions", " millones"]),
   ];
@@ -155,7 +155,7 @@ const results = (() => {
   ];
 
   const signed = (value, digits) =>
-    (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(value).toFixed(digits);
+    (value > 0 ? "+" : value < 0 ? "−" : "") + number(Math.abs(value), digits);
   const effect = ([key, value]) => {
     const { name, unit, digits = 1, better } = INDICATORS[key];
     const good = value * better > 0;
@@ -177,9 +177,9 @@ const results = (() => {
         const [from, to] = [before, now].map((r) => r[key].toFixed(digits));
         const change = Number((to - from).toFixed(digits));
         const without = effects
-          ? effects.without[key].toFixed(digits) + tr(unit)
+          ? number(effects.without[key], digits) + tr(unit)
           : "…";
-        return `<li><h3>${tr(name)}</h3><p class="move">${from} → <strong>${to}${tr(unit)}</strong> <span>${signed(change, digits)}</span></p>${
+        return `<li><h3>${tr(name)}</h3><p class="move">${number(from, digits)} → <strong>${number(to, digits)}${tr(unit)}</strong> <span>${signed(change, digits)}</span></p>${
           state.decisions[index].funded.length
             ? `<p>${tr(TEXT.without)}: <b>${without}</b></p>`
             : ""
