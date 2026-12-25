@@ -33,7 +33,6 @@ header {
   align-items: center;
   gap: 0.5rem;
   font: 900 clamp(0.95rem, 5vw, 1.35rem) / 1 var(--display);
-  text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
 }
