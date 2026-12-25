@@ -65,6 +65,7 @@ const regions = [
   ["Emerging Republics", "Repúbliques Emergents", "Repúblicas Emergentes"],
 ];
 const RANKED = 3;
+const REPLAY = ["Replay from here", "Repeteix des d’aquí", "Repetir desde aquí"];
 // Rounds saved before regional rankings, and passed rounds, have no rankings.
 function asDraft(decision = {}) {
   const { proposal = [], votes = [], keep = [], rankings = [] } = decision;
@@ -111,6 +112,8 @@ function localise() {
   $("lang").value = cycling ? "all" : language;
   intro.render();
   results.render();
+  dialog.render();
+  verdict.render();
   render();
 }
 function saveReplay() {
@@ -232,24 +235,27 @@ function render() {
   renderControls();
   $("history").replaceChildren();
   session.history.forEach((h, i) => {
+    const year = 2027 + i * 5;
     const p = document.createElement("p");
-    p.textContent = `${2027 + i * 5}: ${state.decisions[i].funded.join(", ") || "—"} · ${state.decisions[i].passed ? "✓" : "✗"} ${h.votes.filter(Boolean).length}/${session.tables} `;
+    p.textContent = `${year}: ${state.decisions[i].funded.join(", ") || "—"} · ${state.decisions[i].passed ? "✓" : "✗"} ${h.votes.filter(Boolean).length}/${session.tables} `;
     const b = document.createElement("button");
-    b.textContent = tr([
-      "Replay from here",
-      "Repeteix des d’aquí",
-      "Repetir desde aquí",
-    ]);
+    b.textContent = tr(REPLAY);
     b.disabled = !!replay;
     b.onclick = async () => {
       if (
-        confirm(
-          tr([
-            "Explore an alternative? Your original session will be saved.",
-            "Explorar una alternativa? Es desarà la sessió original.",
-            "¿Explorar una alternativa? Se guardará la sesión original.",
-          ]),
-        )
+        await dialog.ask({
+          title: [
+            "Explore an alternative?",
+            "Voleu explorar una alternativa?",
+            "¿Queréis explorar una alternativa?",
+          ],
+          text: [
+            `The assembly returns to ${year}. Your original session will be saved.`,
+            `L’assemblea torna al ${year}. Es desarà la sessió original.`,
+            `La asamblea vuelve a ${year}. Se guardará la sesión original.`,
+          ],
+          confirm: REPLAY,
+        })
       ) {
         replay = {
           original: structuredClone(session),
@@ -360,16 +366,23 @@ $("start").onclick = async () => {
   await update();
 };
 $("advance").onclick = async () => {
-  if (
-    !confirm(
-      tr([
-        "Confirm this round?",
-        "Confirmeu aquesta ronda?",
-        "¿Confirmar esta ronda?",
-      ]),
-    )
-  )
-    return;
+  const yes = draft.votes.filter(Boolean).length,
+    count = `${yes}/${session.tables}`,
+    next = state.year + 5;
+  const confirmed = await dialog.ask({
+    title: [
+      "Confirm this round?",
+      "Confirmeu aquesta ronda?",
+      "¿Confirmáis esta ronda?",
+    ],
+    text: [
+      `Votes in favour: ${count}. The world moves on to ${next}.`,
+      `Vots a favor: ${count}. El món avança fins al ${next}.`,
+      `Votos a favor: ${count}. El mundo avanza hasta ${next}.`,
+    ],
+    confirm: words.advance,
+  });
+  if (!confirmed) return;
   $("game").inert = true;
   const decision = {
     proposal: draft.proposal,
@@ -412,17 +425,28 @@ $("advance").onclick = async () => {
   $("game").inert = false;
   window.scrollTo(0, 0);
   render();
-  if (show) results.open(round, true);
+  if (show) {
+    results.open(round, true);
+    // The vote covers the results while their effects are calculated.
+    verdict.play(round);
+  }
 };
-$("new").onclick = () => {
+$("new").onclick = async () => {
   if (
-    confirm(
-      tr([
+    await dialog.ask({
+      title: [
         "Start a new session?",
-        "Començar una nova sessió?",
-        "¿Empezar una nueva sesión?",
-      ]),
-    )
+        "Voleu començar una nova sessió?",
+        "¿Queréis empezar una nueva sesión?",
+      ],
+      text: session && [
+        "The saved session will be deleted and cannot be recovered.",
+        "La sessió desada s’esborrarà i no es podrà recuperar.",
+        "La sesión guardada se borrará y no se podrá recuperar.",
+      ],
+      confirm: words.new,
+      careful: true,
+    })
   ) {
     localStorage.removeItem("qe-session");
     localStorage.removeItem("qe-replay");
@@ -489,6 +513,8 @@ Promise.all(
     [cards, mandates, config] = data;
     intro.setup();
     results.setup();
+    dialog.setup();
+    verdict.setup();
     localise();
     if (session) update();
     else intro.open();
@@ -776,6 +802,7 @@ document.addEventListener("keydown", (e) => {
     !state ||
     intro.isOpen() ||
     results.isOpen() ||
+    modalOpen() ||
     $("game").inert ||
     e.target.matches("input,select")
   )

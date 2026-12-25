@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="intro.css" />
     <link rel="stylesheet" href="results.css" />
+    <link rel="stylesheet" href="dialog.css" />
   </head>
   <body>
     <header>
@@ -108,8 +109,37 @@
         <button id="new" data-i="new">New session</button>
       </footer>
     </main>
+    <dialog id="ask" aria-labelledby="askTitle" aria-describedby="askText">
+      <h2 id="askTitle"></h2>
+      <p id="askText"></p>
+      <div>
+        <button id="askCancel"></button>
+        <button id="askConfirm"></button>
+      </div>
+    </dialog>
+    <dialog
+      id="verdict"
+      aria-labelledby="verdictTitle"
+      aria-describedby="verdictCount verdictOutcome"
+    >
+      <div id="verdictRays" aria-hidden="true"></div>
+      <p id="verdictKicker"></p>
+      <ul id="verdictVotes"></ul>
+      <div id="verdictMain">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path class="tick" pathLength="1" d="M10 54 38 82 91 18" />
+          <path class="cross" pathLength="1" d="M15 15 85 85" />
+          <path class="cross" pathLength="1" d="M85 15 15 85" />
+        </svg>
+        <h2 id="verdictTitle"></h2>
+      </div>
+      <p id="verdictCount"></p>
+      <p id="verdictOutcome"></p>
+      <button id="verdictSkip"></button>
+    </dialog>
     <script src="intro.js"></script>
     <script src="results.js"></script>
+    <script src="dialog.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

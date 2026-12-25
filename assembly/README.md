@@ -8,7 +8,7 @@ Open Quarter Earth.command in the packaged folder. Keep its Terminal window open
 
 Use a 1366 × 768 or larger display. Choose the language and number of regions, then start. The All option rotates English, Catalan and Spanish every 20 seconds, and waits while the mouse or keyboard is in use. CYCLE_MS in app.js sets the interval. Practice a copy before the first vote. Restore the original to begin. The two randomly ordered rotations cover the presidency and the right to retain projects independently. Keep the two agenda markers at the named tables. When a table votes, it also writes its top three projects on paper, in order. Each region votes once. Ticked boxes mean yes, unchecked means no.
 
-The cost line turns amber for an invalid combination. Keys 1–8 follow screen positions. Match printed cards using # numbers. Green cards form the global proposal. If it fails, enter each region’s top three in order. The app shows what is funded and who pays. Select reserves after that. Ineligible projects include previous reserves and projects that would finish after 2052. The timer is manual. Reset it each round. Replay saves the original and attempts to reuse later decisions until one needs revision.
+The cost line turns amber for an invalid combination. Keys 1–8 follow screen positions. Match printed cards using # numbers. Green cards form the global proposal. If it fails, enter each region’s top three in order. The app shows what is funded and who pays. Select reserves after that. Ineligible projects include previous reserves and projects that would finish after 2052. The timer is manual. Reset it each round. Confirming a round, replaying and starting a new session ask first. Esc cancels, and the number keys do nothing while a question is open. Replay saves the original and attempts to reuse later decisions until one needs revision.
 
 ## Introduction
 
@@ -24,7 +24,9 @@ Regions pool across ranks because a share is only 12 to 24 PC and most projects 
 
 ## Results after each vote
 
-Confirming a round opens a results screen, also after a rejected plan. It shows the funded projects, every world indicator before and after the five years, and the same year without that round’s projects. Next round or Esc closes it. A presenter remote scrolls to the end first when a long list does not fit. The Results buttons in the decision history reopen any round.
+After the moderator confirms a round, the result of the vote covers the screen for five seconds. It shows each region’s vote, whether the plan passed and how many projects are funded, also from regional priorities after a rejected plan. A tie names the presidency’s vote. A click, Esc, Enter, Space or a presenter remote skips it. It appears once per confirmed round and stays still when the system asks for reduced motion. SHOW_MS in dialog.js sets the duration.
+
+The results screen follows, also after a rejected plan. It shows the funded projects, every world indicator before and after the five years, and the same year without that round’s projects. Next round or Esc closes it. A presenter remote scrolls to the end first when a long list does not fit. The Results buttons in the decision history reopen any round.
 
 Each project’s effect is the difference between the world and the same world without that one project. The native model reruns once per project, which takes a few seconds. Projects interact, so the effects do not add up to the total. Changes below the thresholds in VISIBLE in server.py are left out.
 

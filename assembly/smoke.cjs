@@ -6,7 +6,25 @@ const assert = require("node:assert/strict");
     const p = await b.newPage({ viewport: { width: 1366, height: 768 } });
     const errors = [];
     p.on("pageerror", (e) => errors.push(String(e)));
-    p.on("dialog", (d) => d.accept());
+    p.on("dialog", (d) => {
+      errors.push("Native dialog: " + d.message());
+      d.dismiss();
+    });
+    const visible = (id) => p.locator(id).isVisible();
+    const confirmRound = async () => {
+      await p.click("#advance");
+      await p.click("#askConfirm");
+    };
+    // Waits for the result of the vote, checks it and skips it.
+    const seeVerdict = async (result, title) => {
+      await p.waitForSelector("#verdict", { state: "visible", timeout: 20000 });
+      assert.equal(await p.locator("#verdict").getAttribute("data-result"), result);
+      assert.equal(await p.locator("#verdictTitle").textContent(), title);
+      await p.waitForTimeout(600);
+      await p.keyboard.press("Escape");
+      assert.equal(await visible("#verdict"), false);
+      assert.equal(await visible("#results"), true);
+    };
     await p.goto(process.argv[2] || "http://127.0.0.1:8727");
     const { regionalMandates } = await p.evaluate(() =>
       fetch("/config.json").then((r) => r.json()),
@@ -109,13 +127,54 @@ const assert = require("node:assert/strict");
       for (let v = 0; v < 3; v++)
         await p.locator("#votes input").nth(v).check();
       assert.equal(await p.locator("#rankings").isVisible(), false);
-      await p.click("#advance");
+      if (i === 0) {
+        // Cancelling leaves the round open. Shortcuts wait behind the question.
+        const cancels = [
+          () => p.click("#askCancel"),
+          () => p.keyboard.press("Escape"),
+        ];
+        for (const cancel of cancels) {
+          await p.click("#advance");
+          assert.match(await p.locator("#askText").innerText(), /3\/4.*2032/);
+          await p.keyboard.press("2");
+          await cancel();
+          assert.equal(await visible("#ask"), false);
+          assert.match(await p.locator("#summary h2").innerText(), /^2027/);
+          assert.equal(await p.locator("#history p").count(), 0);
+          assert.equal(await p.locator(".card.chosen").count(), 1);
+        }
+        // The question follows the language, which can rotate while it is open.
+        await p.click("#advance");
+        await p.evaluate(() => {
+          language = 1;
+          localise();
+        });
+        assert.equal(await p.locator("#askTitle").innerText(), "Confirmeu aquesta ronda?");
+        await p.evaluate(() => {
+          language = 0;
+          localise();
+        });
+        await p.keyboard.press("Escape");
+        // A held Enter does not answer. A double click confirms one round.
+        await p.locator("#advance").focus();
+        await p.keyboard.down("Enter");
+        await p.keyboard.down("Enter");
+        await p.keyboard.down("Enter");
+        assert.equal(await visible("#ask"), true);
+        await p.keyboard.up("Enter");
+        await p.dblclick("#askConfirm");
+      } else await confirmRound();
       await p.waitForFunction(
         (year) =>
           document.querySelector("#summary h2").textContent.startsWith(year),
         String(2032 + i * 5),
         { timeout: 10000 },
       );
+      assert.equal(
+        await p.evaluate(() => session.history.length),
+        i + 1,
+      );
+      if (i !== 1) await seeVerdict("passed", "Plan passed");
       // The results replace the page until the moderator moves on.
       assert.equal(await p.locator("#results").isVisible(), true);
       assert.equal(await p.locator("#deck").isVisible(), false);
@@ -127,6 +186,7 @@ const assert = require("node:assert/strict");
         await p.selectOption("#lang", "1");
         assert.match(await p.locator(".later").innerText(), /Temperatura/);
         await p.selectOption("#lang", "0");
+        assert.equal(await visible("#verdict"), false);
         await p.keyboard.press("1");
         await p.keyboard.press("Escape");
         assert.equal(await p.locator(".card.chosen").count(), 0);
@@ -143,19 +203,30 @@ const assert = require("node:assert/strict");
     }
     await p.locator("#history p").first().locator("button").nth(1).click();
     assert.match(await p.locator(".results-head").innerText(), /2027 → 2032/);
+    assert.equal(await visible("#verdict"), false);
     await p.click("#resultsClose");
     await p.locator("#history button").first().click();
+    await p.click("#askCancel");
+    assert.equal(await p.locator("#history p").count(), 5);
+    assert.equal(await p.locator(".replay-controls p").count(), 0);
+    await p.locator("#history button").first().click();
+    await p.click("#askConfirm");
     await p.waitForFunction(() =>
       document.querySelector("#summary h2").textContent.startsWith("2027"),
     );
     await p.keyboard.press("1");
-    await p.click("#advance");
-    await p.waitForSelector("#results", { state: "visible" });
+    await confirmRound();
+    await seeVerdict("passed", "Plan passed");
     await p.keyboard.press("Escape");
     await p.waitForSelector("#ending table");
     await p.click(".replay-controls button");
     await p.waitForSelector("#ending table");
     await p.click("#new");
+    await p.keyboard.press("Enter");
+    assert.equal(await visible("#ask"), false);
+    assert.equal(await p.locator("#history p").count(), 5);
+    await p.click("#new");
+    await p.click("#askConfirm");
     await p.click("#introSkip");
     await p.selectOption("#tables", "5");
     await p.click("#start");
@@ -193,11 +264,16 @@ const assert = require("node:assert/strict");
     await p.locator("#keep button").nth(1).click();
     if (process.argv[3])
       await p.locator(".panel").screenshot({ path: process.argv[3] + "/ranking.png" });
-    await p.click("#advance");
+    await confirmRound();
     await p.waitForFunction(() =>
       document.querySelector("#summary h2").textContent.startsWith("2032"),
     );
-    await p.waitForSelector("#results", { state: "visible" });
+    await p.waitForSelector("#verdict", { state: "visible" });
+    assert.match(
+      await p.locator("#verdictOutcome").textContent(),
+      /funding for regional priorities\. Projects funded: [1-9]/,
+    );
+    await seeVerdict("rejected", "Plan rejected");
     assert.match(await p.locator("#resultsStage").innerText(), /Paid by Industrial Federation \+/);
     if (process.argv[3]) {
       await p.waitForSelector(".outcome li", { timeout: 20000 });
