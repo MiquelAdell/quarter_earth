@@ -1,8 +1,8 @@
-# Half-Earth Socialism: The Game — Quarter Earth
+# Half-Earth Socialism: The Game — AlmostHalfEarth
 
-## ¿Qué es Quarter Earth?
+## ¿Qué es AlmostHalfEarth?
 
-Quarter Earth es un fork de [Half-Earth Socialism](https://github.com/frnsys/half_earth) adaptado para convertirse en un taller de aproximadamente una hora, dirigido por una persona moderadora, para la asamblea acTe. Conserva la premisa de planificación planetaria del juego original: el grupo elige políticas que afectan al clima, la biodiversidad, la energía, la alimentación y el uso del suelo.
+AlmostHalfEarth es un fork de [Half-Earth Socialism](https://github.com/frnsys/half_earth) adaptado para convertirse en un taller de aproximadamente una hora, dirigido por una persona moderadora, para la asamblea acTe. Conserva la premisa de planificación planetaria del juego original: el grupo elige políticas que afectan al clima, la biodiversidad, la energía, la alimentación y el uso del suelo.
 
 Este repositorio contiene el modo de taller para navegador: una experiencia autocontenida y pensada para proyectarse o compartirse durante una sesión facilitada. Para consultar toda la documentación del juego original, visita el [README del repositorio principal](https://github.com/frnsys/half_earth).
 
@@ -28,9 +28,9 @@ Para ejecutar la versión simplificada para talleres, abre [http://localhost:808
 
 Para jugar en español, abre cualquiera de las dos direcciones y selecciona `es` en el menú de idioma situado en la esquina superior derecha de la pantalla de inicio.
 
-## What is Quarter Earth?
+## What is AlmostHalfEarth?
 
-Quarter Earth is a fork of [Half-Earth Socialism](https://github.com/frnsys/half_earth) adapted into an approximately one-hour, moderator-led workshop for the acTe assembly. It keeps the original game's planetary-planning premise: the group chooses policies that affect climate, biodiversity, energy, food, and land use.
+AlmostHalfEarth is a fork of [Half-Earth Socialism](https://github.com/frnsys/half_earth) adapted into an approximately one-hour, moderator-led workshop for the acTe assembly. It keeps the original game's planetary-planning premise: the group chooses policies that affect climate, biodiversity, energy, food, and land use.
 
 This repository contains the browser workshop mode: a self-contained experience designed for projection or shared play during a facilitated session. For the original game's complete documentation, see the [main repository README](https://github.com/frnsys/half_earth).
 

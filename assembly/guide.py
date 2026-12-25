@@ -925,10 +925,10 @@ def document(lang, title, name, body):
     return (
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f"<title>{html.escape(title)} · Quarter Earth</title>"
+        f"<title>{html.escape(title)} · AlmostHalfEarth</title>"
         f'<style>{(HERE / "guide.css").read_text()}</style></head><body><main>'
         f'<nav class="languages">{languages}</nav>'
-        f"<header><p>Quarter Earth</p><h1>{html.escape(title)}</h1></header>"
+        f"<header><p>AlmostHalfEarth</p><h1>{html.escape(title)}</h1></header>"
         f"{body}</main></body></html>"
     )
 

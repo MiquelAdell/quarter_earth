@@ -70,7 +70,6 @@ h2,
   letter-spacing: -0.03em;
   gap: 0.55rem;
   white-space: nowrap;
-  text-transform: uppercase;
   transform: skew(-6deg);
 }
 .brand i {

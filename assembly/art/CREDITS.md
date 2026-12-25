@@ -1,4 +1,4 @@
-# Quarter Earth artwork
+# AlmostHalfEarth artwork
 
 Unmodified [OpenMoji](https://openmoji.org/) SVG illustrations by the OpenMoji contributors, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The same licence applies to the poster designs incorporating these graphics. The browser and print editions use the same local files.
 

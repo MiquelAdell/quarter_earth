@@ -238,7 +238,7 @@ pub fn calculate_production(
             // processes) must not use up this output's turn. Otherwise, when
             // a resource is scarce, a real process of the same output is
             // served only after other outputs have exhausted the resource.
-            // Their `produced` entry stays 0. Quarter Earth change; upstream
+            // Their `produced` entry stays 0. AlmostHalfEarth change; upstream
             // Half-Earth Socialism lets them consume the turn.
             while orders[order_idx].amount <= 0. {
                 match order_idxs.pop() {
@@ -277,7 +277,7 @@ pub fn calculate_required(orders: &[ProductionOrder]) -> (ResourceMap, Feedstock
     for order in orders {
         // Use the adjusted values, as `produce_amount` does, so that a change
         // in a process's yield changes the land, water and energy it needs.
-        // Quarter Earth change; upstream uses the unmodified values.
+        // AlmostHalfEarth change; upstream uses the unmodified values.
         let feedstock = order.process.feedstock.0;
         feedstocks[feedstock] += order.process.adj_feedstock_amount() * order.amount;
         resources += order.process.adj_resources() * order.amount;
