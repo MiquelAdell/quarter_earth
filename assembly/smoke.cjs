@@ -39,7 +39,45 @@ const assert = require("node:assert/strict");
     assert.equal(await introOpen(), false);
     await p.reload();
     await p.click("#introSkip");
+    const yearOpen = () => p.locator("#year").isVisible();
+    const animating = () => p.locator("#yearStage[data-enter]").count();
+    const yearTitle = () => p.locator(".year-head").innerText();
+    // Projected without scrolling, so nothing may exceed the stage.
+    const yearFits = () =>
+      p.evaluate(() => {
+        const stage = document.querySelector("#yearStage");
+        return (
+          stage.scrollHeight <= stage.clientHeight &&
+          [...stage.querySelectorAll("li, p, h4")].every(
+            (el) => el.scrollWidth <= el.clientWidth + 1,
+          )
+        );
+      });
     await p.click("#start");
+    await p.waitForSelector("#year", { state: "visible", timeout: 10000 });
+    assert.equal(await p.locator("#deck").isVisible(), false);
+    // The first press ends the animation and the second closes the screen.
+    assert.equal(await animating(), 1);
+    await p.keyboard.press("PageDown");
+    assert.equal(await animating(), 0);
+    assert.equal(await yearOpen(), true);
+    assert.equal(await p.locator("#yearBack").isVisible(), false);
+    assert.equal(await p.locator(".year-headlines svg").count(), 0);
+    assert.match(await p.locator(".year-headlines").innerText(), /1\.48 °C/);
+    for (const [lang, title] of [
+      ["1", /2027\s+El món d’avui/],
+      ["2", /2027\s+El mundo de hoy/],
+      ["0", /2027\s+The world today/],
+    ]) {
+      await p.selectOption("#lang", lang);
+      assert.match(await yearTitle(), title);
+      assert.equal(await animating(), 0);
+      assert.equal(await yearFits(), true);
+    }
+    await p.keyboard.press("1");
+    await p.keyboard.press("PageDown");
+    assert.equal(await yearOpen(), false);
+    assert.equal(await p.locator(".card.chosen").count(), 0);
     await p.waitForSelector(".card", { timeout: 10000 });
     assert.equal(await p.locator(".card").count(), 8);
     assert.equal(await p.locator("#summary .warn").count(), 0);
@@ -61,6 +99,7 @@ const assert = require("node:assert/strict");
     await p.reload();
     await p.waitForSelector(".card");
     assert.equal(await introOpen(), false);
+    assert.equal(await yearOpen(), false);
     await p.selectOption("#lang", "all");
     // The introduction rotates on the same timer, and a new slide restarts it.
     await p.click("#introOpen");
@@ -129,10 +168,51 @@ const assert = require("node:assert/strict");
         await p.selectOption("#lang", "0");
         await p.keyboard.press("1");
         await p.keyboard.press("Escape");
+        // The key that closes the results must not close the new year too.
+        assert.equal(await yearOpen(), true);
+        assert.equal(await animating(), 1);
+        await p.selectOption("#lang", "1");
+        assert.equal(await animating(), 0);
+        assert.match(await p.locator(".year-change").nth(1).innerText(), /\+0\.7 Gt des del 2027/);
+        await p.selectOption("#lang", "0");
+        assert.equal(await p.locator(".year-headlines svg").count(), 4);
+        assert.equal(await p.locator(".year-supplies svg").count(), 5);
+        await p.keyboard.press("1");
+        // Going back and forward again does not repeat the animation.
+        await p.keyboard.press("ArrowLeft");
+        assert.equal(await yearOpen(), false);
+        assert.equal(await p.locator("#results").isVisible(), true);
+        await p.keyboard.press("Escape");
+        assert.equal(await yearOpen(), true);
+        assert.equal(await animating(), 0);
+        await p.keyboard.press("Escape");
         assert.equal(await p.locator(".card.chosen").count(), 0);
-      } else if (i === 1) await p.reload();
-      else await p.click("#resultsClose");
+      } else if (i === 1) {
+        await p.reload();
+        await p.waitForSelector(".card");
+      } else {
+        await p.click("#resultsClose");
+        assert.match(await yearTitle(), new RegExp(String(2032 + i * 5)));
+        // Left alone, the animation settles on the final numbers.
+        if (i === 2) {
+          await p.waitForSelector("#yearStage:not([data-enter])", { timeout: 10000 });
+          const shown = await p.locator(".year-value").allInnerTexts();
+          const actual = await p.evaluate(() =>
+            ["temp", "emissions", "bio", "mood"].map((key) =>
+              state.rows.at(-1)[key].toFixed(key === "temp" ? 2 : 1),
+            ),
+          );
+          assert.deepEqual(shown.map((text) => text.split(" ")[0]), actual);
+        }
+        if (i === 4)
+          for (const lang of ["1", "2", "0"]) {
+            await p.selectOption("#lang", lang);
+            assert.equal(await yearFits(), true);
+          }
+        await p.click("#yearClose");
+      }
       assert.equal(await p.locator("#results").isVisible(), false);
+      assert.equal(await yearOpen(), false);
     }
     await p.waitForSelector("#ending table");
     assert.equal(await p.locator("#ending tbody tr").count(), 7);
@@ -144,6 +224,7 @@ const assert = require("node:assert/strict");
     await p.locator("#history p").first().locator("button").nth(1).click();
     assert.match(await p.locator(".results-head").innerText(), /2027 → 2032/);
     await p.click("#resultsClose");
+    assert.equal(await yearOpen(), false);
     await p.locator("#history button").first().click();
     await p.waitForFunction(() =>
       document.querySelector("#summary h2").textContent.startsWith("2027"),
@@ -152,16 +233,24 @@ const assert = require("node:assert/strict");
     await p.click("#advance");
     await p.waitForSelector("#results", { state: "visible" });
     await p.keyboard.press("Escape");
+    // The replay ran on to 2052, so 2032 is not a new year.
+    assert.equal(await yearOpen(), false);
     await p.waitForSelector("#ending table");
     await p.click(".replay-controls button");
     await p.waitForSelector("#ending table");
     await p.click("#new");
     await p.click("#introSkip");
     await p.selectOption("#tables", "5");
+    await p.emulateMedia({ reducedMotion: "reduce" });
     await p.click("#start");
+    await p.waitForSelector("#year", { state: "visible" });
+    assert.equal(await animating(), 0);
+    await p.emulateMedia({ reducedMotion: null });
+    await p.keyboard.press("Escape");
     await p.waitForSelector(".card");
     await p.click(".replay-controls button");
     await p.waitForSelector(".replay-controls p");
+    assert.equal(await yearOpen(), false);
     // A rejected plan cannot be confirmed until every region has three projects.
     const rank = (region, position) =>
       p.locator("#rankings div").nth(region).locator("button").nth(position);
@@ -204,6 +293,12 @@ const assert = require("node:assert/strict");
       await p.screenshot({ path: process.argv[3] + "/results.png" });
     }
     await p.click("#resultsClose");
+    if (process.argv[3]) {
+      await p.keyboard.press("ArrowRight");
+      await p.screenshot({ path: process.argv[3] + "/year.png" });
+    }
+    await p.keyboard.press("Escape");
+    assert.equal(await yearOpen(), false);
     assert.match(await p.locator("#history").innerText(), /2027: .*\b9\b/);
     assert.match(await p.locator(".card").first().innerText(), /#10/);
     await p.click(".replay-controls button");

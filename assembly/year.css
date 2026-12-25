@@ -1,0 +1,316 @@
+/* Uses the same scale as the introduction, so it fits without scrolling. */
+body.year-open {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+body.year-open main,
+body:not(.year-open) #year {
+  display: none;
+}
+#year {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: min(1.171vw, (100vh - 4.1rem) / 44);
+}
+#yearStage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  padding: 1em 3em 1.1em;
+}
+:where(#yearStage) :where(h3, h4, ul, li) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(#yearStage) :where(h2, h3, h4) {
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 1.04;
+}
+.year-head {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+}
+.year-head strong {
+  font: 900 3em/1 var(--display);
+  background: var(--ink);
+  color: var(--sun);
+  padding: 0.15em 0.4em;
+}
+.year-head h2 {
+  font-size: 2.6em;
+}
+.year-head p {
+  margin-left: auto;
+  font-size: 1.45em;
+  font-weight: 650;
+}
+.year-headlines {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  gap: 0.9em 1em;
+}
+.year-headlines > li {
+  display: grid;
+  grid-template-columns: 13.5em minmax(0, 1fr);
+  min-height: 0;
+  background: var(--cream);
+  border: 0.15em solid var(--ink);
+  box-shadow: 0 0.25em var(--ink);
+}
+.year-headlines > li > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.35em;
+  padding: 0.5em 1em;
+  background: var(--sun);
+  border-right: 0.15em solid var(--ink);
+}
+.year-headlines > li:nth-child(2) > div:first-child {
+  background: #ff8969;
+}
+.year-headlines > li:nth-child(3) > div:first-child {
+  background: var(--leaf);
+}
+.year-headlines > li:nth-child(4) > div:first-child {
+  background: var(--blue);
+}
+.year-headlines h3 {
+  font-size: 1.6em;
+}
+.year-value {
+  font: 900 4em/1 var(--display);
+  white-space: nowrap;
+}
+.year-value small {
+  font-size: 0.5em;
+}
+.year-change {
+  font-size: 1.2em;
+  font-weight: 600;
+}
+.year-change > * {
+  white-space: nowrap;
+}
+.year-headlines .better,
+.year-headlines .worse,
+.year-headlines .same {
+  font-size: 1.1em;
+  font-weight: 750;
+  padding: 0.05em 0.5em;
+  background: var(--cream);
+  border: 0.08em solid var(--ink);
+}
+.year-headlines .worse {
+  background: var(--ink);
+  color: var(--cream);
+}
+.year-about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.9em;
+  padding: 0.8em 1.6em;
+}
+.year-about p {
+  font-size: 1.6em;
+  font-weight: 600;
+}
+.year-about b {
+  font-size: 1.15em;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 0.3em 0.7em;
+  border-radius: 0.3em;
+}
+
+/* Graphs. One unit is 1/20 em, so their text matches the page. */
+#yearStage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  fill: var(--ink);
+}
+#yearStage svg path {
+  fill: none;
+  stroke: var(--ink);
+}
+#yearStage svg .grid {
+  stroke: #ddd5bb;
+}
+#yearStage svg .start {
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+  opacity: 0.7;
+}
+#yearStage svg .line {
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#yearStage svg circle {
+  stroke: var(--cream);
+  stroke-width: 2;
+}
+#yearStage svg rect {
+  fill: transparent;
+}
+#yearStage svg text {
+  font-size: 18px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+#yearStage svg .tick,
+#yearStage svg .start-label {
+  text-anchor: end;
+}
+#yearStage svg .start-label {
+  font-weight: 750;
+  paint-order: stroke;
+  stroke: var(--cream);
+  stroke-width: 5;
+}
+#yearStage svg .ahead {
+  opacity: 0.6;
+}
+
+.year-supplies {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1em;
+}
+.year-supplies h3 {
+  font-size: 1.3em;
+  margin-bottom: 0.25em;
+}
+.year-supplies ul {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 0.6em;
+}
+.year-supplies li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  height: 4.2em;
+  padding: 0.2em 0.4em 0.2em 0.8em;
+  background: var(--cream);
+  border: 0.12em solid var(--ink);
+}
+.year-supplies .short {
+  background: #ffd1b3;
+  color: #78141a;
+}
+.year-supplies h4 {
+  font-size: 1.25em;
+}
+.year-supplies p {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.year-supplies p b {
+  font: 900 1.6em/1.1 var(--display);
+}
+.year-supplies small {
+  font-size: 1.05em;
+}
+
+#yearNav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.9em;
+  padding: 0.5em 3em;
+  background: var(--ink);
+}
+#yearNav button {
+  font-size: 1.05em;
+}
+#yearBack {
+  background: transparent;
+  color: var(--cream);
+  border-color: transparent;
+}
+#yearClose {
+  background: var(--sun);
+  border-color: var(--sun);
+}
+
+/* The timings match HERO, STAGGER and COUNT in year.js. */
+.year-hero {
+  display: none;
+}
+[data-enter] .year-hero {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--sun);
+  animation: year-lift 0.45s 1.2s ease-in both;
+}
+.year-hero span {
+  font: 900 18em/1 var(--display);
+}
+[data-enter] .year-hero span {
+  animation: year-pop 0.4s ease-out both;
+}
+[data-enter] .year-headlines > li {
+  animation: year-rise 0.4s calc(1.5s + var(--i) * 0.55s) ease-out both;
+}
+[data-enter] .year-supplies {
+  animation: year-rise 0.4s 3.15s ease-out both;
+}
+[data-enter] .fresh {
+  stroke-dasharray: 1;
+  animation: year-draw 1.3s calc(1.5s + var(--i, 3) * 0.55s) ease-out both;
+}
+[data-enter] circle {
+  animation: year-fade 0.3s calc(2.6s + var(--i, 3) * 0.55s) both;
+}
+@keyframes year-lift {
+  to {
+    transform: translateY(-101%);
+    visibility: hidden;
+  }
+}
+@keyframes year-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes year-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5em);
+  }
+}
+@keyframes year-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes year-fade {
+  from {
+    opacity: 0;
+  }
+}
+#yearStage[data-enter] {
+  overflow: hidden;
+}
