@@ -63,7 +63,12 @@ const regions = [
   ],
   ["Emerging Republics", "Repúbliques Emergents", "Repúblicas Emergentes"],
 ];
-let language = Number(localStorage.getItem("qe-language") || 0),
+const CYCLE_MS = 20000,
+  IDLE_MS = 3000;
+let cycling = localStorage.getItem("qe-language") === "all",
+  language = cycling ? 0 : Number(localStorage.getItem("qe-language") || 0),
+  nextSwitch = Date.now() + CYCLE_MS,
+  lastActivity = 0,
   cards = [],
   mandates = null,
   session = JSON.parse(localStorage.getItem("qe-session") || "null"),
@@ -91,7 +96,10 @@ function localise() {
   document
     .querySelectorAll("[data-i]")
     .forEach((e) => (e.textContent = tr(words[e.dataset.i])));
-  $("lang").value = language;
+  $("langAll").textContent =
+    tr(["All", "Tots", "Todos"]) +
+    (cycling ? " · " + ["EN", "CA", "ES"][language] : "");
+  $("lang").value = cycling ? "all" : language;
   render();
 }
 function saveReplay() {
@@ -408,10 +416,31 @@ $("new").onclick = () => {
   }
 };
 $("lang").onchange = (e) => {
-  language = Number(e.target.value);
-  localStorage.setItem("qe-language", language);
+  cycling = e.target.value === "all";
+  if (!cycling) language = Number(e.target.value);
+  nextSwitch = Date.now() + CYCLE_MS;
+  localStorage.setItem("qe-language", e.target.value);
   localise();
 };
+// Switching redraws the page, so wait until the moderator pauses.
+for (const type of ["pointermove", "pointerdown", "keydown", "wheel"])
+  document.addEventListener(type, () => (lastActivity = Date.now()), {
+    passive: true,
+  });
+setInterval(() => {
+  const now = Date.now();
+  if (
+    !cycling ||
+    !cards.length ||
+    $("game").inert ||
+    now < nextSwitch ||
+    now - lastActivity < IDLE_MS
+  )
+    return;
+  language = (language + 1) % 3;
+  nextSwitch = now + CYCLE_MS;
+  localise();
+}, 250);
 function timerText() {
   $("timer").textContent =
     `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")} ${clock ? "❚❚" : "▶"}`;

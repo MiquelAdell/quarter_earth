@@ -17,6 +17,35 @@ const assert = require("node:assert/strict");
       await p.selectOption("#lang", lang);
       console.log(lang, await p.locator("#deck").boundingBox());
     }
+    const htmlLang = () => p.evaluate(() => document.documentElement.lang);
+    await p.clock.install();
+    await p.reload();
+    await p.waitForSelector(".card");
+    await p.selectOption("#lang", "all");
+    for (const next of ["ca", "es", "en"]) {
+      await p.clock.runFor(18000);
+      assert.notEqual(await htmlLang(), next);
+      await p.clock.runFor(2400);
+      assert.equal(await htmlLang(), next);
+      assert.equal(await p.locator("#lang").inputValue(), "all");
+      console.log("all", next, await p.locator("#deck").boundingBox());
+    }
+    await p.selectOption("#lang", "0");
+    await p.selectOption("#lang", "all");
+    await p.clock.runFor(19000);
+    await p.mouse.move(300, 300);
+    await p.clock.runFor(2000);
+    assert.equal(await htmlLang(), "en");
+    await p.clock.runFor(2000);
+    assert.equal(await htmlLang(), "ca");
+    await p.reload();
+    await p.waitForSelector(".card");
+    assert.equal(await p.locator("#lang").inputValue(), "all");
+    await p.selectOption("#lang", "0");
+    await p.clock.runFor(30000);
+    assert.equal(await htmlLang(), "en");
+    await p.clock.resume();
+    await p.locator("#lang").blur();
     await p.keyboard.press("1");
     await p.locator("#votes input").first().check();
     await p.locator("#votes input").nth(1).check();
