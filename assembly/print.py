@@ -12,7 +12,7 @@ CONFIG = json.loads((HERE / "config.json").read_text())
 
 COPY = {
     "en": {
-        "title": "Quarter Earth · Assembly kit",
+        "title": "AlmostHalfEarth · Assembly kit",
         "projects": "Project cards",
         "capital": "political capital",
         "years": "years",
@@ -56,7 +56,7 @@ COPY = {
         ],
     },
     "ca": {
-        "title": "Quarter Earth · Kit de l’assemblea",
+        "title": "AlmostHalfEarth · Kit de l’assemblea",
         "projects": "Cartes de projectes",
         "capital": "capital polític",
         "years": "anys",
@@ -100,7 +100,7 @@ COPY = {
         ],
     },
     "es": {
-        "title": "Quarter Earth · Kit de la asamblea",
+        "title": "AlmostHalfEarth · Kit de la asamblea",
         "projects": "Cartas de proyectos",
         "capital": "capital político",
         "years": "años",

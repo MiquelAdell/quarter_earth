@@ -1,10 +1,10 @@
-# Quarter Earth · 2027 assembly
+# AlmostHalfEarth · 2027 assembly
 
 This edition replaces the earlier workshop rules. It uses the fork’s native simulation and five political decisions. The rules and facilitator guide live in guide.py, the player text in print.py and cards.json. Start with the facilitator guide (guide-en, guide-ca or guide-es). The moderator controls one browser and projector. Participants need only paper.
 
 ## Run on this Mac
 
-Open Quarter Earth.command in the packaged folder. Keep its Terminal window open. The browser uses http://127.0.0.1:8727 and stores confirmed rounds in this browser profile. If the tab closes, reopen the same address. Closing Terminal stops the local server. A new session replaces the previous save. Unconfirmed choices and the timer reset on reload.
+Open AlmostHalfEarth.command in the packaged folder. Keep its Terminal window open. The browser uses http://127.0.0.1:8727 and stores confirmed rounds in this browser profile. If the tab closes, reopen the same address. Closing Terminal stops the local server. A new session replaces the previous save. Unconfirmed choices and the timer reset on reload.
 
 Use a 1366 × 768 or larger display. Choose the language and number of regions, then start. The All option rotates English, Catalan and Spanish every 20 seconds, and waits while the mouse or keyboard is in use. CYCLE_MS in app.js sets the interval. Practice a copy before the first vote. Restore the original to begin. The two randomly ordered rotations cover the presidency and the right to retain projects independently. Keep the two agenda markers at the named tables. When a table votes, it also writes its top three projects on paper, in order. Each region votes once. Ticked boxes mean yes, unchecked means no.
 

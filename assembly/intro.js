@@ -290,7 +290,7 @@ const intro = (() => {
       .map(photo)
       .join(
         "",
-      )}</div><div class="intro-title"><div class="brand"><i aria-hidden="true"></i>Quarter Earth</div><h2>${tr(words.title)}</h2><p>2027 → 2052</p></div></div>`;
+      )}</div><div class="intro-title"><div class="brand"><i aria-hidden="true"></i>AlmostHalfEarth</div><h2>${tr(words.title)}</h2><p>2027 → 2052</p></div></div>`;
 
   const story = () =>
     `<div class="intro-split">${photo(["foo", 16])}<div><strong class="intro-year">2027</strong><h2>${tr(
