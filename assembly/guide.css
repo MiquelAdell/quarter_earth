@@ -1,0 +1,124 @@
+@page {
+  size: A4;
+  margin: 14mm 15mm;
+}
+* {
+  box-sizing: border-box;
+  print-color-adjust: exact;
+}
+body {
+  margin: 0;
+  background: #dce7df;
+  color: #153a34;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+main {
+  max-width: 48rem;
+  margin: 1.5rem auto;
+  padding: 2rem;
+  background: #fff;
+}
+h1,
+h2,
+h3 {
+  color: #102641;
+  font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  line-height: 1.15;
+  break-after: avoid;
+}
+h1 {
+  margin: 0 0 1rem;
+  font-size: 2.4rem;
+}
+header p {
+  margin: 0;
+  font-weight: 700;
+}
+h2 {
+  margin: 2.5rem 0 1rem;
+  padding: 0.4rem 0.8rem;
+  background: #ffbf26;
+  font-size: 1.6rem;
+}
+h3 {
+  margin: 1.6rem 0 0.4rem;
+  font-size: 1.25rem;
+}
+p,
+ul,
+ol,
+table {
+  margin: 0.4rem 0;
+}
+li {
+  margin: 0.2rem 0;
+}
+a {
+  color: #084896;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid #b9cbc3;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  white-space: nowrap;
+}
+.languages {
+  text-align: right;
+}
+.contents {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+.contents ul {
+  padding-left: 1.1rem;
+}
+.callout {
+  padding: 0.8rem 1rem;
+  border-left: 5px solid #6ccdf9;
+  background: #eff6f0;
+}
+.files li {
+  margin: 0.6rem 0;
+}
+#questions {
+  margin-top: 1.6rem;
+  padding: 0.8rem 1rem;
+  border-left: 5px solid #ff7152;
+  background: #fff4ee;
+}
+#questions h3 {
+  margin-top: 0;
+}
+#copies tr:first-child > * {
+  font-weight: 700;
+}
+@media print {
+  body {
+    background: none;
+    font-size: 10.5pt;
+    line-height: 1.35;
+  }
+  main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .languages {
+    display: none;
+  }
+  .topic,
+  tr {
+    break-inside: avoid;
+  }
+}

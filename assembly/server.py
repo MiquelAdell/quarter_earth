@@ -1,11 +1,15 @@
 """One local, stateless workshop. Browser saves contain choices, never model state."""
 
 import json
+import re
 import subprocess
 import sys
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+from guide import render_guide, render_printing
+from print import render
 
 HERE = Path(__file__).resolve().parent
 ENGINE = HERE / "assembly_2027"
@@ -196,10 +200,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
-        if path in ("/kit-en.html", "/kit-ca.html", "/kit-es.html"):
-            from print import render
-
-            return self.send(render(path[5:7]).encode(), "text/html")
+        if match := re.fullmatch(r"/guide-(en|ca|es)\.html", path):
+            return self.send(render_guide(match[1]).encode(), "text/html")
+        if match := re.fullmatch(r"/print/printing-(en|ca|es)\.html", path):
+            return self.send(render_printing(match[1]).encode(), "text/html")
+        if match := re.fullmatch(r"/print/kit-(en|ca|es)(-press|-bw)?\.pdf", path):
+            pdf = HERE.parent / path[1:]
+            if pdf.exists():
+                return self.send(pdf.read_bytes(), "application/pdf")
+            # A source checkout has no PDFs until package.sh runs.
+            kit = render(match[1], match[2] == "-press", match[2] == "-bw")
+            return self.send(kit.encode(), "text/html")
         types = {
             "/": "text/html",
             "/app.js": "text/javascript",

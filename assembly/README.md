@@ -1,6 +1,6 @@
 # Quarter Earth · 2027 assembly
 
-This edition replaces the earlier workshop rules. It uses the fork’s native simulation and five political decisions. The rules, scripts and player text live in print.py and cards.json. Start with pages 1–2 of the kit. The moderator controls one browser and projector. Participants need only paper.
+This edition replaces the earlier workshop rules. It uses the fork’s native simulation and five political decisions. The rules and facilitator guide live in guide.py, the player text in print.py and cards.json. Start with the facilitator guide (guide-en, guide-ca or guide-es). The moderator controls one browser and projector. Participants need only paper.
 
 ## Run on this Mac
 
@@ -12,18 +12,7 @@ The cost line turns amber for an invalid combination. Keys 1–8 follow screen p
 
 ## Print
 
-Choose one language. Use the plain A4 file for home printing at actual size, or the press variant with 3 mm background extension and dotted trim lines. Check the 50 mm square. Allow time to sort cards by number. Do not mix the five regional identities with geographic model outputs.
-
-| Pages | Materials | Copies |
-|---|---|---|
-| 1–2 | Moderator guide | One |
-| 3–8 | 50 project cards | One set per table plus the central set |
-| 9 | Regions | One sheet |
-| 10 | Ministries | One sheet per table |
-| 11 | Table reference | One per table |
-| 12 | Secret objectives | One per table |
-| 13 | Markers and ballots | One sheet |
-| 14 | Political capital | One shared bank, extra per table if desired |
+The printing guide in the print folder covers file choice, scale and copies. It sits beside the kit PDFs and is linked from the facilitator guide. Its text lives in guide.py. If the page order in print.py changes, update the page numbers there. Do not mix the five regional identities with geographic model outputs.
 
 ## Regional mandates
 
@@ -52,7 +41,7 @@ From the repository root, run assembly/run.command for a source build with Cargo
 - python3 -m unittest -v test_game checks reference values, voting, budgets, prerequisites, retention and three complete native sessions.
 - python3 verify_native.py records isolated effects in commissioning.csv. It bypasses offering and prerequisite rules to measure each card against no intervention. Online is the commissioning year. First observed is the first report with a detectable difference. Columns are changes at that report. Isolated effects do not add linearly.
 - python3 audit.py screens 2,000 seeded legal trajectories with the reference climate held fixed. This tests selection and numerical edge cases cheaply. The live game always recalculates climate.
-- With Node, Playwright and Chrome installed, node smoke.cjs checks the running server. After a release build, ./package.sh /absolute/output/folder copies the Mac executable and runtime and exports the six PDFs.
+- With Node, Playwright and Chrome installed, node smoke.cjs checks the running server. After a release build, ./package.sh /absolute/output/folder copies the Mac executable and runtime and exports the guides and the nine kit PDFs.
 
 Three scripted strategies informed by simulated players reached 2052. One strategy was adjusted when the changed biodiversity index changed its menu. Results below use the final model. They illustrate tradeoffs and cannot establish balance.
 

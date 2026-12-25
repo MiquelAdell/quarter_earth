@@ -1,0 +1,885 @@
+"""Facilitator and printing guides. The printable kit lives in print.py.
+
+A section is (key, heading, blocks). A block is a paragraph (str), a bullet
+list (list), numbered steps (("steps", [...])) or a table (("table", [rows])).
+"Term: text" list items show the term in bold.
+"""
+
+import html
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+LANGS = ("en", "ca", "es")
+
+GUIDE = {
+    "en": {
+        "title": "Facilitator guide",
+        "parts": ["Before you start", "Playing", "Understanding the results"],
+        "print_link": "Printing guide and files",
+        "print_note": "Need the cards and other paper materials?",
+        "sections": [
+            [
+                (
+                    "story",
+                    "The situation",
+                    [
+                        "2027. The world assembly has voted to move beyond capitalism. We still depend on fossil fuels, industrial farming and unequal supply chains. You can change them. Who should carry the cost?",
+                    ],
+                ),
+                (
+                    "glance",
+                    "At a glance",
+                    [
+                        [
+                            "People: 12–30, in four or five regional tables.",
+                            "Time: 150 minutes. Opening 30, five rounds of 18, final debate 30.",
+                            "Story: 2027 to 2052. Each round covers five years.",
+                            "You need: a laptop, a projector and the printed materials.",
+                        ]
+                    ],
+                ),
+                (
+                    "tables",
+                    "Tables and ministries",
+                    [
+                        "Each table is a region. Each person at the table runs a ministry. Use four balanced tables for 12–20 people and five for 21–30.",
+                        [
+                            "Three at a table: combine energy with industry and research, and environment with agriculture.",
+                            "Four: combine energy with industry and research.",
+                            "Five: one ministry each.",
+                            "Six: split industry and research.",
+                        ],
+                        "Always keep social affairs covered. Rotate second ministries where practical.",
+                    ],
+                ),
+                (
+                    "opening",
+                    "Opening · 30 minutes",
+                    [
+                        (
+                            "steps",
+                            [
+                                "Read the situation aloud and explain the indicators.",
+                                "Assign regions and ministries.",
+                                "Show one card and explain its cost, time and effects.",
+                                "Start the session, then choose “Practice a copy” in the app. Tables discuss, name a representative and vote on a small proposal.",
+                                "Restore the original session.",
+                                "Give each person an objective card to fill in privately.",
+                            ],
+                        )
+                    ],
+                ),
+            ],
+            [
+                (
+                    "round",
+                    "Each round · 18 minutes",
+                    [
+                        (
+                            "table",
+                            [
+                                ["Reveal", "2 min", "Show the eight available projects."],
+                                ["Tables", "5 min", "Agree what you want, your conditions for a yes and a fallback plan."],
+                                ["Negotiation", "5 min", "Representatives negotiate one shared plan. They may consult their tables."],
+                                ["Vote", "2 min", "Each table decides. Reveal all votes together."],
+                                ["Resolution", "2 min", "Enter the votes, funded projects and reserves."],
+                                ["Results", "2 min", "Read the new world. Ask the three questions in “Reading the results”."],
+                            ],
+                        ),
+                        "Change representatives each round so everyone serves before anyone repeats.",
+                    ],
+                ),
+                (
+                    "vote",
+                    "Proposal and vote",
+                    [
+                        [
+                            "The plan: the assembly controls production. The chair drafts one plan.",
+                            "Inside each table: simple majority. The representative breaks ties.",
+                            "In the assembly: each region has one vote. More than half must say yes.",
+                            "A 2–2 tie with four regions: the chairing region’s vote decides. If the moderator chairs, the plan fails.",
+                            "Promises: non-binding.",
+                        ],
+                        "The app draws the order of the chair. With five tables each region chairs once. With four the moderator chairs round one, then each region chairs once.",
+                    ],
+                ),
+                (
+                    "budget",
+                    "Budget",
+                    [
+                        "Projects cost political capital (PC). World wellbeing sets how much you receive each round.",
+                        (
+                            "table",
+                            [
+                                ["Wellbeing", "Below 10", "10 to 19", "20 to 29", "30 or more"],
+                                ["Budget", "80 PC", "90 PC", "100 PC", "110 PC"],
+                            ],
+                        ),
+                        "Up to 20 unused PC carry over to the next round.",
+                    ],
+                ),
+                (
+                    "fail",
+                    "If the vote fails",
+                    [
+                        "75% of the budget remains, split equally between regions. Round each share down to a multiple of 5 and save the remainder.",
+                        "Each region decides what to fund. Regions can pool their tokens. Enter each funded project only once in the app.",
+                    ],
+                ),
+                (
+                    "keep",
+                    "Saving projects for later",
+                    [
+                        "Two regions can each save one project that was not funded. The app shows which two regions and marks the eligible projects.",
+                        "Saved projects take up places in the next round. A project cannot be saved twice. Nothing is saved after round five.",
+                    ],
+                ),
+                (
+                    "mandates",
+                    "Regional mandates",
+                    [
+                        "Each region has public conditions for 2052 and a red line. A region fulfils its mandate if the world meets every condition in 2052 and none of its red-line projects was ever funded, even after a failed vote.",
+                        [
+                            "Red lines do not forbid a project. They show what a region would be giving up. Ask for something in return.",
+                            "All five mandates can be fulfilled together, but it is difficult. Nobody wins alone.",
+                            "With four tables everyone shares the Emerging Republics’ mandate.",
+                        ],
+                    ],
+                ),
+                (
+                    "summit",
+                    "Ministry summit · round three",
+                    [
+                        "People with the same ministry meet briefly across regions, within the normal round time. Anyone with two ministries joins their main one. Return to the tables with recommendations.",
+                    ],
+                ),
+                (
+                    "keys",
+                    "Using the app",
+                    [
+                        [
+                            "Choose projects: click them or press 1–8 by screen position.",
+                            "Vote: tick only the regions that said yes.",
+                            "Confirm: only after choosing the projects funded if the vote fails and any reserves.",
+                            "Timer: reset it each round.",
+                            "Practice or replay: restore the original session afterwards.",
+                        ],
+                        "Funded projects are permanent.",
+                    ],
+                ),
+            ],
+            [
+                (
+                    "metrics",
+                    "What the indicators mean",
+                    [
+                        [
+                            "Warming: temperature rise since preindustrial times. Lower is better.",
+                            "Emissions: greenhouse gases per year, in Gt of CO₂ equivalent. Lower is better.",
+                            "Biodiversity pressure: a model index of harm to nature. Lower is better.",
+                            "Wellbeing: a model index of living conditions. Higher is better.",
+                        ],
+                        "Warnings appear when food, electricity, fuel, land or water runs short.",
+                    ],
+                ),
+                (
+                    "questions",
+                    "Reading the results · three questions",
+                    [
+                        "After each round, ask the group:",
+                        [
+                            "What changed? Which indicators moved, and which decisions might explain it?",
+                            "What do the numbers not show? They describe the whole world. They can hide inequality between regions, working conditions or conflict.",
+                            "Who lost out? When an indicator improves, which people, regions or ecosystems carried the cost?",
+                        ],
+                    ],
+                ),
+                (
+                    "debrief",
+                    "Final debate · 30 minutes",
+                    [
+                        (
+                            "table",
+                            [
+                                ["5 min", "Compare the final world with the world without intervention."],
+                                ["5 min", "Open the personal objectives at the tables."],
+                                ["10 min", "Discuss together. What did we sacrifice? What surprised us? Whose voices were heard? Which promises were broken, and why?"],
+                                ["5 min", "Replay a disputed decision."],
+                                ["5 min", "Is this a world we want to leave to future generations?"],
+                            ],
+                        )
+                    ],
+                ),
+            ],
+        ],
+    },
+    "ca": {
+        "title": "Guia de facilitació",
+        "parts": ["Abans de començar", "El joc", "Entendre els resultats"],
+        "print_link": "Guia d’impressió i fitxers",
+        "print_note": "Necessiteu les cartes i la resta de materials en paper?",
+        "sections": [
+            [
+                (
+                    "story",
+                    "La situació",
+                    [
+                        "2027. L’assemblea mundial ha decidit superar el capitalisme. Encara depenem dels combustibles fòssils, de l’agricultura industrial i de cadenes de subministrament desiguals. Podeu canviar-ho. Qui n’assumirà el cost?",
+                    ],
+                ),
+                (
+                    "glance",
+                    "En resum",
+                    [
+                        [
+                            "Persones: de 12 a 30, en quatre o cinc taules regionals.",
+                            "Temps: 150 minuts. Obertura de 30, cinc rondes de 18 i debat final de 30.",
+                            "Història: del 2027 al 2052. Cada ronda són cinc anys.",
+                            "Necessiteu: un ordinador, un projector i els materials impresos.",
+                        ]
+                    ],
+                ),
+                (
+                    "tables",
+                    "Taules i ministeris",
+                    [
+                        "Cada taula és una regió. Cada persona de la taula porta un ministeri. Feu quatre taules equilibrades per a 12–20 persones i cinc per a 21–30.",
+                        [
+                            "Tres per taula: combineu energia amb indústria i recerca, i medi ambient amb agricultura.",
+                            "Quatre: combineu energia amb indústria i recerca.",
+                            "Cinc: un ministeri per persona.",
+                            "Sis: separeu indústria i recerca.",
+                        ],
+                        "Afers socials ha d’estar sempre cobert. Feu rotar els segons ministeris quan sigui possible.",
+                    ],
+                ),
+                (
+                    "opening",
+                    "Obertura · 30 minuts",
+                    [
+                        (
+                            "steps",
+                            [
+                                "Llegiu la situació en veu alta i expliqueu els indicadors.",
+                                "Assigneu les regions i els ministeris.",
+                                "Mostreu una carta i expliqueu-ne el cost, el temps i els efectes.",
+                                "Comenceu la sessió i trieu «Practica amb una còpia» a l’aplicació. Les taules debaten, trien representant i voten una proposta petita.",
+                                "Recupereu la sessió original.",
+                                "Doneu a cada persona una targeta d’objectiu perquè l’ompli en privat.",
+                            ],
+                        )
+                    ],
+                ),
+            ],
+            [
+                (
+                    "round",
+                    "Cada ronda · 18 minuts",
+                    [
+                        (
+                            "table",
+                            [
+                                ["Presentació", "2 min", "Mostreu els vuit projectes disponibles."],
+                                ["Taules", "5 min", "Acordeu què voleu, amb quines condicions votaríeu que sí i un pla alternatiu."],
+                                ["Negociació", "5 min", "Les persones representants negocien un sol pla comú. Poden consultar la seva taula."],
+                                ["Votació", "2 min", "Cada taula decideix. Mostreu tots els vots alhora."],
+                                ["Resolució", "2 min", "Introduïu els vots, els projectes finançats i les reserves."],
+                                ["Resultats", "2 min", "Mireu com ha quedat el món. Feu les tres preguntes de «Llegir els resultats»."],
+                            ],
+                        ),
+                        "Canvieu de representant a cada ronda perquè tothom ho sigui abans de repetir.",
+                    ],
+                ),
+                (
+                    "vote",
+                    "Proposta i votació",
+                    [
+                        [
+                            "El pla: l’assemblea controla la producció. La presidència presenta un sol pla.",
+                            "Dins de cada taula: majoria simple. Qui la representa desfà els empats.",
+                            "A l’assemblea: cada regió té un vot. Cal que més de la meitat votin que sí.",
+                            "Empat a dos amb quatre regions: decideix el vot de la regió que presideix. Si presideix el moderador, el pla es rebutja.",
+                            "Promeses: no són vinculants.",
+                        ],
+                        "L’aplicació sorteja l’ordre de la presidència. Amb cinc taules, cada regió presideix una vegada. Amb quatre, el moderador presideix la primera ronda i després cada regió una vegada.",
+                    ],
+                ),
+                (
+                    "budget",
+                    "Pressupost",
+                    [
+                        "Els projectes costen capital polític (PC). El benestar del món determina quant en rebeu a cada ronda.",
+                        (
+                            "table",
+                            [
+                                ["Benestar", "Menys de 10", "De 10 a 19", "De 20 a 29", "30 o més"],
+                                ["Pressupost", "80 PC", "90 PC", "100 PC", "110 PC"],
+                            ],
+                        ),
+                        "Podeu desar fins a 20 PC sobrants per a la ronda següent.",
+                    ],
+                ),
+                (
+                    "fail",
+                    "Si la votació falla",
+                    [
+                        "Queda el 75% del pressupost, repartit a parts iguals entre les regions. Arrodoniu cada part a la baixa a un múltiple de 5 i deseu la resta.",
+                        "Cada regió decideix què finança. Les regions poden ajuntar les fitxes. Introduïu cada projecte finançat un sol cop a l’aplicació.",
+                    ],
+                ),
+                (
+                    "keep",
+                    "Reservar projectes per més endavant",
+                    [
+                        "Dues regions poden reservar cadascuna un projecte que no s’hagi finançat. L’aplicació mostra quines dues regions són i quins projectes es poden reservar.",
+                        "Els projectes reservats ocupen lloc a la ronda següent. No es pot reservar cap projecte dos cops. Després de la cinquena ronda no se’n reserva cap.",
+                    ],
+                ),
+                (
+                    "mandates",
+                    "Mandats regionals",
+                    [
+                        "Cada regió té unes condicions públiques per al 2052 i una línia vermella. Compleix el mandat si el 2052 el món assoleix totes les condicions i no s’ha finançat mai cap projecte de la seva línia vermella, tampoc després d’una votació fallida.",
+                        [
+                            "Les línies vermelles no prohibeixen cap projecte. Mostren a què renunciaria la regió. Demaneu alguna cosa a canvi.",
+                            "Es poden complir tots cinc mandats alhora, però és difícil. Ningú no guanya sol.",
+                            "Amb quatre taules, tothom comparteix el mandat de les Repúbliques Emergents.",
+                        ],
+                    ],
+                ),
+                (
+                    "summit",
+                    "Trobada de ministeris · tercera ronda",
+                    [
+                        "Les persones de regions diferents que porten el mateix ministeri es reuneixen breument, dins del temps normal de la ronda. Qui té dos ministeris va al principal. Després torneu a les taules amb recomanacions.",
+                    ],
+                ),
+                (
+                    "keys",
+                    "Fer servir l’aplicació",
+                    [
+                        [
+                            "Triar projectes: feu-hi clic o premeu 1–8 segons la posició a la pantalla.",
+                            "Votar: marqueu només les regions que han votat que sí.",
+                            "Confirmar: només després de triar els projectes finançats si la votació falla i les reserves, si n’hi ha.",
+                            "Temps: reinicieu-lo a cada ronda.",
+                            "Pràctica o repetició: en acabar, recupereu la sessió original.",
+                        ],
+                        "Els projectes finançats són permanents.",
+                    ],
+                ),
+            ],
+            [
+                (
+                    "metrics",
+                    "Què volen dir els indicadors",
+                    [
+                        [
+                            "Escalfament: augment de la temperatura des de l’època preindustrial. Com més baix, millor.",
+                            "Emissions: gasos d’efecte hivernacle per any, en Gt de CO₂ equivalent. Com més baixes, millor.",
+                            "Pressió sobre la biodiversitat: índex del model sobre el dany a la natura. Com més baixa, millor.",
+                            "Benestar: índex del model sobre les condicions de vida. Com més alt, millor.",
+                        ],
+                        "Apareixen avisos quan falten aliments, electricitat, combustible, sòl o aigua.",
+                    ],
+                ),
+                (
+                    "questions",
+                    "Llegir els resultats · tres preguntes",
+                    [
+                        "Després de cada ronda, pregunteu al grup:",
+                        [
+                            "Què ha canviat? Quins indicadors s’han mogut i quines decisions ho poden explicar?",
+                            "Què no mostren els números? Descriuen el món sencer. Poden amagar desigualtats entre regions, condicions de treball o conflictes.",
+                            "Qui hi ha sortit perdent? Quan un indicador millora, quines persones, regions o ecosistemes n’han assumit el cost?",
+                        ],
+                    ],
+                ),
+                (
+                    "debrief",
+                    "Debat final · 30 minuts",
+                    [
+                        (
+                            "table",
+                            [
+                                ["5 min", "Compareu el món final amb el món sense intervenció."],
+                                ["5 min", "Obriu els objectius personals a les taules."],
+                                ["10 min", "Debateu tots junts. Què hem sacrificat? Què ens ha sorprès? Quines veus s’han escoltat? Quines promeses s’han trencat i per què?"],
+                                ["5 min", "Repetiu una decisió controvertida."],
+                                ["5 min", "És aquest el món que volem deixar a les generacions futures?"],
+                            ],
+                        )
+                    ],
+                ),
+            ],
+        ],
+    },
+    "es": {
+        "title": "Guía de facilitación",
+        "parts": ["Antes de empezar", "El juego", "Entender los resultados"],
+        "print_link": "Guía de impresión y archivos",
+        "print_note": "¿Necesitáis las cartas y el resto de materiales en papel?",
+        "sections": [
+            [
+                (
+                    "story",
+                    "La situación",
+                    [
+                        "2027. La asamblea mundial ha decidido superar el capitalismo. Aún dependemos de los combustibles fósiles, de la agricultura industrial y de cadenas de suministro desiguales. Podéis cambiarlo. ¿Quién asumirá el coste?",
+                    ],
+                ),
+                (
+                    "glance",
+                    "En resumen",
+                    [
+                        [
+                            "Personas: de 12 a 30, en cuatro o cinco mesas regionales.",
+                            "Tiempo: 150 minutos. Apertura de 30, cinco rondas de 18 y debate final de 30.",
+                            "Historia: de 2027 a 2052. Cada ronda son cinco años.",
+                            "Necesitáis: un ordenador, un proyector y los materiales impresos.",
+                        ]
+                    ],
+                ),
+                (
+                    "tables",
+                    "Mesas y ministerios",
+                    [
+                        "Cada mesa es una región. Cada persona de la mesa lleva un ministerio. Formad cuatro mesas equilibradas para 12–20 personas y cinco para 21–30.",
+                        [
+                            "Tres por mesa: combinad energía con industria e investigación, y medio ambiente con agricultura.",
+                            "Cuatro: combinad energía con industria e investigación.",
+                            "Cinco: un ministerio por persona.",
+                            "Seis: separad industria e investigación.",
+                        ],
+                        "Asuntos sociales debe estar siempre cubierto. Rotad los segundos ministerios cuando sea posible.",
+                    ],
+                ),
+                (
+                    "opening",
+                    "Apertura · 30 minutos",
+                    [
+                        (
+                            "steps",
+                            [
+                                "Leed la situación en voz alta y explicad los indicadores.",
+                                "Asignad las regiones y los ministerios.",
+                                "Mostrad una carta y explicad su coste, tiempo y efectos.",
+                                "Empezad la sesión y elegid «Practicar con una copia» en la aplicación. Las mesas debaten, eligen representante y votan una propuesta pequeña.",
+                                "Recuperad la sesión original.",
+                                "Dad a cada persona una tarjeta de objetivo para que la rellene en privado.",
+                            ],
+                        )
+                    ],
+                ),
+            ],
+            [
+                (
+                    "round",
+                    "Cada ronda · 18 minutos",
+                    [
+                        (
+                            "table",
+                            [
+                                ["Presentación", "2 min", "Mostrad los ocho proyectos disponibles."],
+                                ["Mesas", "5 min", "Acordad qué queréis, con qué condiciones votaríais que sí y un plan alternativo."],
+                                ["Negociación", "5 min", "Las personas representantes negocian un solo plan común. Pueden consultar a su mesa."],
+                                ["Votación", "2 min", "Cada mesa decide. Mostrad todos los votos a la vez."],
+                                ["Resolución", "2 min", "Introducid los votos, los proyectos financiados y las reservas."],
+                                ["Resultados", "2 min", "Mirad cómo ha quedado el mundo. Haced las tres preguntas de «Leer los resultados»."],
+                            ],
+                        ),
+                        "Cambiad de representante en cada ronda para que todo el mundo lo sea antes de repetir.",
+                    ],
+                ),
+                (
+                    "vote",
+                    "Propuesta y votación",
+                    [
+                        [
+                            "El plan: la asamblea controla la producción. La presidencia presenta un solo plan.",
+                            "Dentro de cada mesa: mayoría simple. Quien la representa desempata.",
+                            "En la asamblea: cada región tiene un voto. Más de la mitad debe votar que sí.",
+                            "Empate a dos con cuatro regiones: decide el voto de la región que preside. Si preside el moderador, el plan se rechaza.",
+                            "Promesas: no son vinculantes.",
+                        ],
+                        "La aplicación sortea el orden de la presidencia. Con cinco mesas, cada región preside una vez. Con cuatro, el moderador preside la primera ronda y después cada región una vez.",
+                    ],
+                ),
+                (
+                    "budget",
+                    "Presupuesto",
+                    [
+                        "Los proyectos cuestan capital político (PC). El bienestar del mundo determina cuánto recibís en cada ronda.",
+                        (
+                            "table",
+                            [
+                                ["Bienestar", "Menos de 10", "De 10 a 19", "De 20 a 29", "30 o más"],
+                                ["Presupuesto", "80 PC", "90 PC", "100 PC", "110 PC"],
+                            ],
+                        ),
+                        "Podéis guardar hasta 20 PC sobrantes para la ronda siguiente.",
+                    ],
+                ),
+                (
+                    "fail",
+                    "Si la votación falla",
+                    [
+                        "Queda el 75% del presupuesto, repartido a partes iguales entre las regiones. Redondead cada parte hacia abajo a un múltiplo de 5 y guardad el resto.",
+                        "Cada región decide qué financia. Las regiones pueden juntar sus fichas. Introducid cada proyecto financiado una sola vez en la aplicación.",
+                    ],
+                ),
+                (
+                    "keep",
+                    "Reservar proyectos para más adelante",
+                    [
+                        "Dos regiones pueden reservar cada una un proyecto que no se haya financiado. La aplicación muestra qué dos regiones son y qué proyectos se pueden reservar.",
+                        "Los proyectos reservados ocupan sitio en la ronda siguiente. No se puede reservar ningún proyecto dos veces. Tras la quinta ronda no se reserva ninguno.",
+                    ],
+                ),
+                (
+                    "mandates",
+                    "Mandatos regionales",
+                    [
+                        "Cada región tiene unas condiciones públicas para 2052 y una línea roja. Cumple su mandato si en 2052 el mundo alcanza todas las condiciones y nunca se ha financiado ningún proyecto de su línea roja, tampoco tras una votación fallida.",
+                        [
+                            "Las líneas rojas no prohíben ningún proyecto. Muestran a qué renunciaría la región. Pedid algo a cambio.",
+                            "Se pueden cumplir los cinco mandatos a la vez, pero es difícil. Nadie gana en solitario.",
+                            "Con cuatro mesas, todas comparten el mandato de las Repúblicas Emergentes.",
+                        ],
+                    ],
+                ),
+                (
+                    "summit",
+                    "Reunión de ministerios · tercera ronda",
+                    [
+                        "Las personas de distintas regiones que llevan el mismo ministerio se reúnen brevemente, dentro del tiempo normal de la ronda. Quien tenga dos ministerios va al principal. Después volved a las mesas con recomendaciones.",
+                    ],
+                ),
+                (
+                    "keys",
+                    "Usar la aplicación",
+                    [
+                        [
+                            "Elegir proyectos: haced clic en ellos o pulsad 1–8 según su posición en pantalla.",
+                            "Votar: marcad solo las regiones que han votado que sí.",
+                            "Confirmar: solo después de elegir los proyectos financiados si la votación falla y las reservas, si las hay.",
+                            "Tiempo: reiniciadlo en cada ronda.",
+                            "Práctica o repetición: al terminar, recuperad la sesión original.",
+                        ],
+                        "Los proyectos financiados son permanentes.",
+                    ],
+                ),
+            ],
+            [
+                (
+                    "metrics",
+                    "Qué significan los indicadores",
+                    [
+                        [
+                            "Calentamiento: aumento de la temperatura desde la época preindustrial. Cuanto más bajo, mejor.",
+                            "Emisiones: gases de efecto invernadero al año, en Gt de CO₂ equivalente. Cuanto más bajas, mejor.",
+                            "Presión sobre la biodiversidad: índice del modelo sobre el daño a la naturaleza. Cuanto más baja, mejor.",
+                            "Bienestar: índice del modelo sobre las condiciones de vida. Cuanto más alto, mejor.",
+                        ],
+                        "Aparecen avisos cuando faltan alimentos, electricidad, combustible, suelo o agua.",
+                    ],
+                ),
+                (
+                    "questions",
+                    "Leer los resultados · tres preguntas",
+                    [
+                        "Después de cada ronda, preguntad al grupo:",
+                        [
+                            "¿Qué ha cambiado? ¿Qué indicadores se han movido y qué decisiones pueden explicarlo?",
+                            "¿Qué no muestran los números? Describen el mundo entero. Pueden ocultar desigualdades entre regiones, condiciones de trabajo o conflictos.",
+                            "¿Quién ha salido perdiendo? Cuando un indicador mejora, ¿qué personas, regiones o ecosistemas han asumido el coste?",
+                        ],
+                    ],
+                ),
+                (
+                    "debrief",
+                    "Debate final · 30 minutos",
+                    [
+                        (
+                            "table",
+                            [
+                                ["5 min", "Comparad el mundo final con el mundo sin intervención."],
+                                ["5 min", "Abrid los objetivos personales en las mesas."],
+                                ["10 min", "Debatid en común. ¿Qué hemos sacrificado? ¿Qué nos ha sorprendido? ¿Qué voces se han escuchado? ¿Qué promesas se han roto y por qué?"],
+                                ["5 min", "Repetid una decisión controvertida."],
+                                ["5 min", "¿Es este el mundo que queremos dejar a las generaciones futuras?"],
+                            ],
+                        )
+                    ],
+                ),
+            ],
+        ],
+    },
+}
+
+# Page numbers follow the order in print.py. test_game.py checks them.
+PRINTING = {
+    "en": {
+        "title": "Printing guide",
+        "back": "Back to the facilitator guide",
+        "files": "1. Choose a file",
+        "file_list": [
+            ("", "Colour", "For a home or office printer. A4."),
+            ("-bw", "Black and white", "For a laser printer. Patterns replace colour. A4."),
+            ("-press", "Print shop", "Colour, with backgrounds extended 3 mm past dotted trim lines. A4."),
+        ],
+        "sections": [
+            (
+                "scale",
+                "2. Print a test page",
+                [
+                    "Print page 8 at 100% or “actual size”, never “fit to page”. The square on it must measure 50 mm. Then print the rest, on one side only.",
+                ],
+            ),
+            (
+                "copies",
+                "3. Print the copies",
+                [
+                    (
+                        "table",
+                        [
+                            ["Pages", "Material", "Copies"],
+                            ["1–6", "50 project cards", "One set per table plus one for the assembly. Six sets for five tables, five for four."],
+                            ["7", "Regions", "One per table"],
+                            ["8", "Ministries", "One per table"],
+                            ["9", "Table reference", "One per table"],
+                            ["10", "Personal objectives", "One card per person. Six cards per sheet."],
+                            ["11", "Votes and markers", "One sheet"],
+                            ["12", "Political capital", "One sheet, or more if tables want their own tokens"],
+                        ],
+                    ),
+                ],
+            ),
+            (
+                "cut",
+                "4. Cut and sort",
+                [
+                    [
+                        "Project cards: cut along the borders and sort each set by number.",
+                        "Each table gets: a YES card, a NO card and a representative marker.",
+                        "The assembly gets: two agenda markers, one presidency marker and the political capital.",
+                    ],
+                ],
+            ),
+        ],
+    },
+    "ca": {
+        "title": "Guia d’impressió",
+        "back": "Torna a la guia de facilitació",
+        "files": "1. Trieu un fitxer",
+        "file_list": [
+            ("", "Color", "Per a una impressora de casa o d’oficina. A4."),
+            ("-bw", "Blanc i negre", "Per a una impressora làser. Les trames substitueixen el color. A4."),
+            ("-press", "Copisteria o impremta", "En color, amb els fons ampliats 3 mm més enllà de les línies de tall puntejades. A4."),
+        ],
+        "sections": [
+            (
+                "scale",
+                "2. Feu una pàgina de prova",
+                [
+                    "Imprimiu la pàgina 8 al 100% o a «mida real», mai amb «ajusta a la pàgina». El quadrat que hi surt ha de fer 50 mm. Després imprimiu la resta, a una sola cara.",
+                ],
+            ),
+            (
+                "copies",
+                "3. Imprimiu les còpies",
+                [
+                    (
+                        "table",
+                        [
+                            ["Pàgines", "Material", "Còpies"],
+                            ["1–6", "50 cartes de projectes", "Un joc per taula i un per a l’assemblea. Sis jocs per a cinc taules, cinc per a quatre."],
+                            ["7", "Regions", "Una per taula"],
+                            ["8", "Ministeris", "Una per taula"],
+                            ["9", "Referència de taula", "Una per taula"],
+                            ["10", "Objectius personals", "Una targeta per persona. Sis targetes per full."],
+                            ["11", "Vots i marcadors", "Un full"],
+                            ["12", "Capital polític", "Un full, o més si les taules volen fitxes pròpies"],
+                        ],
+                    ),
+                ],
+            ),
+            (
+                "cut",
+                "4. Retalleu i ordeneu",
+                [
+                    [
+                        "Cartes de projectes: retalleu-les per les vores i ordeneu cada joc per número.",
+                        "Cada taula rep: una targeta SÍ, una targeta NO i un marcador de representant.",
+                        "L’assemblea rep: dos marcadors d’agenda, un de presidència i el capital polític.",
+                    ],
+                ],
+            ),
+        ],
+    },
+    "es": {
+        "title": "Guía de impresión",
+        "back": "Volver a la guía de facilitación",
+        "files": "1. Elegid un archivo",
+        "file_list": [
+            ("", "Color", "Para una impresora de casa o de oficina. A4."),
+            ("-bw", "Blanco y negro", "Para una impresora láser. Las tramas sustituyen al color. A4."),
+            ("-press", "Copistería o imprenta", "En color, con los fondos ampliados 3 mm más allá de las líneas de corte punteadas. A4."),
+        ],
+        "sections": [
+            (
+                "scale",
+                "2. Haced una página de prueba",
+                [
+                    "Imprimid la página 8 al 100% o a «tamaño real», nunca con «ajustar a la página». El cuadrado que aparece debe medir 50 mm. Después imprimid el resto, a una sola cara.",
+                ],
+            ),
+            (
+                "copies",
+                "3. Imprimid las copias",
+                [
+                    (
+                        "table",
+                        [
+                            ["Páginas", "Material", "Copias"],
+                            ["1–6", "50 cartas de proyectos", "Un juego por mesa y uno para la asamblea. Seis juegos para cinco mesas, cinco para cuatro."],
+                            ["7", "Regiones", "Una por mesa"],
+                            ["8", "Ministerios", "Una por mesa"],
+                            ["9", "Referencia de mesa", "Una por mesa"],
+                            ["10", "Objetivos personales", "Una tarjeta por persona. Seis tarjetas por hoja."],
+                            ["11", "Votos y marcadores", "Una hoja"],
+                            ["12", "Capital político", "Una hoja, o más si las mesas quieren fichas propias"],
+                        ],
+                    ),
+                ],
+            ),
+            (
+                "cut",
+                "4. Recortad y ordenad",
+                [
+                    [
+                        "Cartas de proyectos: recortadlas por los bordes y ordenad cada juego por número.",
+                        "Cada mesa recibe: una tarjeta SÍ, una tarjeta NO y un marcador de representante.",
+                        "La asamblea recibe: dos marcadores de agenda, uno de presidencia y el capital político.",
+                    ],
+                ],
+            ),
+        ],
+    },
+}
+
+
+def lead(text):
+    """Bold the opening term or question of a list item."""
+    ends = [text.find(mark) for mark in (": ", "? ") if mark in text]
+    if not ends:
+        return html.escape(text)
+    end = min(ends) + 1
+    return f"<strong>{html.escape(text[:end])}</strong>{html.escape(text[end:])}"
+
+
+def block(content):
+    if isinstance(content, str):
+        return f"<p>{html.escape(content)}</p>"
+    if isinstance(content, list):
+        return "<ul>" + "".join(f"<li>{lead(t)}</li>" for t in content) + "</ul>"
+    kind, items = content
+    if kind == "steps":
+        return "<ol>" + "".join(f"<li>{html.escape(t)}</li>" for t in items) + "</ol>"
+    return (
+        "<table>"
+        + "".join(
+            f'<tr><th scope="row">{html.escape(row[0])}</th>'
+            + "".join(
+                f"<td>{html.escape(t)}</td>".replace(" min<", "\u00a0min<")
+                for t in row[1:]
+            )
+            + "</tr>"
+            for row in items
+        )
+        + "</table>"
+    )
+
+
+def topic(section):
+    key, heading, blocks = section
+    return (
+        f'<div class="topic" id="{key}"><h3>{html.escape(heading)}</h3>'
+        + "".join(map(block, blocks))
+        + "</div>"
+    )
+
+
+def topics(lang, *keys):
+    """Selected facilitator sections, for the printed table reference."""
+    by_key = {s[0]: s for part in GUIDE[lang]["sections"] for s in part}
+    return "".join(topic(by_key[k]) for k in keys)
+
+
+def document(lang, title, name, body):
+    languages = " · ".join(
+        f"<b>{label}</b>"
+        if code == lang
+        else f'<a href="{name}-{code}.html" lang="{code}">{label}</a>'
+        for code, label in zip(LANGS, ("English", "Català", "Español"))
+    )
+    return (
+        f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f"<title>{html.escape(title)} · Quarter Earth</title>"
+        f'<style>{(HERE / "guide.css").read_text()}</style></head><body><main>'
+        f'<nav class="languages">{languages}</nav>'
+        f"<header><p>Quarter Earth</p><h1>{html.escape(title)}</h1></header>"
+        f"{body}</main></body></html>"
+    )
+
+
+def render_guide(lang):
+    g = GUIDE[lang]
+    contents = "".join(
+        f"<li><strong>{html.escape(part)}</strong><ul>"
+        + "".join(
+            f'<li><a href="#{key}">{html.escape(heading)}</a></li>'
+            for key, heading, _ in sections
+        )
+        + "</ul></li>"
+        for part, sections in zip(g["parts"], g["sections"])
+    )
+    link = (
+        f'<p class="callout">{html.escape(g["print_note"])} '
+        f'<a href="print/printing-{lang}.html">{html.escape(g["print_link"])}</a></p>'
+    )
+    parts = "".join(
+        f"<section><h2>{html.escape(part)}</h2>{''.join(map(topic, sections))}</section>"
+        for part, sections in zip(g["parts"], g["sections"])
+    )
+    return document(
+        lang, g["title"], "guide", f'<ul class="contents">{contents}</ul>{link}{parts}'
+    )
+
+
+def render_printing(lang):
+    p = PRINTING[lang]
+    files = "".join(
+        f'<li><a href="kit-{lang}{suffix}.pdf"><strong>{html.escape(name)}</strong> (PDF)</a>'
+        f"<br>{html.escape(text)}</li>"
+        for suffix, name, text in p["file_list"]
+    )
+    return document(
+        lang,
+        p["title"],
+        "printing",
+        f'<p><a href="../guide-{lang}.html">← {html.escape(p["back"])}</a></p>'
+        f'<section><div class="topic"><h3>{html.escape(p["files"])}</h3><ul class="files">{files}</ul></div>'
+        + "".join(map(topic, p["sections"]))
+        + "</section>",
+    )
+
+
+if __name__ == "__main__":
+    out = Path(sys.argv[1])
+    (out / "print").mkdir(parents=True, exist_ok=True)
+    for lang in LANGS:
+        (out / f"guide-{lang}.html").write_text(render_guide(lang))
+        (out / "print" / f"printing-{lang}.html").write_text(render_printing(lang))

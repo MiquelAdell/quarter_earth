@@ -32,11 +32,29 @@ const { pathToFileURL } = require("node:url");
         console.log(base, issues);
         if (issues.length) process.exitCode = 1;
         await p.pdf({
-          path: path.resolve(process.argv[2], base + ".pdf"),
+          path: path.resolve(process.argv[2], "print", base + ".pdf"),
           printBackground: true,
           preferCSSPageSize: true,
         });
       }
+    for (const lang of ["ca", "en", "es"]) {
+      const file = path.resolve(process.argv[2], "guide-" + lang + ".html");
+      await p.goto(pathToFileURL(file).href);
+      // Relative links would become absolute paths on this Mac.
+      await p.evaluate(() =>
+        document
+          .querySelectorAll('a:not([href^="#"])')
+          .forEach((a) => {
+            a.append(" (" + a.getAttribute("href") + ")");
+            a.removeAttribute("href");
+          }),
+      );
+      await p.pdf({
+        path: file.replace(".html", ".pdf"),
+        printBackground: true,
+        preferCSSPageSize: true,
+      });
+    }
   } finally {
     await b.close();
   }

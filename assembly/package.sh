@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 dest="${1:?Supply an output directory}"
 mkdir -p "$dest/app"
-cp ../target/release/examples/assembly_2027 ../LICENSE cards.json mandates.json app.js style.css index.html print.css bw.css print.py server.py "$dest/app/"
+cp ../target/release/examples/assembly_2027 ../LICENSE cards.json mandates.json app.js style.css index.html print.css bw.css print.py guide.py guide.css server.py "$dest/app/"
 cp -R photos poster.css "$dest/app/"
 cp README.md "$dest/"
 cat > "$dest/Quarter Earth.command" <<'LAUNCH'
@@ -14,4 +14,5 @@ exec /usr/bin/python3 server.py 8727 --open
 LAUNCH
 chmod +x "$dest/Quarter Earth.command"
 python3 print.py
+python3 guide.py "$dest"
 node export.cjs "$dest"

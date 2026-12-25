@@ -1,6 +1,9 @@
 import csv
+import re
 import unittest
 from audit import REFERENCE
+from guide import GUIDE, LANGS, PRINTING, render_guide, render_printing
+from print import render
 from server import CARDS, MANDATES, session, resolve, simulate, allocation, mandates
 
 
@@ -143,6 +146,51 @@ class Workshop(unittest.TestCase):
                         for k in ("temp", "emissions", "bio", "mood", "food", "power")
                     ]
                 )
+
+
+def shape(value):
+    """Structure without the words, to compare translations."""
+    if isinstance(value, dict):
+        return {k: shape(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [shape(v) for v in value]
+    return None
+
+
+class Guides(unittest.TestCase):
+    def test_translations_match(self):
+        for source in (GUIDE, PRINTING):
+            for lang in LANGS:
+                self.assertEqual(shape(source[lang]), shape(source["en"]))
+
+    def test_printing_pages_match_kit(self):
+        for lang in LANGS:
+            pages = re.findall(r"<section>.*?</section>", render(lang), re.S)
+            self.assertEqual(len(pages), 12)
+            marks = {
+                "1–6": 'class="project ',
+                "7": 'class="region"',
+                "8": 'class="square"',
+                "9": 'class="reference"',
+                "10": 'class="write"',
+                "11": 'class="marker"',
+                "12": 'class="marker"',
+            }
+            copies = dict((k, blocks) for k, _, blocks in PRINTING[lang]["sections"])
+            rows = [row[0] for row in copies["copies"][0][1][1:]]
+            self.assertEqual(rows, list(marks))
+            for label, mark in marks.items():
+                first, _, last = label.partition("–")
+                for n in range(int(first), int(last or first) + 1):
+                    self.assertIn(mark, pages[n - 1])
+
+    def test_guides_link_to_each_other(self):
+        for lang in LANGS:
+            self.assertIn(f'href="print/printing-{lang}.html"', render_guide(lang))
+            printing = render_printing(lang)
+            self.assertIn(f'href="../guide-{lang}.html"', printing)
+            for suffix in ("", "-bw", "-press"):
+                self.assertIn(f'href="kit-{lang}{suffix}.pdf"', printing)
 
 
 if __name__ == "__main__":

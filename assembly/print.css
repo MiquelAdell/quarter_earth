@@ -217,6 +217,31 @@ section > h2::after {
     #6ccdf9 7.5mm 10mm
   );
 }
+.reference {
+  columns: 2;
+  column-gap: 8mm;
+  font-size: 10.5pt;
+}
+.reference .topic {
+  break-inside: avoid;
+  margin-bottom: 5mm;
+}
+.reference h3 {
+  margin-top: 0;
+}
+.reference p,
+.reference ul {
+  margin: 1.5mm 0;
+}
+.reference ul {
+  padding-left: 4.5mm;
+}
+.reference th,
+.reference td {
+  padding: 1mm 1.5mm 1mm 0;
+  text-align: left;
+  vertical-align: top;
+}
 article:not(.project) h3 {
   font:
     900 13pt/1.08 "Avenir Next Condensed",
