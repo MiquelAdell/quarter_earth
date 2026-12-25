@@ -27,7 +27,7 @@ COPY = {
             "Industrial Federation",
             "Equatorial Union",
             "Coastal Alliance",
-            "Agricultural Confederation",
+            "Agricultural Commonwealth",
             "Emerging Republics",
         ],
         "region_text": [
@@ -81,7 +81,7 @@ COPY = {
             "Federació Industrial",
             "Unió Equatorial",
             "Aliança Costanera",
-            "Confederació Agrícola",
+            "Mancomunitat Agrícola",
             "Repúbliques Emergents",
         ],
         "region_text": [
@@ -135,7 +135,7 @@ COPY = {
             "Federación Industrial",
             "Unión Ecuatorial",
             "Alianza Costera",
-            "Confederación Agrícola",
+            "Mancomunidad Agrícola",
             "Repúblicas Emergentes",
         ],
         "region_text": [

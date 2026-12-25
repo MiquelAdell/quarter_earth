@@ -57,9 +57,9 @@ const regions = [
   ["Equatorial Union", "Unió Equatorial", "Unión Ecuatorial"],
   ["Coastal Alliance", "Aliança Costanera", "Alianza Costera"],
   [
-    "Agricultural Confederation",
-    "Confederació Agrícola",
-    "Confederación Agrícola",
+    "Agricultural Commonwealth",
+    "Mancomunitat Agrícola",
+    "Mancomunidad Agrícola",
   ],
   ["Emerging Republics", "Repúbliques Emergents", "Repúblicas Emergentes"],
 ];
