@@ -138,7 +138,7 @@ function render() {
   const card = cards.find((c) => c.id === Number(location.hash.slice(1)));
   $("list").hidden = Boolean(card);
   $("card").hidden = !card;
-  document.title = card ? `#${card.id} ${tr(card.name)} · Quarter Earth` : "Quarter Earth";
+  document.title = card ? `#${card.id} ${tr(card.name)} · AlmostHalfEarth` : "AlmostHalfEarth";
   if (card) renderCard(card);
   else renderList();
   return card;
