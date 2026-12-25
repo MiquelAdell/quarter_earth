@@ -1,9 +1,9 @@
 {
   "schema": "assembly-parity-scenarios/v1",
-  "reference_revision": "b9b11964b668c432fe991931582bc262442205c0 (base); fixtures regenerated on cb487502 (native climate fix) + production-allocator fix in engine/src/production/planner.rs",
+  "reference_revision": "b9b11964b668c432fe991931582bc262442205c0 (base); fixtures regenerated on cb487502 (native climate fix) + production-allocator fix in engine/src/production/planner.rs + yield-adjusted requirements and industrial CO2 in grams (2026-12-25)",
   "world": {
     "path": "engine/assets/WORKSHOP.world",
-    "sha256": "e42723ddae162eb841020610e34d36eabab9d374d797ad5057c17973f105ea5d",
+    "sha256": "7a2190bd870bcc7b5d997deb729eaa8bbc4412b15aaceb5b443ce2292fdc3865",
     "loaded_by": "hes_engine::World::workshop() (GameState::default() when WORKSHOP=1 / ?workshop=1)"
   },
   "budget_pc_per_cycle": 30,

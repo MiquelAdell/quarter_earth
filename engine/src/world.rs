@@ -257,6 +257,20 @@ mod tests {
     }
 
     #[test]
+    fn test_workshop_industry_process_emissions_are_in_grams() {
+        // Cement process CO2 is about 1.6 Gt a year. In kilograms per
+        // person this total would be a thousand times smaller.
+        let world = World::workshop();
+        let lic_pop = world.lic_population();
+        let gtco2 = |name: &str| {
+            let industry = world.industries.iter().find(|i| i.name == name).unwrap();
+            (industry.total_byproducts(lic_pop).gtco2eq() * 10.).round() / 10.
+        };
+
+        assert_eq!((gtco2("Concrete"), gtco2("Chemical")), (1.6, 1.2));
+    }
+
+    #[test]
     fn test_embedded_workshop_world_has_its_30_year_horizon() {
         let world = World::workshop();
 
