@@ -30,9 +30,9 @@ const words = {
     "Plan rechazado: introducid los tres proyectos prioritarios de cada región, en orden",
   ],
   retain: [
-    "Keep up to two unselected projects for next round",
-    "Reserveu fins a dos projectes no aprovats",
-    "Reservad hasta dos proyectos no aprobados",
+    "Keep up to two unfunded projects for the next round",
+    "Reserveu per a la ronda següent fins a dos projectes no finançats",
+    "Reservad para la ronda siguiente hasta dos proyectos no financiados",
   ],
   advance: [
     "Confirm vote and advance",
@@ -157,7 +157,7 @@ function render() {
   $("game").hidden = false;
   const row = state.rows.at(-1),
     names = [
-      ["Temperature", "Temperatura", "Temperatura"],
+      ["Warming", "Escalfament", "Calentamiento"],
       ["Emissions", "Emissions", "Emisiones"],
       [
         "Biodiversity pressure",
@@ -294,7 +294,7 @@ function render() {
       tr(["Our world", "El nostre món", "Nuestro mundo"]),
     ];
     const rows = [
-      ["temp", "Temperature", "Temperatura", "Temperatura"],
+      ["temp", "Warming", "Escalfament", "Calentamiento"],
       ["emissions", "Emissions", "Emissions", "Emisiones"],
       [
         "bio",
@@ -532,7 +532,7 @@ function renderControls() {
     const label = document.createElement("p");
     label.textContent = tr([
       "Alternative session in progress. Original saved.",
-      "Sessió alternativa en curs. Original desat.",
+      "Sessió alternativa en curs. Original desada.",
       "Sesión alternativa en curso. Original guardada.",
     ]);
     controls.append(label);
@@ -540,7 +540,7 @@ function renderControls() {
     restore.textContent = tr([
       "Restore original",
       "Recupera l’original",
-      "Restaurar original",
+      "Recuperar la original",
     ]);
     restore.onclick = async () => {
       session = replay.original;
@@ -757,11 +757,11 @@ function report(row) {
     });
   const pressure = document.createElement("p");
   pressure.textContent =
-    tr(["Land", "Terra", "Tierra"]) +
+    tr(["Land use", "Ús del sòl", "Uso del suelo"]) +
     " " +
     row.land.toFixed(1) +
     "% · " +
-    tr(["Water", "Aigua", "Agua"]) +
+    tr(["Water use", "Ús d’aigua", "Uso de agua"]) +
     " " +
     row.water.toFixed(1) +
     "%";

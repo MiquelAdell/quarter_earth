@@ -69,7 +69,7 @@ const intro = (() => {
       text: [
         "Can people be fed within land and water limits?",
         "Podrem alimentar tothom dins dels límits de sòl i aigua?",
-        "¿Podremos alimentar a todos dentro de los límites de suelo y agua?",
+        "¿Podremos alimentar a todo el mundo dentro de los límites de suelo y agua?",
       ],
     },
     {
@@ -110,8 +110,8 @@ const intro = (() => {
       name: ["Presidency", "Presidència", "Presidencia"],
       text: [
         "Drafts the shared plan for the round. The app draws the order.",
-        "Presenta el pla comú de la ronda. L’aplicació en sorteja l’ordre.",
-        "Presenta el plan común de la ronda. La aplicación sortea el orden.",
+        "Redacta el pla comú de la ronda. L’aplicació en sorteja l’ordre.",
+        "Redacta el plan común de la ronda. La aplicación sortea el orden.",
       ],
     },
     {
@@ -305,8 +305,8 @@ const intro = (() => {
       "Todavía dependemos de los combustibles fósiles, de la agricultura industrial y de cadenas de suministro desiguales. Podéis cambiarlo.",
     ])}</p><p class="intro-question">${tr([
       "Who should carry the cost?",
-      "Qui n’assumirà el cost?",
-      "¿Quién asumirá el coste?",
+      "Qui n’hauria d’assumir el cost?",
+      "¿Quién debería asumir el coste?",
     ])}</p></div></div>`;
 
   const game = () =>
@@ -422,8 +422,8 @@ const intro = (() => {
       "Se aprueba el plan",
     ])}</b>${tr([
       "More than half of the regions say yes. In a 2–2 tie, the presiding region’s vote decides. If the moderator chairs, the plan fails.",
-      "Més de la meitat de les regions voten que sí. Si hi ha empat a dos, decideix el vot de la regió que presideix. Si presideix el moderador, el pla es rebutja.",
-      "Más de la mitad de las regiones votan que sí. Si hay empate a dos, decide el voto de la región que preside. Si preside el moderador, el plan se rechaza.",
+      "Més de la meitat de les regions voten que sí. Si hi ha empat a dos, decideix el vot de la regió que presideix. Si presideix la moderació, el pla es rebutja.",
+      "Más de la mitad de las regiones votan que sí. Si hay empate a dos, decide el voto de la región que preside. Si preside la moderación, el plan se rechaza.",
     ])}</p><p><b>✗ ${tr([
       "The plan fails",
       "Es rebutja el pla",

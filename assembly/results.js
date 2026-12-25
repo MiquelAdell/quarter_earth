@@ -13,8 +13,8 @@ const results = (() => {
     funded: ["Funded", "Finançat", "Financiado"],
     contingency: [
       "Funded by regional priorities",
-      "Finançat per les prioritats regionals",
-      "Financiado por las prioridades regionales",
+      "Finançat segons les prioritats regionals",
+      "Financiado según las prioridades regionales",
     ],
     payers: ["Paid by", "Pagat per", "Pagado por"],
     none: [
@@ -66,7 +66,7 @@ const results = (() => {
   // better is the direction that improves the indicator.
   const INDICATORS = {
     temp: {
-      name: ["Temperature", "Temperatura", "Temperatura"],
+      name: ["Warming", "Escalfament", "Calentamiento"],
       unit: [" °C", " °C", " °C"],
       digits: 2,
       better: -1,

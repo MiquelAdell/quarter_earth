@@ -125,7 +125,7 @@ GUIDE = {
                     "fail",
                     "If the vote fails",
                     [
-                        "75% of the budget remains, split equally between regions. It pays for the top three projects each region wrote down.",
+                        "75% of the budget remains, split equally between regions. It goes towards projects on the regions’ priority lists.",
                         "First choices count first, then second and third. A project is funded once the regions that chose it can pay for it together. Most projects need two or more regions.",
                     ],
                 ),
@@ -185,7 +185,7 @@ GUIDE = {
                             "Biodiversity pressure: a model index of harm to nature. Lower is better.",
                             "Wellbeing: a model index of living conditions. Higher is better.",
                         ],
-                        "Warnings appear when food, electricity, fuel, land or water runs short.",
+                        "Warnings appear when food, electricity or fuel runs short, and when land or water use passes 90%.",
                     ],
                 ),
                 (
@@ -230,7 +230,7 @@ GUIDE = {
                     "story",
                     "La situació",
                     [
-                        "2027. L’assemblea mundial ha decidit superar el capitalisme. Encara depenem dels combustibles fòssils, de l’agricultura industrial i de cadenes de subministrament desiguals. Podeu canviar-ho. Qui n’assumirà el cost?",
+                        "2027. L’assemblea mundial ha decidit superar el capitalisme. Encara depenem dels combustibles fòssils, de l’agricultura industrial i de cadenes de subministrament desiguals. Podeu canviar-ho. Qui n’hauria d’assumir el cost?",
                     ],
                 ),
                 (
@@ -301,13 +301,13 @@ GUIDE = {
                     "Proposta i votació",
                     [
                         [
-                            "El pla: l’assemblea controla la producció. La presidència presenta un sol pla.",
+                            "El pla: l’assemblea controla la producció. La presidència redacta un sol pla.",
                             "Dins de cada taula: majoria simple. Qui la representa desfà els empats.",
                             "A l’assemblea: cada regió té un vot. Cal que més de la meitat votin que sí.",
-                            "Empat a dos amb quatre regions: decideix el vot de la regió que presideix. Si presideix el moderador, el pla es rebutja.",
+                            "Empat a dos amb quatre regions: decideix el vot de la regió que presideix. Si presideix la moderació, el pla es rebutja.",
                             "Promeses: no són vinculants.",
                         ],
-                        "L’aplicació sorteja l’ordre de la presidència. Amb cinc taules, cada regió presideix una vegada. Amb quatre, el moderador presideix la primera ronda i després cada regió una vegada.",
+                        "L’aplicació sorteja l’ordre de la presidència. Amb cinc taules, cada regió presideix una vegada. Amb quatre, la moderació presideix la primera ronda i després cada regió una vegada.",
                     ],
                 ),
                 (
@@ -322,20 +322,20 @@ GUIDE = {
                                 ["Pressupost", "80 PC", "90 PC", "100 PC", "110 PC"],
                             ],
                         ),
-                        "Podeu desar fins a 20 PC sobrants per a la ronda següent.",
+                        "Fins a 20 PC sobrants passen a la ronda següent.",
                     ],
                 ),
                 (
                     "fail",
-                    "Si la votació falla",
+                    "Si el pla es rebutja",
                     [
-                        "Queda el 75% del pressupost, repartit a parts iguals entre les regions. Paga els tres projectes prioritaris que ha escrit cada regió.",
+                        "Queda el 75% del pressupost, repartit a parts iguals entre les regions. Serveix per pagar projectes de les llistes de prioritats de les regions.",
                         "Primer compten les primeres opcions, després les segones i les terceres. Un projecte es finança quan les regions que l’han triat el poden pagar juntes. La majoria necessiten dues regions o més.",
                     ],
                 ),
                 (
                     "keep",
-                    "Reservar projectes per més endavant",
+                    "Reservar projectes per a més endavant",
                     [
                         "Dues regions poden reservar cadascuna un projecte que no s’hagi finançat. L’aplicació mostra quines dues regions són i quins projectes es poden reservar.",
                         "Els projectes reservats ocupen lloc a la ronda següent. No es pot reservar cap projecte dos cops. Després de la cinquena ronda no se’n reserva cap.",
@@ -389,7 +389,7 @@ GUIDE = {
                             "Pressió sobre la biodiversitat: índex del model sobre el dany a la natura. Com més baixa, millor.",
                             "Benestar: índex del model sobre les condicions de vida. Com més alt, millor.",
                         ],
-                        "Apareixen avisos quan falten aliments, electricitat, combustible, sòl o aigua.",
+                        "Apareixen avisos quan falten aliments, electricitat o combustible, i quan l’ús del sòl o de l’aigua supera el 90%.",
                     ],
                 ),
                 (
@@ -413,8 +413,8 @@ GUIDE = {
                             [
                                 ["5 min", "Compareu el món final amb el món sense intervenció."],
                                 ["5 min", "Obriu els objectius personals a les taules."],
-                                ["10 min", "Debateu tots junts. Què hem sacrificat? Què ens ha sorprès? Quines veus s’han escoltat? Quines promeses s’han trencat i per què?"],
-                                ["5 min", "Repetiu una decisió controvertida."],
+                                ["10 min", "Debateu en comú. Què hem sacrificat? Què ens ha sorprès? Quines veus s’han escoltat? Quines promeses s’han trencat i per què?"],
+                                ["5 min", "Proveu una alternativa a una decisió controvertida."],
                                 ["5 min", "És aquest el món que volem deixar a les generacions futures?"],
                             ],
                         )
@@ -434,7 +434,7 @@ GUIDE = {
                     "story",
                     "La situación",
                     [
-                        "2027. La asamblea mundial ha decidido superar el capitalismo. Aún dependemos de los combustibles fósiles, de la agricultura industrial y de cadenas de suministro desiguales. Podéis cambiarlo. ¿Quién asumirá el coste?",
+                        "2027. La asamblea mundial ha decidido superar el capitalismo. Aún dependemos de los combustibles fósiles, de la agricultura industrial y de cadenas de suministro desiguales. Podéis cambiarlo. ¿Quién debería asumir el coste?",
                     ],
                 ),
                 (
@@ -505,13 +505,13 @@ GUIDE = {
                     "Propuesta y votación",
                     [
                         [
-                            "El plan: la asamblea controla la producción. La presidencia presenta un solo plan.",
+                            "El plan: la asamblea controla la producción. La presidencia redacta un solo plan.",
                             "Dentro de cada mesa: mayoría simple. Quien la representa desempata.",
                             "En la asamblea: cada región tiene un voto. Más de la mitad debe votar que sí.",
-                            "Empate a dos con cuatro regiones: decide el voto de la región que preside. Si preside el moderador, el plan se rechaza.",
+                            "Empate a dos con cuatro regiones: decide el voto de la región que preside. Si preside la moderación, el plan se rechaza.",
                             "Promesas: no son vinculantes.",
                         ],
-                        "La aplicación sortea el orden de la presidencia. Con cinco mesas, cada región preside una vez. Con cuatro, el moderador preside la primera ronda y después cada región una vez.",
+                        "La aplicación sortea el orden de la presidencia. Con cinco mesas, cada región preside una vez. Con cuatro, la moderación preside la primera ronda y después cada región una vez.",
                     ],
                 ),
                 (
@@ -526,14 +526,14 @@ GUIDE = {
                                 ["Presupuesto", "80 PC", "90 PC", "100 PC", "110 PC"],
                             ],
                         ),
-                        "Podéis guardar hasta 20 PC sobrantes para la ronda siguiente.",
+                        "Hasta 20 PC sobrantes pasan a la ronda siguiente.",
                     ],
                 ),
                 (
                     "fail",
-                    "Si la votación falla",
+                    "Si el plan se rechaza",
                     [
-                        "Queda el 75% del presupuesto, repartido a partes iguales entre las regiones. Paga los tres proyectos prioritarios que ha escrito cada región.",
+                        "Queda el 75% del presupuesto, repartido a partes iguales entre las regiones. Sirve para pagar proyectos de las listas de prioridades de las regiones.",
                         "Primero cuentan las primeras opciones, después las segundas y las terceras. Un proyecto se financia cuando las regiones que lo han elegido pueden pagarlo juntas. La mayoría necesitan dos regiones o más.",
                     ],
                 ),
@@ -593,7 +593,7 @@ GUIDE = {
                             "Presión sobre la biodiversidad: índice del modelo sobre el daño a la naturaleza. Cuanto más baja, mejor.",
                             "Bienestar: índice del modelo sobre las condiciones de vida. Cuanto más alto, mejor.",
                         ],
-                        "Aparecen avisos cuando faltan alimentos, electricidad, combustible, suelo o agua.",
+                        "Aparecen avisos cuando faltan alimentos, electricidad o combustible, y cuando el uso del suelo o del agua supera el 90%.",
                     ],
                 ),
                 (
@@ -618,7 +618,7 @@ GUIDE = {
                                 ["5 min", "Comparad el mundo final con el mundo sin intervención."],
                                 ["5 min", "Abrid los objetivos personales en las mesas."],
                                 ["10 min", "Debatid en común. ¿Qué hemos sacrificado? ¿Qué nos ha sorprendido? ¿Qué voces se han escuchado? ¿Qué promesas se han roto y por qué?"],
-                                ["5 min", "Repetid una decisión controvertida."],
+                                ["5 min", "Probad una alternativa a una decisión controvertida."],
                                 ["5 min", "¿Es este el mundo que queremos dejar a las generaciones futuras?"],
                             ],
                         )

@@ -45,9 +45,9 @@
       "Prohibición de gatos en el exterior"
     ],
     "text": [
-      "Reduces extinction pressure. Raises animal welfare questions.",
-      "Redueix la pressió sobre l’extinció. Planteja qüestions de benestar animal.",
-      "Reduce la presión sobre la extinción. Plantea cuestiones de bienestar animal."
+      "Reduces biodiversity pressure. Raises animal welfare questions.",
+      "Redueix la pressió sobre la biodiversitat. Planteja qüestions de benestar animal.",
+      "Reduce la presión sobre la biodiversidad. Plantea cuestiones de bienestar animal."
     ],
     "source": "Ban Outdoor Cats",
     "effects": [
@@ -160,7 +160,7 @@
     ],
     "text": [
       "Protect another 30% of land. Can farms still feed everyone?",
-      "Reserva un 30% més de terra. Hi haurà prou aliments?",
+      "Protegeix un altre 30% del sòl. Hi haurà prou aliments?",
       "Protege otro 30% de tierra. ¿Habrá alimentos suficientes?"
     ],
     "source": "Expand Nature Preserves",
@@ -190,7 +190,7 @@
       "Ampliar el transporte público"
     ],
     "text": [
-      "Increases public outlook and reduces transport fuel use.",
+      "Increases wellbeing and reduces transport fuel use.",
       "Millora el benestar i redueix l’ús de combustible en el transport.",
       "Mejora el bienestar y reduce el uso de combustible en el transporte."
     ],
@@ -231,9 +231,9 @@
       "Acuicultura en mar abierto"
     ],
     "text": [
-      "Increases animal food output and extinction pressure.",
-      "Augmenta la producció animal i la pressió sobre l’extinció.",
-      "Aumenta la producción animal y la presión sobre la extinción."
+      "Increases animal food output and biodiversity pressure.",
+      "Augmenta la producció animal i la pressió sobre la biodiversitat.",
+      "Aumenta la producción animal y la presión sobre la biodiversidad."
     ],
     "source": "Open-Ocean Fish Farms",
     "effects": [
@@ -587,12 +587,12 @@
     "delay": 5,
     "name": [
       "A shorter working week",
-      "Més temps lliure",
-      "Más tiempo libre"
+      "Una setmana laboral més curta",
+      "Una semana laboral más corta"
     ],
     "text": [
       "Increase leisure and wellbeing while reducing energy demand.",
-      "Augmenta l'oci i el benestar i redueix la demanda energètica.",
+      "Augmenta l’oci i el benestar i redueix la demanda energètica.",
       "Aumenta el ocio y el bienestar y reduce la demanda energética."
     ],
     "source": "Rien Faire Comme une Bête",
@@ -641,7 +641,7 @@
     ],
     "text": [
       "Raise wellbeing and double electricity and fuel demand.",
-      "Augmenta el benestar i duplica la demanda d'electricitat i combustible.",
+      "Augmenta el benestar i duplica la demanda d’electricitat i combustible.",
       "Aumenta el bienestar y duplica la demanda de electricidad y combustible."
     ],
     "source": "Luxury for All",
@@ -682,8 +682,8 @@
     "delay": 10,
     "name": [
       "Direct Air Capture",
-      "Captura directa de carboni",
-      "Captura directa de carbono"
+      "Captura directa de CO₂ de l’aire",
+      "Captura directa de CO₂ del aire"
     ],
     "text": [
       "Remove 1.5 Gt CO₂ a year. Requires 4,700 TWh a year.",
@@ -762,13 +762,13 @@
     "delay": 5,
     "name": [
       "Coastal Wetland Protection and Restoration",
-      "Protecció de zones humides costaneres",
-      "Protección de humedales costeros"
+      "Protecció i restauració de zones humides costaneres",
+      "Protección y restauración de humedales costeros"
     ],
     "text": [
-      "Protect coastal land, reducing extinction pressure and emissions.",
-      "Protegeix terra costanera i redueix la pressió sobre l'extinció i les emissions.",
-      "Protege tierra costera y reduce la presión sobre la extinción y las emisiones."
+      "Protect coastal land, reducing biodiversity pressure and emissions.",
+      "Protegeix terra costanera i redueix la pressió sobre la biodiversitat i les emissions.",
+      "Protege tierra costera y reduce la presión sobre la biodiversidad y las emisiones."
     ],
     "source": "Coastal Wetland Protection and Restoration",
     "effects": [
@@ -809,9 +809,9 @@
       "Prohibir la pesca en alta mar"
     ],
     "text": [
-      "Ban high-seas fishing to reduce extinction pressure and emissions.",
-      "Prohibeix la pesca en alta mar per reduir la pressió sobre l'extinció i les emissions.",
-      "Prohíbe la pesca en alta mar para reducir la presión sobre la extinción y las emisiones."
+      "Ban high-seas fishing to reduce biodiversity pressure and emissions.",
+      "Prohibeix la pesca en alta mar per reduir la pressió sobre la biodiversitat i les emissions.",
+      "Prohíbe la pesca en alta mar para reducir la presión sobre la biodiversidad y las emisiones."
     ],
     "source": "Ban High-Seas Fishing",
     "effects": [
@@ -850,8 +850,8 @@
     ],
     "text": [
       "Protect marine ecosystems, reducing animal food demand and emissions.",
-      "Protegeix ecosistemes marins i redueix la demanda d'aliments animals i les emissions.",
-      "Protege ecosistemas marinos y reduce la demanda de alimentos animales y las emisiones."
+      "Protegeix ecosistemes marins i redueix la demanda d’aliments d’origen animal i les emissions.",
+      "Protege ecosistemas marinos y reduce la demanda de alimentos de origen animal y las emisiones."
     ],
     "source": "Marine Protected Areas",
     "effects": [
@@ -897,9 +897,9 @@
       "Eliminar la pesca comercial"
     ],
     "text": [
-      "End commercial fishing, reducing extinction pressure and animal food demand.",
-      "Elimina la pesca comercial i redueix la pressió sobre l'extinció i la demanda d'aliments animals.",
-      "Elimina la pesca comercial y reduce la presión sobre la extinción y la demanda de alimentos animales."
+      "End commercial fishing, reducing biodiversity pressure and animal food demand.",
+      "Elimina la pesca comercial i redueix la pressió sobre la biodiversitat i la demanda d’aliments d’origen animal.",
+      "Elimina la pesca comercial y reduce la presión sobre la biodiversidad y la demanda de alimentos de origen animal."
     ],
     "source": "Phase Out Commercial Fishing",
     "effects": [
@@ -943,9 +943,9 @@
       "Reintroducir grandes depredadores"
     ],
     "text": [
-      "Reintroduce predators, reducing extinction pressure and emissions.",
-      "Reintrodueix depredadors i redueix la pressió sobre l'extinció i les emissions.",
-      "Reintroduce depredadores y reduce la presión sobre la extinción y las emisiones."
+      "Reintroduce predators, reducing biodiversity pressure and emissions.",
+      "Reintrodueix depredadors i redueix la pressió sobre la biodiversitat i les emissions.",
+      "Reintroduce depredadores y reduce la presión sobre la biodiversidad y las emisiones."
     ],
     "source": "Reintroduce Apex Predators",
     "effects": [
@@ -983,9 +983,9 @@
       "Soberanía indígena"
     ],
     "text": [
-      "Support Indigenous sovereignty and reduce extinction pressure.",
-      "Dona suport a la sobirania indígena i redueix la pressió sobre l'extinció.",
-      "Apoya la soberanía indígena y reduce la presión sobre la extinción."
+      "Support Indigenous sovereignty and reduce biodiversity pressure.",
+      "Dona suport a la sobirania indígena i redueix la pressió sobre la biodiversitat.",
+      "Apoya la soberanía indígena y reduce la presión sobre la biodiversidad."
     ],
     "source": "Indigenous Sovereignty",
     "effects": [
@@ -1017,9 +1017,9 @@
       "Restaurar hábitats desérticos"
     ],
     "text": [
-      "Restore desert habitats to reduce extinction pressure.",
-      "Restaura hàbitats desèrtics per reduir la pressió sobre l'extinció.",
-      "Restaura hábitats desérticos para reducir la presión sobre la extinción."
+      "Restore desert habitats to reduce biodiversity pressure.",
+      "Restaura hàbitats desèrtics per reduir la pressió sobre la biodiversitat.",
+      "Restaura hábitats desérticos para reducir la presión sobre la biodiversidad."
     ],
     "source": "Restore Desert Habitats",
     "effects": [
@@ -1051,9 +1051,9 @@
       "Agrosilvicultura multiestrato"
     ],
     "text": [
-      "Combine trees and farming to reduce extinction pressure and emissions.",
-      "Combina arbres i agricultura per reduir la pressió sobre l'extinció i les emissions.",
-      "Combina árboles y agricultura para reducir la presión sobre la extinción y las emisiones."
+      "Combine trees and farming to reduce biodiversity pressure and emissions.",
+      "Combina arbres i agricultura per reduir la pressió sobre la biodiversitat i les emissions.",
+      "Combina árboles y agricultura para reducir la presión sobre la biodiversidad y las emisiones."
     ],
     "source": "Multistrata Agroforestry",
     "effects": [
@@ -1091,9 +1091,9 @@
       "Prohibir el comercio de animales exóticos"
     ],
     "text": [
-      "Ban trade in exotic animals to reduce extinction pressure.",
-      "Prohibeix el comerç d'animals exòtics per reduir la pressió sobre l'extinció.",
-      "Prohíbe el comercio de animales exóticos para reducir la presión sobre la extinción."
+      "Ban trade in exotic animals to reduce biodiversity pressure.",
+      "Prohibeix el comerç d’animals exòtics per reduir la pressió sobre la biodiversitat.",
+      "Prohíbe el comercio de animales exóticos para reducir la presión sobre la biodiversidad."
     ],
     "source": "Ban Exotic Animal Trade",
     "effects": [
@@ -1126,7 +1126,7 @@
     ],
     "text": [
       "Increase crop output and public wellbeing through automation.",
-      "Augmenta la producció vegetal i el benestar mitjançant l'automatització.",
+      "Augmenta la producció vegetal i el benestar mitjançant l’automatització.",
       "Aumenta la producción vegetal y el bienestar mediante la automatización."
     ],
     "source": "Agricultural Robotics",
@@ -1320,8 +1320,8 @@
     ],
     "text": [
       "Reduce factory-farm output and improve public wellbeing.",
-      "Redueix la producció de granges industrials i millora el benestar.",
-      "Reduce la producción de granjas industriales y mejora el bienestar."
+      "Redueix la producció de granges industrials i millora el benestar de la població.",
+      "Reduce la producción de granjas industriales y mejora el bienestar de la población."
     ],
     "source": "Factory Farming Reform",
     "effects": [
@@ -1445,9 +1445,9 @@
       "Ampliar el reciclaje"
     ],
     "text": [
-      "Expand recycling to improve wellbeing and reduce industrial resource use and extinction pressure.",
-      "Amplia el reciclatge per millorar el benestar i reduir recursos industrials i pressió sobre l'extinció.",
-      "Amplía el reciclaje para mejorar el bienestar y reducir recursos industriales y presión sobre la extinción."
+      "Expand recycling to improve wellbeing and reduce industrial resource use and biodiversity pressure.",
+      "Amplia el reciclatge per millorar el benestar i reduir l’ús de recursos industrials i la pressió sobre la biodiversitat.",
+      "Amplía el reciclaje para mejorar el bienestar y reducir el uso de recursos industriales y la presión sobre la biodiversidad."
     ],
     "source": "Expand Recycling",
     "effects": [
@@ -1513,9 +1513,9 @@
       "Restringir los vuelos"
     ],
     "text": [
-      "Reduce aviation fuel use. Public outlook falls.",
-      "Redueix el combustible de l'aviació. Baixa el benestar.",
-      "Reduce el combustible de la aviación. Baja el bienestar."
+      "Reduce aviation fuel use. Wellbeing falls.",
+      "Redueix el consum de combustible de l’aviació. Baixa el benestar.",
+      "Reduce el consumo de combustible de la aviación. Baja el bienestar."
     ],
     "source": "Restrict Air Travel",
     "effects": [
@@ -1553,9 +1553,9 @@
       "Prohibir los coches"
     ],
     "text": [
-      "Reduce car fuel and industrial demand. Public outlook falls.",
-      "Redueix el combustible dels cotxes i la demanda industrial. Baixa el benestar.",
-      "Reduce el combustible de los coches y la demanda industrial. Baja el bienestar."
+      "Reduce car fuel and industrial demand. Wellbeing falls.",
+      "Redueix el consum de combustible dels cotxes i la demanda industrial. Baixa el benestar.",
+      "Reduce el consumo de combustible de los coches y la demanda industrial. Baja el bienestar."
     ],
     "source": "Ban Cars",
     "effects": [
@@ -1686,8 +1686,8 @@
     "delay": 5,
     "name": [
       "Passive Building Mandate & Retrofit",
-      "Rehabilitació i edificis passius",
-      "Rehabilitación y edificios pasivos"
+      "Rehabilitació i edificis passius obligatoris",
+      "Rehabilitación y edificios pasivos obligatorios"
     ],
     "text": [
       "Retrofit buildings to reduce electricity and fuel use.",
@@ -1767,8 +1767,8 @@
     ],
     "text": [
       "Abolish prisons and improve public wellbeing.",
-      "Abolix les presons i millora el benestar.",
-      "Abolir las prisiones mejora el bienestar."
+      "Aboleix les presons i millora el benestar.",
+      "Suprime las prisiones y mejora el bienestar."
     ],
     "source": "Abolish Prisons",
     "effects": [
@@ -1801,7 +1801,7 @@
     ],
     "text": [
       "Increase water supply at the cost of electricity.",
-      "Augmenta el subministrament d'aigua a costa d'electricitat.",
+      "Augmenta el subministrament d’aigua a costa d’electricitat.",
       "Aumenta el suministro de agua a costa de electricidad."
     ],
     "source": "Desalination Plants",
