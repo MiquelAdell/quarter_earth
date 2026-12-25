@@ -22,11 +22,19 @@ The slides follow the language menu. Three languages do not fit legibly on one s
 
 Regions pool across ranks because a share is only 12 to 24 PC and most projects cost more. Requiring the same rank left most of the money unspent in simulated votes. RANKED sets the number of choices in server.py and app.js. Rounds saved before this rule list their funded projects under fallback and still load.
 
+## Opening each year
+
+Starting a session and closing the results of a new round open the year screen. The year and its numbers animate for about five seconds. From 2032 each indicator also has a graph of its path since 2027, where the dashed line marks the 2027 value. The four main graphs keep the same scale in every round, so a small change looks small. A value beyond the scale extends it. The five supply graphs are all percentages and share one scale.
+
+The first press of the right arrow, Space or a presenter remote shows the final numbers. The next one starts the round. Esc or the button starts it at once. The left arrow returns to the results. The animation plays once per year, and never when the system asks for reduced motion. The 2052 screen shows the complete graphs before the final comparison.
+
+The screen does not open on reload, from the Results buttons in the history, when a practice or replay starts, or when a replay reapplies later rounds. The text and scales live in year.js.
+
 ## Results after each vote
 
 After the moderator confirms a round, the result of the vote covers the screen for five seconds. It shows each region’s vote, whether the plan passed and how many projects are funded, also from regional priorities after a rejected plan. A tie names the presidency’s vote. A click, Esc, Enter, Space or a presenter remote skips it. It appears once per confirmed round and stays still when the system asks for reduced motion. SHOW_MS in dialog.js sets the duration.
 
-The results screen follows, also after a rejected plan. It shows the funded projects, every world indicator before and after the five years, and the same year without that round’s projects. Next round or Esc closes it. A presenter remote scrolls to the end first when a long list does not fit. The Results buttons in the decision history reopen any round.
+The results screen follows, also after a rejected plan. It shows the funded projects, every world indicator before and after the five years, and the same year without that round’s projects. Next round or Esc closes it and opens the new year. A presenter remote scrolls to the end first when a long list does not fit. The Results buttons in the decision history reopen any round.
 
 Each project’s effect is the difference between the world and the same world without that one project. The native model reruns once per project, which takes a few seconds. Projects interact, so the effects do not add up to the total. Changes below the thresholds in VISIBLE in server.py are left out.
 

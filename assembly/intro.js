@@ -556,5 +556,5 @@ const intro = (() => {
       if (!e.repeat) go(current + step);
     });
   }
-  return { setup, open, render, isOpen };
+  return { setup, open, render, isOpen, METRICS };
 })();

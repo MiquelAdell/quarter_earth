@@ -114,6 +114,7 @@ function localise() {
   results.render();
   dialog.render();
   verdict.render();
+  year.render();
   render();
 }
 function saveReplay() {
@@ -363,7 +364,7 @@ $("start").onclick = async () => {
   }
   session = { tables, order: shuffle(), agendaOrder: shuffle(), history: [] };
   draft = asDraft();
-  await update();
+  if (await update()) year.open();
 };
 $("advance").onclick = async () => {
   const yes = draft.votes.filter(Boolean).length,
@@ -460,7 +461,7 @@ $("lang").onchange = (e) => {
   localStorage.setItem("qe-language", e.target.value);
   localise();
   // Give the arrow keys back to the slides.
-  if (intro.isOpen() || results.isOpen()) e.target.blur();
+  if (intro.isOpen() || results.isOpen() || year.isOpen()) e.target.blur();
 };
 // Switching redraws the page, so wait until the moderator pauses.
 for (const type of ["pointermove", "pointerdown", "keydown", "wheel"])
@@ -515,6 +516,7 @@ Promise.all(
     results.setup();
     dialog.setup();
     verdict.setup();
+    year.setup();
     localise();
     if (session) update();
     else intro.open();
@@ -803,6 +805,7 @@ document.addEventListener("keydown", (e) => {
     intro.isOpen() ||
     results.isOpen() ||
     modalOpen() ||
+    year.isOpen() ||
     $("game").inert ||
     e.target.matches("input,select")
   )

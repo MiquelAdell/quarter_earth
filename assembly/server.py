@@ -379,6 +379,8 @@ class Handler(BaseHTTPRequestHandler):
             "/results.css": "text/css",
             "/dialog.js": "text/javascript",
             "/dialog.css": "text/css",
+            "/year.js": "text/javascript",
+            "/year.css": "text/css",
             "/cards.json": "application/json",
             "/mandates.json": "application/json",
             "/config.json": "application/json",

@@ -284,6 +284,8 @@ const results = (() => {
     request++;
     document.body.classList.remove("results-open");
     window.scrollTo(0, 0);
+    // A freshly confirmed round starts a new year. A replay may have moved past it.
+    if (fresh && index === session.history.length - 1) year.open();
   }
   function setup() {
     $("resultsClose").onclick = close;
@@ -309,5 +311,5 @@ const results = (() => {
       action[e.key]();
     });
   }
-  return { setup, open, render, isOpen };
+  return { setup, open, render, isOpen, INDICATORS };
 })();
