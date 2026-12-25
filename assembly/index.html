@@ -6,6 +6,7 @@
     <title>Quarter Earth · Assembly</title>
     <link rel="stylesheet" href="poster.css" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="intro.css" />
   </head>
   <body>
     <header>
@@ -24,6 +25,16 @@
         ><button id="resetTimer" data-i="resetTimer">Reset timer</button>
       </div>
     </header>
+    <section id="intro">
+      <div id="introStage" aria-live="off"></div>
+      <nav id="introNav">
+        <button id="introSkip">Skip introduction</button>
+        <div id="introLanguages" hidden></div>
+        <div id="introDots"></div>
+        <button id="introBack">Back</button>
+        <button id="introNext">Next</button>
+      </nav>
+    </section>
     <main>
       <div id="error" role="alert"></div>
       <section id="setup">
@@ -71,7 +82,7 @@
             Confirm vote and advance
           </button>
         </section>
-        <section>
+        <section id="mandateSection" hidden>
           <h2 data-i="mandates">Regional mandates</h2>
           <p data-i="mandateHint"></p>
           <table id="mandates" class="comparison"></table>
@@ -87,9 +98,11 @@
         <a href="/guide-ca.html">Guia</a> ·
         <a href="/guide-es.html">Guía</a>
         · <a href="/photos/credits.html">© Wikimedia Commons · Credits</a>
+        <button id="introOpen" data-i="intro">Introduction</button>
         <button id="new" data-i="new">New session</button>
       </footer>
     </main>
+    <script src="intro.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

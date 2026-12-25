@@ -8,6 +8,7 @@ from pathlib import Path
 from guide import topics
 
 HERE = Path(__file__).resolve().parent
+CONFIG = json.loads((HERE / "config.json").read_text())
 
 COPY = {
     "en": {
@@ -229,6 +230,8 @@ def render(lang, press=False, bw=False):
     titles = {x["id"]: x["name"][i] for x in projects}
 
     def mandate(region):
+        if not CONFIG["regionalMandates"]:
+            return ""
         goals = [
             f'{terms["labels"][k][i]} {sign}\u00a0{v}{terms["units"][k]}'
             for sign, bound in (("≤", "max"), ("≥", "min"))
@@ -253,7 +256,11 @@ def render(lang, press=False, bw=False):
                     )
                 ]
             )
-            + f'<p>{esc(MANDATE[lang]["rules"])}</p>',
+            + (
+                f'<p>{esc(MANDATE[lang]["rules"])}</p>'
+                if CONFIG["regionalMandates"]
+                else ""
+            ),
         )
     )
     for group, names, descs in [

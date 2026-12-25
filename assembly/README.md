@@ -10,11 +10,19 @@ Use a 1366 × 768 or larger display. Choose the language and number of regions, 
 
 The cost line turns amber for an invalid combination. Keys 1–8 follow screen positions. Match printed cards using # numbers. Green cards form the global proposal. If it fails, choose the actual purchases separately in Contingency. Select reserves after deciding which projects are funded. Ineligible projects include previous reserves and projects that would finish after 2052. The timer is manual. Reset it each round. Replay saves the original and attempts to reuse later decisions until one needs revision.
 
+## Introduction
+
+Eight slides open before the start screen. They present the story, the game, the regions, ministries and roles, a round and the indicators. A ninth covers the regional mandates when they are switched on. Move with the arrow keys, Space, a presenter remote or the buttons. Esc or Skip introduction closes them. They do not open when a session is saved. The Introduction button in the footer reopens them at any time and leaves the current round untouched.
+
+The slides follow the language menu. Three languages do not fit legibly on one slide, so All rotates them on the same timer and each new slide gets a full interval. The slides never advance by themselves. The text lives in intro.js. The mandates come from mandates.json and cards.json. Tests check that the region and ministry texts match the printed cards.
+
 ## Print
 
 The printing guide in the print folder covers file choice, scale and copies. It sits beside the kit PDFs and is linked from the facilitator guide. Its text lives in guide.py. If the page order in print.py changes, update the page numbers there. Do not mix the five regional identities with geographic model outputs.
 
 ## Regional mandates
+
+The mandates are switched off. To show them, set regionalMandates to true in config.json, restart the server and run package.sh again to rebuild the guides and kits. The setting controls the app section, the introduction slide, the facilitator guide and the printed region cards. The rest of this section describes the game with mandates on.
 
 Each region has public 2052 conditions and one or two projects it does not want funded. mandates.json holds the values for the kit, app and tests. Conditions use world indicators. They make no claim about conditions inside a region, and votes, budgets and projects are the same for everyone. A red line records a political cost. It does not block a project. At four tables everyone shares the Emerging Republics’ mandate.
 

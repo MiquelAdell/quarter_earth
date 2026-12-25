@@ -8,11 +8,50 @@ const assert = require("node:assert/strict");
     p.on("pageerror", (e) => errors.push(String(e)));
     p.on("dialog", (d) => d.accept());
     await p.goto(process.argv[2] || "http://127.0.0.1:8727");
+    const { regionalMandates } = await p.evaluate(() =>
+      fetch("/config.json").then((r) => r.json()),
+    );
+    const slideCount = regionalMandates ? 9 : 8;
+    const slide = () => p.locator("#introStage").getAttribute("data-slide");
+    const introOpen = () => p.locator("#intro").isVisible();
+    await p.waitForSelector("#intro");
+    assert.equal(await p.locator("#start").isVisible(), false);
+    await p.click("#introNext");
+    await p.keyboard.press("Space");
+    await p.keyboard.press("PageDown");
+    assert.equal(await slide(), "4");
+    for (const [value, name] of [
+      ["1", "Federació Industrial"],
+      ["2", "Federación Industrial"],
+      ["0", "Industrial Federation"],
+    ]) {
+      await p.selectOption("#lang", value);
+      assert.equal(await p.locator("#introStage h3").first().innerText(), name);
+      assert.equal(await slide(), "4");
+    }
+    await p.keyboard.press("ArrowLeft");
+    assert.equal(await slide(), "3");
+    await p.keyboard.press("Escape");
+    assert.equal(await introOpen(), false);
+    await p.click("#introOpen");
+    assert.equal(await p.locator("#introDots button").count(), slideCount);
+    for (let i = 0; i < slideCount; i++) await p.click("#introNext");
+    assert.equal(await introOpen(), false);
+    await p.reload();
+    await p.click("#introSkip");
     await p.click("#start");
     await p.waitForSelector(".card", { timeout: 10000 });
     assert.equal(await p.locator(".card").count(), 8);
     assert.equal(await p.locator("#summary .warn").count(), 0);
-    assert.doesNotMatch(await p.locator("#mandates").innerText(), /[✓✗]/);
+    const mandatesVisible = () => p.locator("#mandateSection").isVisible();
+    assert.equal(await mandatesVisible(), regionalMandates);
+    if (regionalMandates)
+      assert.doesNotMatch(await p.locator("#mandates").innerText(), /[✓✗]/);
+    await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    assert.ok((await p.evaluate(() => window.scrollY)) > 0);
+    assert.equal((await p.locator("header").boundingBox()).y, 0);
+    await p.click("#timer");
+    await p.click("#timer");
     for (const lang of ["1", "2", "0"]) {
       await p.selectOption("#lang", lang);
       console.log(lang, await p.locator("#deck").boundingBox());
@@ -21,6 +60,22 @@ const assert = require("node:assert/strict");
     await p.clock.install();
     await p.reload();
     await p.waitForSelector(".card");
+    assert.equal(await introOpen(), false);
+    await p.selectOption("#lang", "all");
+    // The introduction rotates on the same timer, and a new slide restarts it.
+    await p.click("#introOpen");
+    await p.clock.runFor(15000);
+    await p.keyboard.press("ArrowRight");
+    await p.clock.runFor(18000);
+    assert.equal(await htmlLang(), "en");
+    await p.clock.runFor(2400);
+    assert.equal(await htmlLang(), "ca");
+    assert.equal(await slide(), "2");
+    assert.equal(await p.locator("#introLanguages .on").innerText(), "CA");
+    await p.keyboard.press("1");
+    await p.keyboard.press("Escape");
+    assert.equal(await p.locator(".card.chosen").count(), 0);
+    await p.selectOption("#lang", "0");
     await p.selectOption("#lang", "all");
     for (const next of ["ca", "es", "en"]) {
       await p.clock.runFor(18000);
@@ -62,8 +117,11 @@ const assert = require("node:assert/strict");
     }
     await p.waitForSelector("#ending table");
     assert.equal(await p.locator("#ending tbody tr").count(), 7);
-    assert.equal(await p.locator("#mandates tbody tr").count(), 5);
-    assert.match(await p.locator("#mandates").innerText(), /[✓✗]/);
+    assert.equal(await mandatesVisible(), regionalMandates);
+    if (regionalMandates) {
+      assert.equal(await p.locator("#mandates tbody tr").count(), 5);
+      assert.match(await p.locator("#mandates").innerText(), /[✓✗]/);
+    }
     await p.locator("#history button").first().click();
     await p.waitForFunction(() =>
       document.querySelector("#summary h2").textContent.startsWith("2027"),
@@ -74,6 +132,7 @@ const assert = require("node:assert/strict");
     await p.click(".replay-controls button");
     await p.waitForSelector("#ending table");
     await p.click("#new");
+    await p.click("#introSkip");
     await p.selectOption("#tables", "5");
     await p.click("#start");
     await p.waitForSelector(".card");

@@ -215,8 +215,11 @@ class Handler(BaseHTTPRequestHandler):
             "/": "text/html",
             "/app.js": "text/javascript",
             "/style.css": "text/css",
+            "/intro.js": "text/javascript",
+            "/intro.css": "text/css",
             "/cards.json": "application/json",
             "/mandates.json": "application/json",
+            "/config.json": "application/json",
         }
         types["/poster.css"]="text/css"
         types.update({f"/photos/{i}.jpg":"image/jpeg" for i in CARDS})
@@ -245,6 +248,8 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8727
+    # The default queue of five drops photos when a page requests many at once.
+    ThreadingHTTPServer.request_queue_size = 64
     httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     print(f"http://127.0.0.1:{port}", flush=True)
     if "--open" in sys.argv:

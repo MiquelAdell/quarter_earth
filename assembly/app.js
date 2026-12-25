@@ -50,6 +50,7 @@ const words = {
     "Valor actual del món (condició per al 2052) → 2052 sense intervenció. El resultat es decideix el 2052.",
     "Valor actual del mundo (condición para 2052) → 2052 sin intervención. El resultado se decide en 2052.",
   ],
+  intro: ["Introduction", "Introducció", "Introducción"],
   new: ["New session", "Nova sessió", "Nueva sesión"],
 };
 const regions = [
@@ -71,6 +72,7 @@ let cycling = localStorage.getItem("qe-language") === "all",
   lastActivity = 0,
   cards = [],
   mandates = null,
+  config = null,
   session = JSON.parse(localStorage.getItem("qe-session") || "null"),
   state = null,
   draft = { proposal: [], votes: [], fallback: [], keep: [] },
@@ -100,6 +102,7 @@ function localise() {
     tr(["All", "Tots", "Todos"]) +
     (cycling ? " · " + ["EN", "CA", "ES"][language] : "");
   $("lang").value = cycling ? "all" : language;
+  intro.render();
   render();
 }
 function saveReplay() {
@@ -218,7 +221,8 @@ function render() {
   $("deck").parentElement.hidden = session.history.length === 5;
   $("keep").previousElementSibling.hidden = session.history.length >= 4;
   report(row);
-  renderMandates(row);
+  $("mandateSection").hidden = !config.regionalMandates;
+  if (config.regionalMandates) renderMandates(row);
   renderControls();
   $("history").replaceChildren();
   session.history.forEach((h, i) => {
@@ -421,6 +425,8 @@ $("lang").onchange = (e) => {
   nextSwitch = Date.now() + CYCLE_MS;
   localStorage.setItem("qe-language", e.target.value);
   localise();
+  // Give the arrow keys back to the slides.
+  if (intro.isOpen()) e.target.blur();
 };
 // Switching redraws the page, so wait until the moderator pauses.
 for (const type of ["pointermove", "pointerdown", "keydown", "wheel"])
@@ -465,14 +471,16 @@ $("resetTimer").onclick = () => {
   timerText();
 };
 Promise.all(
-  ["/cards.json", "/mandates.json"].map((url) =>
+  ["/cards.json", "/mandates.json", "/config.json"].map((url) =>
     fetch(url).then((r) => r.json()),
   ),
 )
   .then((data) => {
-    [cards, mandates] = data;
+    [cards, mandates, config] = data;
+    intro.setup();
     localise();
     if (session) update();
+    else intro.open();
   })
   .catch((e) => ($("error").textContent = e.message));
 
@@ -675,6 +683,7 @@ document.addEventListener("keydown", (e) => {
     e.ctrlKey ||
     e.altKey ||
     !state ||
+    intro.isOpen() ||
     $("game").inert ||
     e.target.matches("input,select")
   )

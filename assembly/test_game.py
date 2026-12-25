@@ -1,9 +1,13 @@
 import csv
 import re
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 from audit import REFERENCE
+from guide import CONFIG as GUIDE_CONFIG
 from guide import GUIDE, LANGS, PRINTING, render_guide, render_printing
-from print import render
+from print import CONFIG as PRINT_CONFIG
+from print import COPY, MANDATE, render
 from server import CARDS, MANDATES, session, resolve, simulate, allocation, mandates
 
 
@@ -158,6 +162,28 @@ def shape(value):
 
 
 class Guides(unittest.TestCase):
+    def test_introduction_matches_kit(self):
+        slides = (Path(__file__).parent / "intro.js").read_text()
+        missing = [
+            text
+            for copy in COPY.values()
+            for key in ("region_text", "role_names", "role_text")
+            for text in copy[key]
+            if f'"{text}"' not in slides
+        ]
+        self.assertEqual(missing, [])
+
+    def test_config_gates_regional_mandates(self):
+        for shown in (False, True):
+            value = {"regionalMandates": shown}
+            with patch.dict(GUIDE_CONFIG, value), patch.dict(PRINT_CONFIG, value):
+                for lang in LANGS:
+                    with self.subTest(shown=shown, lang=lang):
+                        self.assertEqual('id="mandates"' in render_guide(lang), shown)
+                        kit = render(lang)
+                        for text in MANDATE[lang].values():
+                            self.assertEqual(text in kit, shown)
+
     def test_translations_match(self):
         for source in (GUIDE, PRINTING):
             for lang in LANGS:

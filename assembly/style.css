@@ -16,6 +16,10 @@
 * {
   box-sizing: border-box;
 }
+/* Keep focused controls clear of the sticky header. */
+html {
+  scroll-padding-top: 5rem;
+}
 body,
 h1,
 h2,
@@ -38,6 +42,9 @@ footer,
   align-items: center;
 }
 header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   background: var(--ink);
   color: var(--cream);
   padding: 0 3vw;
@@ -421,7 +428,7 @@ footer {
   padding: 1rem 0;
   border-top: 2px solid var(--ink);
 }
-footer button {
+footer button:first-of-type {
   margin-left: auto;
 }
 a {

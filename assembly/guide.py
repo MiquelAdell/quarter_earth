@@ -6,10 +6,12 @@ list (list), numbered steps (("steps", [...])) or a table (("table", [rows])).
 """
 
 import html
+import json
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+CONFIG = json.loads((HERE / "config.json").read_text())
 LANGS = ("en", "ca", "es")
 
 GUIDE = {
@@ -60,7 +62,7 @@ GUIDE = {
                         (
                             "steps",
                             [
-                                "Read the situation aloud and explain the indicators.",
+                                "Show the introduction in the app. It covers the situation, regions, ministries, rounds and indicators.",
                                 "Assign regions and ministries.",
                                 "Show one card and explain its cost, time and effects.",
                                 "Start the session, then choose “Practice a copy” in the app. Tables discuss, name a representative and vote on a small proposal.",
@@ -159,6 +161,7 @@ GUIDE = {
                     "Using the app",
                     [
                         [
+                            "Introduction: use the arrow keys or a presenter remote to change slides. Press Esc to skip it. The Introduction button at the bottom of the page reopens it.",
                             "Choose projects: click them or press 1–8 by screen position.",
                             "Vote: tick only the regions that said yes.",
                             "Confirm: only after choosing the projects funded if the vote fails and any reserves.",
@@ -261,7 +264,7 @@ GUIDE = {
                         (
                             "steps",
                             [
-                                "Llegiu la situació en veu alta i expliqueu els indicadors.",
+                                "Mostreu la introducció de l’aplicació. Presenta la situació, les regions, els ministeris, les rondes i els indicadors.",
                                 "Assigneu les regions i els ministeris.",
                                 "Mostreu una carta i expliqueu-ne el cost, el temps i els efectes.",
                                 "Comenceu la sessió i trieu «Practica amb una còpia» a l’aplicació. Les taules debaten, trien representant i voten una proposta petita.",
@@ -360,6 +363,7 @@ GUIDE = {
                     "Fer servir l’aplicació",
                     [
                         [
+                            "Introducció: canvieu de diapositiva amb les fletxes o un comandament de presentacions. Premeu Esc per ometre-la. El botó Introducció, al peu de la pàgina, la torna a obrir.",
                             "Triar projectes: feu-hi clic o premeu 1–8 segons la posició a la pantalla.",
                             "Votar: marqueu només les regions que han votat que sí.",
                             "Confirmar: només després de triar els projectes finançats si la votació falla i les reserves, si n’hi ha.",
@@ -462,7 +466,7 @@ GUIDE = {
                         (
                             "steps",
                             [
-                                "Leed la situación en voz alta y explicad los indicadores.",
+                                "Mostrad la introducción de la aplicación. Presenta la situación, las regiones, los ministerios, las rondas y los indicadores.",
                                 "Asignad las regiones y los ministerios.",
                                 "Mostrad una carta y explicad su coste, tiempo y efectos.",
                                 "Empezad la sesión y elegid «Practicar con una copia» en la aplicación. Las mesas debaten, eligen representante y votan una propuesta pequeña.",
@@ -561,6 +565,7 @@ GUIDE = {
                     "Usar la aplicación",
                     [
                         [
+                            "Introducción: cambiad de diapositiva con las flechas o un mando de presentaciones. Pulsad Esc para omitirla. El botón Introducción, al pie de la página, la vuelve a abrir.",
                             "Elegir proyectos: haced clic en ellos o pulsad 1–8 según su posición en pantalla.",
                             "Votar: marcad solo las regiones que han votado que sí.",
                             "Confirmar: solo después de elegir los proyectos financiados si la votación falla y las reservas, si las hay.",
@@ -837,6 +842,10 @@ def document(lang, title, name, body):
 
 def render_guide(lang):
     g = GUIDE[lang]
+    shown = [
+        [s for s in part if s[0] != "mandates" or CONFIG["regionalMandates"]]
+        for part in g["sections"]
+    ]
     contents = "".join(
         f"<li><strong>{html.escape(part)}</strong><ul>"
         + "".join(
@@ -844,7 +853,7 @@ def render_guide(lang):
             for key, heading, _ in sections
         )
         + "</ul></li>"
-        for part, sections in zip(g["parts"], g["sections"])
+        for part, sections in zip(g["parts"], shown)
     )
     link = (
         f'<p class="callout">{html.escape(g["print_note"])} '
@@ -852,7 +861,7 @@ def render_guide(lang):
     )
     parts = "".join(
         f"<section><h2>{html.escape(part)}</h2>{''.join(map(topic, sections))}</section>"
-        for part, sections in zip(g["parts"], g["sections"])
+        for part, sections in zip(g["parts"], shown)
     )
     return document(
         lang, g["title"], "guide", f'<ul class="contents">{contents}</ul>{link}{parts}'
