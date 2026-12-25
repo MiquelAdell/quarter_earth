@@ -64,7 +64,7 @@ Opening checks used published context from different years. The model gives 1.49
 
 Wellbeing and biodiversity pressure are model indices. Regional outlook is identical across regions throughout the reference run, so the shared display makes no claims about regional inequality. Food compares total calories supplied with demand. Land and water show requirements relative to available resources. Pressure above 90% raises a warning. A falling emissions line can reflect shortages. Look at supply before drawing conclusions.
 
-The project source field names the original Half-Earth project. The deck retains selected direct effects, replaces the original political costs and gates, and excludes stochastic outcomes, NPC logic and automatic events. Effects begin before the final production step of the stated period. Climate feedback may follow later. Two workshop-specific adjustments keep effects measurable. Energy demand percentages apply to production orders because regional energy demand is ignored. Biodiversity modifiers are reapplied after the annual recalculation. Solar and nuclear together transfer exactly seven available coal shares. Road electrification excludes overlapping transport fuel cuts. Earlier game modes are untouched.
+The project source field names the original Half-Earth project. The deck retains selected direct effects, replaces the original political costs and gates, and excludes stochastic outcomes, NPC logic and automatic events. Effects begin before the final production step of the stated period. Climate feedback may follow later. Two workshop-specific adjustments keep effects measurable. Energy demand percentages apply to production orders because regional energy demand is ignored. Biodiversity modifiers are reapplied after the annual recalculation. Solar and nuclear together transfer exactly seven available coal shares. Road electrification excludes overlapping transport fuel cuts. These two adjustments leave earlier game modes untouched.
 
 Some cards depart from the original projects:
 
@@ -74,7 +74,7 @@ Some cards depart from the original projects:
 
 The deck moves remedies forward in a shortfall. Open-Ocean Fish Farms and Factory Farming Reform raise biodiversity pressure, so high pressure no longer brings them in. Fish Farms counts as a food remedy instead.
 
-Two engine errors were corrected on 2026-12-25. Cards that change crop, livestock or energy yields now also change the land and water needed. Before, they changed only output. The process CO₂ of concrete and chemicals is now read in the right unit. The source world gives it in kilograms per person and the engine reads grams, so util/workshop_world.py multiplies it by 1,000. This adds about 3.2 Gt a year in 2027 and gives Low-Carbon Concrete and Biofabrication a visible effect. Other game modes keep the original values.
+Two engine errors were corrected on 2026-12-25. Cards that change crop, livestock or energy yields now also change the land and water needed. Before, they changed only output. The process CO₂ of concrete and chemicals is now read in the right unit. The source world gives it in kilograms per person and the engine reads grams, so util/workshop_world.py multiplies it by 1,000. This adds about 3.2 Gt a year in 2027 and gives Low-Carbon Concrete and Biofabrication a visible effect. The unit correction applies only to the workshop world. The yield correction is in the shared engine, so it also affects the other game modes.
 
 ## Verification and limits
 
