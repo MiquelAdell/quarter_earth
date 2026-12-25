@@ -10,37 +10,37 @@
         {
           "profile": "debug",
           "run": 1,
-          "rows_sha256": "8e648805d97ffb1f1abda59f18c724f878fc28cc1a69e03456028cea3f8e23ef",
+          "rows_sha256": "fead5cfc211a614021780bfabf724dde71e28dfe81539d63c7db03ed37bb4ba4",
           "nox_append_lengths": "OH:287,ozone:287"
         },
         {
           "profile": "debug",
           "run": 2,
-          "rows_sha256": "8e648805d97ffb1f1abda59f18c724f878fc28cc1a69e03456028cea3f8e23ef",
+          "rows_sha256": "fead5cfc211a614021780bfabf724dde71e28dfe81539d63c7db03ed37bb4ba4",
           "nox_append_lengths": "OH:287,ozone:287"
         },
         {
           "profile": "debug",
           "run": 3,
-          "rows_sha256": "8e648805d97ffb1f1abda59f18c724f878fc28cc1a69e03456028cea3f8e23ef",
+          "rows_sha256": "fead5cfc211a614021780bfabf724dde71e28dfe81539d63c7db03ed37bb4ba4",
           "nox_append_lengths": "OH:287,ozone:287"
         },
         {
           "profile": "release",
           "run": 1,
-          "rows_sha256": "8e648805d97ffb1f1abda59f18c724f878fc28cc1a69e03456028cea3f8e23ef",
+          "rows_sha256": "fead5cfc211a614021780bfabf724dde71e28dfe81539d63c7db03ed37bb4ba4",
           "nox_append_lengths": "OH:287,ozone:287"
         },
         {
           "profile": "release",
           "run": 2,
-          "rows_sha256": "8e648805d97ffb1f1abda59f18c724f878fc28cc1a69e03456028cea3f8e23ef",
+          "rows_sha256": "fead5cfc211a614021780bfabf724dde71e28dfe81539d63c7db03ed37bb4ba4",
           "nox_append_lengths": "OH:287,ozone:287"
         },
         {
           "profile": "release",
           "run": 3,
-          "rows_sha256": "8e648805d97ffb1f1abda59f18c724f878fc28cc1a69e03456028cea3f8e23ef",
+          "rows_sha256": "fead5cfc211a614021780bfabf724dde71e28dfe81539d63c7db03ed37bb4ba4",
           "nox_append_lengths": "OH:287,ozone:287"
         }
       ],
@@ -50,10 +50,10 @@
       "cross_profile": {},
       "nox_sections_equal": true,
       "web_replay": {
-        "open_loop_tgav_minus_native_min_c": -0.0021696233231751627,
-        "open_loop_tgav_minus_native_max_c": 8.446721100341392e-08,
+        "open_loop_tgav_minus_native_min_c": -0.0022119999843368543,
+        "open_loop_tgav_minus_native_max_c": 6.28161185289855e-08,
         "open_loop_tgav_minus_native_max_abs_year": 2037,
-        "open_loop_tgav_minus_native_2052_c": -0.001921115319003075
+        "open_loop_tgav_minus_native_2052_c": -0.001952731080431036
       }
     },
     "b_comfort_and_technology": {
@@ -61,159 +61,37 @@
         {
           "profile": "debug",
           "run": 1,
-          "rows_sha256": "c6d731bb59174ad335a6dd7c354273df20e8ea99be887657f87f26e286026095",
+          "rows_sha256": "7ed5a873f8085ec3128a9187eed1a03a547b6902906cbe905065a7de30e4450f",
           "nox_append_lengths": "OH:287,ozone:287"
         },
         {
           "profile": "debug",
           "run": 2,
-          "rows_sha256": "c6d731bb59174ad335a6dd7c354273df20e8ea99be887657f87f26e286026095",
+          "rows_sha256": "7ed5a873f8085ec3128a9187eed1a03a547b6902906cbe905065a7de30e4450f",
           "nox_append_lengths": "OH:287,ozone:287"
         },
         {
           "profile": "debug",
           "run": 3,
-          "rows_sha256": "c6d731bb59174ad335a6dd7c354273df20e8ea99be887657f87f26e286026095",
+          "rows_sha256": "7ed5a873f8085ec3128a9187eed1a03a547b6902906cbe905065a7de30e4450f",
           "nox_append_lengths": "OH:287,ozone:287"
         },
         {
           "profile": "release",
           "run": 1,
-          "rows_sha256": "be04bc71ffb8598bb5f37ca1b128a7fa5db3eb77725b24392ff681b04d9f69e0",
+          "rows_sha256": "7ed5a873f8085ec3128a9187eed1a03a547b6902906cbe905065a7de30e4450f",
           "nox_append_lengths": "OH:287,ozone:287"
         },
         {
           "profile": "release",
           "run": 2,
-          "rows_sha256": "be04bc71ffb8598bb5f37ca1b128a7fa5db3eb77725b24392ff681b04d9f69e0",
+          "rows_sha256": "7ed5a873f8085ec3128a9187eed1a03a547b6902906cbe905065a7de30e4450f",
           "nox_append_lengths": "OH:287,ozone:287"
         },
         {
           "profile": "release",
           "run": 3,
-          "rows_sha256": "be04bc71ffb8598bb5f37ca1b128a7fa5db3eb77725b24392ff681b04d9f69e0",
-          "nox_append_lengths": "OH:287,ozone:287"
-        }
-      ],
-      "distinct_outputs": 2,
-      "bit_identical_within_profile": true,
-      "bit_identical_across_profiles": false,
-      "cross_profile": {
-        "debug_vs_release": {
-          "discrete_mismatches": [],
-          "numeric_max_abs": {
-            "numeric.extinction_rate": {
-              "max_abs": 7.62939453125e-06,
-              "year": 2046
-            }
-          }
-        }
-      },
-      "nox_sections_equal": true,
-      "web_replay": {
-        "open_loop_tgav_minus_native_min_c": -0.002001337958517979,
-        "open_loop_tgav_minus_native_max_c": 0.006356556294775162,
-        "open_loop_tgav_minus_native_max_abs_year": 2052,
-        "open_loop_tgav_minus_native_2052_c": 0.006356556294775162
-      }
-    },
-    "c_sufficiency": {
-      "runs": [
-        {
-          "profile": "debug",
-          "run": 1,
-          "rows_sha256": "fb77fb9a0ae568a0ff20e6c8fa7f76d15e14260574ee7a5f23c690350411e92c",
-          "nox_append_lengths": "OH:287,ozone:287"
-        },
-        {
-          "profile": "debug",
-          "run": 2,
-          "rows_sha256": "fb77fb9a0ae568a0ff20e6c8fa7f76d15e14260574ee7a5f23c690350411e92c",
-          "nox_append_lengths": "OH:287,ozone:287"
-        },
-        {
-          "profile": "debug",
-          "run": 3,
-          "rows_sha256": "fb77fb9a0ae568a0ff20e6c8fa7f76d15e14260574ee7a5f23c690350411e92c",
-          "nox_append_lengths": "OH:287,ozone:287"
-        },
-        {
-          "profile": "release",
-          "run": 1,
-          "rows_sha256": "df9087255ffc3ccd44ac6946efb33583cae564e63eae8331cf0e6dbf126cf9e9",
-          "nox_append_lengths": "OH:287,ozone:287"
-        },
-        {
-          "profile": "release",
-          "run": 2,
-          "rows_sha256": "df9087255ffc3ccd44ac6946efb33583cae564e63eae8331cf0e6dbf126cf9e9",
-          "nox_append_lengths": "OH:287,ozone:287"
-        },
-        {
-          "profile": "release",
-          "run": 3,
-          "rows_sha256": "df9087255ffc3ccd44ac6946efb33583cae564e63eae8331cf0e6dbf126cf9e9",
-          "nox_append_lengths": "OH:287,ozone:287"
-        }
-      ],
-      "distinct_outputs": 2,
-      "bit_identical_within_profile": true,
-      "bit_identical_across_profiles": false,
-      "cross_profile": {
-        "debug_vs_release": {
-          "discrete_mismatches": [],
-          "numeric_max_abs": {
-            "numeric.extinction_rate": {
-              "max_abs": 7.62939453125e-06,
-              "year": 2040
-            }
-          }
-        }
-      },
-      "nox_sections_equal": true,
-      "web_replay": {
-        "open_loop_tgav_minus_native_min_c": -0.0015644637242422377,
-        "open_loop_tgav_minus_native_max_c": 0.0008822825411045621,
-        "open_loop_tgav_minus_native_max_abs_year": 2027,
-        "open_loop_tgav_minus_native_2052_c": -0.0010570055532994616
-      }
-    },
-    "d_preserves_only": {
-      "runs": [
-        {
-          "profile": "debug",
-          "run": 1,
-          "rows_sha256": "8d922157a09c16c114295e08be38b013515c79674c2a4312cf789b9fbfec1586",
-          "nox_append_lengths": "OH:287,ozone:287"
-        },
-        {
-          "profile": "debug",
-          "run": 2,
-          "rows_sha256": "8d922157a09c16c114295e08be38b013515c79674c2a4312cf789b9fbfec1586",
-          "nox_append_lengths": "OH:287,ozone:287"
-        },
-        {
-          "profile": "debug",
-          "run": 3,
-          "rows_sha256": "8d922157a09c16c114295e08be38b013515c79674c2a4312cf789b9fbfec1586",
-          "nox_append_lengths": "OH:287,ozone:287"
-        },
-        {
-          "profile": "release",
-          "run": 1,
-          "rows_sha256": "8d922157a09c16c114295e08be38b013515c79674c2a4312cf789b9fbfec1586",
-          "nox_append_lengths": "OH:287,ozone:287"
-        },
-        {
-          "profile": "release",
-          "run": 2,
-          "rows_sha256": "8d922157a09c16c114295e08be38b013515c79674c2a4312cf789b9fbfec1586",
-          "nox_append_lengths": "OH:287,ozone:287"
-        },
-        {
-          "profile": "release",
-          "run": 3,
-          "rows_sha256": "8d922157a09c16c114295e08be38b013515c79674c2a4312cf789b9fbfec1586",
+          "rows_sha256": "7ed5a873f8085ec3128a9187eed1a03a547b6902906cbe905065a7de30e4450f",
           "nox_append_lengths": "OH:287,ozone:287"
         }
       ],
@@ -223,10 +101,112 @@
       "cross_profile": {},
       "nox_sections_equal": true,
       "web_replay": {
-        "open_loop_tgav_minus_native_min_c": -0.0021634255565619043,
-        "open_loop_tgav_minus_native_max_c": 0.008715599226556847,
+        "open_loop_tgav_minus_native_min_c": -0.002046779099629248,
+        "open_loop_tgav_minus_native_max_c": 0.006273502769049699,
+        "open_loop_tgav_minus_native_max_abs_year": 2052,
+        "open_loop_tgav_minus_native_2052_c": 0.006273502769049699
+      }
+    },
+    "c_sufficiency": {
+      "runs": [
+        {
+          "profile": "debug",
+          "run": 1,
+          "rows_sha256": "8545415e4621a3e6b147fb646d26147ce224c9a2f8bef891a3d3ded65eb74763",
+          "nox_append_lengths": "OH:287,ozone:287"
+        },
+        {
+          "profile": "debug",
+          "run": 2,
+          "rows_sha256": "8545415e4621a3e6b147fb646d26147ce224c9a2f8bef891a3d3ded65eb74763",
+          "nox_append_lengths": "OH:287,ozone:287"
+        },
+        {
+          "profile": "debug",
+          "run": 3,
+          "rows_sha256": "8545415e4621a3e6b147fb646d26147ce224c9a2f8bef891a3d3ded65eb74763",
+          "nox_append_lengths": "OH:287,ozone:287"
+        },
+        {
+          "profile": "release",
+          "run": 1,
+          "rows_sha256": "8545415e4621a3e6b147fb646d26147ce224c9a2f8bef891a3d3ded65eb74763",
+          "nox_append_lengths": "OH:287,ozone:287"
+        },
+        {
+          "profile": "release",
+          "run": 2,
+          "rows_sha256": "8545415e4621a3e6b147fb646d26147ce224c9a2f8bef891a3d3ded65eb74763",
+          "nox_append_lengths": "OH:287,ozone:287"
+        },
+        {
+          "profile": "release",
+          "run": 3,
+          "rows_sha256": "8545415e4621a3e6b147fb646d26147ce224c9a2f8bef891a3d3ded65eb74763",
+          "nox_append_lengths": "OH:287,ozone:287"
+        }
+      ],
+      "distinct_outputs": 1,
+      "bit_identical_within_profile": true,
+      "bit_identical_across_profiles": true,
+      "cross_profile": {},
+      "nox_sections_equal": true,
+      "web_replay": {
+        "open_loop_tgav_minus_native_min_c": -0.0015966107148506214,
+        "open_loop_tgav_minus_native_max_c": 0.0008436355109342486,
+        "open_loop_tgav_minus_native_max_abs_year": 2027,
+        "open_loop_tgav_minus_native_2052_c": -0.0010788593026456184
+      }
+    },
+    "d_preserves_only": {
+      "runs": [
+        {
+          "profile": "debug",
+          "run": 1,
+          "rows_sha256": "1a585cd27668a2585bc74089a7bfe8d177747c8ec84878a6738355e4c04077ba",
+          "nox_append_lengths": "OH:287,ozone:287"
+        },
+        {
+          "profile": "debug",
+          "run": 2,
+          "rows_sha256": "1a585cd27668a2585bc74089a7bfe8d177747c8ec84878a6738355e4c04077ba",
+          "nox_append_lengths": "OH:287,ozone:287"
+        },
+        {
+          "profile": "debug",
+          "run": 3,
+          "rows_sha256": "1a585cd27668a2585bc74089a7bfe8d177747c8ec84878a6738355e4c04077ba",
+          "nox_append_lengths": "OH:287,ozone:287"
+        },
+        {
+          "profile": "release",
+          "run": 1,
+          "rows_sha256": "1a585cd27668a2585bc74089a7bfe8d177747c8ec84878a6738355e4c04077ba",
+          "nox_append_lengths": "OH:287,ozone:287"
+        },
+        {
+          "profile": "release",
+          "run": 2,
+          "rows_sha256": "1a585cd27668a2585bc74089a7bfe8d177747c8ec84878a6738355e4c04077ba",
+          "nox_append_lengths": "OH:287,ozone:287"
+        },
+        {
+          "profile": "release",
+          "run": 3,
+          "rows_sha256": "1a585cd27668a2585bc74089a7bfe8d177747c8ec84878a6738355e4c04077ba",
+          "nox_append_lengths": "OH:287,ozone:287"
+        }
+      ],
+      "distinct_outputs": 1,
+      "bit_identical_within_profile": true,
+      "bit_identical_across_profiles": true,
+      "cross_profile": {},
+      "nox_sections_equal": true,
+      "web_replay": {
+        "open_loop_tgav_minus_native_min_c": -0.002208080413751201,
+        "open_loop_tgav_minus_native_max_c": 0.00861544359541444,
         "open_loop_tgav_minus_native_max_abs_year": 2042,
-        "open_loop_tgav_minus_native_2052_c": 0.0016993955173640884
+        "open_loop_tgav_minus_native_2052_c": 0.0016494232724975078
       }
     }
   }

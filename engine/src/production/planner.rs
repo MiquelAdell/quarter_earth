@@ -275,9 +275,12 @@ pub fn calculate_required(orders: &[ProductionOrder]) -> (ResourceMap, Feedstock
     let mut resources = resources!();
     let mut feedstocks = feedstocks!();
     for order in orders {
-        let (feedstock, amount) = order.process.feedstock;
-        feedstocks[feedstock] += amount * order.amount;
-        resources += order.process.resources * order.amount;
+        // Use the adjusted values, as `produce_amount` does, so that a change
+        // in a process's yield changes the land, water and energy it needs.
+        // Quarter Earth change; upstream uses the unmodified values.
+        let feedstock = order.process.feedstock.0;
+        feedstocks[feedstock] += order.process.adj_feedstock_amount() * order.amount;
+        resources += order.process.adj_resources() * order.amount;
         // println!("{:?}", order.process.name);
         // println!("  Electricity: {:?}TWh", order.process.resources.electricity * order.amount * 1e-9);
         // println!("  Fuel: {:?}TWh", order.process.resources.fuel * order.amount * 1e-9);
@@ -449,6 +452,33 @@ mod test {
             coal: 100.
         );
         assert_eq!(required_f, expected);
+    }
+
+    #[test]
+    fn test_required_follows_output_modifiers() {
+        // A process that yields 25% more needs less for the same order.
+        // One that yields half needs twice as much.
+        let process = |output_modifier: f32| Process {
+            mix_share: 20,
+            output: Output::PlantCalories,
+            resources: resources!(land: 1., water: 2.),
+            feedstock: (Feedstock::Oil, 1.),
+            output_modifier,
+            ..Default::default()
+        };
+        let required = |output_modifier: f32| {
+            let process = process(output_modifier);
+            let order = process.production_order(&outputs!(plant_calories: 100.));
+            calculate_required(&[order])
+        };
+        assert_eq!(
+            required(0.25),
+            (resources!(land: 80., water: 160.), feedstocks!(oil: 80.))
+        );
+        assert_eq!(
+            required(-0.5),
+            (resources!(land: 200., water: 400.), feedstocks!(oil: 200.))
+        );
     }
 
     #[test]

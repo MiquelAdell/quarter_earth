@@ -51,6 +51,8 @@ CARD_DESCRIPTIONS = {
     "Organic Transition": "Move 20% of crop agriculture from industrial to organic production.",
 }
 
+INDUSTRIES_IN_KG = ("Concrete", "Chemical")
+
 # Each tuple is card name, source process name, target process name, and
 # amount in five-percent units. Retired coal is a zero-capacity sink, keeping
 # phase-out reversible while intentionally reducing available electricity.
@@ -320,6 +322,14 @@ def main():
     world["processes"].append(coal_sink)
     world["lifespan"] = 30
     world["planning_anchor"] = 2022
+
+    # DEFAULT.world gives process CO2 for these industries in kg per person,
+    # while every other emission is in grams. The total, about 3 Gt a year,
+    # was counted a thousand times too low.
+    industries = {industry["name"]: industry for industry in world["industries"]}
+    for name in INDUSTRIES_IN_KG:
+        co2 = industries[name]["byproducts"]["co2"]
+        industries[name]["byproducts"]["co2"] = round(co2 * 1000, 2)
 
     # 5. Delete all events (M1 also runs with SKIP_EVENTS; belt-and-braces).
     world["events"] = []

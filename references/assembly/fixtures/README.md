@@ -6,9 +6,13 @@ They were produced by the headless reference driver on branch
 regenerated on top of `cb487502`, which includes the native climate fix in
 `game/src/climate.rs`, with the production-allocator fix in
 `engine/src/production/planner.rs` applied. The allocator fix diverges from
-upstream when land is scarce; see model-baseline §7.1. They use the embedded workshop world
+upstream when land is scarce; see model-baseline §7.1. They were regenerated
+on 2026-12-25 after two more fixes: land, water and energy needs now follow a
+process's yield, and the CO₂ of concrete and chemicals is counted in grams
+instead of kilograms. The numbers quoted in model-baseline predate both.
+They use the embedded workshop world
 `engine/assets/WORKSHOP.world` (sha256
-`e42723ddae162eb841020610e34d36eabab9d374d797ad5057c17973f105ea5d`).
+`7a2190bd870bcc7b5d997deb729eaa8bbc4412b15aaceb5b443ce2292fdc3865`).
 Read `../model-baseline.md` first. It explains the driver, the climate path
 and the tolerances.
 
