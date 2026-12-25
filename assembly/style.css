@@ -382,9 +382,40 @@ main {
   height: 1.1em;
   vertical-align: middle;
 }
-#fallback button,
 #keep button {
   margin: 0 0.35rem 0.35rem 0;
+}
+#rankings {
+  display: grid;
+  gap: 0.35rem;
+}
+#rankings div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 16rem) repeat(8, minmax(3.4rem, 5.5rem));
+  gap: 0.35rem;
+  align-items: center;
+}
+#rankings button {
+  padding-inline: 0.2rem;
+}
+#rankings button:disabled {
+  opacity: 0.45;
+}
+#rankings i {
+  display: inline-block;
+  min-width: 1.35em;
+  margin-right: 0.3em;
+  border-radius: 1em;
+  background: var(--sun);
+  color: var(--ink);
+  font-style: normal;
+}
+#contingency {
+  margin: 0.8rem 0;
+}
+#contingency ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.2rem;
 }
 .panel button.selected {
   background: var(--ink);

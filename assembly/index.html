@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="poster.css" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="intro.css" />
+    <link rel="stylesheet" href="results.css" />
   </head>
   <body>
     <header>
@@ -34,6 +35,10 @@
         <button id="introBack">Back</button>
         <button id="introNext">Next</button>
       </nav>
+    </section>
+    <section id="results">
+      <div id="resultsStage"></div>
+      <nav id="resultsNav"><button id="resultsClose">Next round</button></nav>
     </section>
     <main>
       <div id="error" role="alert"></div>
@@ -70,9 +75,10 @@
           <div id="votes" class="votes"></div>
           <div id="fallbackWrap">
             <h3 data-i="fallback">
-              If the vote fails, select the funded projects
+              Plan rejected: enter each region’s top three, in order
             </h3>
-            <div id="fallback"></div>
+            <div id="rankings"></div>
+            <div id="contingency" role="status"></div>
           </div>
           <h3 data-i="retain">
             Keep up to two unselected projects for next round
@@ -103,6 +109,7 @@
       </footer>
     </main>
     <script src="intro.js"></script>
+    <script src="results.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

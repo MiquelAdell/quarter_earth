@@ -1,0 +1,227 @@
+/* Uses the same scale as the introduction. Long lists scroll. */
+body.results-open {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+body.results-open main,
+body:not(.results-open) #results {
+  display: none;
+}
+#results {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: max(11px, min(1.171vw, (100vh - 4.1rem) / 44));
+}
+#resultsStage {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+  padding: 0.9em 3em 0.8em;
+}
+#resultsStage > * {
+  flex-shrink: 0;
+}
+:where(#resultsStage) :where(h3, ul, li, dl, dd) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(#resultsStage) :where(h2, h3) {
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 1.04;
+}
+.results-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3em 1.2em;
+}
+.results-head > strong {
+  font: 900 2em/1 var(--display);
+  background: var(--ink);
+  color: var(--sun);
+  padding: 0.25em 0.5em;
+}
+.results-head h2 {
+  font-size: 2.6em;
+}
+.results-head p {
+  font-size: 1.35em;
+  font-weight: 600;
+}
+.results-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 0.15em solid var(--ink);
+  box-shadow: 0 0.25em var(--ink);
+}
+.results-metrics li {
+  padding: 0.6em 1em;
+  background: var(--sun);
+}
+.results-metrics li + li {
+  border-left: 0.15em solid var(--ink);
+}
+.results-metrics li:nth-child(2) {
+  background: #ff8969;
+}
+.results-metrics li:nth-child(3) {
+  background: var(--leaf);
+}
+.results-metrics li:nth-child(4) {
+  background: var(--blue);
+}
+.results-metrics h3 {
+  font-size: 1.25em;
+}
+.results-metrics p {
+  font-size: 1.1em;
+  font-weight: 550;
+}
+.results-metrics .move {
+  font-size: 1.35em;
+  font-weight: 700;
+}
+.results-metrics .move strong {
+  font: 900 1.5em/1.2 var(--display);
+  white-space: nowrap;
+}
+.results-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 1.6em;
+}
+.results-details div {
+  display: flex;
+  gap: 0.5em;
+  padding: 0.1em 0.2em;
+  border-bottom: 0.08em solid var(--ink);
+}
+.results-details .short {
+  background: #ffd1b3;
+  color: #78141a;
+}
+.results-details dd {
+  white-space: nowrap;
+}
+.results-details dt {
+  font-weight: 700;
+}
+.results-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 1.2em;
+}
+.results-title h2 {
+  font-size: 1.8em;
+}
+.results-title p {
+  font-size: 1.1em;
+  font-weight: 550;
+}
+#results .better {
+  background: var(--leaf);
+}
+#results .worse {
+  background: #ff9b84;
+}
+.results-title span {
+  padding: 0.05em 0.5em;
+  border: 0.08em solid var(--ink);
+}
+#resultsStage .results-projects {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows), minmax(3em, 1fr) auto auto);
+  gap: 0.6em 0.8em;
+}
+.results-projects article {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  overflow: hidden;
+  background: var(--cream);
+  border: 0.15em solid var(--ink);
+  border-radius: 0.5em;
+  box-shadow: 0 0.25em var(--ink);
+}
+.results-projects .poster span {
+  position: absolute;
+  left: 0.5em;
+  top: 0.5em;
+  padding: 0.15em 0.45em;
+  border-radius: 0.2em;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 800;
+}
+.results-projects h3 {
+  display: flex;
+  align-items: center;
+  font-size: 1.35em;
+  padding: 0.25em 0.5em;
+  background: var(--paper);
+  border-block: 0.09em solid var(--ink);
+}
+.outcome {
+  display: grid;
+  align-content: start;
+  gap: 0.35em;
+  padding: 0.45em 0.6em 0.55em;
+}
+.outcome p,
+.outcome small {
+  font-size: 1.1em;
+  font-weight: 550;
+}
+.outcome ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+}
+.outcome li {
+  font-size: 1.05em;
+  font-weight: 600;
+  line-height: 1.15;
+  padding: 0.12em 0.4em;
+  border: 0.08em solid var(--ink);
+  border-radius: 0.25em;
+}
+.outcome b {
+  white-space: nowrap;
+}
+.outcome .building {
+  font-weight: 800;
+}
+.outcome .later {
+  padding: 0.25em 0.5em;
+  border: 0.1em dashed var(--ink);
+}
+#resultsNav {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.5em 3em;
+  background: var(--ink);
+}
+#resultsClose {
+  font-size: 1.05em;
+  background: var(--sun);
+  border-color: var(--sun);
+}
+@media (max-width: 800px) {
+  .results-metrics,
+  #resultsStage .results-projects {
+    grid-template-columns: 1fr 1fr;
+  }
+}

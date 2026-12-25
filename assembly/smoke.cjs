@@ -106,6 +106,9 @@ const assert = require("node:assert/strict");
     await p.locator("#votes input").nth(1).check();
     await p.locator("#votes input").nth(2).check();
     for (let i = 0; i < 5; i++) {
+      for (let v = 0; v < 3; v++)
+        await p.locator("#votes input").nth(v).check();
+      assert.equal(await p.locator("#rankings").isVisible(), false);
       await p.click("#advance");
       await p.waitForFunction(
         (year) =>
@@ -113,7 +116,23 @@ const assert = require("node:assert/strict");
         String(2032 + i * 5),
         { timeout: 10000 },
       );
-      if (i === 1) await p.reload();
+      // The results replace the page until the moderator moves on.
+      assert.equal(await p.locator("#results").isVisible(), true);
+      assert.equal(await p.locator("#deck").isVisible(), false);
+      if (i === 0) {
+        assert.equal(await p.locator(".results-projects article").count(), 1);
+        await p.waitForSelector(".outcome .better", { timeout: 20000 });
+        assert.match(await p.locator(".outcome").innerText(), /Emissions −6\.5 Gt/);
+        assert.match(await p.locator(".later").innerText(), /Temperature/);
+        await p.selectOption("#lang", "1");
+        assert.match(await p.locator(".later").innerText(), /Temperatura/);
+        await p.selectOption("#lang", "0");
+        await p.keyboard.press("1");
+        await p.keyboard.press("Escape");
+        assert.equal(await p.locator(".card.chosen").count(), 0);
+      } else if (i === 1) await p.reload();
+      else await p.click("#resultsClose");
+      assert.equal(await p.locator("#results").isVisible(), false);
     }
     await p.waitForSelector("#ending table");
     assert.equal(await p.locator("#ending tbody tr").count(), 7);
@@ -122,12 +141,17 @@ const assert = require("node:assert/strict");
       assert.equal(await p.locator("#mandates tbody tr").count(), 5);
       assert.match(await p.locator("#mandates").innerText(), /[✓✗]/);
     }
+    await p.locator("#history p").first().locator("button").nth(1).click();
+    assert.match(await p.locator(".results-head").innerText(), /2027 → 2032/);
+    await p.click("#resultsClose");
     await p.locator("#history button").first().click();
     await p.waitForFunction(() =>
       document.querySelector("#summary h2").textContent.startsWith("2027"),
     );
     await p.keyboard.press("1");
     await p.click("#advance");
+    await p.waitForSelector("#results", { state: "visible" });
+    await p.keyboard.press("Escape");
     await p.waitForSelector("#ending table");
     await p.click(".replay-controls button");
     await p.waitForSelector("#ending table");
@@ -138,13 +162,49 @@ const assert = require("node:assert/strict");
     await p.waitForSelector(".card");
     await p.click(".replay-controls button");
     await p.waitForSelector(".replay-controls p");
-    await p.locator("#fallback button").first().click();
+    // A rejected plan cannot be confirmed until every region has three projects.
+    const rank = (region, position) =>
+      p.locator("#rankings div").nth(region).locator("button").nth(position);
+    assert.equal(await p.locator("#rankings div").count(), 5);
+    for (let r = 0; r < 5; r++)
+      for (const position of [0, 2, 3]) {
+        assert.equal(await p.locator("#advance").isDisabled(), true);
+        await rank(r, position).click();
+      }
+    assert.equal(await rank(0, 1).isDisabled(), true);
+    assert.equal(await rank(0, 2).locator("i").innerText(), "2");
+    await p.waitForSelector("#contingency li");
+    assert.match(
+      await p.locator("#contingency li").first().innerText(),
+      /#9 .*35 PC · Industrial Federation \+ .*Emerging Republics/,
+    );
+    // Reordering one region changes the preview. Funded projects cannot be kept.
+    await rank(4, 0).click();
+    assert.match(
+      await p.locator("#contingency").innerText(),
+      /needed from: Emerging Republics$/,
+    );
+    await rank(4, 0).click();
+    assert.equal(await rank(4, 0).locator("i").innerText(), "3");
+    await p.waitForSelector("#contingency li");
+    await p.locator("#keep button").first().click();
+    assert.equal(await p.locator("#advance").isDisabled(), true);
+    await p.locator("#keep button").first().click();
     await p.locator("#keep button").nth(1).click();
+    if (process.argv[3])
+      await p.locator(".panel").screenshot({ path: process.argv[3] + "/ranking.png" });
     await p.click("#advance");
     await p.waitForFunction(() =>
       document.querySelector("#summary h2").textContent.startsWith("2032"),
     );
-    assert.match(await p.locator("#history").innerText(), /2027: 9/);
+    await p.waitForSelector("#results", { state: "visible" });
+    assert.match(await p.locator("#resultsStage").innerText(), /Paid by Industrial Federation \+/);
+    if (process.argv[3]) {
+      await p.waitForSelector(".outcome li", { timeout: 20000 });
+      await p.screenshot({ path: process.argv[3] + "/results.png" });
+    }
+    await p.click("#resultsClose");
+    assert.match(await p.locator("#history").innerText(), /2027: .*\b9\b/);
     assert.match(await p.locator(".card").first().innerText(), /#10/);
     await p.click(".replay-controls button");
     await p.waitForFunction(() =>

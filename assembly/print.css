@@ -220,7 +220,7 @@ section > h2::after {
 .reference {
   columns: 2;
   column-gap: 8mm;
-  font-size: 10.5pt;
+  font-size: 10pt;
 }
 .reference .topic {
   break-inside: avoid;

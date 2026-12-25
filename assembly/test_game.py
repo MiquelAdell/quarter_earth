@@ -8,7 +8,8 @@ from guide import CONFIG as GUIDE_CONFIG
 from guide import GUIDE, LANGS, PRINTING, render_guide, render_printing
 from print import CONFIG as PRINT_CONFIG
 from print import COPY, MANDATE, render
-from server import CARDS, MANDATES, session, resolve, simulate, allocation, mandates
+from server import CARDS, MANDATES, session, simulate, allocation, mandates, effects
+from server import allocate, contingency, passes, preview
 
 
 def vote(ids=(), keep=(), fallback=None, n=5):
@@ -18,6 +19,12 @@ def vote(ids=(), keep=(), fallback=None, n=5):
         votes=[fallback is None] * n,
         fallback=list(fallback or []),
     )
+
+
+def reject(*rankings, keep=()):
+    n = len(rankings)
+    ranked = [list(r) for r in rankings]
+    return dict(proposal=[], keep=list(keep), votes=[False] * n, rankings=ranked)
 
 
 def play(*history, n=5):
@@ -40,10 +47,9 @@ class Workshop(unittest.TestCase):
 
     def test_rules(self):
         self.assertEqual([allocation(i) for i in [-10, 10, 20, 30]], [80, 90, 100, 110])
-        decision = dict(votes=[True, False, True, False], proposal=[9], fallback=[1])
+        tie = [True, False, True, False]
         self.assertEqual(
-            [resolve(4, [0, 1, 2, 3], i, decision)[1] for i in range(3)],
-            [[1], [9], [1]],
+            [passes(4, [0, 1, 2, 3], i, tie) for i in range(3)], [False, True, False]
         )
         self.assertEqual(play(vote([9], fallback=[10, 1, 3]))["reserve"], 10)
         self.assertEqual(play(vote([], keep=[1]))["deck"][0], 1)
@@ -54,6 +60,58 @@ class Workshop(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exceeded"):
             play(vote([1], fallback=[9, 10, 6]))
 
+    def test_allocation(self):
+        def funded(pot, *rankings):
+            return [(f["id"], f["payers"]) for f in allocate(pot, list(rankings))]
+
+        # A first and a second choice pool: 15 + 15 pays exactly 30.
+        self.assertEqual(
+            funded(75, [10, 12, 13], [12, 19, 21], [24, 27, 42], [19, 27, 13], [42, 24, 10]),
+            [(12, [0, 1]), (24, [2, 4])],
+        )
+        # Region 0 has 5 PC left after its first choice. The others cover the rest.
+        short = [[1, 10, 2], [10, 20, 18], [5, 10, 9], [20, 18, 5]]
+        self.assertEqual(funded(80, *short), [(1, [0]), (10, [0, 1, 2])])
+        # More backers win, then higher ranks, then lower cost, then lower number.
+        self.assertEqual(funded(60, [8, 10, 1], [8, 10, 1], [10, 8, 1], [18, 20, 8])[0][0], 8)
+        self.assertEqual(funded(80, [10, 6, 8], [8, 3, 10], [18, 20, 5], [18, 20, 5]), [(3, [1]), (6, [0]), (5, [2, 3])])
+        self.assertEqual(
+            preview(dict(budget=100, rankings=[[9, 10, 1]] * 5)),
+            dict(
+                funded=[dict(id=9, payers=[0, 1, 2, 3, 4]), dict(id=10, payers=[0, 1, 2, 3, 4])],
+                pot=75,
+                left=10,
+            ),
+        )
+
+    def test_rejected_rounds(self):
+        first = reject(*[[9, 10, 1]] * 5, keep=[1])
+        result = play(first)
+        self.assertEqual(
+            result["decisions"],
+            [dict(passed=False, funded=[9, 10], payers=[[0, 1, 2, 3, 4]] * 2)],
+        )
+        self.assertEqual((result["spent"], result["reserve"]), (65, 10))
+        # The same projects listed directly, as in older saves, give the same world.
+        older = play(vote([], keep=[1], fallback=[9, 10]))
+        self.assertEqual((result["rows"], result["budget"]), (older["rows"], older["budget"]))
+        # A second rejection uses the budget and deck that the first one produced.
+        ids = result["deck"][:3]
+        second = play(first, reject(*[ids] * 5))
+        pot = contingency(result["budget"])
+        self.assertEqual(
+            second["decisions"][1]["funded"], [f["id"] for f in allocate(pot, [ids] * 5)]
+        )
+        self.assertEqual(second["reserve"], min(20, pot - second["spent"]))
+        for message, bad in [
+            ("retention", reject(*[[9, 10, 1]] * 5, keep=[9])),
+            ("ranks 3", reject(*[[9, 10]] * 5)),
+            ("Unavailable", reject(*[[9, 10, 50]] * 5)),
+            ("Invalid rankings", {**reject(*[[9, 10, 1]] * 5), "rankings": [[9, 10, 1]] * 4}),
+        ]:
+            with self.assertRaisesRegex(ValueError, message):
+                play(bad)
+
     def test_deferred(self):
         start = vote([9, 1])
         self.assertIn(48, play(start)["deck"])
@@ -61,6 +119,32 @@ class Workshop(unittest.TestCase):
         self.assertEqual(play(start, vote([48]))["pending"], [48])
         self.assertEqual(play(start, vote([48]), vote())["online"], [48])
         self.assertEqual(len(CARDS), 50)
+
+    def test_round_effects(self):
+        def shown(round_no, *history):
+            data = dict(tables=5, order=list(range(5)), history=history)
+            result = effects({**data, "round": round_no})
+            return result["without"], {p["id"]: p for p in result["projects"]}
+
+        without, projects = shown(0, vote([9, 5]))
+        base = simulate(())[1]
+        self.assertEqual(without, {k: base[k] for k in without})
+        # Emissions fall at once. Temperature follows in later rounds.
+        self.assertAlmostEqual(projects[9]["now"]["emissions"], -6.48, delta=0.01)
+        self.assertNotIn("temp", projects[9]["now"])
+        # Protected land causes shortages only in the next period.
+        self.assertEqual({k: round(v) for k, v in projects[5]["now"].items()}, {"land": 30})
+        self.assertEqual(projects[5]["later"], ["food", "power", "fuel"])
+        # A ten-year project appears when funded and again when it is ready.
+        rounds = [vote([9]), vote([48]), vote()]
+        _, funded = shown(1, *rounds)
+        self.assertEqual(funded, {48: {**funded[48], "online": 2042, "now": {}}})
+        self.assertEqual(list(shown(2, *rounds)[1]), [48])
+        # The last round has nothing left to come.
+        final = shown(4, *rounds, vote(), vote([44]))[1]
+        self.assertEqual(final[44]["later"], [])
+        with self.assertRaisesRegex(ValueError, "round"):
+            shown(1, vote())
 
     def test_mandates(self):
         edge = dict(temp=2.004, emissions=45, bio=85, mood=30, food=98, power=98, fuel=98, land=75)

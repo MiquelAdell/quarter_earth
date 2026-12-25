@@ -6,15 +6,29 @@ This edition replaces the earlier workshop rules. It uses the fork’s native si
 
 Open Quarter Earth.command in the packaged folder. Keep its Terminal window open. The browser uses http://127.0.0.1:8727 and stores confirmed rounds in this browser profile. If the tab closes, reopen the same address. Closing Terminal stops the local server. A new session replaces the previous save. Unconfirmed choices and the timer reset on reload.
 
-Use a 1366 × 768 or larger display. Choose the language and number of regions, then start. The All option rotates English, Catalan and Spanish every 20 seconds, and waits while the mouse or keyboard is in use. CYCLE_MS in app.js sets the interval. Practice a copy before the first vote. Restore the original to begin. The two randomly ordered rotations cover the presidency and the right to retain projects independently. Keep the two agenda markers at the named tables. Use paper tokens to track who contributes after a rejection. The software checks the pooled total only. Each region votes once. Ticked boxes mean yes, unchecked means no.
+Use a 1366 × 768 or larger display. Choose the language and number of regions, then start. The All option rotates English, Catalan and Spanish every 20 seconds, and waits while the mouse or keyboard is in use. CYCLE_MS in app.js sets the interval. Practice a copy before the first vote. Restore the original to begin. The two randomly ordered rotations cover the presidency and the right to retain projects independently. Keep the two agenda markers at the named tables. When a table votes, it also writes its top three projects on paper, in order. Each region votes once. Ticked boxes mean yes, unchecked means no.
 
-The cost line turns amber for an invalid combination. Keys 1–8 follow screen positions. Match printed cards using # numbers. Green cards form the global proposal. If it fails, choose the actual purchases separately in Contingency. Select reserves after deciding which projects are funded. Ineligible projects include previous reserves and projects that would finish after 2052. The timer is manual. Reset it each round. Replay saves the original and attempts to reuse later decisions until one needs revision.
+The cost line turns amber for an invalid combination. Keys 1–8 follow screen positions. Match printed cards using # numbers. Green cards form the global proposal. If it fails, enter each region’s top three in order. The app shows what is funded and who pays. Select reserves after that. Ineligible projects include previous reserves and projects that would finish after 2052. The timer is manual. Reset it each round. Replay saves the original and attempts to reuse later decisions until one needs revision.
 
 ## Introduction
 
 Eight slides open before the start screen. They present the story, the game, the regions, ministries and roles, a round and the indicators. A ninth covers the regional mandates when they are switched on. Move with the arrow keys, Space, a presenter remote or the buttons. Esc or Skip introduction closes them. They do not open when a session is saved. The Introduction button in the footer reopens them at any time and leaves the current round untouched.
 
 The slides follow the language menu. Three languages do not fit legibly on one slide, so All rotates them on the same timer and each new slide gets a full interval. The slides never advance by themselves. The text lives in intro.js. The mandates come from mandates.json and cards.json. Tests check that the region and ministry texts match the printed cards.
+
+## After a rejected plan
+
+75% of the budget remains, in equal shares that are not rounded. allocate in server.py spends it. First choices count first, then second and third choices join them, and earlier choices stay active. A project is funded once the regions backing it can pay for it together. They split the cost equally, and the others cover a region that runs short. If several projects qualify, the order is most backers, then highest ranked, then cheapest, then lowest card number. Up to 20 PC carries over.
+
+Regions pool across ranks because a share is only 12 to 24 PC and most projects cost more. Requiring the same rank left most of the money unspent in simulated votes. RANKED sets the number of choices in server.py and app.js. Rounds saved before this rule list their funded projects under fallback and still load.
+
+## Results after each vote
+
+Confirming a round opens a results screen, also after a rejected plan. It shows the funded projects, every world indicator before and after the five years, and the same year without that round’s projects. Next round or Esc closes it. A presenter remote scrolls to the end first when a long list does not fit. The Results buttons in the decision history reopen any round.
+
+Each project’s effect is the difference between the world and the same world without that one project. The native model reruns once per project, which takes a few seconds. Projects interact, so the effects do not add up to the total. Changes below the thresholds in VISIBLE in server.py are left out.
+
+Still to come names up to three indicators that a project has not visibly changed yet, or whose change will reverse by 2052 if nothing else is decided. It gives no direction or size, so the groups can discuss it. Shortages come first. Solar Push cuts emissions at once and temperature later. Expand Nature Preserves first takes land, and food, electricity and fuel run short in the next period.
 
 ## Print
 

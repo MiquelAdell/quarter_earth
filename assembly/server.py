@@ -4,6 +4,8 @@ import json
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from fractions import Fraction
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -16,6 +18,8 @@ ENGINE = HERE / "assembly_2027"
 if not ENGINE.exists():
     ENGINE = HERE.parent / "target/release/examples/assembly_2027"
 CARDS = {c["id"]: c for c in json.loads((HERE / "cards.json").read_text())}
+# Projects each region ranks on its ballot.
+RANKED = 3
 MANDATES = json.loads((HERE / "mandates.json").read_text())["regions"]
 
 
@@ -32,7 +36,7 @@ def schedule(enacted):
     return result
 
 
-@lru_cache(maxsize=32)
+@lru_cache(maxsize=128)
 def simulate(enacted):
     output = subprocess.run(
         [ENGINE],
@@ -91,14 +95,89 @@ def keepable(deck, retained, year):
     ]
 
 
-def resolve(tables, order, index, decision):
-    votes = decision["votes"]
+def passes(tables, order, index, votes):
     check(len(votes) == tables and all(type(v) is bool for v in votes), "Invalid votes")
     president = order[index - (5 - tables)] if index >= 5 - tables else -1
-    passed = sum(votes) * 2 > tables or (
+    return sum(votes) * 2 > tables or (
         sum(votes) * 2 == tables and president >= 0 and votes[president]
     )
-    return passed, decision["proposal" if passed else "fallback"]
+
+
+def contingency(budget):
+    """Political capital that remains after a rejected plan."""
+    return budget * 3 // 4
+
+
+def allocate(pot, rankings):
+    """Fund regional priorities after a rejected plan.
+
+    Every region holds an equal share. First choices count first, then second
+    and third choices join them. A project is funded once the regions backing it
+    can pay for it together. They split the cost equally, and the others cover
+    a region that runs short.
+    """
+    money = [Fraction(pot, len(rankings))] * len(rankings)
+    funded = []
+
+    def backers(card, depth):
+        return [r for r, ranking in enumerate(rankings) if card in ranking[:depth]]
+
+    def priority(card, depth):
+        regions = backers(card, depth)
+        places = sum(rankings[r].index(card) for r in regions)
+        return (-len(regions), places, CARDS[card]["cost"], card)
+
+    for depth in range(1, RANKED + 1):
+        while True:
+            done = [f["id"] for f in funded]
+            affordable = [
+                card
+                for card in {i for ranking in rankings for i in ranking[:depth]}
+                if card not in done
+                and sum(money[r] for r in backers(card, depth)) >= CARDS[card]["cost"]
+            ]
+            if not affordable:
+                break
+            card = min(affordable, key=lambda i: priority(i, depth))
+            due = CARDS[card]["cost"]
+            payers = sorted(backers(card, depth), key=lambda r: money[r])
+            paid = []
+            for position, region in enumerate(payers):
+                part = min(money[region], Fraction(due) / (len(payers) - position))
+                money[region] -= part
+                due -= part
+                if part:
+                    paid.append(region)
+            funded.append(dict(id=card, payers=sorted(paid)))
+    return funded
+
+
+def check_cards(ids):
+    check(
+        isinstance(ids, list)
+        and len(ids) <= 8
+        and len(set(ids)) == len(ids)
+        and all(type(i) is int and i in CARDS for i in ids),
+        "Invalid cards",
+    )
+
+
+def check_rankings(rankings, tables):
+    check(isinstance(rankings, list) and len(rankings) == tables, "Invalid rankings")
+    for ranking in rankings:
+        check_cards(ranking)
+        check(len(ranking) == RANKED, f"Each region ranks {RANKED} projects")
+
+
+def preview(data):
+    """What a rejected plan would fund, before the round is confirmed."""
+    budget, rankings = data["budget"], data["rankings"]
+    check(type(budget) is int and 0 <= budget <= 130, "Invalid budget")
+    check(isinstance(rankings, list) and len(rankings) in (4, 5), "Invalid rankings")
+    check_rankings(rankings, len(rankings))
+    pot = contingency(budget)
+    funded = allocate(pot, rankings)
+    return dict(funded=funded, pot=pot, left=pot - price(f["id"] for f in funded))
 
 
 def mandates(row, funded):
@@ -127,25 +206,38 @@ def session(data, model=simulate):
     agenda_order = data.get("agendaOrder", order)
     check(sorted(agenda_order) == list(range(n)), "Invalid agenda order")
     actions = []
-    enacted = []
     for index, d in enumerate(history):
-        for key in ("proposal", "fallback", "keep"):
-            ids = d[key]
-            check(
-                isinstance(ids, list)
-                and len(ids) <= 8
-                and len(set(ids)) == len(ids)
-                and all(type(i) is int and i in CARDS for i in ids),
-                "Invalid cards",
-            )
-        passed, selected = resolve(n, order, index, d)
-        actions.append((passed, selected))
-        enacted.extend((2027 + 5 * index, i) for i in sorted(selected))
-    rows = model(tuple(enacted))[: len(history) + 1]
+        passed = passes(n, order, index, d["votes"])
+        ranked = not passed and "rankings" in d
+        if ranked:
+            check_rankings(d["rankings"], n)
+        else:
+            # Rounds saved before regional rankings list their projects directly.
+            check_cards(d["proposal" if passed else "fallback"])
+        check_cards(d["proposal"])
+        check_cards(d["keep"])
+        funded_now = None if ranked else d["proposal" if passed else "fallback"]
+        actions.append(dict(passed=passed, funded=funded_now, payers=None))
+    rows = []
+    known = -1
     reserve = spent = 0
     retained = []
     funded = []
-    for index, row in enumerate(rows):
+    for index in range(len(history) + 1):
+        if index > known:
+            # Rankings need this round's budget, so the world runs up to the next
+            # ranked round. Later decisions never change earlier rows.
+            known = next(
+                (i for i in range(index, len(history)) if actions[i]["funded"] is None),
+                len(history),
+            )
+            enacted = tuple(
+                (2027 + 5 * i, card)
+                for i, a in enumerate(actions[:known])
+                for card in sorted(a["funded"])
+            )
+            rows = model(enacted)[: len(history) + 1]
+        row = rows[index]
         year = row["year"]
         active = [i for y, i in funded if y + CARDS[i]["delay"] <= year]
         pending = [i for y, i in funded if y + CARDS[i]["delay"] > year]
@@ -153,14 +245,23 @@ def session(data, model=simulate):
         budget = allocation(row["mood"]) + reserve
         if index == len(history):
             break
-        d = history[index]
-        passed, selected = actions[index]
+        d, action = history[index], actions[index]
+        passed = action["passed"]
+        pot = budget if passed else contingency(budget)
+        cap = pot
+        if action["funded"] is None:
+            check({i for r in d["rankings"] for i in r} <= set(deck), "Unavailable project")
+            result = allocate(pot, d["rankings"])
+            action["funded"] = [f["id"] for f in result]
+            action["payers"] = [f["payers"] for f in result]
+        elif not passed:
+            cap = budget * 3 // (4 * n * 5) * n * 5
+        selected = action["funded"]
         check(set(d["proposal"] + selected) <= set(deck), "Unavailable project")
         check(price(d["proposal"]) <= budget, "Proposal exceeds budget")
-        cap = budget if passed else budget * 3 // (4 * n * 5) * n * 5
         spent = price(selected)
         check(spent <= cap, f"Budget exceeded ({cap} PC)")
-        reserve = min(20, (budget if passed else budget * 3 // 4) - spent)
+        reserve = min(20, pot - spent)
         keep = d["keep"]
         check(
             len(keep) <= (2 if index < 4 else 0)
@@ -172,7 +273,7 @@ def session(data, model=simulate):
     return dict(
         keepable=keepable(deck, retained, year),
         online=[i for y, i in funded if y + CARDS[i]["delay"] == year],
-        decisions=[dict(passed=p, funded=ids) for p, ids in actions],
+        decisions=actions,
         rows=rows,
         year=year,
         active=active,
@@ -186,6 +287,63 @@ def session(data, model=simulate):
         president=order[index - (5 - n)] if 5 - n <= index < 5 else -1,
         baseline=model(())[-1],
         mandates=mandates(row, [i for _, i in funded]),
+    )
+
+
+# Smallest changes worth showing on the results screen, in priority order.
+VISIBLE = dict(
+    food=0.5, power=0.5, fuel=0.5, temp=0.01, mood=0.1, emissions=0.1, bio=0.4, land=0.5, water=0.5
+)
+
+
+def effects(data, model=simulate):
+    """Isolate a round's projects by rerunning the world without each of them."""
+    index, history = data["round"], data["history"]
+    check(type(index) is int and 0 <= index < len(history), "Invalid round")
+    decisions = session(data, model)["decisions"][: index + 1]
+    year = 2032 + 5 * index
+    enacted = tuple(
+        (2027 + 5 * i, card)
+        for i, d in enumerate(decisions)
+        for card in sorted(d["funded"])
+    )
+    fresh = [e for e in enacted if e[0] == year - 5]
+    shown = fresh + [
+        (y, i) for y, i in enacted if y < year - 5 and y + CARDS[i]["delay"] == year
+    ]
+    without = {(e,): tuple(x for x in enacted if x != e) for e in shown}
+    without[tuple(fresh)] = tuple(x for x in enacted if x not in fresh)
+    # Each distinct world runs once, in its own engine process.
+    worlds = list({enacted, *without.values()})
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        rows = dict(zip(worlds, pool.map(model, worlds)))
+
+    def project(entry):
+        start, card = entry
+        gaps = [
+            {k: ours[k] - other[k] for k in VISIBLE}
+            for ours, other in zip(rows[enacted], rows[without[(entry,)]])
+        ][index + 1 :]
+        now = {k: v for k, v in gaps[0].items() if abs(v) >= VISIBLE[k]}
+
+        def hidden(k):
+            # Not visible yet, or about to change direction.
+            return any(
+                abs(gap[k]) >= max(VISIBLE[k], 0.5 if k != "temp" else 0)
+                and (k not in now or gap[k] * now[k] < 0)
+                for gap in gaps[1:]
+            )
+
+        return dict(
+            id=card,
+            online=start + CARDS[card]["delay"],
+            now=now,
+            later=[k for k in VISIBLE if hidden(k)][:3],
+        )
+
+    base = rows[without[tuple(fresh)]][index + 1]
+    return dict(
+        without={k: base[k] for k in VISIBLE}, projects=[project(e) for e in shown]
     )
 
 
@@ -217,6 +375,8 @@ class Handler(BaseHTTPRequestHandler):
             "/style.css": "text/css",
             "/intro.js": "text/javascript",
             "/intro.css": "text/css",
+            "/results.js": "text/javascript",
+            "/results.css": "text/css",
             "/cards.json": "application/json",
             "/mandates.json": "application/json",
             "/config.json": "application/json",
@@ -229,12 +389,13 @@ class Handler(BaseHTTPRequestHandler):
         self.send((HERE / (path[1:] or "index.html")).read_bytes(), types[path])
 
     def do_POST(self):
-        if self.path != "/state":
+        action = {"/state": session, "/effects": effects, "/preview": preview}.get(self.path)
+        if not action:
             return self.send_error(404)
         try:
             length = int(self.headers.get("Content-Length", 0))
             check(0 < length < 20000, "Invalid request size")
-            result = session(json.loads(self.rfile.read(length)))
+            result = action(json.loads(self.rfile.read(length)))
             self.send(json.dumps(result, allow_nan=False).encode())
         except (
             ValueError,

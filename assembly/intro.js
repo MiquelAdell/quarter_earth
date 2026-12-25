@@ -194,9 +194,9 @@ const intro = (() => {
       2,
       ["Vote", "Votació", "Votación"],
       [
-        "Each table decides. Reveal all votes together.",
-        "Cada taula decideix. Mostreu tots els vots alhora.",
-        "Cada mesa decide. Mostrad todos los votos a la vez.",
+        "Each table decides and writes down its top three projects.",
+        "Cada taula decideix i escriu els seus tres projectes prioritaris.",
+        "Cada mesa decide y escribe sus tres proyectos prioritarios.",
       ],
     ],
     [
@@ -429,9 +429,9 @@ const intro = (() => {
       "Es rebutja el pla",
       "Se rechaza el plan",
     ])}</b>${tr([
-      "75% of the budget remains, split equally. Each region decides what to fund.",
-      "Queda el 75% del pressupost, a parts iguals. Cada regió decideix què finança.",
-      "Queda el 75% del presupuesto, a partes iguales. Cada región decide qué financia.",
+      "75% of the budget remains, split equally. It funds each region’s top three projects where regions can pay for them together.",
+      "Queda el 75% del pressupost, a parts iguals. Finança els tres projectes prioritaris de cada regió que les regions puguin pagar juntes.",
+      "Queda el 75% del presupuesto, a partes iguales. Financia los tres proyectos prioritarios de cada región que las regiones puedan pagar juntas.",
     ])}</p></div>`;
 
   const worldSlide = () => {

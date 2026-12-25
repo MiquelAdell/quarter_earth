@@ -25,9 +25,9 @@ const words = {
   ],
   vote: ["Assembly vote", "Votació de l’assemblea", "Votación de la asamblea"],
   fallback: [
-    "If the vote fails, select the funded projects",
-    "Si la votació falla, seleccioneu els projectes finançats",
-    "Si falla la votación, seleccionad los proyectos financiados",
+    "Plan rejected: enter each region’s top three, in order",
+    "Pla rebutjat: introduïu els tres projectes prioritaris de cada regió, en ordre",
+    "Plan rechazado: introducid los tres proyectos prioritarios de cada región, en orden",
   ],
   retain: [
     "Keep up to two unselected projects for next round",
@@ -64,6 +64,12 @@ const regions = [
   ],
   ["Emerging Republics", "Repúbliques Emergents", "Repúblicas Emergentes"],
 ];
+const RANKED = 3;
+// Rounds saved before regional rankings, and passed rounds, have no rankings.
+function asDraft(decision = {}) {
+  const { proposal = [], votes = [], keep = [], rankings = [] } = decision;
+  return structuredClone({ proposal, votes, keep, rankings });
+}
 const CYCLE_MS = 20000,
   IDLE_MS = 3000;
 let cycling = localStorage.getItem("qe-language") === "all",
@@ -75,7 +81,8 @@ let cycling = localStorage.getItem("qe-language") === "all",
   config = null,
   session = JSON.parse(localStorage.getItem("qe-session") || "null"),
   state = null,
-  draft = { proposal: [], votes: [], fallback: [], keep: [] },
+  draft = asDraft(),
+  preview = { key: "" },
   seconds = 1080,
   clock = null,
   replay = JSON.parse(localStorage.getItem("qe-replay") || "null");
@@ -103,6 +110,7 @@ function localise() {
     (cycling ? " · " + ["EN", "CA", "ES"][language] : "");
   $("lang").value = cycling ? "all" : language;
   intro.render();
+  results.render();
   render();
 }
 function saveReplay() {
@@ -204,19 +212,17 @@ function render() {
     label.append(input, " " + tr(["Yes", "Sí", "Sí"]));
     $("votes").append(label);
   }
-  for (const key of ["fallback", "keep"]) {
-    $(key).replaceChildren();
-    (state.deck || [])
-      .filter((id) => key !== "keep" || state.keepable.includes(id))
-      .forEach((id) =>
-        $(key).append(
-          btn(id, draft[key], (x) => {
-            draft[key] = toggle(draft[key], x);
-            render();
-          }),
-        ),
-      );
-  }
+  renderRankings();
+  $("keep").replaceChildren(
+    ...state.deck
+      .filter((id) => state.keepable.includes(id))
+      .map((id) =>
+        btn(id, draft.keep, (x) => {
+          draft.keep = toggle(draft.keep, x);
+          render();
+        }),
+      ),
+  );
   $("keep").parentElement.hidden = session.history.length === 5;
   $("deck").parentElement.hidden = session.history.length === 5;
   $("keep").previousElementSibling.hidden = session.history.length >= 4;
@@ -251,11 +257,14 @@ function render() {
         };
         saveReplay();
         session.history = session.history.slice(0, i);
-        draft = structuredClone(h);
+        draft = asDraft(h);
         await update();
       }
     };
-    p.append(b);
+    const review = document.createElement("button");
+    review.textContent = tr(["Results", "Resultats", "Resultados"]);
+    review.onclick = () => results.open(i);
+    p.append(b, " ", review);
     $("history").append(p);
   });
   $("advance").disabled =
@@ -347,7 +356,7 @@ $("start").onclick = async () => {
     return order;
   }
   session = { tables, order: shuffle(), agendaOrder: shuffle(), history: [] };
-  draft = { proposal: [], votes: [], fallback: [], keep: [] };
+  draft = asDraft();
   await update();
 };
 $("advance").onclick = async () => {
@@ -362,29 +371,29 @@ $("advance").onclick = async () => {
   )
     return;
   $("game").inert = true;
-  session.history.push({
-    ...draft,
+  const decision = {
+    proposal: draft.proposal,
     votes: Array.from({ length: session.tables }, (_, i) => !!draft.votes[i]),
-  });
-  if (await update()) {
-    draft = { proposal: [], votes: [], fallback: [], keep: [] };
+    keep: draft.keep,
+  };
+  if (!planPasses()) decision.rankings = rankings();
+  session.history.push(decision);
+  const round = session.history.length - 1;
+  let show = await update();
+  if (show) {
+    draft = asDraft();
     if (replay?.later?.length) {
       while (replay.later.length) {
         const next = replay.later[0];
         session.history.push(next);
         if (!(await update())) {
           session.history.pop();
-          draft = {
-            ...next,
-            ...Object.fromEntries(
-              ["proposal", "fallback", "keep"].map((k) => [
-                k,
-                next[k].filter((id) =>
-                  (k === "keep" ? state.keepable : state.deck).includes(id),
-                ),
-              ]),
-            ),
-          };
+          show = false;
+          const offered = (ids) => ids.filter((id) => state.deck.includes(id));
+          draft = asDraft(next);
+          draft.proposal = offered(draft.proposal);
+          draft.keep = draft.keep.filter((id) => state.keepable.includes(id));
+          draft.rankings = draft.rankings.map(offered);
           replay.later.shift();
           saveReplay();
           await update();
@@ -403,6 +412,7 @@ $("advance").onclick = async () => {
   $("game").inert = false;
   window.scrollTo(0, 0);
   render();
+  if (show) results.open(round, true);
 };
 $("new").onclick = () => {
   if (
@@ -426,7 +436,7 @@ $("lang").onchange = (e) => {
   localStorage.setItem("qe-language", e.target.value);
   localise();
   // Give the arrow keys back to the slides.
-  if (intro.isOpen()) e.target.blur();
+  if (intro.isOpen() || results.isOpen()) e.target.blur();
 };
 // Switching redraws the page, so wait until the moderator pauses.
 for (const type of ["pointermove", "pointerdown", "keydown", "wheel"])
@@ -478,6 +488,7 @@ Promise.all(
   .then((data) => {
     [cards, mandates, config] = data;
     intro.setup();
+    results.setup();
     localise();
     if (session) update();
     else intro.open();
@@ -507,7 +518,7 @@ function renderControls() {
       session = replay.original;
       replay = null;
       saveReplay();
-      draft = { proposal: [], votes: [], fallback: [], keep: [] };
+      draft = asDraft();
       await update();
       renderControls();
     };
@@ -523,7 +534,7 @@ function renderControls() {
       replay = { original: structuredClone(session), later: [] };
       saveReplay();
       session = { ...session, history: [] };
-      draft = { proposal: [], votes: [], fallback: [], keep: [] };
+      draft = asDraft();
       await update();
       renderControls();
     };
@@ -566,6 +577,94 @@ function renderMandates(row) {
   $("mandates").innerHTML =
     `<thead><tr>${head.map((h) => `<th scope="col">${tr(h)}</th>`).join("")}</tr></thead><tbody>${body.join("")}</tbody>`;
 }
+function planPasses() {
+  const n = session.tables,
+    yes = draft.votes.filter(Boolean).length;
+  return yes * 2 > n || (yes * 2 === n && !!draft.votes[state.president]);
+}
+const rankings = () =>
+  Array.from({ length: session.tables }, (_, i) => draft.rankings[i] || []);
+const unranked = () =>
+  regions.filter((_, i) => rankings()[i]?.length < RANKED).map(tr);
+// The server owns the funding rule. Null until the rankings are complete.
+function contingency() {
+  if (planPasses() || unranked().length || session.history.length >= 5)
+    return null;
+  const body = JSON.stringify({ budget: state.budget, rankings: rankings() });
+  if (preview.key !== body) {
+    const current = (preview = { key: body });
+    fetch("/preview", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body,
+    })
+      .then(async (r) => {
+        const result = await r.json();
+        if (!r.ok) throw Error(result.error);
+        current.result = result;
+      })
+      .catch((e) => (current.error = e.message))
+      .finally(() => {
+        if (preview === current) render();
+      });
+  }
+  return preview;
+}
+function renderRankings() {
+  const lists = rankings();
+  $("rankings").replaceChildren(
+    ...lists.map((list, i) => {
+      const line = document.createElement("div");
+      const name = document.createElement("b");
+      name.textContent = tr(regions[i]);
+      line.append(
+        name,
+        ...state.deck.map((id) => {
+          const place = list.indexOf(id) + 1;
+          const title = `#${id} ${tr(cards.find((c) => c.id === id).name)}`;
+          const b = document.createElement("button");
+          b.innerHTML = (place ? `<i>${place}</i>` : "") + `#${id}`;
+          b.className = place ? "selected" : "";
+          b.title = title;
+          b.setAttribute("aria-pressed", String(!!place));
+          b.setAttribute(
+            "aria-label",
+            `${tr(regions[i])} · ${title}${place ? ` · ${place}` : ""}`,
+          );
+          b.disabled = !place && list.length >= RANKED;
+          b.onclick = () => {
+            draft.rankings = lists.with(i, toggle(list, id));
+            render();
+          };
+          return b;
+        }),
+      );
+      return line;
+    }),
+  );
+}
+function renderContingency(plan) {
+  const missing = unranked();
+  if (missing.length) {
+    $("contingency").textContent =
+      `${tr(["Three projects needed from", "Falten els tres projectes de", "Faltan los tres proyectos de"])}: ${missing.join(", ")}`;
+    return;
+  }
+  if (!plan?.result) {
+    $("contingency").textContent = plan?.error || "…";
+    return;
+  }
+  const { funded, pot, left } = plan.result;
+  const items = funded.map(({ id, payers }) => {
+    const card = cards.find((c) => c.id === id);
+    return `<li><b>#${id} ${escapeHTML(tr(card.name))}</b> · ${card.cost} PC · ${payers.map((i) => escapeHTML(tr(regions[i]))).join(" + ")}</li>`;
+  });
+  $("contingency").innerHTML =
+    `<b>${tr(["Funded", "Finançat", "Financiado"])}: ${pot - left}/${pot} PC</b>` +
+    (items.length
+      ? `<ul>${items.join("")}</ul>`
+      : `<p>${tr(["No regions agree enough to pay for a project.", "Cap grup de regions coincideix prou per pagar un projecte.", "Ningún grupo de regiones coincide lo suficiente para pagar un proyecto."])}</p>`);
+}
 function report(row) {
   const n = session.tables,
     prev = state.rows.at(-2),
@@ -573,21 +672,10 @@ function report(row) {
   const sum = (ids) =>
     ids.reduce((total, id) => total + cards.find((c) => c.id === id).cost, 0);
   const yes = draft.votes.filter(Boolean).length;
-  const passes =
-    yes * 2 > n || (yes * 2 === n && !!draft.votes[state.president]);
-  const share = Math.floor((state.budget * 0.75) / n / 5) * 5;
+  const passes = planPasses();
+  const plan = contingency();
   $("fallbackWrap").hidden = passes;
-  $("fallbackWrap").querySelector("h3").textContent =
-    tr(["Contingency", "Contingència", "Contingencia"]) +
-    " · " +
-    share +
-    " × " +
-    n +
-    " · " +
-    sum(draft.fallback) +
-    "/" +
-    share * n +
-    " PC";
+  if (!passes) renderContingency(plan);
   $("proposal").textContent +=
     " / " +
     state.budget +
@@ -599,10 +687,11 @@ function report(row) {
     (passes
       ? tr(["Passed", "Aprovat", "Aprobado"])
       : tr(["Rejected", "Rebutjat", "Rechazado"]));
-  const funded = passes ? draft.proposal : draft.fallback;
+  const funded = passes
+    ? draft.proposal
+    : (plan?.result?.funded || []).map((f) => f.id);
   const invalid =
     sum(draft.proposal) > state.budget ||
-    (!passes && sum(funded) > share * n) ||
     draft.keep.length > 2 ||
     draft.keep.some((i) => funded.includes(i) || state.retained.includes(i));
   if (invalid)
@@ -621,7 +710,9 @@ function report(row) {
         "Revisad coste y reservas",
       ])
     : "";
-  $("advance").dataset.invalid = String(invalid);
+  $("advance").dataset.invalid = String(
+    invalid || (!passes && !plan?.result),
+  );
   const summary = $("summary");
   if (final) {
     summary.querySelector("h2").textContent = "2052";
@@ -684,6 +775,7 @@ document.addEventListener("keydown", (e) => {
     e.altKey ||
     !state ||
     intro.isOpen() ||
+    results.isOpen() ||
     $("game").inert ||
     e.target.matches("input,select")
   )

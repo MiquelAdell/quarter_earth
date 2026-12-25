@@ -2,7 +2,8 @@
 
 import math
 import random
-from server import HERE, ENGINE, CARDS, session, schedule, price
+from server import HERE, ENGINE, CARDS, RANKED, session, schedule, price
+from server import allocate, contingency
 import subprocess
 import json
 
@@ -40,12 +41,14 @@ def sweep():
             rng.shuffle(cards)
             cap = result["budget"]
             fail = rng.random() < 0.25
-            if fail:
-                cap = cap * 3 // (4 * n * 5) * n * 5
+            rankings = [rng.sample(cards, RANKED) for _ in range(n)]
             chosen = []
             for card in cards:
                 if price(chosen + [card]) <= cap and rng.random() < 0.7:
                     chosen.append(card)
+            if fail:
+                funded = allocate(contingency(cap), rankings)
+                chosen = [f["id"] for f in funded]
             keep = (
                 [i for i in cards if i not in chosen and i in result["keepable"]][
                     : rng.randrange(3)
@@ -55,9 +58,9 @@ def sweep():
             )
             data["history"].append(
                 dict(
-                    proposal=chosen,
+                    proposal=[] if fail else chosen,
                     votes=[not fail] * n,
-                    fallback=chosen if fail else [],
+                    rankings=rankings if fail else [],
                     keep=keep,
                 )
             )
