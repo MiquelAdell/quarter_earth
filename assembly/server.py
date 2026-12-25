@@ -61,16 +61,18 @@ def available(round_no, active, retained, row):
     if round_no > 5:
         return []
 
+    hungry = row["land"] > 85 or row["food"] < 99.9
+
     def priority(c):
         # Give food, land and electricity remedies priority in a shortfall.
         i = c["id"]
         urgent = (
-            (row["land"] > 85 or row["food"] < 99.9)
-            and i in (3, 13, 30, 37, 32, 28, 34)
+            hungry
+            and i in (3, 7, 13, 30, 37, 32, 28, 34)
             or row["power"] < 99.9
             and i in (4, 43, 49)
             or row["bio"] > 110
-            and i in (7, 22, 29, 28, 35)
+            and i in (22, 29, 28)
         )
         return (not urgent, c["rank"])
 
@@ -79,7 +81,9 @@ def available(round_no, active, retained, row):
         for c in CARDS.values()
         if (
             c["round"] == round_no
-            or (c["id"] in (7, 22) and round_no == 3 and row["bio"] >= 110)
+            # Second chances. Fish farms add food but harm biodiversity.
+            or (c["id"] == 22 and round_no == 3 and row["bio"] >= 110)
+            or (c["id"] == 7 and round_no == 3 and hungry)
         )
         and set(c["requires"]) <= set(active)
         and not (c["id"] == 42 and (6 in active or 40 in active or 40 in retained))

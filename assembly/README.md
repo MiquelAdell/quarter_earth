@@ -50,7 +50,7 @@ The mandates are switched off. To show them, set regionalMandates to true in con
 
 Each region has public 2052 conditions and one or two projects it does not want funded. mandates.json holds the values for the kit, app and tests. Conditions use world indicators. They make no claim about conditions inside a region, and votes, budgets and projects are the same for everyone. A red line records a political cost. It does not block a project. At four tables everyone shares the Emerging Republics’ mandate.
 
-No intervention fulfils none of the mandates. In 24,000 random legal games, run with a fitted temperature emulator, none fulfilled all five. A directed search found games that do. Ten of these were replayed on the native climate model and held, including one at four tables. Another 15 replayed solutions each targeted a single region.
+No intervention fulfils none of the mandates. In 24,000 random legal games, run with a fitted temperature emulator, none fulfilled all five. A directed search found games that do. Ten of these were replayed on the native climate model and held, including one at four tables. Another 15 replayed solutions each targeted a single region. These searches predate the current effects of Nuclear Expansion, Expand Nature Preserves and Meatless Mondays. The two games in test_game.py still meet all five mandates. Repeat the searches before switching the mandates on.
 
 The Coastal Alliance’s warming limit is 2.0 °C so that all five mandates can be met without geoengineering. With both geoengineering projects removed, four of 13 searches succeeded, and the three replayed natively held. At 1.8 °C and 1.9 °C the same searches found none, and every all-five game found at 1.8 °C funds Cloud Brightening. A failed search does not prove that a game is impossible. The higher limit makes this the easiest mandate. Random play meets it in 29% of games, against 3% to 6% for the others. The temp value in mandates.json sets the limit.
 
@@ -66,6 +66,16 @@ Wellbeing and biodiversity pressure are model indices. Regional outlook is ident
 
 The project source field names the original Half-Earth project. The deck retains selected direct effects, replaces the original political costs and gates, and excludes stochastic outcomes, NPC logic and automatic events. Effects begin before the final production step of the stated period. Climate feedback may follow later. Two workshop-specific adjustments keep effects measurable. Energy demand percentages apply to production orders because regional energy demand is ignored. Biodiversity modifiers are reapplied after the annual recalculation. Solar and nuclear together transfer exactly seven available coal shares. Road electrification excludes overlapping transport fuel cuts. Earlier game modes are untouched.
 
+Some cards depart from the original projects:
+
+- Nuclear Expansion takes ten years to come online instead of five.
+- Expand Nature Preserves lowers biodiversity pressure by 8 points. Coastal Wetlands gives 2 points per 7% of land, and this uses the same rate for 30%.
+- Meatless Mondays raises plant calories by 3.5%, about what replaces the animal calories it removes. The exact share runs from 3.1% in 2027 to 3.8% in 2052. After the Vegetarian Mandate the card adds more food than it replaces.
+
+The deck moves remedies forward in a shortfall. Open-Ocean Fish Farms and Factory Farming Reform raise biodiversity pressure, so high pressure no longer brings them in. Fish Farms counts as a food remedy instead.
+
+The industrial CO₂ of concrete and chemicals appears to be about 1,000 times too low. The world file gives 39.72 and 29.13 per person, which fit real emissions in kilograms, and the engine reads grams. Low-Carbon Concrete and Biofabrication therefore change emissions by about 0.001 Gt. The guide warns the moderator. Correcting it would raise the opening emissions by several gigatonnes and needs a new balance.
+
 ## Verification and limits
 
 From the repository root, run assembly/run.command for a source build with Cargo and Homebrew Boost. From assembly/ run the following checks.
@@ -75,12 +85,12 @@ From the repository root, run assembly/run.command for a source build with Cargo
 - python3 audit.py screens 2,000 seeded legal trajectories with the reference climate held fixed. This tests selection and numerical edge cases cheaply. The live game always recalculates climate.
 - With Node, Playwright and Chrome installed, node smoke.cjs checks the running server. After a release build, ./package.sh /absolute/output/folder copies the Mac executable and runtime and exports the guides and the nine kit PDFs.
 
-Three scripted strategies informed by simulated players reached 2052. One strategy was adjusted when the changed biodiversity index changed its menu. Results below use the final model. They illustrate tradeoffs and cannot establish balance.
+Three scripted strategies informed by simulated players reached 2052. The third strategy was adjusted twice, when changes to the model changed its menu. Results below use the final model. They illustrate tradeoffs and cannot establish balance.
 
 | Programme | Warming °C | Gt CO₂e/year | Biodiversity pressure | Wellbeing | Electricity met |
 |---|---:|---:|---:|---:|---:|
 | Technology and infrastructure | 1.92 | 34.87 | 129.53 | 26.57 | 100% |
-| Sufficiency and conservation | 2.05 | 42.04 | 62.62 | 27.75 | 100% |
-| Two failed votes and solar intervention | 1.16 | 25.39 | 87.08 | 23.93 | 71.98% |
+| Sufficiency and conservation | 2.05 | 41.79 | 50.57 | 27.85 | 100% |
+| Two failed votes and solar intervention | 1.17 | 20.40 | 76.45 | 25.28 | 73.67% |
 
 For the first human rehearsal, time each phase including card distribution. Check that the people remaining at each table have real choices, all representatives rotate, and the summit fits. Ask participants to explain one unexpected consequence before revealing their objectives. Record unreadable cards, recurring choices and missed warnings. Review translations, numerical assumptions and physical prints before a public session.

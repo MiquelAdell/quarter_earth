@@ -89,6 +89,13 @@ let cycling = localStorage.getItem("qe-language") === "all",
   replay = JSON.parse(localStorage.getItem("qe-replay") || "null");
 const $ = (id) => document.getElementById(id),
   tr = (a) => a[language],
+  // Decimal commas in Catalan and Spanish, as on the cards.
+  number = (value, digits = 1) =>
+    Number(value).toLocaleString(["en", "ca", "es"][language], {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+      useGrouping: false,
+    }),
   escapeHTML = (s) =>
     String(s).replace(
       /[&<>"']/g,
@@ -117,6 +124,34 @@ function localise() {
   year.render();
   render();
 }
+// The server reports problems in English.
+const PROBLEMS = {
+  "Proposal exceeds budget": [
+    "The proposal exceeds the budget.",
+    "La proposta supera el pressupost.",
+    "La propuesta supera el presupuesto.",
+  ],
+  "Budget exceeded": [
+    "The funded projects exceed the budget.",
+    "Els projectes finançats superen el pressupost.",
+    "Los proyectos financiados superan el presupuesto.",
+  ],
+  "Unavailable project": [
+    "A chosen project is not available this round.",
+    "Un dels projectes triats no està disponible en aquesta ronda.",
+    "Uno de los proyectos elegidos no está disponible en esta ronda.",
+  ],
+  "Invalid retention": [
+    "Check the projects saved for the next round.",
+    "Reviseu els projectes reservats per a la ronda següent.",
+    "Revisad los proyectos reservados para la ronda siguiente.",
+  ],
+};
+function problem(message) {
+  const known = Object.keys(PROBLEMS).find((key) => message.startsWith(key));
+  if (known) return tr(PROBLEMS[known]);
+  return `${tr(["Something went wrong", "Hi ha hagut un error", "Ha habido un error"])} (${message})`;
+}
 function saveReplay() {
   if (replay) localStorage.setItem("qe-replay", JSON.stringify(replay));
   else localStorage.removeItem("qe-replay");
@@ -139,7 +174,7 @@ async function update() {
     render();
     return true;
   } catch (e) {
-    $("error").textContent = e.message;
+    $("error").textContent = problem(e.message);
     return false;
   }
 }
@@ -167,10 +202,10 @@ function render() {
       ["Wellbeing", "Benestar", "Bienestar"],
     ];
   const vals = [
-    `${row.temp?.toFixed(2)} °C`,
-    `${row.emissions?.toFixed(1)} Gt`,
-    row.bio?.toFixed(1),
-    row.mood?.toFixed(1),
+    `${number(row.temp, 2)} °C`,
+    `${number(row.emissions)} Gt`,
+    number(row.bio),
+    number(row.mood),
   ];
   $("summary").innerHTML =
     `<h2>${state.year} · ${state.budget} PC ${state.reserve ? "· " + tr(["Carryover", "Romanent", "Remanente"]) + " " + state.reserve : ""}</h2><p>${tr(["Presidency", "Presidència", "Presidencia"])}: ${state.president < 0 ? tr(["Moderator", "Moderació", "Moderación"]) : tr(regions[state.president])} · ${tr(["Agenda", "Agenda", "Agenda"])}: ${(state.agenda || []).map((i) => tr(regions[i])).join(", ")}</p><div class="metrics">${names.map((n, i) => `<div class="metric"><label>${tr(n)}</label><strong>${vals[i]}</strong></div>`).join("")}</div>${[
@@ -181,7 +216,7 @@ function render() {
       .filter((k) => row[k] < 99.95)
       .map(
         (k) =>
-          `<p class="warn">⚠ ${tr({ food: ["Food", "Aliments", "Alimentos"], power: ["Electricity", "Electricitat", "Electricidad"], fuel: ["Fuel", "Combustible", "Combustible"] }[k])}: ${row[k].toFixed(1)}% ${tr(["of demand met", "de la demanda coberta", "de la demanda cubierta"])}</p>`,
+          `<p class="warn">⚠ ${tr({ food: ["Food", "Aliments", "Alimentos"], power: ["Electricity", "Electricitat", "Electricidad"], fuel: ["Fuel", "Combustible", "Combustible"] }[k])}: ${number(row[k])}% ${tr(["of demand met", "de la demanda coberta", "de la demanda cubierta"])}</p>`,
       )
       .join("")}`;
   $("deck").replaceChildren();
@@ -322,7 +357,7 @@ function render() {
         "Disponibilidad de combustible (%)",
       ],
     ];
-    const fmt = (v) => (typeof v === "number" ? v.toFixed(1) : "—");
+    const fmt = (v) => (typeof v === "number" ? number(v) : "—");
     table.innerHTML =
       "<thead><tr>" +
       headings
@@ -521,7 +556,7 @@ Promise.all(
     if (session) update();
     else intro.open();
   })
-  .catch((e) => ($("error").textContent = e.message));
+  .catch((e) => ($("error").textContent = problem(e.message)));
 
 const controls = document.createElement("div");
 controls.className = "replay-controls";
@@ -585,9 +620,9 @@ function renderMandates(row) {
       ...Object.entries(region.min).map((goal) => [...goal, "≥"]),
     ].map(([key, target, sign]) => {
       const [value, idle] = [row, state.baseline].map((r) =>
-        r[key].toFixed(key === "temp" ? 2 : 1),
+        number(r[key], key === "temp" ? 2 : 1),
       );
-      return `<div>${mark(status.goals[key])}${escapeHTML(tr(mandates.labels[key]))} ${value} (${sign} ${key === "temp" ? target.toFixed(1) : target}${mandates.units[key]}) → ${idle}</div>`;
+      return `<div>${mark(status.goals[key])}${escapeHTML(tr(mandates.labels[key]))} ${value} (${sign} ${key === "temp" ? number(target) : target}${mandates.units[key]}) → ${idle}</div>`;
     });
     const lines = region.avoid.map((id) => {
       const crossed = status.crossed.includes(id);
@@ -679,7 +714,7 @@ function renderContingency(plan) {
     return;
   }
   if (!plan?.result) {
-    $("contingency").textContent = plan?.error || "…";
+    $("contingency").textContent = plan?.error ? problem(plan.error) : "…";
     return;
   }
   const { funded, pot, left } = plan.result;
@@ -752,18 +787,18 @@ function report(row) {
         delta = row[k] - prev[k];
       const change = document.createElement("span");
       change.textContent =
-        (delta > 0 ? "+" : "") + delta.toFixed(i === 0 ? 2 : 1);
+        (delta > 0 ? "+" : "") + number(delta, i === 0 ? 2 : 1);
       el.append(change);
     });
   const pressure = document.createElement("p");
   pressure.textContent =
     tr(["Land use", "Ús del sòl", "Uso del suelo"]) +
     " " +
-    row.land.toFixed(1) +
+    number(row.land) +
     "% · " +
     tr(["Water use", "Ús d’aigua", "Uso de agua"]) +
     " " +
-    row.water.toFixed(1) +
+    number(row.water) +
     "%";
   if (Math.max(row.land, row.water) > 90) pressure.className = "warn";
   summary.append(pressure);

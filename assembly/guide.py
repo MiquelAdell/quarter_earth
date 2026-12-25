@@ -62,10 +62,10 @@ GUIDE = {
                         (
                             "steps",
                             [
-                                "Show the introduction in the app. It covers the situation, regions, ministries, rounds and indicators.",
+                                "Show the introduction in the app. It covers the situation, regions, ministries, rounds and indicators. The vote to move beyond capitalism is where the story starts. Tell the group that nobody has to agree with it.",
                                 "Assign regions and ministries.",
                                 "Show one card and explain its cost, time and effects.",
-                                "Start the session, then choose “Practice a copy” in the app. Tables discuss, name a representative and vote on a small proposal.",
+                                "Start the session, then choose “Practice a copy” in the app. Tables discuss, name a representative and vote on a small proposal. Enter one rejected plan too, so everyone sees what gets funded.",
                                 "Restore the original session.",
                                 "Give each person an objective card to fill in privately.",
                             ],
@@ -104,6 +104,21 @@ GUIDE = {
                             "Promises: non-binding.",
                         ],
                         "The app draws the order of the chair. With five tables each region chairs once. With four the moderator chairs round one, then each region chairs once.",
+                    ],
+                ),
+                (
+                    "before",
+                    "Before each vote",
+                    [
+                        (
+                            "steps",
+                            [
+                                "Each representative names one condition for voting yes.",
+                                "The chair makes one change to the plan, or explains why not.",
+                                "Read aloud: “If this plan fails, we lose a quarter of the budget. The rest pays only for projects on your top-three lists that the regions choosing them can afford together.”",
+                            ],
+                        ),
+                        "The first two steps fit within the five minutes of negotiation.",
                     ],
                 ),
                 (
@@ -167,6 +182,7 @@ GUIDE = {
                             "If the plan fails: click each region’s three projects in order. The app shows what is funded and who pays.",
                             "Confirm: only after choosing any reserves.",
                             "Results: after each vote the app shows the funded projects, how the world changed and what is still to come. To see a round again, use its Results button in the decision history.",
+                            "Low-Carbon Concrete (#47) and Biofabrication (#50): the results call their effect too small to show. The model counts too little industrial CO₂, so this says nothing about the real projects.",
                             "Timer: reset it each round.",
                             "Practice or replay: restore the original session afterwards.",
                         ],
@@ -209,11 +225,25 @@ GUIDE = {
                             [
                                 ["5 min", "Compare the final world with the world without intervention."],
                                 ["5 min", "Open the personal objectives at the tables."],
-                                ["10 min", "Discuss together. What did we sacrifice? What surprised us? Whose voices were heard? Which promises were broken, and why?"],
+                                ["10 min", "Discuss together. What did we sacrifice? What surprised us? Whose voices were heard? Which promises were broken, and why? If you cooled the planet artificially, which risks did the model leave out?"],
                                 ["5 min", "Replay a disputed decision."],
                                 ["5 min", "Is this a world we want to leave to future generations?"],
                             ],
                         )
+                    ],
+                ),
+                (
+                    "rehearsal",
+                    "Rehearsal · what to note",
+                    [
+                        "For each round, write down:",
+                        [
+                            "Votes: how each region voted, with one sentence on why.",
+                            "First choices: whether each region’s first choice was in the plan.",
+                            "Each region that voted no: ask “Did you expect to get your project anyway?”",
+                            "Negotiation: whether time ran out, and whether the chair’s change altered any vote.",
+                        ],
+                        "Keep the 75% rule for the rehearsal. If two or more plans fail and the regions that voted no expected to get their project anyway, try a lower share next time, for example 50%.",
                     ],
                 ),
             ],
@@ -266,10 +296,10 @@ GUIDE = {
                         (
                             "steps",
                             [
-                                "Mostreu la introducció de l’aplicació. Presenta la situació, les regions, els ministeris, les rondes i els indicadors.",
+                                "Mostreu la introducció de l’aplicació. Presenta la situació, les regions, els ministeris, les rondes i els indicadors. La decisió de superar el capitalisme és el punt de partida de la història. Expliqueu al grup que ningú no hi ha d’estar d’acord.",
                                 "Assigneu les regions i els ministeris.",
                                 "Mostreu una carta i expliqueu-ne el cost, el temps i els efectes.",
-                                "Comenceu la sessió i trieu «Practica amb una còpia» a l’aplicació. Les taules debaten, trien representant i voten una proposta petita.",
+                                "Comenceu la sessió i trieu «Practica amb una còpia» a l’aplicació. Les taules debaten, trien representant i voten una proposta petita. Introduïu també un pla rebutjat, perquè tothom vegi què es finança.",
                                 "Recupereu la sessió original.",
                                 "Doneu a cada persona una targeta d’objectiu perquè l’ompli en privat.",
                             ],
@@ -308,6 +338,21 @@ GUIDE = {
                             "Promeses: no són vinculants.",
                         ],
                         "L’aplicació sorteja l’ordre de la presidència. Amb cinc taules, cada regió presideix una vegada. Amb quatre, la moderació presideix la primera ronda i després cada regió una vegada.",
+                    ],
+                ),
+                (
+                    "before",
+                    "Abans de cada votació",
+                    [
+                        (
+                            "steps",
+                            [
+                                "Cada representant diu una condició per votar que sí.",
+                                "La presidència fa un canvi al pla o explica per què no el fa.",
+                                "Llegiu en veu alta: «Si aquest pla es rebutja, perdem una quarta part del pressupost. La resta només paga projectes de les vostres llistes de tres que puguin pagar juntes les regions que els han triat.»",
+                            ],
+                        ),
+                        "Els dos primers passos es fan dins dels cinc minuts de negociació.",
                     ],
                 ),
                 (
@@ -371,6 +416,7 @@ GUIDE = {
                             "Si el pla es rebutja: feu clic als tres projectes de cada regió, en ordre. L’aplicació mostra què es finança i qui ho paga.",
                             "Confirmar: només després de triar les reserves, si n’hi ha.",
                             "Resultats: després de cada votació, l’aplicació mostra els projectes finançats, com ha canviat el món i què encara ha d’arribar. Per tornar a veure una ronda, feu servir el botó Resultats de l’historial.",
+                            "Formigó baix en carboni (#47) i Biofabricació (#50): els resultats diuen que l’efecte és massa petit per notar-se. El model compta massa poc CO₂ industrial, i per tant això no diu res dels projectes reals.",
                             "Temps: reinicieu-lo a cada ronda.",
                             "Pràctica o repetició: en acabar, recupereu la sessió original.",
                         ],
@@ -413,11 +459,25 @@ GUIDE = {
                             [
                                 ["5 min", "Compareu el món final amb el món sense intervenció."],
                                 ["5 min", "Obriu els objectius personals a les taules."],
-                                ["10 min", "Debateu en comú. Què hem sacrificat? Què ens ha sorprès? Quines veus s’han escoltat? Quines promeses s’han trencat i per què?"],
+                                ["10 min", "Debateu en comú. Què hem sacrificat? Què ens ha sorprès? Quines veus s’han escoltat? Quines promeses s’han trencat i per què? Si heu refredat el planeta artificialment, quins riscos omet el model?"],
                                 ["5 min", "Proveu una alternativa a una decisió controvertida."],
                                 ["5 min", "És aquest el món que volem deixar a les generacions futures?"],
                             ],
                         )
+                    ],
+                ),
+                (
+                    "rehearsal",
+                    "Assaig · què cal anotar",
+                    [
+                        "A cada ronda, anoteu:",
+                        [
+                            "Vots: què ha votat cada regió, amb una frase que expliqui per què.",
+                            "Primeres opcions: si la primera opció de cada regió era al pla.",
+                            "Cada regió que ha votat que no: pregunteu «Esperàveu aconseguir el vostre projecte igualment?»",
+                            "Negociació: si ha faltat temps i si el canvi de la presidència ha fet variar algun vot.",
+                        ],
+                        "Manteniu la regla del 75% durant l’assaig. Si es rebutgen dos plans o més i les regions que van votar «no» esperaven aconseguir el seu projecte igualment, proveu un percentatge més baix la propera vegada, per exemple el 50%.",
                     ],
                 ),
             ],
@@ -470,10 +530,10 @@ GUIDE = {
                         (
                             "steps",
                             [
-                                "Mostrad la introducción de la aplicación. Presenta la situación, las regiones, los ministerios, las rondas y los indicadores.",
+                                "Mostrad la introducción de la aplicación. Presenta la situación, las regiones, los ministerios, las rondas y los indicadores. La decisión de superar el capitalismo es el punto de partida de la historia. Explicad al grupo que nadie tiene que estar de acuerdo.",
                                 "Asignad las regiones y los ministerios.",
                                 "Mostrad una carta y explicad su coste, tiempo y efectos.",
-                                "Empezad la sesión y elegid «Practicar con una copia» en la aplicación. Las mesas debaten, eligen representante y votan una propuesta pequeña.",
+                                "Empezad la sesión y elegid «Practicar con una copia» en la aplicación. Las mesas debaten, eligen representante y votan una propuesta pequeña. Introducid también un plan rechazado, para que todo el mundo vea qué se financia.",
                                 "Recuperad la sesión original.",
                                 "Dad a cada persona una tarjeta de objetivo para que la rellene en privado.",
                             ],
@@ -512,6 +572,21 @@ GUIDE = {
                             "Promesas: no son vinculantes.",
                         ],
                         "La aplicación sortea el orden de la presidencia. Con cinco mesas, cada región preside una vez. Con cuatro, la moderación preside la primera ronda y después cada región una vez.",
+                    ],
+                ),
+                (
+                    "before",
+                    "Antes de cada votación",
+                    [
+                        (
+                            "steps",
+                            [
+                                "Cada representante dice una condición para votar que sí.",
+                                "La presidencia hace un cambio en el plan o explica por qué no lo hace.",
+                                "Leed en voz alta: «Si este plan se rechaza, perdemos una cuarta parte del presupuesto. El resto solo paga proyectos de vuestras listas de tres que puedan pagar juntas las regiones que los han elegido.»",
+                            ],
+                        ),
+                        "Los dos primeros pasos se hacen dentro de los cinco minutos de negociación.",
                     ],
                 ),
                 (
@@ -575,6 +650,7 @@ GUIDE = {
                             "Si el plan se rechaza: haced clic en los tres proyectos de cada región, en orden. La aplicación muestra qué se financia y quién lo paga.",
                             "Confirmar: solo después de elegir las reservas, si las hay.",
                             "Resultados: después de cada votación, la aplicación muestra los proyectos financiados, cómo ha cambiado el mundo y qué está todavía por llegar. Para volver a ver una ronda, usad su botón Resultados en el historial.",
+                            "Hormigón bajo en carbono (#47) y Biofabricación (#50): los resultados dicen que el efecto es demasiado pequeño para notarse. El modelo cuenta muy poco CO₂ industrial, así que esto no dice nada de los proyectos reales.",
                             "Tiempo: reiniciadlo en cada ronda.",
                             "Práctica o repetición: al terminar, recuperad la sesión original.",
                         ],
@@ -617,11 +693,25 @@ GUIDE = {
                             [
                                 ["5 min", "Comparad el mundo final con el mundo sin intervención."],
                                 ["5 min", "Abrid los objetivos personales en las mesas."],
-                                ["10 min", "Debatid en común. ¿Qué hemos sacrificado? ¿Qué nos ha sorprendido? ¿Qué voces se han escuchado? ¿Qué promesas se han roto y por qué?"],
+                                ["10 min", "Debatid en común. ¿Qué hemos sacrificado? ¿Qué nos ha sorprendido? ¿Qué voces se han escuchado? ¿Qué promesas se han roto y por qué? Si habéis enfriado el planeta artificialmente, ¿qué riesgos omite el modelo?"],
                                 ["5 min", "Probad una alternativa a una decisión controvertida."],
                                 ["5 min", "¿Es este el mundo que queremos dejar a las generaciones futuras?"],
                             ],
                         )
+                    ],
+                ),
+                (
+                    "rehearsal",
+                    "Ensayo · qué hay que anotar",
+                    [
+                        "En cada ronda, anotad:",
+                        [
+                            "Votos: qué ha votado cada región, con una frase que explique por qué.",
+                            "Primeras opciones: si la primera opción de cada región estaba en el plan.",
+                            "Cada región que ha votado que no: preguntad «¿Esperabais conseguir vuestro proyecto igualmente?»",
+                            "Negociación: si ha faltado tiempo y si el cambio de la presidencia ha hecho variar algún voto.",
+                        ],
+                        "Mantened la regla del 75% durante el ensayo. Si se rechazan dos planes o más y las regiones que votaron «no» esperaban conseguir su proyecto igualmente, probad un porcentaje más bajo la próxima vez, por ejemplo el 50%.",
                     ],
                 ),
             ],

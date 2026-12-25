@@ -159,14 +159,20 @@
       "Ampliar las reservas naturales"
     ],
     "text": [
-      "Protect another 30% of land. Can farms still feed everyone?",
-      "Protegeix un altre 30% del sòl. Hi haurà prou aliments?",
-      "Protege otro 30% de tierra. ¿Habrá alimentos suficientes?"
+      "Protect another 30% of land and reduce biodiversity pressure. Will there be enough food and energy?",
+      "Protegeix un altre 30% del sòl i redueix la pressió sobre la biodiversitat. Hi haurà prou aliments i energia?",
+      "Protege otro 30% del suelo y reduce la presión sobre la biodiversidad. ¿Habrá alimentos y energía suficientes?"
     ],
     "source": "Expand Nature Preserves",
     "effects": [
       {
         "ProtectLand": 0.3
+      },
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -8.0
+        ]
       }
     ],
     "rank": 4,
@@ -271,9 +277,9 @@
       "Blanqueamiento de nubes"
     ],
     "text": [
-      "Lowers simulated temperature. Long-term risks are not represented.",
-      "Redueix la temperatura simulada. Els riscos a llarg termini no estan representats.",
-      "Reduce la temperatura simulada. Los riesgos a largo plazo no están representados."
+      "Lowers temperature by 0.25 °C but not CO₂. Wellbeing rises. The model omits changes in rainfall and the rebound if it stops.",
+      "Redueix la temperatura 0,25 °C, però no el CO₂. Puja el benestar. El model omet els canvis en les pluges i el rebot si s’atura.",
+      "Reduce la temperatura 0,25 °C, pero no el CO₂. Sube el bienestar. El modelo omite los cambios en las lluvias y el rebote si se detiene."
     ],
     "source": "Cloud Brightening",
     "effects": [
@@ -368,16 +374,16 @@
     "round": 2,
     "cost": 40,
     "requires": [],
-    "delay": 5,
+    "delay": 10,
     "name": [
       "Nuclear Expansion",
       "Expansió nuclear",
       "Expansión nuclear"
     ],
     "text": [
-      "Electricity mix · 15 points of coal to nuclear.",
-      "Mix elèctric · 15 punts de carbó a nuclear.",
-      "Mix eléctrico · 15 puntos de carbón a nuclear."
+      "Electricity mix · 15 points of coal to nuclear. The model omits waste and accidents.",
+      "Mix elèctric · 15 punts de carbó a nuclear. El model omet residus i accidents.",
+      "Mix eléctrico · 15 puntos de carbón a nuclear. El modelo omite residuos y accidentes."
     ],
     "source": "Nuclear Expansion",
     "effects": [
@@ -445,9 +451,9 @@
       "Mandato vegetariano"
     ],
     "text": [
-      "Replace 75% of animal calories with plant foods. Wellbeing falls.",
-      "Substitueix el 75% de les calories animals per vegetals. Baixa el benestar.",
-      "Sustituye el 75% de las calorías animales por vegetales. Baja el bienestar."
+      "Replace 75% of animal calories with plant foods. Frees a lot of land. Wellbeing falls.",
+      "Substitueix el 75% de les calories animals per vegetals. Allibera molta terra. Baixa el benestar.",
+      "Sustituye el 75% de las calorías animales por vegetales. Libera mucha tierra. Baja el bienestar."
     ],
     "source": "Vegetarian Mandate",
     "effects": [
@@ -490,9 +496,9 @@
       "Mandato vegano"
     ],
     "text": [
-      "Shift 90% of animal calories to plants. Wellbeing falls.",
-      "Passa el 90% de les calories animals a vegetals. Baixa el benestar.",
-      "Sustituye el 90% de las calorías animales por vegetales. Baja el bienestar."
+      "Raise the shift to plant foods from 75% to 90%. Wellbeing falls again.",
+      "Amplia la substitució per aliments vegetals del 75% al 90%. Torna a baixar el benestar.",
+      "Amplía la sustitución por alimentos vegetales del 75% al 90%. Vuelve a bajar el bienestar."
     ],
     "source": "Vegan Mandate",
     "effects": [
@@ -529,9 +535,9 @@
       "Electrificación general"
     ],
     "text": [
-      "Shift 80% of fuel demand to electricity. Can the grid cope?",
-      "Passa el 80% de la demanda de combustible a electricitat. Hi haurà prou potència?",
-      "Pasa el 80% de la demanda de combustible a electricidad. ¿Bastará la red?"
+      "Shift 80% of fuel demand to electricity. If that electricity still comes from coal and gas, emissions rise. Can the grid cope?",
+      "Passa el 80% de la demanda de combustible a electricitat. Si l’electricitat encara ve del carbó i el gas, les emissions pugen. Hi haurà prou potència?",
+      "Pasa el 80% de la demanda de combustible a electricidad. Si la electricidad aún viene del carbón y el gas, las emisiones suben. ¿Bastará la red?"
     ],
     "source": "Mass Electrification",
     "effects": [
@@ -560,9 +566,9 @@
       "Decrecimiento en las regiones ricas"
     ],
     "text": [
-      "Slow development in richer regions to reduce resource demand.",
-      "Frena el desenvolupament a les regions riques per reduir la demanda de recursos.",
-      "Frena el desarrollo en las regiones ricas para reducir la demanda de recursos."
+      "Reduce income and consumption in richer regions. The effect builds slowly.",
+      "Redueix la renda i el consum a les regions riques. L’efecte és gradual.",
+      "Reduce la renta y el consumo en las regiones ricas. El efecto es gradual."
     ],
     "source": "Degrowth in Developed Regions",
     "effects": [
@@ -591,9 +597,9 @@
       "Una semana laboral más corta"
     ],
     "text": [
-      "Increase leisure and wellbeing while reducing energy demand.",
-      "Augmenta l’oci i el benestar i redueix la demanda energètica.",
-      "Aumenta el ocio y el bienestar y reduce la demanda energética."
+      "Increase leisure and wellbeing while reducing energy demand. Who does the work that remains?",
+      "Augmenta l’oci i el benestar i redueix la demanda energètica. Qui farà la feina que queda?",
+      "Aumenta el ocio y el bienestar y reduce la demanda energética. ¿Quién hará el trabajo que queda?"
     ],
     "source": "Rien Faire Comme une Bête",
     "effects": [
@@ -640,9 +646,9 @@
       "Lujo para todas las personas"
     ],
     "text": [
-      "Raise wellbeing and double electricity and fuel demand.",
-      "Augmenta el benestar i duplica la demanda d’electricitat i combustible.",
-      "Aumenta el bienestar y duplica la demanda de electricidad y combustible."
+      "Raise wellbeing and double electricity and fuel demand. Emissions soar.",
+      "Augmenta el benestar i duplica la demanda d’electricitat i combustible. Les emissions es disparen.",
+      "Aumenta el bienestar y duplica la demanda de electricidad y combustible. Las emisiones se disparan."
     ],
     "source": "Luxury for All",
     "effects": [
@@ -686,9 +692,9 @@
       "Captura directa de CO₂ del aire"
     ],
     "text": [
-      "Remove 1.5 Gt CO₂ a year. Requires 4,700 TWh a year.",
-      "Retira 1,5 Gt de CO₂ anuals. Consumeix 4.700 TWh anuals.",
-      "Retira 1,5 Gt de CO₂ al año. Consume 4.700 TWh anuales."
+      "Remove 1.5 Gt CO₂ a year. Requires 4,700 TWh a year. With fossil electricity it emits more than it removes.",
+      "Retira 1,5 Gt de CO₂ anuals. Consumeix 4.700 TWh anuals. Amb electricitat fòssil, emet més del que retira.",
+      "Retira 1,5 Gt de CO₂ al año. Consume 4.700 TWh anuales. Con electricidad fósil, emite más de lo que retira."
     ],
     "source": "Direct Air Capture",
     "effects": [
@@ -726,9 +732,9 @@
       "Gestión de la radiación solar"
     ],
     "text": [
-      "Cool by 0.5 °C. Solar output falls 10%. Other risks are outside the model.",
-      "Refreda 0,5 °C. La producció solar cau un 10%. El model omet altres riscos.",
-      "Enfría 0,5 °C. La producción solar cae un 10%. El modelo omite otros riesgos."
+      "Cool by 0.5 °C. Wellbeing rises. Solar panels and crops yield 10% less. Other risks are outside the model.",
+      "Refreda 0,5 °C. Puja el benestar. Les plaques solars i els conreus rendeixen un 10% menys. El model omet altres riscos.",
+      "Enfría 0,5 °C. Sube el bienestar. Las placas solares y los cultivos rinden un 10% menos. El modelo omite otros riesgos."
     ],
     "source": "Solar Radiation Management (SRM)",
     "effects": [
@@ -1125,9 +1131,9 @@
       "Robótica agrícola"
     ],
     "text": [
-      "Increase crop output and public wellbeing through automation.",
-      "Augmenta la producció vegetal i el benestar mitjançant l’automatització.",
-      "Aumenta la producción vegetal y el bienestar mediante la automatización."
+      "Increase crop output and public wellbeing through automation. What happens to jobs?",
+      "Augmenta la producció vegetal i el benestar mitjançant l’automatització. Què passarà amb les feines?",
+      "Aumenta la producción vegetal y el bienestar mediante la automatización. ¿Qué pasará con los empleos?"
     ],
     "source": "Agricultural Robotics",
     "effects": [
@@ -1260,7 +1266,7 @@
       {
         "Demand": [
           "PlantCalories",
-          0.14
+          0.035
         ]
       }
     ],
@@ -1319,9 +1325,9 @@
       "Reforma de la ganadería industrial"
     ],
     "text": [
-      "Reduce factory-farm output and improve public wellbeing.",
-      "Redueix la producció de granges industrials i millora el benestar de la població.",
-      "Reduce la producción de granjas industriales y mejora el bienestar de la población."
+      "Factory farms yield 20% less. Public wellbeing improves, but emissions and biodiversity pressure rise.",
+      "Les granges industrials rendeixen un 20% menys. Millora el benestar de la població, però augmenten les emissions i la pressió sobre la biodiversitat.",
+      "Las granjas industriales rinden un 20% menos. Mejora el bienestar de la población, pero aumentan las emisiones y la presión sobre la biodiversidad."
     ],
     "source": "Factory Farming Reform",
     "effects": [
@@ -1642,9 +1648,9 @@
       "Electrificar los vehículos de carretera"
     ],
     "text": [
-      "Replace road transport fuel with electricity, increasing electricity demand.",
-      "Substitueix combustible del transport per electricitat i augmenta la demanda elèctrica.",
-      "Sustituye combustible del transporte por electricidad y aumenta la demanda eléctrica."
+      "Replace the fuel still used in road transport with more efficient electric vehicles.",
+      "Substitueix el combustible que encara fa servir el transport per carretera per vehicles elèctrics més eficients.",
+      "Sustituye el combustible que aún usa el transporte por carretera por vehículos eléctricos más eficientes."
     ],
     "source": "Electrify Road Vehicles",
     "effects": [
@@ -1732,9 +1738,9 @@
       "Desmilitarización global"
     ],
     "text": [
-      "Demilitarise globally and improve public wellbeing.",
-      "Desmilitaritza el món i millora el benestar.",
-      "Desmilitariza el mundo y mejora el bienestar."
+      "Demilitarise globally. The model assumes wellbeing improves.",
+      "Desmilitaritza el món. El model suposa que millora el benestar.",
+      "Desmilitariza el mundo. El modelo supone que mejora el bienestar."
     ],
     "source": "Global Demilitarization",
     "effects": [
@@ -1766,9 +1772,9 @@
       "Abolir las prisiones"
     ],
     "text": [
-      "Abolish prisons and improve public wellbeing.",
-      "Aboleix les presons i millora el benestar.",
-      "Suprime las prisiones y mejora el bienestar."
+      "Abolish prisons. The model assumes wellbeing improves.",
+      "Aboleix les presons. El model suposa que millora el benestar.",
+      "Suprime las prisiones. El modelo supone que mejora el bienestar."
     ],
     "source": "Abolish Prisons",
     "effects": [
@@ -1835,9 +1841,9 @@
     "requires": [],
     "delay": 10,
     "name": [
-      "Carbon-Negative Concrete",
-      "Formigó de carboni negatiu",
-      "Hormigón de carbono negativo"
+      "Low-Carbon Concrete",
+      "Formigó baix en carboni",
+      "Hormigón bajo en carbono"
     ],
     "text": [
       "Reduce cement industry carbon emissions.",
