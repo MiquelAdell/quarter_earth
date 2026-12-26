@@ -250,7 +250,7 @@ Exclusions:
 | Hector input | `Emissions::for_hector()` × cap | Pg C/yr, Tg CH4/yr, Tg N2O/yr |
 | Temperature | `world.temperature` (= tgav + `temperature_modifier`) | °C anomaly |
 | Biodiversity pressure | `world.extinction_rate` (= temperature² + sea-level-rise² + process and industry pressure − modifiers) | Dimensionless index (displayed as is) |
-| Well-being / contentedness | `State::outlook()` = `world.outlook()` − `shortages_outlook`, where `world.outlook()` = `base_outlook` + mean regional `outlook`. `shortages_outlook` = 0–30 penalty for unmet output demand | Dimensionless |
+| Well-being / contentedness | `State::outlook()` = `world.outlook()` − `shortages_outlook`, where `world.outlook()` = `base_outlook` + mean regional `outlook`. `shortages_outlook` = 0–60 penalty for unmet output demand | Dimensionless |
 | Land use | (`resource_demand.of(Land)` + `protected_land` × `starting_resources.land`) / `starting_resources.land` (`StateExt::land_use_percent`, displayed clamped to 100%) | Fraction of habitable land |
 | Protected land | `state.protected_land` | Fraction |
 | Water use | `resource_demand.of(Water)` / `resources.available.water` | Fraction |
