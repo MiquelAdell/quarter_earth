@@ -1,6 +1,6 @@
 "use strict";
 // Opens each new year: the year and its numbers, then their path since 2027.
-// It shares names with intro.js and results.js, and state and language with
+// It shares names with intro.js and results.js, graphs with recap.js, and state and language with
 // app.js, which loads after this file.
 const year = (() => {
   const FIRST = 2027,
@@ -103,20 +103,23 @@ const year = (() => {
       );
     return spots.find(free) ?? spots[0];
   }
-  function graph(key) {
+  /** `without` holds the rows of our world without one project. See recap.js. */
+  function graph(key, without = null) {
     const { name, unit } = results.INDICATORS[key];
     const digits = digitsOf(key);
     const values = state.rows.map((row) => row[key]);
     const idle = state.idle.map((row) => row[key]);
     const ticks = HEADLINES[key];
-    const low = Math.min(ticks[0], ...values, ...idle),
-      high = Math.max(ticks.at(-1), ...values, ...idle);
+    const absent = (without ?? []).map((row) => row[key]);
+    const low = Math.min(ticks[0], ...values, ...idle, ...absent),
+      high = Math.max(ticks.at(-1), ...values, ...idle, ...absent);
     const x = (when) => 52 + ((when - FIRST) / (LAST - FIRST)) * 418;
     const y = (value) => 212 - ((value - low) / (high - low)) * 190;
     const start = y(values[0]);
     const own = state.rows.map((row, i) => [x(row.year), y(values[i])]);
-    const without = state.idle.map((row, i) => [x(row.year), y(idle[i])]);
-    const label = labelSpot(start, values.at(-1) > values[0], [own, without]);
+    const untouched = state.idle.map((row, i) => [x(row.year), y(idle[i])]);
+    const missing = (without ?? []).map((row) => [x(row.year), y(row[key])]);
+    const label = labelSpot(start, values.at(-1) > values[0], [own, untouched, missing]);
     const years = [0, 1, 2, 3, 4, 5].map((i) => FIRST + i * 5);
     const readout = (row, i) =>
       `${row.year}: ${number(row[key], digits)}${tr(unit)} (${tr(TEXT.idle)}: ${number(idle[i], digits)}${tr(unit)})`;
@@ -135,7 +138,8 @@ const year = (() => {
         )
         .join("") +
       `<path class="start" d="M52 ${start}H470"/>` +
-      idleLine(without) +
+      idleLine(untouched) +
+      (without ? `<path class="without" d="${path(missing)}"/>` : "") +
       lines(own) +
       `<text class="start-label" x="${label.x}" y="${label.y}">2027: ${number(values[0], digits)}</text>` +
       state.rows
@@ -158,26 +162,28 @@ const year = (() => {
   }
 
   // The supply indicators are all percentages, so their graphs share one scale.
+  function sparkline(key, range) {
+    const start = state.rows[0][key];
+    const y = (v) => 30 - ((v - start) / range) * 24;
+    const points = (rows) => rows.map((row, i) => [8 + i * 20.8, y(row[key])]);
+    return `<svg viewBox="0 0 120 60" aria-hidden="true"><path class="start" d="M8 30H112"/>${idleLine(points(state.idle))}${lines(points(state.rows))}</svg>`;
+  }
   function supply(key, range) {
     const value = state.rows.at(-1)[key];
     const warn = DEMAND.includes(key) ? value < 99.95 : value > 90;
     const delta = change(key);
-    const start = state.rows[0][key];
-    const y = (v) => 30 - ((v - start) / range) * 24;
-    const points = (rows) => rows.map((row, i) => [8 + i * 20.8, y(row[key])]);
-    const spark =
-      state.rows.length > 1
-        ? `<svg viewBox="0 0 120 60" aria-hidden="true"><path class="start" d="M8 30H112"/>${idleLine(points(state.idle))}${lines(points(state.rows))}</svg>`
-        : "";
+    const spark = state.rows.length > 1 ? sparkline(key, range) : "";
     return `<li${warn ? ' class="short"' : ""}><div><h4>${warn ? "⚠ " : ""}${tr(results.INDICATORS[key].name)}</h4><p><b>${count(key)}%</b>${spark ? ` <small>${signed(delta, 1)}</small>` : ""}</p></div>${spark}</li>`;
   }
-  function supplies() {
-    const range = Math.max(
+  const supplyRange = () =>
+    Math.max(
       25,
       ...[...state.rows, ...state.idle].flatMap((row) =>
         [...DEMAND, ...PRESSURE].map((key) => Math.abs(row[key] - state.rows[0][key])),
       ),
     );
+  function supplies() {
+    const range = supplyRange();
     return [
       [TEXT.demand, DEMAND],
       [TEXT.pressure, PRESSURE],
@@ -263,13 +269,18 @@ const year = (() => {
     document.body.classList.remove("year-open");
     window.scrollTo(0, 0);
   }
+  // The last year leads to the recap of the whole game.
+  function advance() {
+    close();
+    if (state.year === LAST) recap.open();
+  }
   function back() {
     if (!session.history.length) return;
     close();
     results.open(session.history.length - 1, true);
   }
   function setup() {
-    $("yearClose").onclick = close;
+    $("yearClose").onclick = advance;
     $("yearBack").onclick = back;
     document.addEventListener("keydown", (e) => {
       // The key that closed the results also arrives here.
@@ -279,9 +290,9 @@ const year = (() => {
       const press = e.key === " " || e.key === "Enter";
       if (press && e.target.matches("button") && !e.repeat) return;
       // The first press shows the final numbers and the next one moves on.
-      const forward = () => (frame ? render() : close());
+      const forward = () => (frame ? render() : advance());
       const action = {
-        Escape: close,
+        Escape: advance,
         ArrowRight: forward,
         PageDown: forward,
         " ": forward,
@@ -294,5 +305,6 @@ const year = (() => {
       if (!e.repeat) action();
     });
   }
-  return { setup, open, render, isOpen };
+  const spark = (key) => sparkline(key, supplyRange());
+  return { setup, open, render, isOpen, graph, spark };
 })();

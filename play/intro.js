@@ -138,9 +138,9 @@ const intro = (() => {
       art: ["ene", 48],
       name: ["5 rounds", "5 rondes", "5 rondas"],
       text: [
-        "Each round covers five years. Choose from eight projects that change the world.",
-        "Cada ronda són cinc anys. Trieu entre vuit projectes que canvien el món.",
-        "Cada ronda son cinco años. Elegid entre ocho proyectos que cambian el mundo.",
+        "Each round covers five years. Choose from eight to ten projects that change the world.",
+        "Cada ronda són cinc anys. Trieu entre vuit i deu projectes que canvien el món.",
+        "Cada ronda son cinco años. Elegid entre ocho y diez proyectos que cambian el mundo.",
       ],
     },
     {

@@ -1,0 +1,121 @@
+/* Uses the same scale as the year screen, so it fits without scrolling. */
+body.epilogue-open {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+body.epilogue-open main,
+body:not(.epilogue-open) #epilogue {
+  display: none;
+}
+#epilogue {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: min(1.171vw, (100vh - 4.1rem) / 44);
+}
+#epilogueStage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7em;
+  padding: 1em 3em;
+}
+:where(#epilogueStage) :where(h2, h3, p, ul, li) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(#epilogueStage) :where(h2, h3) {
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 1.08;
+}
+#epilogueStage h2 {
+  font-size: 2.6em;
+}
+.epilogue-body {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 2em;
+}
+#epilogueStage table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--cream);
+  border: 0.15em solid var(--ink);
+}
+#epilogueStage :is(th, td) {
+  padding: 0.4em 0.7em;
+  text-align: left;
+  border-bottom: 0.1em solid var(--ink);
+}
+#epilogueStage thead th {
+  font-size: 1.25em;
+  background: var(--ink);
+  color: var(--cream);
+}
+#epilogueStage tbody th {
+  font-size: 1.45em;
+}
+#epilogueStage td {
+  font: 900 2em/1.1 var(--display);
+  white-space: nowrap;
+}
+#epilogueStage .met {
+  background: #91e982;
+}
+#epilogueStage .idle {
+  display: block;
+  font: 600 0.55em/1.3 "Avenir Next", Arial, sans-serif;
+}
+.epilogue-body h3 {
+  font-size: 1.7em;
+}
+.epilogue-body li {
+  margin-top: 0.45em;
+  padding-left: 0.7em;
+  font-size: 1.3em;
+  font-weight: 600;
+  line-height: 1.2;
+  border-left: 0.25em solid var(--sun);
+}
+.epilogue-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1em;
+}
+.epilogue-facts li {
+  padding: 0.7em 1em;
+  background: var(--sun);
+  border: 0.15em solid var(--ink);
+  box-shadow: 0 0.25em var(--ink);
+}
+.epilogue-facts h3 {
+  font-size: 1.7em;
+}
+.epilogue-facts p {
+  margin-top: 0.4em;
+  font-size: 1.35em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.epilogue-question {
+  font: 900 2em/1.1 var(--display);
+  text-align: center;
+}
+#epilogueNav {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.5em 3em;
+  background: var(--ink);
+}
+#epilogueClose {
+  font-size: 1.05em;
+  background: var(--sun);
+  border-color: var(--sun);
+}

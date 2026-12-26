@@ -58,7 +58,7 @@
         ]
       }
     ],
-    "rank": 6,
+    "rank": 8,
     "art": "1F408",
     "category": "bio",
     "theme": [
@@ -138,13 +138,16 @@
         ]
       }
     ],
-    "rank": 8,
+    "rank": 12,
     "art": "1F50C",
     "category": "ene",
     "theme": [
       "Energy",
       "Energia",
       "Energía"
+    ],
+    "overlaps": [
+      51
     ]
   },
   {
@@ -256,7 +259,7 @@
         ]
       }
     ],
-    "rank": 8,
+    "rank": 9,
     "art": "1F41F",
     "category": "foo",
     "theme": [
@@ -302,7 +305,7 @@
   {
     "id": 9,
     "round": 1,
-    "cost": 35,
+    "cost": 50,
     "requires": [],
     "delay": 5,
     "name": [
@@ -311,9 +314,9 @@
       "Impulso solar"
     ],
     "text": [
-      "20% of electricity moves from coal to solar.",
-      "El 20% de l’electricitat passa del carbó a la solar.",
-      "El 20% de la electricidad pasa del carbón a la solar."
+      "25% of electricity moves from coal to solar. Panels are quick to install, so the change starts straight away.",
+      "El 25% de l’electricitat passa del carbó a la solar. Les plaques s’instal·len de pressa i el canvi comença de seguida.",
+      "El 25% de la electricidad pasa del carbón a la solar. Las placas se instalan deprisa y el cambio empieza enseguida."
     ],
     "source": "Solar Push",
     "effects": [
@@ -321,7 +324,7 @@
         "TransferMixShare": [
           "98c7946e-bcac-403a-b3ed-23bb2af6c7bb",
           "17845046-c2c9-4862-88dd-abe0964e54e8",
-          4
+          5
         ]
       }
     ],
@@ -332,12 +335,13 @@
       "Energy",
       "Energia",
       "Energía"
-    ]
+    ],
+    "gradual": true
   },
   {
     "id": 10,
     "round": 1,
-    "cost": 30,
+    "cost": 50,
     "requires": [],
     "delay": 5,
     "name": [
@@ -346,9 +350,9 @@
       "Impulso eólico"
     ],
     "text": [
-      "20% of electricity moves from gas to wind.",
-      "El 20% de l’electricitat passa del gas a l’eòlica.",
-      "El 20% de la electricidad pasa del gas a la eólica."
+      "25% of electricity moves from gas and coal to wind.",
+      "El 25% de l’electricitat passa del gas i el carbó a l’eòlica.",
+      "El 25% de la electricidad pasa del gas y el carbón a la eólica."
     ],
     "source": "Wind Push",
     "effects": [
@@ -357,6 +361,13 @@
           "a889227c-784e-4b7d-8d13-93cab8ffde4a",
           "92b188fc-1461-4ea0-9aef-7f38eab7a76d",
           4
+        ]
+      },
+      {
+        "TransferMixShare": [
+          "98c7946e-bcac-403a-b3ed-23bb2af6c7bb",
+          "92b188fc-1461-4ea0-9aef-7f38eab7a76d",
+          1
         ]
       }
     ],
@@ -371,7 +382,7 @@
   },
   {
     "id": 11,
-    "round": 2,
+    "round": 3,
     "cost": 40,
     "requires": [],
     "delay": 10,
@@ -381,9 +392,9 @@
       "Expansión nuclear"
     ],
     "text": [
-      "15% of electricity moves from coal to nuclear. The model omits waste and accidents.",
-      "El 15% de l’electricitat passa del carbó a la nuclear. El model omet residus i accidents.",
-      "El 15% de la electricidad pasa del carbón a la nuclear. El modelo omite residuos y accidentes."
+      "Up to 15% of electricity moves from coal and gas to nuclear. The model omits waste and accidents.",
+      "Fins a un 15% de l’electricitat passa del carbó i el gas a la nuclear. El model omet residus i accidents.",
+      "Hasta un 15% de la electricidad pasa del carbón y el gas a la nuclear. El modelo omite residuos y accidentes."
     ],
     "source": "Nuclear Expansion",
     "effects": [
@@ -391,17 +402,34 @@
         "TransferMixShare": [
           "98c7946e-bcac-403a-b3ed-23bb2af6c7bb",
           "c0e2a590-0165-4957-ad7e-eb81749a4223",
-          3
+          1
+        ]
+      },
+      {
+        "TransferMixShare": [
+          "98c7946e-bcac-403a-b3ed-23bb2af6c7bb",
+          "c0e2a590-0165-4957-ad7e-eb81749a4223",
+          1
+        ]
+      },
+      {
+        "TransferMixShare": [
+          "a889227c-784e-4b7d-8d13-93cab8ffde4a",
+          "c0e2a590-0165-4957-ad7e-eb81749a4223",
+          1
         ]
       }
     ],
-    "rank": 1,
+    "rank": 4,
     "art": "E2D4",
     "category": "ene",
     "theme": [
       "Energy",
       "Energia",
       "Energía"
+    ],
+    "overlaps": [
+      51
     ]
   },
   {
@@ -430,7 +458,7 @@
         ]
       }
     ],
-    "rank": 7,
+    "rank": 8,
     "art": "1F33E",
     "category": "foo",
     "theme": [
@@ -545,7 +573,7 @@
         "AddFlag": "Electrified"
       }
     ],
-    "rank": 2,
+    "rank": 1,
     "art": "26A1",
     "category": "ene",
     "theme": [
@@ -576,7 +604,7 @@
         "AddFlag": "Degrowth"
       }
     ],
-    "rank": 4,
+    "rank": 5,
     "art": "1F3ED",
     "category": "soc",
     "theme": [
@@ -592,14 +620,14 @@
     "requires": [],
     "delay": 5,
     "name": [
-      "A shorter working week",
-      "Una setmana laboral més curta",
-      "Una semana laboral más corta"
+      "30-Hour Working Week",
+      "Setmana laboral de 30 hores",
+      "Semana laboral de 30 horas"
     ],
     "text": [
-      "Increase leisure and contentedness while reducing energy demand. Who does the work that remains?",
-      "Augmenta l’oci i la satisfacció i redueix la demanda energètica. Qui farà la feina que queda?",
-      "Aumenta el ocio y la satisfacción y reduce la demanda energética. ¿Quién hará el trabajo que queda?"
+      "Full-time work falls to 30 hours a week with the same pay. Contentedness rises and energy demand falls. Who does the work that remains?",
+      "La jornada completa baixa a 30 hores setmanals amb el mateix sou. Puja la satisfacció i baixa la demanda d’energia. Qui farà la feina que queda?",
+      "La jornada completa baja a 30 horas semanales con el mismo sueldo. Sube la satisfacción y baja la demanda de energía. ¿Quién hará el trabajo que queda?"
     ],
     "source": "Rien Faire Comme une Bête",
     "effects": [
@@ -671,7 +699,7 @@
         ]
       }
     ],
-    "rank": 5,
+    "rank": 6,
     "art": "1F3D9",
     "category": "soc",
     "theme": [
@@ -711,7 +739,7 @@
         ]
       }
     ],
-    "rank": 6,
+    "rank": 7,
     "art": "E2CC",
     "category": "cli",
     "theme": [
@@ -794,7 +822,7 @@
         ]
       }
     ],
-    "rank": 6,
+    "rank": 11,
     "art": "1F9A9",
     "category": "bio",
     "theme": [
@@ -834,7 +862,7 @@
         ]
       }
     ],
-    "rank": 9,
+    "rank": 10,
     "art": "1F3A3",
     "category": "bio",
     "theme": [
@@ -1002,7 +1030,7 @@
         ]
       }
     ],
-    "rank": 2,
+    "rank": 8,
     "art": "1F30E",
     "category": "soc",
     "theme": [
@@ -1076,7 +1104,7 @@
         ]
       }
     ],
-    "rank": 9,
+    "rank": 10,
     "art": "1F333",
     "category": "foo",
     "theme": [
@@ -1150,7 +1178,7 @@
         ]
       }
     ],
-    "rank": 8,
+    "rank": 9,
     "art": "1F916",
     "category": "foo",
     "theme": [
@@ -1230,7 +1258,7 @@
         ]
       }
     ],
-    "rank": 8,
+    "rank": 9,
     "art": "1FAB1",
     "category": "foo",
     "theme": [
@@ -1348,7 +1376,7 @@
         ]
       }
     ],
-    "rank": 9,
+    "rank": 10,
     "art": "1F404",
     "category": "foo",
     "theme": [
@@ -1400,7 +1428,7 @@
         ]
       }
     ],
-    "rank": 5,
+    "rank": 6,
     "art": "1F3E1",
     "category": "soc",
     "theme": [
@@ -1434,7 +1462,7 @@
         ]
       }
     ],
-    "rank": 9,
+    "rank": 10,
     "art": "1F52C",
     "category": "foo",
     "theme": [
@@ -1540,7 +1568,7 @@
         "IncomeOutlookChange": -1.0
       }
     ],
-    "rank": 3,
+    "rank": 9,
     "art": "2708",
     "category": "cit",
     "theme": [
@@ -1595,13 +1623,16 @@
         ]
       }
     ],
-    "rank": 4,
+    "rank": 2,
     "art": "E2CF",
     "category": "cit",
     "theme": [
       "Infrastructure",
       "Infraestructures",
       "Infraestructuras"
+    ],
+    "overlaps": [
+      42
     ]
   },
   {
@@ -1640,15 +1671,9 @@
   },
   {
     "id": 42,
-    "round": 5,
-    "cost": 30,
-    "requires": [
-      15
-    ],
-    "overlaps": [
-      6,
-      40
-    ],
+    "round": 2,
+    "cost": 40,
+    "requires": [],
     "delay": 5,
     "name": [
       "Electrify Road Vehicles",
@@ -1656,9 +1681,9 @@
       "Electrificar los vehículos de carretera"
     ],
     "text": [
-      "Replace the fuel still used in road transport with more efficient electric vehicles.",
-      "Substitueix el combustible que encara fa servir el transport per carretera per vehicles elèctrics més eficients.",
-      "Sustituye el combustible que aún usa el transporte por carretera por vehículos eléctricos más eficientes."
+      "Replace petrol and diesel on the roads with electric vehicles. The cleaner the electricity, the more emissions fall.",
+      "Substitueix la gasolina i el dièsel de les carreteres per vehicles elèctrics. Com més neta és l’electricitat, més baixen les emissions.",
+      "Sustituye la gasolina y el diésel de las carreteras por vehículos eléctricos. Cuanto más limpia es la electricidad, más bajan las emisiones."
     ],
     "source": "Electrify Road Vehicles",
     "effects": [
@@ -1683,7 +1708,7 @@
         ]
       }
     ],
-    "rank": 0,
+    "rank": 2,
     "art": "1F697",
     "category": "cit",
     "theme": [
@@ -1844,21 +1869,21 @@
   },
   {
     "id": 47,
-    "round": 4,
-    "cost": 25,
+    "round": 3,
+    "cost": 40,
     "requires": [],
-    "delay": 10,
+    "delay": 5,
     "name": [
-      "Low-Carbon Concrete",
-      "Formigó baix en carboni",
-      "Hormigón bajo en carbono"
+      "Clean Industry",
+      "Indústria neta",
+      "Industria limpia"
     ],
     "text": [
-      "Reduce cement industry carbon emissions.",
-      "Redueix les emissions de carboni de la indústria del ciment.",
-      "Reduce las emisiones de carbono de la industria del cemento."
+      "Low-carbon concrete, electric steel furnaces, cleaner ships and wooden buildings. Steel needs more electricity.",
+      "Formigó baix en carboni, forns elèctrics per a l’acer, vaixells més nets i edificis de fusta. L’acer necessita més electricitat.",
+      "Hormigón bajo en carbono, hornos eléctricos para el acero, barcos más limpios y edificios de madera. El acero necesita más electricidad."
     ],
-    "source": "Carbon-Negative Concrete",
+    "source": "Clean Industry",
     "effects": [
       {
         "ModifyIndustryByproducts": [
@@ -1866,9 +1891,48 @@
           "Co2",
           -0.5
         ]
+      },
+      {
+        "ModifyIndustryResources": [
+          "d630701f-8c2d-4a1f-b5fb-d92ad9199d57",
+          "Fuel",
+          -1.0
+        ]
+      },
+      {
+        "ModifyIndustryResourcesAmount": [
+          "d630701f-8c2d-4a1f-b5fb-d92ad9199d57",
+          "Electricity",
+          20.7
+        ]
+      },
+      {
+        "ModifyIndustryDemand": [
+          "d630701f-8c2d-4a1f-b5fb-d92ad9199d57",
+          -0.45
+        ]
+      },
+      {
+        "ModifyIndustryResources": [
+          "3e171a02-8708-47ea-a10c-66e9c199f383",
+          "Fuel",
+          -0.66
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Emissions",
+          -0.367
+        ]
+      },
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -1.0
+        ]
       }
     ],
-    "rank": 0,
+    "rank": 3,
     "art": "1F3D7",
     "category": "cit",
     "theme": [
@@ -1879,21 +1943,21 @@
   },
   {
     "id": 48,
-    "round": 2,
+    "round": 4,
     "cost": 20,
     "requires": [
       9
     ],
-    "delay": 10,
+    "delay": 5,
     "name": [
       "Solar cell research",
       "Recerca en cèl·lules solars",
       "Investigación en células solares"
     ],
     "text": [
-      "Research higher yields per solar panel. Benefits arrive in ten years.",
-      "Investiga com millorar el rendiment de les plaques solars. Resultats en deu anys.",
-      "Investiga cómo mejorar el rendimiento de las placas solares. Resultados en diez años."
+      "Research panels that produce more electricity on less land.",
+      "Investiga plaques que produeixin més electricitat amb menys terra.",
+      "Investiga placas que produzcan más electricidad con menos tierra."
     ],
     "source": "Next-Gen Solar PV",
     "effects": [
@@ -1904,7 +1968,7 @@
         ]
       }
     ],
-    "rank": 0,
+    "rank": 8,
     "art": "E1D6",
     "category": "ene",
     "theme": [
@@ -1946,6 +2010,9 @@
       "Climate",
       "Clima",
       "Clima"
+    ],
+    "overlaps": [
+      51
     ]
   },
   {
@@ -1981,6 +2048,222 @@
       "Infrastructure",
       "Infraestructures",
       "Infraestructuras"
+    ]
+  },
+  {
+    "id": 51,
+    "round": 2,
+    "cost": 40,
+    "requires": [
+      9,
+      10
+    ],
+    "delay": 5,
+    "name": [
+      "Finish the Clean Grid",
+      "Completar la xarxa neta",
+      "Completar la red limpia"
+    ],
+    "text": [
+      "The last 5% of coal power and 10% of hydropower move to wind. With new batteries, solar and wind deliver 10% more.",
+      "L’últim 5% de carbó i un 10% de la hidràulica passen a l’eòlica. Amb bateries noves, la solar i l’eòlica rendeixen un 10% més.",
+      "El último 5% de carbón y un 10% de la hidráulica pasan a la eólica. Con baterías nuevas, la solar y la eólica rinden un 10% más."
+    ],
+    "source": "Finish the Clean Grid",
+    "effects": [
+      {
+        "TransferMixShare": [
+          "98c7946e-bcac-403a-b3ed-23bb2af6c7bb",
+          "92b188fc-1461-4ea0-9aef-7f38eab7a76d",
+          1
+        ]
+      },
+      {
+        "TransferMixShare": [
+          "1db29e91-98a7-4264-bb2b-874458ea44b7",
+          "92b188fc-1461-4ea0-9aef-7f38eab7a76d",
+          2
+        ]
+      },
+      {
+        "OutputForFeature": [
+          "IsIntermittent",
+          0.1
+        ]
+      }
+    ],
+    "rank": 0,
+    "art": "1F50C",
+    "category": "ene",
+    "theme": [
+      "Energy",
+      "Energia",
+      "Energía"
+    ]
+  },
+  {
+    "id": 52,
+    "round": 2,
+    "cost": 50,
+    "requires": [],
+    "delay": 5,
+    "gradual": true,
+    "name": [
+      "Green Hydrogen",
+      "Hidrogen verd",
+      "Hidrógeno verde"
+    ],
+    "text": [
+      "25% of fuel moves from oil to hydrogen, which takes a lot of electricity to make. If that electricity still comes from coal and gas, emissions rise.",
+      "El 25% del combustible passa del petroli a l’hidrogen, que demana molta electricitat. Si l’electricitat encara ve del carbó i el gas, les emissions pugen.",
+      "El 25% del combustible pasa del petróleo al hidrógeno, que exige mucha electricidad. Si la electricidad aún viene del carbón y el gas, las emisiones suben."
+    ],
+    "source": "Green Hydrogen",
+    "effects": [
+      {
+        "TransferMixShare": [
+          "769e516d-c5ec-4633-aa9f-243c7242966e",
+          "d33b57e4-ad34-46fe-8330-acbbd12803df",
+          5
+        ]
+      }
+    ],
+    "rank": 4,
+    "art": "1F4A7",
+    "category": "ene",
+    "theme": [
+      "Energy",
+      "Energia",
+      "Energía"
+    ]
+  },
+  {
+    "id": 53,
+    "round": 3,
+    "cost": 50,
+    "requires": [],
+    "delay": 5,
+    "gradual": true,
+    "name": [
+      "Cultivated Meat",
+      "Carn cultivada",
+      "Carne cultivada"
+    ],
+    "text": [
+      "25% of animal foods are grown from cells. Frees a lot of land but uses much more electricity. With fossil electricity, emissions rise.",
+      "El 25% dels aliments animals es cultiven a partir de cèl·lules. Allibera molta terra, però gasta molta més electricitat. Amb electricitat fòssil, les emissions pugen.",
+      "El 25% de los alimentos animales se cultivan a partir de células. Libera mucha tierra, pero gasta mucha más electricidad. Con electricidad fósil, las emisiones suben."
+    ],
+    "source": "Cultivated Meat",
+    "effects": [
+      {
+        "TransferMixShare": [
+          "c0045e2a-e1d7-4cb7-9d36-870525b46c54",
+          "26713198-bbc6-4ecd-821f-eacfcff7c049",
+          5
+        ]
+      }
+    ],
+    "rank": 5,
+    "art": "1F404",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ],
+    "overlaps": [
+      13,
+      14
+    ]
+  },
+  {
+    "id": 54,
+    "round": 4,
+    "cost": 45,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Restore Ecosystems",
+      "Restaurar els ecosistemes",
+      "Restaurar los ecosistemas"
+    ],
+    "text": [
+      "Restore and protect another 25% of land. Nature recovers and absorbs CO₂. Is there enough land to spare?",
+      "Restaura i protegeix un altre 25% del sòl. La natura es recupera i absorbeix CO₂. Hi haurà prou terra per a tot?",
+      "Restaura y protege otro 25% del suelo. La naturaleza se recupera y absorbe CO₂. ¿Habrá tierra suficiente para todo?"
+    ],
+    "source": "Remediate and Protect Ecosystems",
+    "effects": [
+      {
+        "ProtectLand": 0.25
+      },
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -10.0
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Emissions",
+          -5.0
+        ]
+      }
+    ],
+    "rank": 0,
+    "art": "1F331",
+    "category": "bio",
+    "theme": [
+      "Biodiversity",
+      "Biodiversitat",
+      "Biodiversidad"
+    ]
+  },
+  {
+    "id": 55,
+    "round": 1,
+    "cost": 15,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Animal Ethics in Schools",
+      "Ètica animal a l’escola",
+      "Ética animal en la escuela"
+    ],
+    "text": [
+      "Pupils discuss how we treat animals. People eat 10% less meat, dairy and eggs.",
+      "A l’escola es debat com tractem els animals. Es consumeix un 10% menys de carn, lactis i ous.",
+      "En la escuela se debate cómo tratamos a los animales. Se consume un 10% menos de carne, lácteos y huevos."
+    ],
+    "source": "Animal Liberationist Curriculum",
+    "effects": [
+      {
+        "Demand": [
+          "AnimalCalories",
+          -0.1
+        ]
+      },
+      {
+        "Demand": [
+          "PlantCalories",
+          0.025
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Outlook",
+          1.0
+        ]
+      }
+    ],
+    "rank": 6,
+    "art": "1F404",
+    "category": "soc",
+    "theme": [
+      "Society",
+      "Societat",
+      "Sociedad"
     ]
   }
 ]
