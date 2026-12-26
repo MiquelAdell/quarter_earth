@@ -80,6 +80,26 @@ The deck moves remedies forward in a shortfall. Open-Ocean Fish Farms and Factor
 
 Two engine errors were corrected on 2026-12-25. Cards that change crop, livestock or energy yields now also change the land and water needed. Before, they changed only output. The process CO₂ of concrete and chemicals is now read in the right unit. The source world gives it in kilograms per person and the engine reads grams, so util/workshop_world.py multiplies it by 1,000. This adds about 3.2 Gt a year in 2027 and gives Low-Carbon Concrete and Biofabrication a visible effect. The unit correction applies only to the workshop world. The yield correction is in the shared engine, so it also affects the other game modes.
 
+## Browser version
+
+The same interface also runs as static files, without Python or a server. `backend.js` chooses: the Mac app asks `server.py`, and the web version calculates in the browser. The Mac bundle stays the fallback for venues without a connection.
+
+- `web/rules.js` is a port of the rules in `server.py`. **Change both together.** `web/rules.test.mjs` compares them.
+- `web/engine` compiles the model to WebAssembly. The native adapter uses the same `assembly.rs`.
+- `web/worker.js` runs one world with a new Hector instance for every year, because a reused one continues from its previous state. `web/pool.js` runs up to four workers.
+- `web/sw.js` keeps one complete version for use without a connection. A new version waits until no game is saved, so it never arrives during one.
+
+Build it with `web/build.sh OUTPUT_DIR`, which writes `OUTPUT_DIR/play`. It needs Rust with the `wasm32-unknown-unknown` target, the `wasm-bindgen` command in the version of `Cargo.lock`, and esbuild (`npm install -d` in `game/assets/js`). Try it with `python3 -m http.server 8771 -d OUTPUT_DIR` at http://127.0.0.1:8771/play/. The kits are pages to print there, because the nine PDFs take 165 MB. `card-site/publish.sh` publishes it with the card website.
+
+The model gives the same numbers in both versions, to the last bit, in every case checked. This depends on functions that round alike on every platform. Avoid `powf` in the engine where a result decides between two outcomes. `update_pop` in `engine/src/regions.rs` shows why.
+
+- `node --test web/rules.test.mjs` compares the rules on thousands of random sessions and invalid requests.
+- `node web/compare.cjs URL GAMES SEED` plays random games in Chrome and compares every number with the native model. Six games take about 80 seconds.
+- `node smoke.cjs URL` checks the interface, on either version.
+- `node web/offline.cjs OUTPUT_DIR` checks the offline copy and its updates.
+
+The last three need Playwright and Chrome. If Playwright is installed elsewhere, set `NODE_PATH` to that `node_modules` folder.
+
 ## Verification and limits
 
 From the repository root, run assembly/run.command for a source build with Cargo and Homebrew Boost. From assembly/ run the following checks.

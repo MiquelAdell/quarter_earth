@@ -18,7 +18,7 @@ The output folder is the whole site. Open its `index.html` to try it. All its li
 ./publish.sh
 ```
 
-It builds the site and pushes it to the `gh-pages` branch, which GitHub Pages serves at https://almosthalf.earth. That branch holds only the built site, so publishing does not push any other branch. The domain is registered at OVH, where its DNS records point to GitHub. `CNAME` holds the address.
+It builds the site and the browser version of the game, and pushes both to the `gh-pages` branch. GitHub Pages serves them at https://almosthalf.earth and https://almosthalf.earth/play/. That branch holds only the built files, so publishing does not push any other branch. The game links to its source on GitHub, so push `main` as well. The website does not link to the game, because players use the website during one. See "Browser version" in `../README.md` for what the build needs. The domain is registered at OVH, where its DNS records point to GitHub. `CNAME` holds the address.
 
 ## Text
 
