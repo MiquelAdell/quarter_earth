@@ -964,10 +964,12 @@ def render_guide(lang):
     )
 
 
-def render_printing(lang):
+def render_printing(lang, kit="pdf"):
+    """`kit` is the extension of the kit files. The web version has no PDFs."""
     p = PRINTING[lang]
+    kind = " (PDF)" if kit == "pdf" else ""
     files = "".join(
-        f'<li><a href="kit-{lang}{suffix}.pdf"><strong>{html.escape(name)}</strong> (PDF)</a>'
+        f'<li><a href="kit-{lang}{suffix}.{kit}"><strong>{html.escape(name)}</strong>{kind}</a>'
         f"<br>{html.escape(text)}</li>"
         for suffix, name, text in p["file_list"]
     )

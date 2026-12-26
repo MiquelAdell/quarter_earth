@@ -7,10 +7,13 @@ import argparse
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 APP = HERE.parent
+sys.path.insert(0, str(APP))
+from credits import public_credits  # noqa: E402
 
 
 def credits(html):
@@ -32,9 +35,7 @@ def build_cards(cards, info, credit):
 
 
 def build(out, cards_path):
-    page = (APP / "photos/credits.html").read_text()
-    # Some Commons author names include an email address. Do not republish it.
-    page = re.sub(r"\s*&lt;[^&\s]+@[^&\s]+&gt;", "", page)
+    page = public_credits()
     cards = build_cards(
         json.loads(cards_path.read_text()),
         json.loads((HERE / "info.json").read_text()),
@@ -48,7 +49,6 @@ def build(out, cards_path):
         shutil.copy(APP / name, out)
     for card in cards:
         shutil.copy(APP / f"photos/{card['id']}.jpg", out / "photos")
-    page = page.replace("</title>", '</title>\n    <link rel="icon" href="data:," />')
     (out / "photos/credits.html").write_text(page)
     # A script rather than JSON, so the page also opens straight from a folder.
     data = json.dumps(cards, ensure_ascii=False, separators=(",", ":"))

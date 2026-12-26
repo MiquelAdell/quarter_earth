@@ -351,6 +351,38 @@ def effects(data, model=simulate):
     )
 
 
+MIME = {
+    ".html": "text/html",
+    ".js": "text/javascript",
+    ".css": "text/css",
+    ".svg": "image/svg+xml",
+    ".json": "application/json",
+    ".jpg": "image/jpeg",
+}
+# Every file of the interface. web/build.py publishes the same ones.
+STATIC = [
+    "index.html",
+    "app.js",
+    "backend.js",
+    "style.css",
+    "intro.js",
+    "intro.css",
+    "results.js",
+    "results.css",
+    "dialog.js",
+    "dialog.css",
+    "year.js",
+    "year.css",
+    "poster.css",
+    "qr.svg",
+    "cards.json",
+    "mandates.json",
+    "config.json",
+    "photos/credits.html",
+    *(f"photos/{i}.jpg" for i in CARDS),
+]
+
+
 class Handler(BaseHTTPRequestHandler):
     def send(self, body, mime="application/json", status=200):
         self.send_response(status)
@@ -373,30 +405,10 @@ class Handler(BaseHTTPRequestHandler):
             # A source checkout has no PDFs until package.sh runs.
             kit = render(match[1], match[2] == "-press", match[2] == "-bw")
             return self.send(kit.encode(), "text/html")
-        types = {
-            "/": "text/html",
-            "/app.js": "text/javascript",
-            "/backend.js": "text/javascript",
-            "/style.css": "text/css",
-            "/intro.js": "text/javascript",
-            "/intro.css": "text/css",
-            "/results.js": "text/javascript",
-            "/results.css": "text/css",
-            "/dialog.js": "text/javascript",
-            "/dialog.css": "text/css",
-            "/year.js": "text/javascript",
-            "/year.css": "text/css",
-            "/qr.svg": "image/svg+xml",
-            "/cards.json": "application/json",
-            "/mandates.json": "application/json",
-            "/config.json": "application/json",
-        }
-        types["/poster.css"]="text/css"
-        types.update({f"/photos/{i}.jpg":"image/jpeg" for i in CARDS})
-        types["/photos/credits.html"]="text/html"
-        if path not in types:
+        name = path[1:] or "index.html"
+        if name not in STATIC:
             return self.send_error(404)
-        self.send((HERE / (path[1:] or "index.html")).read_bytes(), types[path])
+        self.send((HERE / name).read_bytes(), MIME[Path(name).suffix])
 
     def do_POST(self):
         action = {"/state": session, "/effects": effects, "/preview": preview}.get(self.path)
