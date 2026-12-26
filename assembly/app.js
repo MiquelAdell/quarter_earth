@@ -228,7 +228,7 @@ function render() {
         "Pressió sobre la biodiversitat",
         "Presión sobre la biodiversidad",
       ],
-      ["Wellbeing", "Benestar", "Bienestar"],
+      ["Contentedness", "Satisfacció", "Satisfacción"],
     ];
   const vals = [
     `${number(row.temp, 2)} °C`,
@@ -368,7 +368,7 @@ function render() {
         "Pressió sobre la biodiversitat",
         "Presión sobre la biodiversidad",
       ],
-      ["mood", "Wellbeing", "Benestar", "Bienestar"],
+      ["mood", "Contentedness", "Satisfacció", "Satisfacción"],
       [
         "food",
         "Food availability (%)",
@@ -875,7 +875,7 @@ function report(row) {
     .forEach((el) => {
       const b = el.querySelector("button");
       b.setAttribute("aria-label", b.textContent);
-      b.textContent = b.getAttribute("aria-pressed") === "true" ? "✓" : "+";
+      b.textContent = b.getAttribute("aria-pressed") === "true" ? "✓" : "";
       el.classList.toggle("chosen", b.getAttribute("aria-pressed") === "true");
     });
   document.querySelector(".sectionhead span").textContent =
