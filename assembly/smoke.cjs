@@ -182,7 +182,7 @@ const assert = require("node:assert/strict");
     const pick = (position) => p.locator(".card button").nth(position).click();
     await p.keyboard.press("1");
     assert.equal(await p.locator(".card.chosen").count(), 0);
-    // The history stays closed until the moderator opens it.
+    // The history stays closed until the facilitator opens it.
     assert.equal(await visible("#history"), false);
     assert.equal(await visible(".replay-controls"), false);
     const openHistory = async () => {
@@ -258,13 +258,13 @@ const assert = require("node:assert/strict");
         i + 1,
       );
       if (i === 0) {
-        // The result stays until the moderator moves on.
+        // The result stays until the facilitator moves on.
         await p.waitForSelector("#verdict", { state: "visible", timeout: 20000 });
         await p.waitForTimeout(6000);
         assert.equal(await visible("#verdict"), true);
       }
       if (i !== 1) await seeVerdict("passed", "Plan passed");
-      // The results replace the page until the moderator moves on.
+      // The results replace the page until the facilitator moves on.
       assert.equal(await p.locator("#results").isVisible(), true);
       assert.equal(await p.locator("#deck").isVisible(), false);
       if (i === 0) {

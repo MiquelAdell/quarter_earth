@@ -1,6 +1,6 @@
 # AlmostHalfEarth · 2027 assembly
 
-This edition replaces the earlier workshop rules. It uses the fork’s native simulation and five political decisions. The rules and facilitator guide live in guide.py, the player text in print.py and cards.json. Start with the facilitator guide (guide-en, guide-ca or guide-es). The moderator controls one browser and projector. Participants need only paper.
+This edition replaces the earlier workshop rules. It uses the fork’s native simulation and five political decisions. The rules and facilitator guide live in guide.py, the player text in print.py and cards.json. Start with the facilitator guide (guide-en, guide-ca or guide-es). The facilitator controls one browser and projector. Participants need only paper.
 
 ## Run on this Mac
 
@@ -36,7 +36,7 @@ The screen does not open on reload, from the Results buttons in the history, whe
 
 ## Results after each vote
 
-After the moderator confirms a round, the result of the vote covers the screen until the moderator moves on. It shows each region’s vote, whether the plan passed and how many projects are funded, also from regional priorities after a rejected plan. A tie names the presidency’s vote. A click, Esc, Enter, Space or a presenter remote closes it. It appears once per confirmed round and stays still when the system asks for reduced motion.
+After the facilitator confirms a round, the result of the vote covers the screen until the facilitator moves on. It shows each region’s vote, whether the plan passed and how many projects are funded, also from regional priorities after a rejected plan. A tie names the presidency’s vote. A click, Esc, Enter, Space or a presenter remote closes it. It appears once per confirmed round and stays still when the system asks for reduced motion.
 
 The results screen follows, also after a rejected plan. It shows the funded projects, every world indicator before and after the five years, and the same year without that round’s projects. Next round or Esc closes it and opens the new year. A presenter remote scrolls to the end first when a long list does not fit. The Results buttons in the decision history reopen any round.
 

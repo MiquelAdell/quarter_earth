@@ -237,7 +237,7 @@ function render() {
     number(row.mood),
   ];
   $("summary").innerHTML =
-    `<h2>${state.year} · ${state.budget} ${tr(words.unit)} ${state.reserve ? "· " + tr(["Carryover", "Romanent", "Remanente"]) + " " + state.reserve : ""}</h2><p>${tr(["Presidency", "Presidència", "Presidencia"])}: ${state.president < 0 ? tr(["Moderator", "Moderació", "Moderación"]) : tr(regions[state.president])} · ${tr(["Agenda", "Agenda", "Agenda"])}: ${(state.agenda || []).map((i) => tr(regions[i])).join(", ")}</p><div class="metrics">${names.map((n, i) => `<div class="metric"><label>${tr(n)}</label><strong>${vals[i]}</strong></div>`).join("")}</div>${[
+    `<h2>${state.year} · ${state.budget} ${tr(words.unit)} ${state.reserve ? "· " + tr(["Carryover", "Romanent", "Remanente"]) + " " + state.reserve : ""}</h2><p>${tr(["Presidency", "Presidència", "Presidencia"])}: ${state.president < 0 ? tr(["Facilitator", "Facilitació", "Facilitación"]) : tr(regions[state.president])} · ${tr(["Agenda", "Agenda", "Agenda"])}: ${(state.agenda || []).map((i) => tr(regions[i])).join(", ")}</p><div class="metrics">${names.map((n, i) => `<div class="metric"><label>${tr(n)}</label><strong>${vals[i]}</strong></div>`).join("")}</div>${[
       "food",
       "power",
       "fuel",
@@ -529,7 +529,7 @@ $("lang").onchange = (e) => {
   // Give the arrow keys back to the slides.
   if (intro.isOpen() || results.isOpen() || year.isOpen()) e.target.blur();
 };
-// Switching redraws the page, so wait until the moderator pauses.
+// Switching redraws the page, so wait until the facilitator pauses.
 for (const type of ["pointermove", "pointerdown", "keydown", "wheel"])
   document.addEventListener(type, () => (lastActivity = Date.now()), {
     passive: true,
@@ -707,7 +707,7 @@ function unkeepable() {
   const plan = contingency();
   return plan?.result ? plan.result.funded.map((f) => f.id) : draft.proposal;
 }
-// The reserves of this round. Until the moderator changes them, they are the
+// The reserves of this round. Until the facilitator changes them, they are the
 // first choice of each agenda region that is still free. A chosen reserve that
 // the round now funds stays in the draft, so it comes back if that is undone.
 function kept() {

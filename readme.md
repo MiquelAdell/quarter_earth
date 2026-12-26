@@ -28,7 +28,7 @@ Wellbeing sets the budget for the next round, so a plan that people hate leaves 
 
 The game ends with a debate about what the group gave up, whose voices were heard and which promises were broken.
 
-A moderator runs the app on one computer. Players need only paper. The app, the 50 cards and the guides are in English, Catalan and Spanish.
+A facilitator runs the app on one computer. Players need only paper. The app, the 50 cards and the guides are in English, Catalan and Spanish.
 
 ![The result of a vote, region by region](assembly/screenshots/vote.png)
 
@@ -63,14 +63,14 @@ cd quarter_earth
 
 The first build takes several minutes. The game then opens at <http://127.0.0.1:8727> and needs no internet connection.
 
-To print the cards and read the moderator's guide, build the full package. This also needs Node, Playwright and Google Chrome:
+To print the cards and read the facilitator's guide, build the full package. This also needs Node, Playwright and Google Chrome:
 
 ```bash
 cd assembly
 ./package.sh /absolute/path/to/output
 ```
 
-The folder contains the app, the moderator's guide and print-ready kits in each language, in colour and in black and white.
+The folder contains the app, the facilitator's guide and print-ready kits in each language, in colour and in black and white.
 
 ## Other versions in this repository
 
