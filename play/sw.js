@@ -1,6 +1,6 @@
 // Keeps one complete version of the game in the browser, so that it works
 // without a connection. build.py fills in the version and the files.
-const VERSION = "bbd515dc269c";
+const VERSION = "a8c8909faaf7";
 const FILES = {
  "LICENSE": "sha256-hIahDEOTzuHCU5J2nd07LWwkLW7Hko4UFO//ffsvB+8=",
  "app.js": "sha256-lwKiXZrpIhpt0A1qn8HhSkS9Hb47ulG5O9hQkC9VP6o=",
@@ -86,7 +86,7 @@ const FILES = {
  "qr.svg": "sha256-wxeLh1Xe9+qWAICJj/VZbxieOsVvixkX6Z6wwon3BBA=",
  "results.css": "sha256-RSer8ah60wzooXaqCG6PuKfqOlj32ZO+A2J562XGdKw=",
  "results.js": "sha256-2IiSP3CY66+LUnWSdCCipAGK3xu7re1UyeH8HyNlqho=",
- "style.css": "sha256-kMMbKXjBXnTWgBAuh2jFUTsKoOHlMNh8ALgHoxdqVsY=",
+ "style.css": "sha256-jRWHtCagw4qKETXogk+hLkZsk8Y66AnIwe9zl3zdLW8=",
  "worker.js": "sha256-JSV2K3xn4daU63NclsPsp3RuxVyvl3KjkkHBgMqbJdw=",
  "year.css": "sha256-ASeJEgFg9Nzo3ybSNMqqjeojS7fjHL7LsBwbAJ1BW9s=",
  "year.js": "sha256-Vi5E2pAfJ4rjAGWWgfG0mThafVjXgKQ7edQpOssC4NU="
