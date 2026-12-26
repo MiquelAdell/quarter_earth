@@ -76,8 +76,10 @@ Best games found, 40 seconds per search:
 | Search | Warming 2052 | Emissions 2052 | Biodiversity pressure |
 |---|---|---|---|
 | No geoengineering, two seeds | 1.69 °C | −1 and 0 Gt | 40 and 33 |
-| With geoengineering, for the three winning conditions | 0.96 °C | 5 Gt | 28 |
+| With geoengineering but not Restore Desert Habitats, for the three winning conditions, three seeds | 0.97 °C | 4 Gt | 27–28 |
 
-No search met all three conditions (1.0 °C, 0 Gt, 20). The first with these cards but electric vehicles at 30 PC came to 0.97 °C, 4 Gt and 26.
+No search met all three conditions (1.0 °C, 0 Gt, 20). The desert card is left out because it omits the warming of the original project.
+
+The assembly also counts about 3.2 Gt a year more than the original in 2027, because its world corrects the CO₂ of concrete and chemicals. And it has 130 to 160 PC per round, where the run that won in 2050 spent 1,121 PC and shifted production for free.
 
 Mass Electrification (#15) is the strongest card: about −19 Gt and −0.22 °C with a clean grid, for 35 PC. It is probably underpriced.
