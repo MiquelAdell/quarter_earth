@@ -125,7 +125,7 @@ const intro = (() => {
     },
     {
       art: ["cit", 41],
-      name: ["Moderator", "Moderació", "Moderación"],
+      name: ["Facilitator", "Facilitació", "Facilitación"],
       text: [
         "Runs the app, keeps time and enters every decision.",
         "Porta l’aplicació, controla el temps i introdueix totes les decisions.",
@@ -203,9 +203,9 @@ const intro = (() => {
       2,
       ["Resolution", "Resolució", "Resolución"],
       [
-        "The moderator enters the decision.",
-        "La moderació introdueix la decisió.",
-        "La moderación introduce la decisión.",
+        "The facilitator enters the decision.",
+        "La facilitació introdueix la decisió.",
+        "La facilitación introduce la decisión.",
       ],
     ],
     [
@@ -361,9 +361,9 @@ const intro = (() => {
     heading(
       ["Who is who? The assembly", "Qui és qui? L’assemblea", "¿Quién es quién? La asamblea"],
       [
-        "These roles change hands during the game. Only the moderator stays the same.",
-        "Aquests papers canvien de mans durant el joc. Només la moderació és fixa.",
-        "Estos papeles cambian de manos durante el juego. Solo la moderación es fija.",
+        "These roles change hands during the game. Only the facilitator stays the same.",
+        "Aquests papers canvien de mans durant el joc. Només la facilitació és fixa.",
+        "Estos papeles cambian de manos durante el juego. Solo la facilitación es fija.",
       ],
     ) + people(ROLES);
 
@@ -421,9 +421,9 @@ const intro = (() => {
       "S’aprova el pla",
       "Se aprueba el plan",
     ])}</b>${tr([
-      "More than half of the regions say yes. In a 2–2 tie, the presiding region’s vote decides. If the moderator chairs, the plan fails.",
-      "Més de la meitat de les regions voten que sí. Si hi ha empat a dos, decideix el vot de la regió que presideix. Si presideix la moderació, el pla es rebutja.",
-      "Más de la mitad de las regiones votan que sí. Si hay empate a dos, decide el voto de la región que preside. Si preside la moderación, el plan se rechaza.",
+      "More than half of the regions say yes. In a 2–2 tie, the presiding region’s vote decides. If the facilitator chairs, the plan fails.",
+      "Més de la meitat de les regions voten que sí. Si hi ha empat a dos, decideix el vot de la regió que presideix. Si presideix la facilitació, el pla es rebutja.",
+      "Más de la mitad de las regiones votan que sí. Si hay empate a dos, decide el voto de la región que preside. Si preside la facilitación, el plan se rechaza.",
     ])}</p><p><b>✗ ${tr([
       "The plan fails",
       "Es rebutja el pla",

@@ -3,7 +3,7 @@
 // The cards were here first: old addresses such as /?lang=ca#14 go to the card.
 if (/^#\d+$/.test(location.hash)) location.replace(`cards/${location.search}${location.hash}`);
 
-const blocks = [...document.querySelectorAll("main")];
+const blocks = [...document.querySelectorAll("main, footer [lang]")];
 const buttons = [...document.querySelectorAll("#langs button")];
 
 function show(lang) {

@@ -18,6 +18,8 @@ const words = {
     "Comenzar una asamblea",
   ],
   tables: ["Tables", "Taules", "Mesas"],
+  guide: ["Guide", "Guia", "Guía"],
+  credits: ["Photo credits", "Crèdits de les fotos", "Créditos de las fotos"],
   start: [
     "Start · randomise presidency",
     "Comença · sorteja la presidència",
@@ -88,7 +90,16 @@ function asDraft(decision = {}) {
   return structuredClone({ proposal, votes, keep, rankings });
 }
 const CYCLE_MS = 20000,
-  IDLE_MS = 3000;
+  IDLE_MS = 3000,
+  LANGS = ["en", "ca", "es"];
+// The website opens the game in the language of the visitor. Forget the address
+// afterwards, so that a reload keeps the menu. "All" already includes it.
+const asked = LANGS.indexOf(new URLSearchParams(location.search).get("lang"));
+if (asked >= 0) {
+  if (localStorage.getItem("qe-language") !== "all")
+    localStorage.setItem("qe-language", asked);
+  history.replaceState(null, "", location.pathname + location.hash);
+}
 let cycling = localStorage.getItem("qe-language") === "all",
   language = cycling ? 0 : Number(localStorage.getItem("qe-language") || 0),
   nextSwitch = Date.now() + CYCLE_MS,
@@ -128,7 +139,10 @@ const $ = (id) => document.getElementById(id),
 // a new game, and starting one would overwrite the saved session.
 $("setup").hidden = !!session;
 function localise() {
-  document.documentElement.lang = ["en", "ca", "es"][language];
+  const lang = LANGS[language];
+  document.documentElement.lang = lang;
+  $("guide").href = `guide-${lang}.html`;
+  $("credits").href = `photos/credits.html?lang=${lang}`;
   document
     .querySelectorAll("[data-i]")
     .forEach((e) => (e.textContent = tr(words[e.dataset.i])));
@@ -223,7 +237,7 @@ function render() {
     number(row.mood),
   ];
   $("summary").innerHTML =
-    `<h2>${state.year} · ${state.budget} ${tr(words.unit)} ${state.reserve ? "· " + tr(["Carryover", "Romanent", "Remanente"]) + " " + state.reserve : ""}</h2><p>${tr(["Presidency", "Presidència", "Presidencia"])}: ${state.president < 0 ? tr(["Moderator", "Moderació", "Moderación"]) : tr(regions[state.president])} · ${tr(["Agenda", "Agenda", "Agenda"])}: ${(state.agenda || []).map((i) => tr(regions[i])).join(", ")}</p><div class="metrics">${names.map((n, i) => `<div class="metric"><label>${tr(n)}</label><strong>${vals[i]}</strong></div>`).join("")}</div>${[
+    `<h2>${state.year} · ${state.budget} ${tr(words.unit)} ${state.reserve ? "· " + tr(["Carryover", "Romanent", "Remanente"]) + " " + state.reserve : ""}</h2><p>${tr(["Presidency", "Presidència", "Presidencia"])}: ${state.president < 0 ? tr(["Facilitator", "Facilitació", "Facilitación"]) : tr(regions[state.president])} · ${tr(["Agenda", "Agenda", "Agenda"])}: ${(state.agenda || []).map((i) => tr(regions[i])).join(", ")}</p><div class="metrics">${names.map((n, i) => `<div class="metric"><label>${tr(n)}</label><strong>${vals[i]}</strong></div>`).join("")}</div>${[
       "food",
       "power",
       "fuel",
@@ -515,7 +529,7 @@ $("lang").onchange = (e) => {
   // Give the arrow keys back to the slides.
   if (intro.isOpen() || results.isOpen() || year.isOpen()) e.target.blur();
 };
-// Switching redraws the page, so wait until the moderator pauses.
+// Switching redraws the page, so wait until the facilitator pauses.
 for (const type of ["pointermove", "pointerdown", "keydown", "wheel"])
   document.addEventListener(type, () => (lastActivity = Date.now()), {
     passive: true,
@@ -693,7 +707,7 @@ function unkeepable() {
   const plan = contingency();
   return plan?.result ? plan.result.funded.map((f) => f.id) : draft.proposal;
 }
-// The reserves of this round. Until the moderator changes them, they are the
+// The reserves of this round. Until the facilitator changes them, they are the
 // first choice of each agenda region that is still free. A chosen reserve that
 // the round now funds stays in the draft, so it comes back if that is undone.
 function kept() {

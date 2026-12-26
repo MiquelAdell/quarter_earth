@@ -120,10 +120,10 @@ const verdict = (() => {
       "Decideix la presidència",
       "Decide la presidencia",
     ],
-    moderator: [
-      "With the moderator presiding, the plan is rejected.",
-      "Si presideix la moderació, el pla es rebutja.",
-      "Si preside la moderación, el plan se rechaza.",
+    facilitator: [
+      "With the facilitator presiding, the plan is rejected.",
+      "Si presideix la facilitació, el pla es rebutja.",
+      "Si preside la facilitación, el plan se rechaza.",
     ],
     results: ["See the results", "Mira els resultats", "Ver los resultados"],
   };
@@ -132,11 +132,11 @@ const verdict = (() => {
 
   function tie(votes) {
     if (votes.filter(Boolean).length * 2 !== votes.length) return "";
-    // The moderator presides over the rounds before every table has a turn.
+    // The facilitator presides over the rounds before every table has a turn.
     const region = session.order[round - (5 - session.tables)];
     return `${tr(TEXT.tie)}. ${
       region === undefined
-        ? tr(TEXT.moderator)
+        ? tr(TEXT.facilitator)
         : `${tr(TEXT.presidency)}: ${tr(regions[region])}, ${tr(votes[region] ? TEXT.yes : TEXT.no)}.`
     }`;
   }
