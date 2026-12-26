@@ -182,6 +182,17 @@ class Workshop(unittest.TestCase):
                         self.assertGreaterEqual(mix[source], shares)
                     mix[source] -= shares
                     mix[target] += shares
+        # Nuclear Expansion moves what the earlier pushes have left.
+        for before, expected in (([], 3), ([9], 3), ([10], 2), ([9, 10], 1)):
+            mix, moved = dict(start), 0
+            for card in (*before, 11):
+                for source, target, shares in shifts[card]:
+                    if mix[source] >= shares:
+                        mix[source] -= shares
+                        mix[target] += shares
+                        moved += shares * (card == 11)
+            with self.subTest(before=before):
+                self.assertEqual(moved, expected)
         row = dict(land=70, food=100, power=100, bio=100)
         self.assertIn(11, available(3, [9, 10], [], row))
         self.assertNotIn(11, available(3, [9, 10, 51], [], row))

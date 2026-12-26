@@ -129,7 +129,7 @@ def play(rng):
 
 
 WRONG = (
-    None, True, "1", 1.5, -1, 0, 3, 6, 54, 99, [], [1], [1, 1], [True, 2, 3], [9, 10], [1, 2, 50],
+    None, True, "1", 1.5, -1, 0, 3, 6, 55, 99, [], [1], [1, 1], [True, 2, 3], [9, 10], [1, 2, 50],
     [1.5, 2, 3], ["1", 2, 3], [0, 1, 2, 4], [[9, 10, 1]] * 4, [False] * 6, [1, 0, 1, 0, 1], {}, "abc",
 )  # fmt: skip
 
@@ -151,9 +151,9 @@ def broken(rng, data):
         elif change == "drop":
             target[key].pop(i)
         elif isinstance(target[key][i], list) and target[key][i]:
-            target[key][i][0] = rng.randint(1, 54)
+            target[key][i][0] = rng.randint(1, max(server.CARDS))
         elif key != "history":
-            target[key][i] = rng.randint(1, 54)
+            target[key][i] = rng.randint(1, max(server.CARDS))
     else:
         target[key] = rng.choice(WRONG)
     return data
