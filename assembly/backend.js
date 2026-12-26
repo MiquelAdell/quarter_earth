@@ -39,7 +39,7 @@ const backend = (() => {
       window.addEventListener("load", () => keepCopy().catch(() => {}));
   }
   return {
-    /** `action` is state, effects or preview. Rejects with the rule that failed. */
+    /** `action` is state, effects, recap or preview. Rejects with the rule that failed. */
     call: async (action, body) =>
       inBrowser ? (await browser()).call(action, body) : ask(action, body),
   };

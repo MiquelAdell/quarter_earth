@@ -155,6 +155,7 @@ function localise() {
   dialog.render();
   verdict.render();
   year.render();
+  recap.render();
   render();
 }
 // The backend reports problems in English.
@@ -345,12 +346,12 @@ function render() {
   $("ending").innerHTML = "";
   if (session.history.length >= 5) {
     const title = document.createElement("h2");
-    title.textContent = tr([
-      "The world we leave behind",
-      "El món que deixem",
-      "El mundo que dejamos",
-    ]);
-    $("ending").append(title);
+    title.textContent = tr(recap.TEXT.title);
+    const review = document.createElement("button");
+    review.className = "primary";
+    review.textContent = tr(recap.TEXT.open);
+    review.onclick = recap.open;
+    $("ending").append(title, review);
     const table = document.createElement("table");
     table.className = "comparison";
     const headings = [
@@ -411,11 +412,7 @@ function render() {
       "</tbody>";
     $("ending").append(table);
     const question = document.createElement("h2");
-    question.textContent = tr([
-      "Have we left a better world for those who come after us?",
-      "Hem deixat un món millor a les generacions futures?",
-      "¿Hemos dejado un mundo mejor a las generaciones futuras?",
-    ]);
+    question.textContent = tr(recap.TEXT.question);
     $("ending").append(question);
   }
 }
@@ -528,7 +525,8 @@ $("lang").onchange = (e) => {
   localStorage.setItem("qe-language", e.target.value);
   localise();
   // Give the arrow keys back to the slides.
-  if (intro.isOpen() || results.isOpen() || year.isOpen()) e.target.blur();
+  if (intro.isOpen() || results.isOpen() || year.isOpen() || recap.isOpen())
+    e.target.blur();
 };
 // Switching redraws the page, so wait until the facilitator pauses.
 for (const type of ["pointermove", "pointerdown", "keydown", "wheel"])
@@ -585,6 +583,7 @@ Promise.all(
     verdict.setup();
     lookup.setup();
     year.setup();
+    recap.setup();
     localise();
     if (session) update();
     else intro.open();

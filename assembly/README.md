@@ -30,7 +30,7 @@ Regions pool across ranks because a share is only 12 to 24 PC and most projects 
 
 Starting a session and closing the results of a new round open the year screen. The year and its numbers animate for about five seconds. From 2032 each indicator also has a graph of its path since 2027, where the dashed line marks the 2027 value. The dotted line shows the same years without any project, up to the current year. The four main graphs keep the same scale in every round, so a small change looks small. A value beyond the scale extends it. The five supply graphs are all percentages and share one scale.
 
-The first press of the right arrow, Space or a presenter remote shows the final numbers. The next one starts the round. Esc or the button starts it at once. The left arrow returns to the results. The animation plays once per year, and never when the system asks for reduced motion. The 2052 screen shows the complete graphs before the final comparison.
+The first press of the right arrow, Space or a presenter remote shows the final numbers. The next one starts the round. Esc or the button starts it at once. The left arrow returns to the results. The animation plays once per year, and never when the system asks for reduced motion. The 2052 screen shows the complete graphs and leads to the recap below.
 
 The screen does not open on reload, from the Results buttons in the history, when a practice or replay starts, or when a replay reapplies later rounds. The text and scales live in year.js.
 
@@ -43,6 +43,14 @@ The results screen follows, also after a rejected plan. It shows the funded proj
 Each project’s effect is the difference between the world and the same world without that one project. The native model reruns once per project, which takes a few seconds. Projects interact, so the effects do not add up to the total. Changes below the thresholds in VISIBLE in server.py are left out.
 
 Still to come names up to three indicators that a project has not visibly changed yet, or whose change will reverse by 2052 if nothing else is decided. It gives the direction of the next such change, compared with the same world without the project, but no size, so the groups can discuss it. Shortages come first. Solar Push cuts emissions at once and temperature later. Expand Nature Preserves first takes land, and food, electricity and fuel run short in the next period.
+
+## The world we leave behind
+
+After the 2052 screen, six steps show what the game changed. Each of the four main indicators has a step with its graph and up to eight projects: the five that improved it most and the three that worsened it most. The strongest one starts selected. The graph then shows our world, the world without any project and our world without the selected project. A click or the up and down arrows select another. The fifth step covers food, electricity, fuel, land and water. The last one names the strongest project each way for every indicator and asks the final question.
+
+The right arrow, Space or a presenter remote moves on and the left arrow goes back. Esc returns to the game page, where a button reopens the recap. After a reload or a replay that runs to 2052, start it from there.
+
+The size is the difference in 2052 between our world and the same world without that one project, as in the results. A project whose effect had faded by 2052 is not listed. Projects interact, so the sizes do not add up, and two projects that do the same job can both look small. recap in server.py runs the model once per funded project. That takes 10 to 20 seconds for about 20 projects, so it starts while the results of the last round are open. The text lives in recap.js.
 
 ## Colours
 

@@ -243,6 +243,9 @@ const results = (() => {
       if (current === request) failed = true;
     }
     if (current === request) render();
+    // The recap reruns every project, so it starts while people read the last
+    // results, once these no longer need the processor.
+    if (session.history.length === 5) recap.load();
   }
   function open(round, afterVote = false) {
     index = round;

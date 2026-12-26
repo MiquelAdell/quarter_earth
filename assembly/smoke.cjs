@@ -25,6 +25,61 @@ const assert = require("node:assert/strict");
       assert.equal(await visible("#verdict"), false);
       assert.equal(await visible("#results"), true);
     };
+    // The 2052 screen leads to the recap. It fits without scrolling.
+    const seeRecap = async () => {
+      const recapOpen = () => visible("#recap");
+      const current = () => p.locator("#recapSteps [aria-current]").innerText();
+      const fits = () =>
+        p.evaluate(() => {
+          const stage = document.querySelector("#recapStage");
+          const { bottom, right } = stage.getBoundingClientRect();
+          document.getAnimations().forEach((a) => a.effect.getTiming().iterations === 1 && a.finish());
+          return [...stage.querySelectorAll("*")]
+            .filter((el) => {
+              const box = el.getBoundingClientRect();
+              return box.bottom > bottom + 1 || box.right > right + 1;
+            })
+            .map((el) => el.outerHTML.slice(0, 80));
+        });
+      assert.equal(await recapOpen(), true);
+      assert.equal(await current(), "Warming");
+      await p.waitForSelector("[data-project]", { timeout: 60000 });
+      // Our world, no intervention and our world without the strongest project.
+      assert.equal(await p.locator(".recap-legend li").count(), 3);
+      assert.equal(await p.locator(".recap-graph .without").count(), 1);
+      assert.equal(await p.locator("[data-project][aria-pressed=true]").count(), 1);
+      await p.keyboard.press("PageDown");
+      assert.equal(await current(), "Emissions");
+      await p.locator("#recapSteps button").nth(3).click();
+      const chosen = () => p.locator("[data-project][aria-pressed=true]").innerText();
+      const first = await chosen();
+      await p.keyboard.press("ArrowDown");
+      assert.notEqual(await chosen(), first);
+      await p.keyboard.press("ArrowUp");
+      assert.equal(await chosen(), first);
+      const last = p.locator("[data-project]").last();
+      await last.click();
+      assert.equal(await last.getAttribute("aria-pressed"), "true");
+      for (const lang of ["1", "2", "0"]) {
+        await p.selectOption("#lang", lang);
+        for (let n = 0; n < 6; n++) {
+          await p.locator("#recapSteps button").nth(n).click();
+          assert.deepEqual(await fits(), [], `Recap step ${n} in language ${lang}`);
+        }
+      }
+      assert.equal(await p.locator(".recap-table tbody tr").count(), 9);
+      await p.keyboard.press("ArrowRight");
+      assert.equal(await recapOpen(), false);
+      // The page reopens it, and going back reaches the 2052 screen.
+      await p.click("#ending button");
+      assert.equal(await current(), "Warming");
+      await p.keyboard.press("ArrowLeft");
+      assert.equal(await yearOpen(), true);
+      await p.keyboard.press("Escape");
+      assert.equal(await recapOpen(), true);
+      await p.keyboard.press("Escape");
+      assert.equal(await recapOpen(), false);
+    };
     await p.goto(process.argv[2] || "http://127.0.0.1:8727");
     const { regionalMandates } = await p.evaluate(() =>
       fetch("config.json").then((r) => r.json()),
@@ -246,7 +301,11 @@ const assert = require("node:assert/strict");
         assert.equal(await visible("#ask"), true);
         await p.keyboard.up("Enter");
         await p.dblclick("#askConfirm");
-      } else await confirmRound();
+      } else {
+        // A second project that raises wellbeing, for the recap to compare.
+        if (i === 4) await pick(2);
+        await confirmRound();
+      }
       await p.waitForFunction(
         (year) =>
           document.querySelector("#summary h2").textContent.startsWith(year),
@@ -323,6 +382,7 @@ const assert = require("node:assert/strict");
             assert.equal(await yearFits(), true);
           }
         await p.click("#yearClose");
+        if (i === 4) await seeRecap();
       }
       assert.equal(await p.locator("#results").isVisible(), false);
       assert.equal(await yearOpen(), false);

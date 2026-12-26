@@ -47,6 +47,7 @@ const model = remember(async (enacted) => {
 const ACTIONS = {
   state: (data) => rules.session(data, model),
   effects: (data) => rules.effects(data, model),
+  recap: (data) => rules.recap(data, model),
   preview: rules.preview,
 };
 const copy = (value) => JSON.parse(JSON.stringify(value));

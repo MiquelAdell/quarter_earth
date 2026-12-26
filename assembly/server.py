@@ -303,32 +303,42 @@ VISIBLE = dict(
 )
 
 
+def leave_out(enacted, entries, model):
+    """The enacted world, and the same world without each of the entries."""
+    without = [tuple(x for x in enacted if x != e) for e in entries]
+    # Each distinct world runs once, in its own engine process.
+    worlds = list({enacted, *without})
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        rows = dict(zip(worlds, pool.map(model, worlds)))
+    return rows[enacted], [rows[w] for w in without]
+
+
+def enact(decisions):
+    return tuple(
+        (2027 + 5 * i, card)
+        for i, d in enumerate(decisions)
+        for card in sorted(d["funded"])
+    )
+
+
 def effects(data, model=simulate):
     """Isolate a round's projects by rerunning the world without each of them."""
     index, history = data["round"], data["history"]
     check(type(index) is int and 0 <= index < len(history), "Invalid round")
     decisions = session(data, model)["decisions"][: index + 1]
     year = 2032 + 5 * index
-    enacted = tuple(
-        (2027 + 5 * i, card)
-        for i, d in enumerate(decisions)
-        for card in sorted(d["funded"])
-    )
+    enacted = enact(decisions)
     fresh = [e for e in enacted if e[0] == year - 5]
     shown = fresh + [
         (y, i) for y, i in enacted if y < year - 5 and y + CARDS[i]["delay"] == year
     ]
-    without = {(e,): tuple(x for x in enacted if x != e) for e in shown}
-    # Each distinct world runs once, in its own engine process.
-    worlds = list({enacted, *without.values()})
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        rows = dict(zip(worlds, pool.map(model, worlds)))
+    actual, without = leave_out(enacted, shown, model)
 
-    def project(entry):
+    def project(entry, others):
         start, card = entry
         gaps = [
             {k: ours[k] - other[k] for k in VISIBLE}
-            for ours, other in zip(rows[enacted], rows[without[(entry,)]])
+            for ours, other in zip(actual, others)
         ][index + 1 :]
         now = {k: v for k, v in gaps[0].items() if abs(v) >= VISIBLE[k]}
 
@@ -354,7 +364,30 @@ def effects(data, model=simulate):
             later=dict(later[:3]),
         )
 
-    return dict(projects=[project(e) for e in shown])
+    return dict(projects=[project(e, rows) for e, rows in zip(shown, without)])
+
+
+def recap(data, model=simulate):
+    """Rerun a finished game without each of its projects.
+
+    The impact is the difference in 2052. Projects interact, so the impacts do
+    not add up to the total.
+    """
+    check(len(data["history"]) == 5, "Unfinished session")
+    enacted = enact(session(data, model)["decisions"])
+    actual, without = leave_out(enacted, enacted, model)
+
+    def project(entry, others):
+        gaps = {k: actual[-1][k] - others[-1][k] for k in VISIBLE}
+        return dict(
+            id=entry[1],
+            year=entry[0],
+            impact={k: v for k, v in gaps.items() if abs(v) >= VISIBLE[k]},
+            # The path of the world without this project, for the graphs.
+            rows=[{k: row[k] for k in ("year", *VISIBLE)} for row in others],
+        )
+
+    return dict(projects=[project(e, rows) for e, rows in zip(enacted, without)])
 
 
 MIME = {
@@ -379,6 +412,8 @@ STATIC = [
     "dialog.css",
     "year.js",
     "year.css",
+    "recap.js",
+    "recap.css",
     "poster.css",
     "qr.svg",
     "cards.json",
@@ -417,7 +452,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send((HERE / name).read_bytes(), MIME[Path(name).suffix])
 
     def do_POST(self):
-        action = {"/state": session, "/effects": effects, "/preview": preview}.get(self.path)
+        action = {"/state": session, "/effects": effects, "/recap": recap, "/preview": preview}.get(
+            self.path
+        )
         if not action:
             return self.send_error(404)
         try:
