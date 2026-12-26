@@ -84,7 +84,7 @@ const results = (() => {
       better: -1,
     },
     mood: {
-      name: ["Wellbeing", "Benestar", "Bienestar"],
+      name: ["Contentedness", "Satisfacció", "Satisfacción"],
       unit: ["", "", ""],
       better: 1,
     },
