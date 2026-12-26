@@ -1,0 +1,955 @@
+[
+ {
+  "year": 2022,
+  "why": "Coal to wind is the biggest free cut and should pay about 60 PC. Cloud Brightening gets full points because it lowers temperature directly. Direct Air Capture only gets a slow start, since it is worse than useless on a coal-heavy grid. Factory Farming Reform is a guess: it should unlock the Vegan Mandate already in 2025, though its lower output may raise livestock emissions for three years.",
+  "steps": [
+   {
+    "buy": [
+     "Direct Air Capture",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Cloud Brightening",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Factory Farming Reform",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Marine Protected Areas",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Animal Liberationist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Energy Conservation Campaign",
+     5
+    ]
+   },
+   {
+    "buy": [
+     "Indigenous Sovereignty",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Coal Power Generation",
+     "Terrestrial Wind Power",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Biofuels",
+     "Natural Gas",
+     3
+    ]
+   },
+   {
+    "shift": [
+     "Coal",
+     "Natural Gas",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Smallholder Farms",
+     3
+    ]
+   }
+  ],
+  "left": 1,
+  "result": {
+   "animals": 100.0,
+   "bio": 98.66730499267578,
+   "capital": 130,
+   "earned": 129,
+   "emissions": 42.939727783203125,
+   "fuel": 100.0,
+   "mood": 27.16973114013672,
+   "outcome": "playing",
+   "plants": 98.3001937866211,
+   "power": 100.0,
+   "temp": 1.425270676612854,
+   "year": 2025
+  }
+ },
+ {
+  "year": 2025,
+  "why": "Warming jumped to 1.43, more than I expected, probably because closing coal also removed cooling aerosols. The Vegetarian Mandate gives most of the vegan effect for half the price and makes the Vegan Mandate cheap later. I clean the grid first and pay just enough for Direct Air Capture and Green Hydrogen to be ready by 2030, so that capital can go into capture upgrades then. The two ecosystem projects start now because they need about ten years. My smallholder limit was exceeded and caused a small food shortage, so I step back.",
+  "steps": [
+   {
+    "buy": [
+     "Vegetarian Mandate",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Direct Air Capture",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Green Hydrogen",
+     8
+    ]
+   },
+   {
+    "buy": [
+     "Remediate and Protect Ecosystems",
+     8
+    ]
+   },
+   {
+    "buy": [
+     "Expand Nature Preserves",
+     8
+    ]
+   },
+   {
+    "buy": [
+     "Ban High-Seas Fishing",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Coal Power Generation",
+     "Terrestrial Wind Power",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum Power Gen",
+     "Terrestrial Wind Power",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas Power Gen",
+     "Terrestrial Wind Power",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Smallholder Farms",
+     "Industrial Crop Ag",
+     2
+    ]
+   }
+  ],
+  "left": 10,
+  "result": {
+   "animals": 100.0,
+   "bio": 52.97517013549805,
+   "capital": 229,
+   "earned": 219,
+   "emissions": 34.50452423095703,
+   "fuel": 100.0,
+   "mood": 33.088993072509766,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 1.2795733213424683,
+   "year": 2030
+  }
+ },
+ {
+  "year": 2030,
+  "why": "Biodiversity pressure fell much faster than I expected (99 to 53), so livestock was probably the main driver. I had hoped to buy many Direct Air Capture upgrades at once, but only one per session is allowed, so the rest goes into cutting fuel use: green hydrogen, electric vehicles, electric-arc furnaces and co-generation. Solar Radiation Management gets full points for a direct 0.5 degree cut, and the wildlife projects aim at the pressure target. The risk is a jump in electricity demand from hydrogen; I guess wind can cover it.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "buy": [
+     "Vegan Mandate",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Reintroduce Apex Predators",
+     8
+    ]
+   },
+   {
+    "buy": [
+     "Phase Out Commercial Fishing",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Solar Radiation Management (SRM)",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Coastal Wetland Protection and Restoration",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Universal Family Planning",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Expand Recycling",
+     8
+    ]
+   },
+   {
+    "buy": [
+     "Champagne Socialism",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Electrify Road Vehicles",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Co-Generation",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Electric-Arc Furnaces",
+     8
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas Power Gen",
+     "Terrestrial Wind Power",
+     3
+    ]
+   },
+   {
+    "shift": [
+     "Hydropower",
+     "Terrestrial Wind Power",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum",
+     "Green Hydrogen",
+     5
+    ]
+   }
+  ],
+  "left": 7,
+  "result": {
+   "animals": 100.0,
+   "bio": 61.54515075683594,
+   "capital": 285,
+   "earned": 278,
+   "emissions": 16.034454345703125,
+   "fuel": 100.0,
+   "mood": 40.45892333984375,
+   "outcome": "playing",
+   "plants": 98.2629623413086,
+   "power": 100.0,
+   "temp": 0.8444161415100098,
+   "year": 2035
+  }
+ },
+ {
+  "year": 2035,
+  "why": "Emissions halved and warming is already 0.84, so temperature is no longer the obstacle; the 1.43 of 2025 should stay the peak. The surprise is biodiversity pressure, which rose from 53 to 62 in spite of the wildlife projects. My guess is that hydropower and nuclear grew with the tripled electricity demand, and that crops grew with the Vegan Mandate, so I remove hydro and nuclear, try organic crops and buy higher crop yields. Factory Farming Reform is no longer needed and only lowers livestock output. Replacing petroleum should help both targets.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "upgrade": "Remediate and Protect Ecosystems"
+   },
+   {
+    "stop": "Factory Farming Reform"
+   },
+   {
+    "buy": [
+     "Restore Desert Habitats",
+     10
+    ]
+   },
+   {
+    "buy": [
+     "Sewage Treatment Plants",
+     8
+    ]
+   },
+   {
+    "buy": [
+     "Compost",
+     8
+    ]
+   },
+   {
+    "buy": [
+     "Biochar",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "'Green' Container Ships",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Carbon-Negative Concrete",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Next-Gen Solar PV",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Cellular Meat",
+     8
+    ]
+   },
+   {
+    "buy": [
+     "Restrict Air Travel",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Ban Outdoor Cats",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Nuclear Power",
+     "Terrestrial Wind Power",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Hydropower",
+     "Terrestrial Wind Power",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum",
+     "Green Hydrogen",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Smallholder Farms",
+     "Organic Crop Ag",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Organic Crop Ag",
+     4
+    ]
+   }
+  ],
+  "left": 4,
+  "result": {
+   "animals": 100.0,
+   "bio": 51.31818389892578,
+   "capital": 208,
+   "earned": 204,
+   "emissions": 4.027020454406738,
+   "fuel": 100.0,
+   "mood": 35.44692611694336,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 1.0999630689620972,
+   "year": 2040
+  }
+ },
+ {
+  "year": 2040,
+  "why": "Warming went back up from 0.84 to 1.10, which surprised me; I guess the loss of cooling aerosols from fossil fuels caught up. I upgrade Solar Radiation Management to push it well under 1.0, accepting 4 more biodiversity pressure and 2 less contentedness. Emissions should go below zero with less gas, more capture and concrete finished. Biodiversity is now the slow target, so I buy both hunting bans, more ecosystem repair, vertical farms and cellular meat to free land.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "upgrade": "Remediate and Protect Ecosystems"
+   },
+   {
+    "upgrade": "Solar Radiation Management (SRM)"
+   },
+   {
+    "buy": [
+     "Ban Non-Indigenous Hunting",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Ban Exotic Animal Trade",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Food Waste Campaign",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Battery Storage Network",
+     8
+    ]
+   },
+   {
+    "buy": [
+     "Environmentalist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Utopian Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Fanonist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Passive Building Mandate & Retrofit",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Wooden Skyscrapers",
+     8
+    ]
+   },
+   {
+    "shift": [
+     "Terrestrial Wind Power",
+     "Solar PV",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum",
+     "Green Hydrogen",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas",
+     "Green Hydrogen",
+     4
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Vertical Farming",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   }
+  ],
+  "left": 23,
+  "result": {
+   "animals": 100.0,
+   "bio": 46.185062408447266,
+   "capital": 173,
+   "earned": 150,
+   "emissions": -3.6423027515411377,
+   "fuel": 100.0,
+   "mood": 33.744651794433594,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 1.061016321182251,
+   "year": 2045
+  }
+ },
+ {
+  "year": 2045,
+  "why": "Emissions are below zero, but warming only fell to 1.06 even with the stronger Solar Radiation Management, so hidden warming is still being unmasked; I buy the next step and accept 4 more biodiversity pressure. Pressure is stuck at 46 and I do not understand all of it. My guess is now that land use matters more than the score printed per process, because organic crops and hydrogen both use more land and the total barely moved. As a test I move organic crops back to industrial crops and keep the fuel mix unchanged.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "upgrade": "Remediate and Protect Ecosystems"
+   },
+   {
+    "upgrade": "Solar Radiation Management (SRM)"
+   },
+   {
+    "buy": [
+     "Reconcile Town and Country",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Multistrata Agroforestry",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Advances in Ecosystem Modelling",
+     9
+    ]
+   },
+   {
+    "buy": [
+     "Perennial Cereals",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Abolish Prisons",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Terrestrial Wind Power",
+     "Solar PV",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Organic Crop Ag",
+     "Industrial Crop Ag",
+     5
+    ]
+   }
+  ],
+  "left": 22,
+  "result": {
+   "animals": 100.0,
+   "bio": 34.97114944458008,
+   "capital": 171,
+   "earned": 149,
+   "emissions": -8.68517017364502,
+   "fuel": 100.0,
+   "mood": 37.665191650390625,
+   "outcome": "playing",
+   "plants": 99.99998474121094,
+   "power": 100.0,
+   "temp": 0.49171602725982666,
+   "year": 2050
+  }
+ },
+ {
+  "year": 2050,
+  "why": "Going back from organic to industrial crops cut pressure far more than the bought projects explain (46 to 35), so land use is what counts. Warming fell to 0.49, which is lower than I expected. I could probably win soon without more cooling, but my priority is the lowest temperature, so I take one more step of Solar Radiation Management even though it costs 4 pressure, 10% of crop output and probably five years. I use some of my 8.7 Gt margin to swap land-hungry hydrogen for gas, and carbon capture should soften that.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "upgrade": "Solar Radiation Management (SRM)"
+   },
+   {
+    "buy": [
+     "Biofabrication",
+     9
+    ]
+   },
+   {
+    "buy": [
+     "Carbon Capture and Sequestration",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Drought-Resistant Crops",
+     9
+    ]
+   },
+   {
+    "buy": [
+     "Flexitarian",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Long-Range Electric Aviation",
+     8
+    ]
+   },
+   {
+    "buy": [
+     "Ecosocialist Video Game",
+     3
+    ]
+   },
+   {
+    "shift": [
+     "Green Hydrogen",
+     "Natural Gas",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   }
+  ],
+  "left": 13,
+  "result": {
+   "animals": 100.0,
+   "bio": 37.3539924621582,
+   "capital": 65,
+   "earned": 52,
+   "emissions": -5.875104904174805,
+   "fuel": 100.0,
+   "mood": 54.253326416015625,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": -0.08928358554840088,
+   "year": 2055
+  }
+ },
+ {
+  "year": 2055,
+  "why": "Warming is about zero, at -0.09, so I stop adding Solar Radiation Management: going colder would only harm crops. Its 12 points of pressure are now the obstacle, and pressure is 37. I use the emissions margin to give up more hydrogen land for gas, end the last livestock farming, and fill the new room for smallholder farms. Slower population growth should shrink farmland a little; I dislike its cost in contentedness, but 54 can bear it.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "buy": [
+     "Cap and Trade Program for Children",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Long-Range Electric Aviation",
+     4
+    ]
+   },
+   {
+    "shift": [
+     "Green Hydrogen",
+     "Natural Gas",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Smallholder Farms",
+     2
+    ]
+   }
+  ],
+  "left": 23,
+  "result": {
+   "animals": 100.0,
+   "bio": 38.691375732421875,
+   "capital": 55,
+   "earned": 32,
+   "emissions": -3.17714524269104,
+   "fuel": 100.0,
+   "mood": 50.80332565307617,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": -0.6554512977600098,
+   "year": 2060
+  }
+ },
+ {
+  "year": 2060,
+  "why": "Warming fell another 0.57 to -0.66 although I bought no cooling step, so these upgrades clearly arrive a session late; I overshot. Pressure still rose to 39, which I read as the late SRM penalty hiding small gains from land. Rien Faire Comme une Bete is finally supported and cuts energy use by 20%, so I can give up the last hydrogen land and use wind instead of land-hungry solar. I keep 30 PC towards Degrowth, and if pressure stays high I will have to stop SRM and restart it at a milder level.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "buy": [
+     "Rien Faire Comme une Bête",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Green Hydrogen",
+     "Natural Gas",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Solar PV",
+     "Terrestrial Wind Power",
+     5
+    ]
+   }
+  ],
+  "left": 30,
+  "result": {
+   "animals": 100.0,
+   "bio": 28.837434768676758,
+   "capital": 75,
+   "earned": 45,
+   "emissions": -0.290683388710022,
+   "fuel": 100.0,
+   "mood": 55.307395935058594,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": -0.7016152143478394,
+   "year": 2065
+  }
+ },
+ {
+  "year": 2065,
+  "why": "Pressure fell 10 points at once, the best step in a long time, so hydrogen and solar land really mattered. Warming is steady at -0.70. I move almost all remaining solar to wind and spend my savings on Degrowth, which I expect to lower fuel, power and food demand in rich regions. Emissions are only just below zero, but last session's capture upgrade should still arrive. The gap is 9 points and I guess this closes most of it.",
+  "steps": [
+   {
+    "buy": [
+     "Degrowth in Developed Regions",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Solar PV",
+     "Terrestrial Wind Power",
+     5
+    ]
+   }
+  ],
+  "left": 2,
+  "result": {
+   "animals": 100.0,
+   "bio": 28.025426864624023,
+   "capital": 34,
+   "earned": 32,
+   "emissions": 1.394476056098938,
+   "fuel": 100.0,
+   "mood": 55.70604705810547,
+   "outcome": "playing",
+   "plants": 99.87538146972656,
+   "power": 100.0,
+   "temp": -0.7307354211807251,
+   "year": 2070
+  }
+ },
+ {
+  "year": 2070,
+  "why": "Degrowth disappointed and pressure is still 28, while emissions crept above zero because wind turned out dirtier than the improved solar. Few sessions are left, so I give up the extreme cooling: stopping SRM should remove its 12 pressure and its 10% crop loss. Warming will probably bounce to about 1.3, and I cannot restart SRM in the same session, so I save capital to restart it at the mild level in 2075 and win in 2080. That it can be restarted is a guess and my biggest risk. The freed room lets me bring back some hydrogen and solar to get emissions under zero.",
+  "steps": [
+   {
+    "stop": "Solar Radiation Management (SRM)"
+   },
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "shift": [
+     "Terrestrial Wind Power",
+     "Solar PV",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas",
+     "Green Hydrogen",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Smallholder Farms",
+     "Industrial Crop Ag",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Vertical Farming",
+     "Industrial Crop Ag",
+     1
+    ]
+   }
+  ],
+  "left": 29,
+  "result": {
+   "animals": 100.0,
+   "bio": 27.499502182006836,
+   "capital": 91,
+   "earned": 62,
+   "emissions": -6.131814002990723,
+   "fuel": 100.0,
+   "mood": 29.764385223388672,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 1.2460459470748901,
+   "year": 2075
+  }
+ },
+ {
+  "year": 2075,
+  "why": "My 2070 gamble failed: SRM is listed as available again, but every purchase from 1 to 12 points is refused with 'not enough capital' although I hold 91 PC. Without it warming is 1.25, and it has only been falling by less than 0.1 per session, so a win is now unlikely. I try the remaining long shots: Ocean Iron Fertilization, which should unlock SRM and might store carbon, more capture, and more hydrogen for the lowest emissions. Esperanto is there because contentedness dropped from 56 to 30.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "buy": [
+     "Ocean Iron Fertilization",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Esperanto",
+     12
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas",
+     "Green Hydrogen",
+     5
+    ]
+   }
+  ],
+  "left": 14,
+  "result": {
+   "animals": 100.0,
+   "bio": 35.729923248291016,
+   "capital": 100,
+   "earned": 86,
+   "emissions": -11.74710750579834,
+   "fuel": 100.0,
+   "mood": 31.4797306060791,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 1.4541966915130615,
+   "year": 2080
+  }
+ },
+ {
+  "year": 2080,
+  "why": "This is the last session and it cannot be won: Cloud Brightening stopped working, warming is 1.45, and restarting SRM is still refused. I only follow my priority to the end, with the lowest emissions I can reach.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "shift": [
+     "Natural Gas",
+     "Green Hydrogen",
+     5
+    ]
+   }
+  ],
+  "left": 95,
+  "result": {
+   "animals": 100.0,
+   "bio": 36.32744598388672,
+   "capital": 197,
+   "earned": 102,
+   "emissions": -17.41042137145996,
+   "fuel": 100.0,
+   "mood": 38.20682907104492,
+   "outcome": "lost",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 1.3870916366577148,
+   "year": 2085
+  }
+ }
+]

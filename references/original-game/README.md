@@ -27,7 +27,7 @@ All plans meet at least 95% of demand at every session, except the earliest win,
 |---|---|
 | Coolest in 2050 without geoengineering | 1.32 °C, −11 Gt, biodiversity 23, contentedness 27. Below zero from 2040 |
 | Lowest emissions in 2050 | −33 Gt, 1.44 °C. Relies on bioenergy with carbon capture |
-| Earliest win | 2060 |
+| Earliest win by the search | 2060 (an agent won in 2050) |
 | Earliest win without geoengineering | 2080 |
 
 These are the best plans found. The searches were short, about a minute each, and different seeds still gave different answers, so better plans probably exist.
@@ -41,3 +41,7 @@ The coolest plan moves all electricity to wind by 2040 and all fuel to green hyd
 The first three sessions spend everything. From 2035 it has more capital than it uses.
 
 The model has no calm days and no storage, so electricity made only from wind never fails. The assembly has the same limit.
+
+## Agents
+
+Twelve games by agents with four priorities, and what they mean for the assembly's cards: [agents/results.md](agents/results.md).

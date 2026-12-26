@@ -1,0 +1,994 @@
+[
+ {
+  "year": 2022,
+  "why": "Nature first: marine reserves, indigenous land rights and cats now; Factory Farming Reform should open the Vegan Mandate by 2025, which I guess is the biggest land and biodiversity gain. Moving coal power to wind and biofuels to gas is free and should earn capital. Remediate and DAC start now because their cheap upgrades look strong later. The guess I am least sure of is whether the livestock output cut causes a meat shortage.",
+  "steps": [
+   {
+    "buy": [
+     "Animal Liberationist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Marine Protected Areas",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Factory Farming Reform",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Ban Outdoor Cats",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Indigenous Sovereignty",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Remediate and Protect Ecosystems",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "Direct Air Capture",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "Expand Nature Preserves",
+     3
+    ]
+   },
+   {
+    "buy": [
+     "Expand Recycling",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Energy Conservation Campaign",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Coal Power Generation",
+     "Terrestrial Wind Power",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Biofuels",
+     "Natural Gas",
+     3
+    ]
+   },
+   {
+    "shift": [
+     "Coal",
+     "Natural Gas",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Smallholder Farms",
+     3
+    ]
+   }
+  ],
+  "left": 5,
+  "result": {
+   "animals": 100.0,
+   "bio": 98.6764144897461,
+   "capital": 139,
+   "earned": 134,
+   "emissions": 42.33998107910156,
+   "fuel": 100.0,
+   "mood": 27.1706600189209,
+   "outcome": "playing",
+   "plants": 98.3001937866211,
+   "power": 100.0,
+   "temp": 1.4252183437347412,
+   "year": 2025
+  }
+ },
+ {
+  "year": 2025,
+  "why": "Biodiversity pressure rose from 90 to 99 despite my protections, which surprised me; I suspect the warming and the extra land that reformed livestock needs. So the Vegan Mandate comes now at full price, with bans on hunting and high-seas fishing. I trim smallholders back towards organic crops because they went over their limit and plants fell to 98%, and plant demand is about to jump. Wind keeps replacing fossil power, and habitat restoration, hydrogen and electric vehicles start slowly.",
+  "steps": [
+   {
+    "buy": [
+     "Vegan Mandate",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Ban Non-Indigenous Hunting",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Ban High-Seas Fishing",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Universal Family Planning",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Electrify Road Vehicles",
+     5
+    ]
+   },
+   {
+    "buy": [
+     "Coastal Wetland Protection and Restoration",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Restore Desert Habitats",
+     3
+    ]
+   },
+   {
+    "buy": [
+     "Cloud Brightening",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Green Hydrogen",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Compost",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Sewage Treatment Plants",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Coal Power Generation",
+     "Terrestrial Wind Power",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum Power Gen",
+     "Terrestrial Wind Power",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas Power Gen",
+     "Terrestrial Wind Power",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum",
+     "Natural Gas",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Smallholder Farms",
+     "Organic Crop Ag",
+     3
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Organic Crop Ag",
+     2
+    ]
+   }
+  ],
+  "left": 3,
+  "result": {
+   "animals": 100.0,
+   "bio": 45.48649597167969,
+   "capital": 270,
+   "earned": 267,
+   "emissions": 30.766860961914062,
+   "fuel": 100.0,
+   "mood": 29.73130989074707,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 1.5322883129119873,
+   "year": 2030
+  }
+ },
+ {
+  "year": 2030,
+  "why": "The Vegan Mandate worked far better than I hoped: pressure fell from 99 to 45. Now I spend on the next nature steps: fishing phase-out, apex predators, exotic trade ban, and cultured meat for the last animal calories. I wanted ten direct air capture upgrades but only one a session is allowed, so the rest goes to food waste, buildings, concrete and electric vehicles. Wind also replaces most hydropower, because dams are the hardest power source on rivers. I guess pressure falls to about 25.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "buy": [
+     "Ban Exotic Animal Trade",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Phase Out Commercial Fishing",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Reintroduce Apex Predators",
+     7
+    ]
+   },
+   {
+    "buy": [
+     "Restore Desert Habitats",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Electrify Road Vehicles",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Compost",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Sewage Treatment Plants",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Food Waste Campaign",
+     5
+    ]
+   },
+   {
+    "buy": [
+     "Carbon-Negative Concrete",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "'Green' Container Ships",
+     5
+    ]
+   },
+   {
+    "buy": [
+     "Expand Public Transit",
+     5
+    ]
+   },
+   {
+    "buy": [
+     "Passive Building Mandate & Retrofit",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "Cellular Meat",
+     7
+    ]
+   },
+   {
+    "buy": [
+     "Environmentalist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Utopian Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Fanonist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Champagne Socialism",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Biochar",
+     3
+    ]
+   },
+   {
+    "buy": [
+     "Perennial Cereals",
+     3
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas Power Gen",
+     "Terrestrial Wind Power",
+     3
+    ]
+   },
+   {
+    "shift": [
+     "Hydropower",
+     "Terrestrial Wind Power",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum",
+     "Natural Gas",
+     5
+    ]
+   },
+   {
+    "buy": [
+     "Passive Building Mandate & Retrofit",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "Food Waste Campaign",
+     7
+    ]
+   },
+   {
+    "buy": [
+     "Hempcrete",
+     3
+    ]
+   },
+   {
+    "buy": [
+     "Electric-Arc Furnaces",
+     2
+    ]
+   }
+  ],
+  "left": 2,
+  "result": {
+   "animals": 100.0,
+   "bio": 44.0673828125,
+   "capital": 285,
+   "earned": 283,
+   "emissions": 14.13134479522705,
+   "fuel": 100.0,
+   "mood": 33.895870208740234,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 1.595452904701233,
+   "year": 2035
+  }
+ },
+ {
+  "year": 2035,
+  "why": "What surprised me is that pressure fell by only one point, although I finished about 19 points of protections. My guess is that farmland, warming and squeezed land now hold it up. So I push on what frees farmland: cultured meat instead of livestock, one share of vertical farming, better yields, agroforestry and the Remediate upgrade. Hydrogen replaces the first gas and the basic level of solar management should cool without its later ecological damage. The electricity need rises a lot, which is a gamble.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "upgrade": "Remediate and Protect Ecosystems"
+   },
+   {
+    "buy": [
+     "Reconcile Town and Country",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Multistrata Agroforestry",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Advances in Ecosystem Modelling",
+     9
+    ]
+   },
+   {
+    "buy": [
+     "Perennial Cereals",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Biochar",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Expand Public Transit",
+     3
+    ]
+   },
+   {
+    "buy": [
+     "Drought-Resistant Crops",
+     3
+    ]
+   },
+   {
+    "buy": [
+     "Solar Radiation Management (SRM)",
+     7
+    ]
+   },
+   {
+    "buy": [
+     "Wooden Skyscrapers",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "Ecosocialist Video Game",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Abolish Prisons",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Vegetarian Mandate",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Flexitarian",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Long-Range Electric Aviation",
+     5
+    ]
+   },
+   {
+    "buy": [
+     "Regenerative Agriculture",
+     3
+    ]
+   },
+   {
+    "buy": [
+     "Ecofeminist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Alternative Refrigerants",
+     3
+    ]
+   },
+   {
+    "shift": [
+     "Nuclear Power",
+     "Terrestrial Wind Power",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Hydropower",
+     "Terrestrial Wind Power",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum",
+     "Green Hydrogen",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas",
+     "Green Hydrogen",
+     4
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Vertical Farming",
+     1
+    ]
+   }
+  ],
+  "left": 16,
+  "result": {
+   "animals": 100.0,
+   "bio": 42.318634033203125,
+   "capital": 235,
+   "earned": 219,
+   "emissions": 3.1229135990142822,
+   "fuel": 100.0,
+   "mood": 50.37665557861328,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 99.99999237060547,
+   "temp": 1.1063629388809204,
+   "year": 2040
+  }
+ },
+ {
+  "year": 2040,
+  "why": "Climate is nearly solved (1.11 degrees, 3 Gt) but biodiversity pressure is stuck at 42 whatever protections I add, which is the real surprise. I now believe the land under crops and pasture is the main weight, so I aim at less land and less demand: a second vertical farming share in place of land-hungry organic crops, more cultured meat, energy quotas to open Degrowth, and slower population growth. Antarctic pumping is a guess that rising seas also destroy habitat. I refuse more solar management because it would add pressure.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "upgrade": "Remediate and Protect Ecosystems"
+   },
+   {
+    "buy": [
+     "Antarctic Pumping",
+     7
+    ]
+   },
+   {
+    "buy": [
+     "Feminist Science and Technology Studies",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Masculinity De-Tox",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Esperanto",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Drought-Resistant Crops",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Regenerative Agriculture",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Energy Quotas",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Long-Range Electric Aviation",
+     7
+    ]
+   },
+   {
+    "buy": [
+     "Cap and Trade Program for Children",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Restrict Air Travel",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Solar PV",
+     "Terrestrial Wind Power",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas",
+     "Green Hydrogen",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Organic Crop Ag",
+     "Vertical Farming",
+     1
+    ]
+   }
+  ],
+  "left": 5,
+  "result": {
+   "animals": 100.0,
+   "bio": 33.613365173339844,
+   "capital": 183,
+   "earned": 178,
+   "emissions": -1.6712063550949097,
+   "fuel": 100.0,
+   "mood": 47.92276382446289,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 1.0692741870880127,
+   "year": 2045
+  }
+ },
+ {
+  "year": 2045,
+  "why": "Pressure finally moved, from 42 to 34, which fits my idea that land demand is what counts. So I spend most of the capital on Degrowth, expecting lower consumption to free farmland, plus shorter working time and the last Remediate upgrade. The new smallholder room goes to replacing organic crops, since smallholders use about half the land and help wildlife. Cultured meat takes five more shares. How much Degrowth lowers food demand is a guess.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "upgrade": "Remediate and Protect Ecosystems"
+   },
+   {
+    "buy": [
+     "Degrowth in Developed Regions",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Rien Faire Comme une Bête",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas",
+     "Green Hydrogen",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Organic Crop Ag",
+     "Smallholder Farms",
+     2
+    ]
+   }
+  ],
+  "left": 14,
+  "result": {
+   "animals": 100.0,
+   "bio": 31.266056060791016,
+   "capital": 140,
+   "earned": 126,
+   "emissions": -7.471147060394287,
+   "fuel": 100.0,
+   "mood": 58.22636032104492,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 1.006225824356079,
+   "year": 2050
+  }
+ },
+ {
+  "year": 2050,
+  "why": "Climate will be met very soon, so biodiversity (31, needs 20) decides everything. Degrowth helped less than I hoped. With emissions at -7.5 Gt I can give some of that back: a quarter of fuel returns from hydrogen, which uses a lot of land, to gas. The last livestock goes, and the last organic crops go because they use the most cropland; this tests whether land matters more than the per-calorie biodiversity number. Automation is a slow road to better farm yields.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "upgrade": "Energy Quotas"
+   },
+   {
+    "buy": [
+     "(Mostly) Full Automation",
+     12
+    ]
+   },
+   {
+    "shift": [
+     "Green Hydrogen",
+     "Natural Gas",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Organic Crop Ag",
+     "Industrial Crop Ag",
+     2
+    ]
+   }
+  ],
+  "left": 79,
+  "result": {
+   "animals": 100.0,
+   "bio": 26.77267837524414,
+   "capital": 104,
+   "earned": 25,
+   "emissions": -4.972169876098633,
+   "fuel": 100.0,
+   "mood": 57.367034912109375,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 0.9228595495223999,
+   "year": 2055
+  }
+ },
+ {
+  "year": 2055,
+  "why": "Pressure fell to 27, so saving land works better than the per-calorie biodiversity number suggests, and warming is already below 1. I take five more fuel shares off hydrogen because its land use is far larger than gas, and negative emissions can pay for it. I dislike the One-Child Policy, but nature is my priority and fewer mouths mean less cropland; contentedness of 57 can absorb the loss. I keep capital for farm robotics once automation finishes. Whether population falls fast enough to matter is a guess.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "buy": [
+     "One-Child Policy",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Green Hydrogen",
+     "Natural Gas",
+     5
+    ]
+   }
+  ],
+  "left": 69,
+  "result": {
+   "animals": 100.0,
+   "bio": 28.2185001373291,
+   "capital": 106,
+   "earned": 37,
+   "emissions": -3.370030164718628,
+   "fuel": 100.0,
+   "mood": 55.50824737548828,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 0.8509230613708496,
+   "year": 2060
+  }
+ },
+ {
+  "year": 2060,
+  "why": "I was surprised: pressure rose to 28 in spite of cooling and slower births. I suspect demand grew as regions became more equal. The rest of the hydrogen goes, since every step back to gas seems to help. I also run a real test with crops: five shares go from industrial to organic. If the biodiversity numbers matter more than land, pressure falls clearly; if it rises I turn back next session.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "buy": [
+     "Agricultural Robotics",
+     12
+    ]
+   },
+   {
+    "shift": [
+     "Green Hydrogen",
+     "Natural Gas",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Organic Crop Ag",
+     5
+    ]
+   }
+  ],
+  "left": 65,
+  "result": {
+   "animals": 100.0,
+   "bio": 27.507814407348633,
+   "capital": 84,
+   "earned": 19,
+   "emissions": -0.9426068067550659,
+   "fuel": 100.0,
+   "mood": 56.338890075683594,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 0.7985122203826904,
+   "year": 2065
+  }
+ },
+ {
+  "year": 2065,
+  "why": "The crop test was nearly neutral and pressure is stuck at 28, so I need less crop farming altogether. All animal calories now come from cultured meat, which needs less land per calorie than crops, so the mandates that push people from meat to plants have become counterproductive. I stop both. This will cost much electricity and some emissions, which hydrogen, energy quotas and capture should cover. How strongly diets swing back is a guess, and time is getting short.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "upgrade": "Energy Quotas"
+   },
+   {
+    "stop": "Vegan Mandate"
+   },
+   {
+    "stop": "Vegetarian Mandate"
+   },
+   {
+    "shift": [
+     "Natural Gas",
+     "Green Hydrogen",
+     5
+    ]
+   }
+  ],
+  "left": 59,
+  "result": {
+   "animals": 100.0,
+   "bio": 17.66901397705078,
+   "capital": 154,
+   "earned": 95,
+   "emissions": 1.07492995262146,
+   "fuel": 100.0,
+   "mood": 63.882240295410156,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 0.7727475166320801,
+   "year": 2070
+  }
+ },
+ {
+  "year": 2070,
+  "why": "The biggest surprise of the game: letting people eat cultured meat instead of crops cut pressure from 28 to 18 in one session. Only emissions, at 1.1 Gt, now stand between us and the win. Five shares of hydrogen, another capture upgrade and a ban on crypto-mining should bring them well below zero. One more smallholder share and better soil care keep pressure safely under 20 against hydrogen's land use.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "buy": [
+     "Soil Fertility AI",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Crack Down on Crypto-Mining",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas",
+     "Green Hydrogen",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Organic Crop Ag",
+     "Smallholder Farms",
+     1
+    ]
+   }
+  ],
+  "left": 108,
+  "result": {
+   "animals": 100.0,
+   "bio": 17.8964786529541,
+   "capital": 208,
+   "earned": 100,
+   "emissions": -3.7870497703552246,
+   "fuel": 100.0,
+   "mood": 64.41282653808594,
+   "outcome": "won",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 0.7438589334487915,
+   "year": 2075
+  }
+ }
+]

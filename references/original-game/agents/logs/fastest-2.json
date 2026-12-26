@@ -1,0 +1,881 @@
+[
+ {
+  "year": 2022,
+  "why": "Aim for a 2035 win: finish Direct Air Capture by 2030 and pour cheap upgrades into it on a clean grid. Factory Farming Reform is only there to unlock the Vegan Mandate in 2025. Shock workers should speed everything, by how much I am guessing. Coal power to wind and biofuels/coal fuel to gas should earn a lot of capital by 2025.",
+  "steps": [
+   {
+    "buy": [
+     "Marine Protected Areas",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Factory Farming Reform",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Animal Liberationist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Environmentalist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Ban Outdoor Cats",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Stakhanovite Shock Workers",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Direct Air Capture",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Cloud Brightening",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Indigenous Sovereignty",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Energy Conservation Campaign",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Remediate and Protect Ecosystems",
+     6
+    ]
+   },
+   {
+    "shift": [
+     "Coal Power Generation",
+     "Terrestrial Wind Power",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Biofuels",
+     "Natural Gas",
+     3
+    ]
+   },
+   {
+    "shift": [
+     "Coal",
+     "Natural Gas",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Smallholder Farms",
+     3
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Organic Crop Ag",
+     2
+    ]
+   }
+  ],
+  "left": 1,
+  "result": {
+   "animals": 100.0,
+   "bio": 98.66726684570312,
+   "capital": 135,
+   "earned": 134,
+   "emissions": 42.345821380615234,
+   "fuel": 100.0,
+   "mood": 25.17094612121582,
+   "outcome": "playing",
+   "plants": 98.3001937866211,
+   "power": 100.0,
+   "temp": 1.425202488899231,
+   "year": 2025
+  }
+ },
+ {
+  "year": 2025,
+  "why": "Surprises: warming jumped to 1.43 and biodiversity pressure rose to 99, probably livestock land after Factory Farming Reform. The Vegan Mandate now should free most of that land. I add just enough points for air capture, cloud brightening and predators to finish by 2030, so upgrades and SRM can run before 2035. Smallholder shares drop because the vegan switch raises plant demand above their limit (a guess).",
+  "steps": [
+   {
+    "buy": [
+     "Vegan Mandate",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Direct Air Capture",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Cloud Brightening",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Reintroduce Apex Predators",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "Ban High-Seas Fishing",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Champagne Socialism",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Accelerationist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Fanonist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Utopian Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Electrify Road Vehicles",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Expand Nature Preserves",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Expand Recycling",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "'Green' Container Ships",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Sewage Treatment Plants",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Coal Power Generation",
+     "Terrestrial Wind Power",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum Power Gen",
+     "Terrestrial Wind Power",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas Power Gen",
+     "Terrestrial Wind Power",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum",
+     "Natural Gas",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Smallholder Farms",
+     "Organic Crop Ag",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Organic Crop Ag",
+     3
+    ]
+   }
+  ],
+  "left": 1,
+  "result": {
+   "animals": 100.0,
+   "bio": 42.91162872314453,
+   "capital": 285,
+   "earned": 284,
+   "emissions": 31.992494583129883,
+   "fuel": 100.0,
+   "mood": 33.3021125793457,
+   "outcome": "playing",
+   "plants": 99.60015869140625,
+   "power": 100.0,
+   "temp": 1.2813475131988525,
+   "year": 2030
+  }
+ },
+ {
+  "year": 2030,
+  "why": "Biodiversity pressure fell from 99 to 43, much more than I expected, which suggests land use drives it. So I stop Factory Farming Reform and move organic crops to industrial. The game refused a second air capture upgrade in one session, so my plan of 20 upgrades and a win in 2035 is dead: I now aim for 2040. Most money goes to cutting fuel demand (roads, steel, ships, buildings), carbon capture, and research for BECCS and green hydrogen to shift onto in 2035. SRM brings warming under 1.0.",
+  "steps": [
+   {
+    "stop": "Factory Farming Reform"
+   },
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "buy": [
+     "Solar Radiation Management (SRM)",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "Phase Out Commercial Fishing",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Coastal Wetland Protection and Restoration",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Restore Desert Habitats",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Ban Non-Indigenous Hunting",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "'Green' Container Ships",
+     5
+    ]
+   },
+   {
+    "buy": [
+     "Electrify Road Vehicles",
+     7
+    ]
+   },
+   {
+    "buy": [
+     "Compost",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "Hempcrete",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Electric-Arc Furnaces",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "Universal Family Planning",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Bioenergy Carbon Capture and Sequestration (BECCS)",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Green Hydrogen",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "Carbon-Negative Concrete",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Biofabrication",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Wooden Skyscrapers",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Multistrata Agroforestry",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Reconcile Town and Country",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Biochar",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Passive Building Mandate & Retrofit",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Carbon Capture and Sequestration",
+     8
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas Power Gen",
+     "Terrestrial Wind Power",
+     3
+    ]
+   },
+   {
+    "shift": [
+     "Hydropower",
+     "Terrestrial Wind Power",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Organic Crop Ag",
+     "Industrial Crop Ag",
+     5
+    ]
+   }
+  ],
+  "left": 9,
+  "result": {
+   "animals": 100.0,
+   "bio": 41.89104080200195,
+   "capital": 304,
+   "earned": 295,
+   "emissions": 14.059605598449707,
+   "fuel": 100.0,
+   "mood": 39.70846939086914,
+   "outcome": "playing",
+   "plants": 98.26295471191406,
+   "power": 100.0,
+   "temp": 0.8453561067581177,
+   "year": 2035
+  }
+ },
+ {
+  "year": 2035,
+  "why": "Emissions fell to 14 and warming to 0.85, better than I hoped, but biodiversity pressure stayed at 42 although about 19 points of nature projects finished. My guess is that the Nature Preserves squeeze farming onto less land; the game does not let me stop them. So I save land: higher crop yields, no hydropower or organic crops, less livestock and fewer births, at a price in contentedness. Electric roads, green hydrogen and a little BECCS should take emissions below zero by 2040. Biodiversity below 20 in 2040 is roughly a coin toss; food waste and cellular meat are the fallback.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "upgrade": "Remediate and Protect Ecosystems"
+   },
+   {
+    "buy": [
+     "Ban Exotic Animal Trade",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Flexitarian",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Carbon-Negative Concrete",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Multistrata Agroforestry",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Wooden Skyscrapers",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Biochar",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Biofabrication",
+     3
+    ]
+   },
+   {
+    "buy": [
+     "Reconcile Town and Country",
+     3
+    ]
+   },
+   {
+    "buy": [
+     "Carbon Capture and Sequestration",
+     3
+    ]
+   },
+   {
+    "buy": [
+     "Restrict Air Travel",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Advances in Ecosystem Modelling",
+     8
+    ]
+   },
+   {
+    "buy": [
+     "Food Waste Campaign",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Cellular Meat",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "One-Child Policy",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Ecofeminist Curriculum",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Hydropower",
+     "BECCS",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Nuclear Power",
+     "BECCS",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Nuclear Power",
+     "Terrestrial Wind Power",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum",
+     "Green Hydrogen",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Organic Crop Ag",
+     "Industrial Crop Ag",
+     2
+    ]
+   }
+  ],
+  "left": 70,
+  "result": {
+   "animals": 100.0,
+   "bio": 38.90903091430664,
+   "capital": 302,
+   "earned": 232,
+   "emissions": 1.1075389385223389,
+   "fuel": 100.0,
+   "mood": 38.7853889465332,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 1.0921095609664917,
+   "year": 2040
+  }
+ },
+ {
+  "year": 2040,
+  "why": "Two surprises: warming rose to 1.09 as fossil haze cleared, and biodiversity pressure only fell to 39. My reading is that pressure follows farmland, protected land and heat. So SRM goes up one step, and the Vegetarian Mandate on top of the vegan one, cellular meat and vertical farms cut farmland. With nearly all projects finished I swap shock workers for Rien Faire, and add Degrowth, to pay for the extra electricity in emissions. I expect 2045 to land very close to all three limits.",
+  "steps": [
+   {
+    "stop": "Stakhanovite Shock Workers"
+   },
+   {
+    "buy": [
+     "Rien Faire Comme une Bête",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Vegetarian Mandate",
+     1
+    ]
+   },
+   {
+    "upgrade": "Solar Radiation Management (SRM)"
+   },
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "buy": [
+     "Masculinity De-Tox",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Feminist Science and Technology Studies",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Degrowth in Developed Regions",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Drought-Resistant Crops",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Perennial Cereals",
+     12
+    ]
+   },
+   {
+    "shift": [
+     "BECCS",
+     "Terrestrial Wind Power",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Solar PV",
+     "Terrestrial Wind Power",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas",
+     "Green Hydrogen",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Vertical Farming",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   }
+  ],
+  "left": 48,
+  "result": {
+   "animals": 100.0,
+   "bio": 41.304298400878906,
+   "capital": 163,
+   "earned": 115,
+   "emissions": -2.9540092945098877,
+   "fuel": 100.0,
+   "mood": 41.928306579589844,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 1.0624150037765503,
+   "year": 2045
+  }
+ },
+ {
+  "year": 2045,
+  "why": "I missed 2045: emissions are fine at -3, but biodiversity pressure is still 41 after less farmland, so my farmland theory was wrong. Looking back at every session, pressure tracks the amount of industrial crops, which I increased in 2030 and 2035: a mistake. I now move five shares to smallholders and organic farms and expect a drop of 20 or more. Warming barely moved despite SRM, so I take one more SRM step for 1.0 and leave fuel alone to avoid clearing more haze. I expect a win in 2050.",
+  "steps": [
+   {
+    "upgrade": "Solar Radiation Management (SRM)"
+   },
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "upgrade": "Remediate and Protect Ecosystems"
+   },
+   {
+    "buy": [
+     "De-Extinction Research",
+     12
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Smallholder Farms",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Organic Crop Ag",
+     4
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   }
+  ],
+  "left": 143,
+  "result": {
+   "animals": 100.0,
+   "bio": 31.787036895751953,
+   "capital": 235,
+   "earned": 92,
+   "emissions": -5.086010456085205,
+   "fuel": 100.0,
+   "mood": 42.953880310058594,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 99.99998474121094,
+   "temp": 0.509601354598999,
+   "year": 2050
+  }
+ },
+ {
+  "year": 2050,
+  "why": "The crop switch worked but gave about 9 points, not 20, so 2050 missed on biodiversity alone (32). Warming is safe at 0.51 and emissions have 5 Gt to spare. I spend that spare room: BECCS and some green hydrogen go because they use land. Five more shares leave industrial crops, five more leave livestock, and the last ecosystem upgrade adds 3 points. I estimate about 17 in 2055, and accept a small food shortage because smallholders are at their limit.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "upgrade": "Remediate and Protect Ecosystems"
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Smallholder Farms",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Organic Crop Ag",
+     4
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "BECCS",
+     "Terrestrial Wind Power",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum",
+     "Natural Gas",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Green Hydrogen",
+     "Natural Gas",
+     4
+    ]
+   }
+  ],
+  "left": 220,
+  "result": {
+   "animals": 100.0,
+   "bio": 22.277931213378906,
+   "capital": 272,
+   "earned": 52,
+   "emissions": -2.4296600818634033,
+   "fuel": 100.0,
+   "mood": 48.50387954711914,
+   "outcome": "playing",
+   "plants": 99.1720962524414,
+   "power": 100.0,
+   "temp": -0.05029475688934326,
+   "year": 2055
+  }
+ },
+ {
+  "year": 2055,
+  "why": "Missed by two points: biodiversity pressure is 22, with the other limits well met. The last industrial crops and the last livestock go now, which should be worth 3 to 5 points. Smallholders go beyond their limit, so there will be a food shortage of roughly 10%, which 49 contentedness can take. I leave fuel and SRM alone so nothing else moves. I expect to win in 2060.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "buy": [
+     "Cap and Trade Program for Children",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Smallholder Farms",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Organic Crop Ag",
+     "Smallholder Farms",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   }
+  ],
+  "left": 242,
+  "result": {
+   "animals": 100.0,
+   "bio": 11.089371681213379,
+   "capital": 341,
+   "earned": 99,
+   "emissions": -4.3902459144592285,
+   "fuel": 100.0,
+   "mood": 44.75556182861328,
+   "outcome": "won",
+   "plants": 88.88482666015625,
+   "power": 100.0,
+   "temp": -0.11886155605316162,
+   "year": 2060
+  }
+ }
+]

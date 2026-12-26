@@ -1,0 +1,864 @@
+[
+ {
+  "year": 2022,
+  "why": "First session: swap five shares of coal for clean wind, move animal and plant calories, and buy the cheap policies that raise contentedness. Cheap research (cellular meat, recycling) gets enough points to land by 2030. I guess the coal swap alone cuts about 7 Gt and brings about 70 PC, which pays for more joy next time.",
+  "steps": [
+   {
+    "shift": [
+     "Coal Power Generation",
+     "Terrestrial Wind Power",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Coal",
+     "Natural Gas",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Smallholder Farms",
+     3
+    ]
+   },
+   {
+    "buy": [
+     "Champagne Socialism",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Animal Liberationist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Environmentalist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Utopian Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Marine Protected Areas",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Expand Recycling",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Cellular Meat",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Indigenous Sovereignty",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Search for Extraterrestrial Life",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Cloud Brightening",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Consumerist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Expand Public Transit",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Energy Conservation Campaign",
+     2
+    ]
+   }
+  ],
+  "left": 17,
+  "result": {
+   "animals": 100.0,
+   "bio": 87.43692016601562,
+   "capital": 142,
+   "earned": 125,
+   "emissions": 45.072425842285156,
+   "fuel": 100.0,
+   "mood": 37.183494567871094,
+   "outcome": "playing",
+   "plants": 98.3001937866211,
+   "power": 100.0,
+   "temp": 1.4244972467422485,
+   "year": 2025
+  }
+ },
+ {
+  "year": 2025,
+  "why": "Income of 125 PC was far better than I guessed; the surprise was a small plant shortage because smallholder farms' limit shrank below what I had assigned, so I move back with a margin. I take out the remaining coal and oil power and all biofuels, which use most land. Abolishing prisons is the biggest joy available now, and green hydrogen gets enough points to arrive by 2030. Rien Faire is still refused, so I keep doing things the Utopian likes.",
+  "steps": [
+   {
+    "shift": [
+     "Coal Power Generation",
+     "Terrestrial Wind Power",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum Power Gen",
+     "Terrestrial Wind Power",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas Power Gen",
+     "Terrestrial Wind Power",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Biofuels",
+     "Natural Gas",
+     3
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum",
+     "Natural Gas",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Smallholder Farms",
+     "Organic Crop Ag",
+     3
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Organic Crop Ag",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Abolish Prisons",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Ecosocialist Video Game",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Reconcile Town and Country",
+     7
+    ]
+   },
+   {
+    "buy": [
+     "Meatless Mondays",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Reintroduce Apex Predators",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Ban High-Seas Fishing",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Green Hydrogen",
+     8
+    ]
+   },
+   {
+    "buy": [
+     "Expand Public Transit",
+     3
+    ]
+   },
+   {
+    "buy": [
+     "Electrify Road Vehicles",
+     7
+    ]
+   },
+   {
+    "buy": [
+     "Direct Air Capture",
+     4
+    ]
+   }
+  ],
+  "left": 8,
+  "result": {
+   "animals": 100.0,
+   "bio": 82.90925598144531,
+   "capital": 180,
+   "earned": 172,
+   "emissions": 36.97484588623047,
+   "fuel": 100.0,
+   "mood": 46.657325744628906,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 1.3017700910568237,
+   "year": 2030
+  }
+ },
+ {
+  "year": 2030,
+  "why": "Contentedness rose 10 points, more than the 7 I could count on the cards, and cloud brightening really cooled the planet. Now the new processes start: cellular meat replaces livestock and green hydrogen replaces oil. Hydrogen will need a lot of extra electricity, and hydropower's limit is shrinking, so I move hydropower to wind first to avoid a blackout. Esperanto promises +5 joy and gadgets give +2 at once; I accept the extra energy demand because the grid is nearly clean. I guess Rien Faire needs more Utopian friendship.",
+  "steps": [
+   {
+    "shift": [
+     "Hydropower",
+     "Terrestrial Wind Power",
+     3
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas Power Gen",
+     "Terrestrial Wind Power",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum",
+     "Green Hydrogen",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Organic Crop Ag",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   },
+   {
+    "buy": [
+     "Accelerationist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Gadgets, Fast Fashion, and Endless TV",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Fanonist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Esperanto",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Phase Out Commercial Fishing",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Remediate and Protect Ecosystems",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Universal Family Planning",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "(Mostly) Full Automation",
+     7
+    ]
+   },
+   {
+    "buy": [
+     "Flexitarian",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Pedestrian and Bike-Friendly Cities",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "'Green' Container Ships",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Electric-Arc Furnaces",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Hempcrete",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Carbon-Negative Concrete",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Sewage Treatment Plants",
+     2
+    ]
+   }
+  ],
+  "left": 23,
+  "result": {
+   "animals": 100.0,
+   "bio": 63.9846305847168,
+   "capital": 309,
+   "earned": 286,
+   "emissions": 20.63503646850586,
+   "fuel": 100.0,
+   "mood": 53.375858306884766,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 1.3777587413787842,
+   "year": 2035
+  }
+ },
+ {
+  "year": 2035,
+  "why": "286 PC in one cycle surprised me: the clean grid, hydrogen, electric cars and less meat cut 16 Gt. Rien Faire is finally allowed, and Remove Fetters (+10) and Luxury for All (+20) are the biggest joy on the table. Luxury doubles energy demand, so I guess emissions stall for one session; I can afford it because the grid becomes all wind and half the fuel becomes hydrogen. Uranium is running out, so nuclear goes to wind before it causes a shortage. I add points to projects because Rien Faire slows them, and keep a reserve in case emissions rise.",
+  "steps": [
+   {
+    "shift": [
+     "Nuclear Power",
+     "Terrestrial Wind Power",
+     2
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas Power Gen",
+     "Terrestrial Wind Power",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Petroleum",
+     "Green Hydrogen",
+     4
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas",
+     "Green Hydrogen",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Smallholder Farms",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Crop Ag",
+     "Organic Crop Ag",
+     3
+    ]
+   },
+   {
+    "shift": [
+     "Organic Crop Ag",
+     "Vertical Farming",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   },
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "buy": [
+     "Rien Faire Comme une Bête",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Remove Fetters on the Forces of Production!",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Luxury for All",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Factory Farming Reform",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Esperanto",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "(Mostly) Full Automation",
+     5
+    ]
+   },
+   {
+    "buy": [
+     "Remediate and Protect Ecosystems",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Solar Radiation Management (SRM)",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Multistrata Agroforestry",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "Perennial Cereals",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Advances in Ecosystem Modelling",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Battery Storage Network",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Passive Building Mandate & Retrofit",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Biofabrication",
+     5
+    ]
+   },
+   {
+    "buy": [
+     "Wooden Skyscrapers",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Compost",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Biochar",
+     3
+    ]
+   }
+  ],
+  "left": 49,
+  "result": {
+   "animals": 100.0,
+   "bio": 53.287166595458984,
+   "capital": 291,
+   "earned": 242,
+   "emissions": 10.279762268066406,
+   "fuel": 100.0,
+   "mood": 108.21858215332031,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 99.99999237060547,
+   "temp": 1.3971378803253174,
+   "year": 2040
+  }
+ },
+ {
+  "year": 2040,
+  "why": "Contentedness more than doubled to 108, and emissions still halved even though Luxury doubled energy demand: I had guessed they would only stall. Now the job is biodiversity, which is the furthest from its goal, so livestock keeps leaving five shares at a time and restoration gets upgraded. I avoid a vegan or vegetarian mandate because people would like it less. Hydrogen reaches three quarters of fuel. Demilitarization and robotics add joy. Nature preserves start slowly so that they land when livestock has already freed the land.",
+  "steps": [
+   {
+    "shift": [
+     "Solar PV",
+     "Terrestrial Wind Power",
+     1
+    ]
+   },
+   {
+    "shift": [
+     "Natural Gas",
+     "Green Hydrogen",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   },
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "upgrade": "Remediate and Protect Ecosystems"
+   },
+   {
+    "buy": [
+     "Global Demilitarization",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Agricultural Robotics",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Food Waste Campaign",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Ecofeminist Curriculum",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Ban Outdoor Cats",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Expand Nature Preserves",
+     3
+    ]
+   },
+   {
+    "buy": [
+     "Advances in Ecosystem Modelling",
+     2
+    ]
+   },
+   {
+    "buy": [
+     "Regenerative Agriculture",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "Drought-Resistant Crops",
+     4
+    ]
+   },
+   {
+    "buy": [
+     "Phage Therapy",
+     8
+    ]
+   },
+   {
+    "buy": [
+     "Long-Range Electric Aviation",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "Alternative Refrigerants",
+     4
+    ]
+   }
+  ],
+  "left": 59,
+  "result": {
+   "animals": 100.0,
+   "bio": 36.52135467529297,
+   "capital": 288,
+   "earned": 229,
+   "emissions": 1.1369199752807617,
+   "fuel": 100.0,
+   "mood": 112.73120880126953,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 0.8728765249252319,
+   "year": 2045
+  }
+ },
+ {
+  "year": 2045,
+  "why": "Warming fell to 0.87, further than I guessed, and emissions are almost zero, so only biodiversity (37, needs 20) is left. The last livestock goes, and wetlands, deserts, ecosystem repair and an end to the exotic animal trade should bring it to around 22 by my rough sum. Banning non-indigenous hunting would give 5 more and might win in 2050, but it costs contentedness, so I leave it out and accept a possible win one session later. Feminist science adds a little joy.",
+  "steps": [
+   {
+    "shift": [
+     "Natural Gas",
+     "Green Hydrogen",
+     5
+    ]
+   },
+   {
+    "shift": [
+     "Industrial Livestock Ag",
+     "Cellular Meat",
+     5
+    ]
+   },
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "upgrade": "Remediate and Protect Ecosystems"
+   },
+   {
+    "buy": [
+     "Feminist Science and Technology Studies",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Ban Exotic Animal Trade",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Masculinity De-Tox",
+     1
+    ]
+   },
+   {
+    "buy": [
+     "Coastal Wetland Protection and Restoration",
+     5
+    ]
+   },
+   {
+    "buy": [
+     "Restore Desert Habitats",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "De-Extinction Research",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Drought-Resistant Crops",
+     3
+    ]
+   },
+   {
+    "buy": [
+     "Alternative Refrigerants",
+     3
+    ]
+   },
+   {
+    "buy": [
+     "Phage Therapy",
+     4
+    ]
+   }
+  ],
+  "left": 121,
+  "result": {
+   "animals": 100.0,
+   "bio": 26.207406997680664,
+   "capital": 342,
+   "earned": 221,
+   "emissions": -8.242101669311523,
+   "fuel": 100.0,
+   "mood": 118.80780792236328,
+   "outcome": "playing",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 1.0647811889648438,
+   "year": 2050
+  }
+ },
+ {
+  "year": 2050,
+  "why": "Warming rose from 0.87 to 1.06 although emissions went below zero; that surprised me and I cannot tell why from the screens. Biodiversity is 26, so no win yet. The hunting ban would close the biodiversity gap but costs one point of contentedness, and warming may need another session anyway, so I first try without it: the last ecosystem upgrade, better soils, less aviation fuel and so less hydrogen land. I also start next-generation solar, which could be cleaner than wind, to push emissions further down.",
+  "steps": [
+   {
+    "upgrade": "Direct Air Capture"
+   },
+   {
+    "upgrade": "Remediate and Protect Ecosystems"
+   },
+   {
+    "buy": [
+     "Long-Range Electric Aviation",
+     6
+    ]
+   },
+   {
+    "buy": [
+     "Soil Fertility AI",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Next-Gen Solar PV",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Floating Wind Turbines",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Biosphere 3",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Rotational Grazing",
+     12
+    ]
+   },
+   {
+    "buy": [
+     "Crack Down on Crypto-Mining",
+     1
+    ]
+   }
+  ],
+  "left": 184,
+  "result": {
+   "animals": 100.0,
+   "bio": 18.996763229370117,
+   "capital": 285,
+   "earned": 101,
+   "emissions": -10.434977531433105,
+   "fuel": 100.0,
+   "mood": 127.86270904541016,
+   "outcome": "won",
+   "plants": 100.0,
+   "power": 100.0,
+   "temp": 0.97509765625,
+   "year": 2055
+  }
+ }
+]

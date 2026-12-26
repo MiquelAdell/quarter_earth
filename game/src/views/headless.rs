@@ -17,6 +17,7 @@ use super::{
 };
 use crate::{
     climate::Climate,
+    consts::MAX_POINTS,
     state::{GameState, Settings, StateExt, UIState, prepare_game},
 };
 
@@ -196,6 +197,10 @@ impl Game {
                     if policy && project.is_building() {
                         return Err(format!("{name} is already planned"));
                     }
+                    // Points stay when a project stops, so a full one cannot restart.
+                    if !policy && project.points >= MAX_POINTS {
+                        return Err(format!("{name} already has all its points"));
+                    }
                     self.add(&project)?;
                 }
                 Ok(())
@@ -371,7 +376,14 @@ impl Game {
                 })
             })
             .collect();
-        json!({"projects": projects, "processes": processes})
+        let people: Vec<_> = state
+            .npcs
+            .iter()
+            .filter(|n| !n.locked)
+            .map(|n| json!({"id": n.id, "name": n.name, "relationship": n.relationship}))
+            .collect();
+        json!({"capital": state.political_capital, "projects": projects,
+               "processes": processes, "people": people})
     }
 }
 
@@ -412,9 +424,34 @@ mod tests {
         assert_eq!(game.act(&buy("Biochar", 12)), Ok(()));
         assert_eq!(
             game.act(&buy("Biochar", 1)),
-            Err("Not enough capital for Biochar".into())
+            Err("Biochar already has all its points".into())
         );
         assert_eq!(game.state.political_capital, 37);
+        assert_eq!(game.act(&buy("Hempcrete", 12)), Ok(()));
+        assert_eq!(
+            game.act(&buy("Nuclear Fusion", 1)),
+            Err("Not enough capital for Nuclear Fusion".into())
+        );
+        assert_eq!(game.state.political_capital, 1);
+    }
+
+    #[test]
+    fn a_stopped_project_with_all_its_points_cannot_restart() {
+        const NAME: &str = "Direct Air Capture";
+        let restart = |points| {
+            let mut game = game();
+            game.act(&buy(NAME, points)).unwrap();
+            while !game.project(NAME).unwrap().is_online() {
+                game.advance(&STEADY);
+            }
+            game.act(&Action::Stop(NAME.into())).unwrap();
+            game.act(&buy(NAME, 1))
+        };
+        assert_eq!(restart(11), Ok(()));
+        assert_eq!(
+            restart(12),
+            Err(format!("{NAME} already has all its points"))
+        );
     }
 
     #[test]

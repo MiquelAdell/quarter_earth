@@ -2,6 +2,7 @@
 //! {"plan": [[{"buy": ["Compost", 3]}, {"shift": ["Coal", "Biofuels", 2]}], []], "seed": null}
 //! Each list in the plan is one planning session. Without a seed nothing is
 //! left to chance. Add "menu": true for the choices after the last session.
+//! "draft" holds steps to try in the next session without playing it.
 use hes_game::headless::{Action, Game, Outcome, Weather};
 use serde::Deserialize;
 use serde_json::json;
@@ -11,6 +12,8 @@ use std::io::{self, BufRead};
 struct Request {
     plan: Vec<Vec<Action>>,
     seed: Option<u64>,
+    #[serde(default)]
+    draft: Vec<Action>,
     #[serde(default)]
     menu: bool,
 }
@@ -32,6 +35,11 @@ fn main() {
             }
             game.advance(&Weather::Hector);
             rows.push(game.row());
+        }
+        for action in &request.draft {
+            if let Err(reason) = game.act(action) {
+                refused.push(json!([request.plan.len(), action, reason]));
+            }
         }
         let menu = request.menu.then(|| game.menu());
         println!(
