@@ -81,7 +81,7 @@ GUIDE = {
                         (
                             "table",
                             [
-                                ["Reveal", "2 min", "Show the eight available projects."],
+                                ["Reveal", "2 min", "Show the eight projects, or ten in rounds 4 and 5."],
                                 ["Tables", "5 min", "Agree what you want and your conditions for a yes."],
                                 ["Negotiation", "5 min", "Representatives negotiate one shared plan. They may consult their tables."],
                                 ["Vote", "2 min", "Each table decides and writes its top three projects on paper, in order. Reveal all votes together."],
@@ -316,7 +316,7 @@ GUIDE = {
                         (
                             "table",
                             [
-                                ["Presentació", "2 min", "Mostreu els vuit projectes disponibles."],
+                                ["Presentació", "2 min", "Mostreu els vuit projectes, o deu a les rondes 4 i 5."],
                                 ["Taules", "5 min", "Acordeu què voleu i amb quines condicions votaríeu que sí."],
                                 ["Negociació", "5 min", "Les persones representants negocien un sol pla comú. Poden consultar la seva taula."],
                                 ["Votació", "2 min", "Cada taula decideix i escriu en un paper els seus tres projectes prioritaris, en ordre. Mostreu tots els vots alhora."],
@@ -551,7 +551,7 @@ GUIDE = {
                         (
                             "table",
                             [
-                                ["Presentación", "2 min", "Mostrad los ocho proyectos disponibles."],
+                                ["Presentación", "2 min", "Mostrad los ocho proyectos, o diez en las rondas 4 y 5."],
                                 ["Mesas", "5 min", "Acordad qué queréis y con qué condiciones votaríais que sí."],
                                 ["Negociación", "5 min", "Las personas representantes negocian un solo plan común. Pueden consultar a su mesa."],
                                 ["Votación", "2 min", "Cada mesa decide y escribe en un papel sus tres proyectos prioritarios, en orden. Mostrad todos los votos a la vez."],
@@ -738,7 +738,7 @@ PRINTING = {
                 "scale",
                 "2. Print a test page",
                 [
-                    "Print page 8 at 100% or “actual size”, never “fit to page”. The square on it must measure 50 mm. Then print the rest, on one side only.",
+                    "Print page 9 at 100% or “actual size”, never “fit to page”. The square on it must measure 50 mm. Then print the rest, on one side only.",
                 ],
             ),
             (
@@ -749,13 +749,13 @@ PRINTING = {
                         "table",
                         [
                             ["Pages", "Material", "Copies"],
-                            ["1–6", "54 project cards", "One set per table plus one for the assembly. Six sets for five tables, five for four."],
-                            ["7", "Regions", "One per table"],
-                            ["8", "Ministries", "One per table"],
-                            ["9", "Table reference", "One per table"],
-                            ["10", "Personal objectives", "One card per person. Six cards per sheet."],
-                            ["11", "Votes and markers", "One sheet"],
-                            ["12", "Political capital", "One sheet, or more if tables want their own tokens"],
+                            ["1–7", "55 project cards", "One set per table plus one for the assembly. Six sets for five tables, five for four."],
+                            ["8", "Regions", "One per table"],
+                            ["9", "Ministries", "One per table"],
+                            ["10", "Table reference", "One per table"],
+                            ["11", "Personal objectives", "One card per person. Six cards per sheet."],
+                            ["12", "Votes and markers", "One sheet"],
+                            ["13", "Political capital", "One sheet, or more if tables want their own tokens"],
                         ],
                     ),
                 ],
@@ -787,7 +787,7 @@ PRINTING = {
                 "scale",
                 "2. Feu una pàgina de prova",
                 [
-                    "Imprimiu la pàgina 8 al 100% o a «mida real», mai amb «ajusta a la pàgina». El quadrat que hi surt ha de fer 50 mm. Després imprimiu la resta, a una sola cara.",
+                    "Imprimiu la pàgina 9 al 100% o a «mida real», mai amb «ajusta a la pàgina». El quadrat que hi surt ha de fer 50 mm. Després imprimiu la resta, a una sola cara.",
                 ],
             ),
             (
@@ -798,13 +798,13 @@ PRINTING = {
                         "table",
                         [
                             ["Pàgines", "Material", "Còpies"],
-                            ["1–6", "54 cartes de projectes", "Un joc per taula i un per a l’assemblea. Sis jocs per a cinc taules, cinc per a quatre."],
-                            ["7", "Regions", "Una per taula"],
-                            ["8", "Ministeris", "Una per taula"],
-                            ["9", "Referència de taula", "Una per taula"],
-                            ["10", "Objectius personals", "Una targeta per persona. Sis targetes per full."],
-                            ["11", "Vots i marcadors", "Un full"],
-                            ["12", "Capital polític", "Un full, o més si les taules volen fitxes pròpies"],
+                            ["1–7", "55 cartes de projectes", "Un joc per taula i un per a l’assemblea. Sis jocs per a cinc taules, cinc per a quatre."],
+                            ["8", "Regions", "Una per taula"],
+                            ["9", "Ministeris", "Una per taula"],
+                            ["10", "Referència de taula", "Una per taula"],
+                            ["11", "Objectius personals", "Una targeta per persona. Sis targetes per full."],
+                            ["12", "Vots i marcadors", "Un full"],
+                            ["13", "Capital polític", "Un full, o més si les taules volen fitxes pròpies"],
                         ],
                     ),
                 ],
@@ -836,7 +836,7 @@ PRINTING = {
                 "scale",
                 "2. Haced una página de prueba",
                 [
-                    "Imprimid la página 8 al 100% o a «tamaño real», nunca con «ajustar a la página». El cuadrado que aparece debe medir 50 mm. Después imprimid el resto, a una sola cara.",
+                    "Imprimid la página 9 al 100% o a «tamaño real», nunca con «ajustar a la página». El cuadrado que aparece debe medir 50 mm. Después imprimid el resto, a una sola cara.",
                 ],
             ),
             (
@@ -847,13 +847,13 @@ PRINTING = {
                         "table",
                         [
                             ["Páginas", "Material", "Copias"],
-                            ["1–6", "54 cartas de proyectos", "Un juego por mesa y uno para la asamblea. Seis juegos para cinco mesas, cinco para cuatro."],
-                            ["7", "Regiones", "Una por mesa"],
-                            ["8", "Ministerios", "Una por mesa"],
-                            ["9", "Referencia de mesa", "Una por mesa"],
-                            ["10", "Objetivos personales", "Una tarjeta por persona. Seis tarjetas por hoja."],
-                            ["11", "Votos y marcadores", "Una hoja"],
-                            ["12", "Capital político", "Una hoja, o más si las mesas quieren fichas propias"],
+                            ["1–7", "55 cartas de proyectos", "Un juego por mesa y uno para la asamblea. Seis juegos para cinco mesas, cinco para cuatro."],
+                            ["8", "Regiones", "Una por mesa"],
+                            ["9", "Ministerios", "Una por mesa"],
+                            ["10", "Referencia de mesa", "Una por mesa"],
+                            ["11", "Objetivos personales", "Una tarjeta por persona. Seis tarjetas por hoja."],
+                            ["12", "Votos y marcadores", "Una hoja"],
+                            ["13", "Capital político", "Una hoja, o más si las mesas quieren fichas propias"],
                         ],
                     ),
                 ],

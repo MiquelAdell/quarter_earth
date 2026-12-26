@@ -12,6 +12,13 @@ pub const CYCLE_YEARS: usize = 5;
 /// Effects by the year in which they come into operation.
 pub type Schedule = BTreeMap<usize, Vec<Effect>>;
 
+/// Changes in the world's electricity since 2022, in shares of 5%. They bring
+/// the mix of 2027 to Ember's figures for 2025: solar 8.7%, wind 8.5%, gas 21.8%.
+const PROGRESS: &str = r#"{
+    "2024": [{"TransferMixShare": ["31cbb42e-f7a4-4e07-9a02-9f2fe2669a4b", "17845046-c2c9-4862-88dd-abe0964e54e8", 1]}],
+    "2025": [{"TransferMixShare": ["a889227c-784e-4b7d-8d13-93cab8ffde4a", "92b188fc-1461-4ea0-9aef-7f38eab7a76d", 1]}]
+}"#;
+
 pub struct Assembly {
     state: State,
     schedule: Schedule,
@@ -19,7 +26,11 @@ pub struct Assembly {
 }
 
 impl Assembly {
-    pub fn new(schedule: Schedule) -> Self {
+    pub fn new(mut schedule: Schedule) -> Self {
+        let progress: Schedule = serde_json::from_str(PROGRESS).expect("progress since 2022");
+        for (year, effects) in progress {
+            schedule.entry(year).or_default().splice(0..0, effects);
+        }
         let mut state = State::new(World::workshop());
         state.flags.push(Flag::ParliamentSuspended);
         Self {

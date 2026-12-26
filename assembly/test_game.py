@@ -1,6 +1,7 @@
 import csv
 import json
 import re
+import subprocess
 import unittest
 from itertools import combinations
 from pathlib import Path
@@ -11,7 +12,14 @@ from guide import GUIDE, LANGS, PRINTING, render_guide, render_printing
 from print import CONFIG as PRINT_CONFIG
 from print import COPY, MANDATE, render
 from server import CARDS, MANDATES, session, simulate, allocation, mandates, effects, recap
-from server import HERE, allocate, available, contingency, passes, preview, schedule
+from server import ENGINE, HERE, allocate, available, contingency, passes, preview, schedule
+
+
+# Matches PROGRESS in web/engine/src/assembly.rs.
+PROGRESS = (
+    (2024, "Petroleum Power Gen", "Solar PV"),
+    (2025, "Natural Gas Power Gen", "Terrestrial Wind Power"),
+)
 
 
 def vote(ids=(), keep=(), fallback=None, n=5):
@@ -37,7 +45,17 @@ class Workshop(unittest.TestCase):
     def test_native_reference(self):
         with REFERENCE.open() as f:
             reference = list(csv.DictReader(f))[5::5]
-        for row, ref in zip(simulate(()), reference):
+        # Undo the progress since 2022, which the reference does not have.
+        world = json.loads((HERE.parent / "engine/assets/WORKSHOP.world").read_text())
+        ids = {p["name"]: p["id"] for p in world["processes"]}
+        back = {
+            year: [{"TransferMixShare": [ids[target], ids[source], 1]}]
+            for year, source, target in PROGRESS
+        }
+        output = subprocess.run(
+            [ENGINE], input=json.dumps(back) + "\n", capture_output=True, text=True, check=True
+        ).stdout
+        for row, ref in zip(json.loads(output), reference):
             for key, source in [
                 ("temp", "temperature_c"),
                 ("bio", "extinction_rate"),
@@ -121,7 +139,7 @@ class Workshop(unittest.TestCase):
         # Direct Air Capture needs nothing before it and takes ten years.
         self.assertEqual(play(start, vote([19]))["pending"], [19])
         self.assertEqual(play(start, vote([19]), vote())["online"], [19])
-        self.assertEqual(len(CARDS), 54)
+        self.assertEqual(len(CARDS), 55)
 
     def test_remedies(self):
         def deck(**change):
@@ -149,9 +167,14 @@ class Workshop(unittest.TestCase):
         }
         world = HERE.parent / "engine/assets/WORKSHOP.world"
         start = {p["id"]: p["mix_share"] for p in json.loads(world.read_text())["processes"]}
-        # A shift does nothing when its source has too few shares left. These orders
-        # cover both cards that take the last coal, which never share a game.
-        for order in ([9, 10, 51, 52, 12, 53], [10, 11, 52, 12, 53], [9, 10, 52, 11, 53]):
+        # The adapter brings the mix of 2022 to 2025.
+        names = {p["name"]: p["id"] for p in json.loads(world.read_text())["processes"]}
+        for _, source, target in PROGRESS:
+            start[names[source]] -= 1
+            start[names[target]] += 1
+        # A shift does nothing when its source has too few shares left. In these
+        # orders every share moves.
+        for order in ([9, 10, 51, 52, 12, 53], [9, 11, 52, 12, 53], [11, 9, 52, 12, 53]):
             mix = dict(start)
             for card in order:
                 for source, target, shares in shifts[card]:
@@ -210,14 +233,30 @@ class Workshop(unittest.TestCase):
                     ):
                         continue
                     with self.subTest(round=round_no, active=active):
-                        deck = available(round_no, list(active), [], row)
-                        self.assertEqual(len(set(deck)), 8)
+                        deck = available(round_no, list(active), [], row, active)
+                        self.assertEqual(len(set(deck)), 8 if round_no < 4 else 10)
+
+    def test_second_chances(self):
+        row = dict(land=70, food=100, power=100, bio=100)
+        shown = {i for i, c in CARDS.items() if c["round"] < 4}
+        # The two extra places go to earlier cards that the group never saw.
+        deck = available(4, [], [], row, shown - {2, 11, 19})
+        self.assertEqual(deck[8:], [11, 19])
+        # The ten-year ones would finish after 2052, so the round fills their place.
+        shown |= {i for i, c in CARDS.items() if c["round"] == 4}
+        deck = available(5, [], [], row, shown - {2, 11, 19})
+        self.assertEqual((deck[8], CARDS[deck[9]]["round"]), (2, 5))
+        # With nothing missed, more cards of the round fill the places.
+        full = available(4, [23], [], row, shown)
+        self.assertEqual(len(full), 10)
+        self.assertEqual({CARDS[i]["round"] for i in full}, {4})
+        self.assertEqual(len(available(3, [], [], row)), 8)
 
     def test_flexitarian_after_mandates(self):
         def deck(*active):
             # A food shortage moves Flexitarian forward while it is on offer.
             row = dict(land=70, food=99, power=100, bio=100)
-            return available(4, list(active), [], row)
+            return available(4, list(active), [], row, list(CARDS))[:8]
 
         self.assertEqual(deck()[:3], [34, 32, 28])
         for active in ([13], [13, 14]):
@@ -237,9 +276,9 @@ class Workshop(unittest.TestCase):
         self.assertEqual({k: round(v) for k, v in projects[5]["now"].items()}, {"bio": -8, "land": 30})
         self.assertEqual(projects[5]["later"], {"food": -1, "power": -1, "fuel": -1})
         # Saved emissions mean less warming, which people feel as more contentedness.
-        saving = shown(0, vote([1, 2, 33]))
+        saving = shown(0, vote([1, 55, 33]))
         climate = {"temp": -1, "mood": 1}
-        self.assertEqual({i: p["later"] for i, p in saving.items()}, {1: climate, 2: {}, 33: climate})
+        self.assertEqual({i: p["later"] for i, p in saving.items()}, {1: climate, 55: {}, 33: climate})
         # A ten-year project appears when funded and again when it is ready.
         rounds = [vote([9]), vote([19]), vote()]
         funded = shown(1, *rounds)
@@ -322,7 +361,7 @@ class Workshop(unittest.TestCase):
             (
                 4,
                 [
-                    [2, 3, 33, 1, 6],
+                    [55, 3, 33, 1, 6],
                     [13, 16, 5],
                     [17, 26, 36],
                     [23, 38, 43, 31],
@@ -334,7 +373,7 @@ class Workshop(unittest.TestCase):
             (
                 5,
                 [
-                    [6, 3, 1, 9, 2],
+                    [6, 3, 1, 9, 55],
                     [9, 10, 52],
                     [15, 13, 17],
                     [20, 31, 43],
@@ -402,15 +441,15 @@ class Guides(unittest.TestCase):
     def test_printing_pages_match_kit(self):
         for lang in LANGS:
             pages = re.findall(r"<section>.*?</section>", render(lang), re.S)
-            self.assertEqual(len(pages), 12)
+            self.assertEqual(len(pages), 13)
             marks = {
-                "1–6": 'class="project ',
-                "7": 'class="region"',
-                "8": 'class="square"',
-                "9": 'class="reference"',
-                "10": 'class="write"',
-                "11": 'class="marker"',
+                "1–7": 'class="project ',
+                "8": 'class="region"',
+                "9": 'class="square"',
+                "10": 'class="reference"',
+                "11": 'class="write"',
                 "12": 'class="marker"',
+                "13": 'class="marker"',
             }
             copies = dict((k, blocks) for k, _, blocks in PRINTING[lang]["sections"])
             rows = [row[0] for row in copies["copies"][0][1][1:]]

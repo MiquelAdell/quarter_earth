@@ -56,3 +56,4 @@ Unmodified [OpenMoji](https://openmoji.org/) SVG illustrations by the OpenMoji c
 - #52 [droplet](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F4A7.svg) · 1F4A7.svg
 - #53 [cow](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F404.svg) · 1F404.svg
 - #54 [seedling](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F331.svg) · 1F331.svg
+- #55 [cow](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F404.svg) · 1F404.svg

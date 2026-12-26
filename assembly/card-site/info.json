@@ -290,9 +290,9 @@
   },
   "10": {
     "what": [
-      "Wind turbines on land replace a large part of the electricity now made from gas.",
-      "Els aerogeneradors a terra substitueixen una gran part de l’electricitat que ara es fa amb gas.",
-      "Los aerogeneradores en tierra sustituyen una gran parte de la electricidad que ahora se hace con gas."
+      "Wind turbines on land replace the electricity now made from gas, and a little of the coal.",
+      "Els aerogeneradors a terra substitueixen l’electricitat que ara es fa amb gas i una mica de la del carbó.",
+      "Los aerogeneradores en tierra sustituyen la electricidad que ahora se hace con gas y un poco de la del carbón."
     ],
     "for": [
       "Wind is one of the cleanest and safest sources. It made over 8% of the world’s electricity in 2025. It also brings steady income to farmers who rent out land.",
@@ -328,9 +328,9 @@
   },
   "11": {
     "what": [
-      "New nuclear power stations replace part of the world’s coal and oil power.",
-      "Noves centrals nuclears substitueixen una part de l’electricitat mundial feta amb carbó i petroli.",
-      "Nuevas centrales nucleares sustituyen una parte de la electricidad mundial hecha con carbón y petróleo."
+      "New nuclear power stations replace part of the world’s coal and gas power.",
+      "Noves centrals nuclears substitueixen una part de l’electricitat mundial feta amb carbó i gas.",
+      "Nuevas centrales nucleares sustituyen una parte de la electricidad mundial hecha con carbón y gas."
     ],
     "for": [
       "Nuclear works day and night with very low emissions. Per unit of electricity it causes 99.8% fewer deaths than coal, even counting accidents.",
@@ -362,7 +362,12 @@
         "url": "https://ourworldindata.org/safest-sources-of-energy"
       }
     ],
-    "daybreak": 1016
+    "daybreak": 1016,
+    "game": [
+      "The more solar and wind there is already, the less coal and gas is left for nuclear to replace.",
+      "Com més solar i eòlica hi ha, menys carbó i gas queda per substituir.",
+      "Cuanta más solar y eólica hay, menos carbón y gas queda por sustituir."
+    ]
   },
   "12": {
     "what": [
@@ -547,14 +552,14 @@
   },
   "17": {
     "what": [
-      "People work fewer hours for the same pay, for example four days a week.",
-      "La gent treballa menys hores pel mateix sou, per exemple quatre dies a la setmana.",
-      "La gente trabaja menos horas por el mismo sueldo, por ejemplo cuatro días a la semana."
+      "Full-time work falls to 30 hours a week with the same pay, for example four days or five days of six hours.",
+      "La jornada completa baixa a 30 hores setmanals amb el mateix sou, per exemple quatre dies o cinc dies de sis hores.",
+      "La jornada completa baja a 30 horas semanales con el mismo sueldo, por ejemplo cuatro días o cinco días de seis horas."
     ],
     "for": [
-      "In several trials, staff were less likely to quit and companies kept their income. People get more time for family, rest and community.",
-      "En diverses proves pilot, menys treballadors van deixar l’empresa i les companyies van mantenir els ingressos. La gent guanya temps per a la família, el descans i la comunitat.",
-      "En varias pruebas piloto, menos trabajadores dejaron la empresa y las compañías mantuvieron los ingresos. La gente gana tiempo para la familia, el descanso y la comunidad."
+      "France cut its legal week from 39 to 35 hours in 2000. In 2022, 61 British companies tried 80% of the hours with full pay, and many kept the change. People get more time for family, rest and community.",
+      "França va reduir la setmana legal de 39 a 35 hores l’any 2000. El 2022, 61 empreses britàniques van provar el 80% de les hores amb el sou sencer, i moltes van mantenir el canvi. La gent guanya temps per a la família, el descans i la comunitat.",
+      "Francia redujo la semana legal de 39 a 35 horas en 2000. En 2022, 61 empresas británicas probaron el 80% de las horas con el sueldo completo, y muchas mantuvieron el cambio. La gente gana tiempo para la familia, el descanso y la comunidad."
     ],
     "against": [
       "Most trials involved office work. Hospitals, shops and transport would need more staff to cover the same hours.",
@@ -576,7 +581,12 @@
         "url": "https://es.wikipedia.org/wiki/Semana_laboral_de_cuatro_d%C3%ADas"
       }
     },
-    "sources": []
+    "sources": [
+      {
+        "title": "Wikipedia: 35-hour workweek",
+        "url": "https://en.wikipedia.org/wiki/35-hour_workweek"
+      }
+    ]
   },
   "18": {
     "what": [
@@ -1723,14 +1733,14 @@
   },
   "51": {
     "what": [
-      "The last coal and oil power stations close. More wind turbines and stronger power lines take over.",
-      "Tanquen les últimes centrals de carbó i de petroli. Les substitueixen més aerogeneradors i unes línies elèctriques més potents.",
-      "Cierran las últimas centrales de carbón y de petróleo. Las sustituyen más aerogeneradores y unas líneas eléctricas más potentes."
+      "The last coal power stations close. Wind turbines, batteries and stronger power lines take over.",
+      "Tanquen les últimes centrals de carbó. Les substitueixen aerogeneradors, bateries i unes línies elèctriques més potents.",
+      "Cierran las últimas centrales de carbón. Las sustituyen aerogeneradores, baterías y unas líneas eléctricas más potentes."
     ],
     "for": [
-      "A clean grid makes everything that runs on electricity cleaner too, such as trains and heat pumps. It also ends the air pollution from burning coal.",
-      "Una xarxa neta també fa més net tot el que va amb electricitat, com els trens i les bombes de calor. També acaba amb la contaminació de l’aire que causa el carbó.",
-      "Una red limpia también hace más limpio todo lo que va con electricidad, como los trenes y las bombas de calor. También acaba con la contaminación del aire que causa el carbón."
+      "Batteries store midday sun for the evening. Those installed in 2025 could shift 14% of that year’s new solar power, up from 5% in 2022. A clean grid also makes trains and heat pumps cleaner.",
+      "Les bateries guarden el sol del migdia per al vespre. Les instal·lades el 2025 podien desplaçar el 14% de la nova producció solar d’aquell any, enfront del 5% el 2022. Una xarxa neta també fa més nets els trens i les bombes de calor.",
+      "Las baterías guardan el sol del mediodía para la noche. Las instaladas en 2025 podían desplazar el 14% de la nueva producción solar de ese año, frente al 5% en 2022. Una red limpia también hace más limpios los trenes y las bombas de calor."
     ],
     "against": [
       "The last part is the hardest, because the lights must stay on when the wind drops. New power lines can take 5 to 15 years. Mining towns lose jobs.",
@@ -1738,9 +1748,9 @@
       "La última parte es la más difícil, porque tiene que haber luz cuando no sopla el viento. Las líneas nuevas pueden tardar de 5 a 15 años. Los pueblos mineros pierden empleo."
     ],
     "game": [
-      "The model does not include calm days, storage or power lines. In the game wind always delivers.",
-      "El model no inclou els dies sense vent, l’emmagatzematge ni les línies elèctriques. Al joc, l’eòlica sempre produeix.",
-      "El modelo no incluye los días sin viento, el almacenamiento ni las líneas eléctricas. En el juego, la eólica siempre produce."
+      "The model has no calm days. Batteries simply let solar and wind deliver 10% more, as in the original game.",
+      "El model no té dies sense vent. Les bateries simplement fan que la solar i l’eòlica rendeixin un 10% més, com al joc original.",
+      "El modelo no tiene días sin viento. Las baterías simplemente hacen que la solar y la eólica rindan un 10% más, como en el juego original."
     ],
     "wikipedia": {
       "en": {
@@ -1760,6 +1770,10 @@
       {
         "title": "IEA: Electricity Grids and Secure Energy Transitions",
         "url": "https://www.iea.org/reports/electricity-grids-and-secure-energy-transitions/executive-summary"
+      },
+      {
+        "title": "Ember: Global electricity insights 2026",
+        "url": "https://ember-energy.org/latest-insights/global-electricity-review-2026/global-electricity-insights"
       }
     ]
   },
@@ -1886,6 +1900,48 @@
       {
         "title": "Convention on Biological Diversity: Target 2",
         "url": "https://www.cbd.int/gbf/targets/2"
+      }
+    ]
+  },
+  "55": {
+    "what": [
+      "Schools teach pupils to think about how we treat animals, on farms, in laboratories and in the wild.",
+      "L’escola ensenya a pensar com tractem els animals, a les granges, als laboratoris i a la natura.",
+      "La escuela enseña a pensar cómo tratamos a los animales, en las granjas, en los laboratorios y en la naturaleza."
+    ],
+    "for": [
+      "In a study at a Californian university, students bought less meat after a class on the ethics of eating it. Less livestock also means less land and less methane.",
+      "En un estudi d’una universitat californiana, l’alumnat va comprar menys carn després d’una classe sobre l’ètica de menjar-ne. Menys bestiar també vol dir menys terra i menys metà.",
+      "En un estudio de una universidad californiana, el alumnado compró menos carne después de una clase sobre la ética de comerla. Menos ganado también significa menos tierra y menos metano."
+    ],
+    "against": [
+      "Some families will say that schools should not tell children what to eat. Farming communities may feel accused. Habits change slowly.",
+      "Algunes famílies diran que l’escola no ha de dir als infants què han de menjar. Les comunitats ramaderes es poden sentir acusades. Els hàbits canvien a poc a poc.",
+      "Algunas familias dirán que la escuela no debe decir a los niños y niñas qué comer. Las comunidades ganaderas pueden sentirse acusadas. Los hábitos cambian poco a poco."
+    ],
+    "game": [
+      "In the original game this is the Animal Liberationist Curriculum. A fall of 10% everywhere within five years is optimistic.",
+      "Al joc original és l’Animal Liberationist Curriculum. Una baixada del 10% a tot el món en cinc anys és optimista.",
+      "En el juego original es el Animal Liberationist Curriculum. Una bajada del 10% en todo el mundo en cinco años es optimista."
+    ],
+    "wikipedia": {
+      "en": {
+        "title": "Animal ethics",
+        "url": "https://en.wikipedia.org/wiki/Animal_ethics"
+      },
+      "ca": {
+        "title": "Ètica animal",
+        "url": "https://ca.wikipedia.org/wiki/%C3%88tica_animal"
+      },
+      "es": {
+        "title": "Ética animal",
+        "url": "https://es.wikipedia.org/wiki/%C3%89tica_animal"
+      }
+    },
+    "sources": [
+      {
+        "title": "Schwitzgebel, Cokelet and Singer: Do Ethics Classes Influence Student Behavior?",
+        "url": "https://faculty.ucr.edu/~eschwitz/SchwitzAbs/MeatEthics.htm"
       }
     ]
   }

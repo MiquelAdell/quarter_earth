@@ -6,6 +6,10 @@ const ROUNDS = 5;
 const RETAINED = 2;
 // Projects each region ranks on its ballot.
 const RANKED = 3;
+// Projects on offer, and from which round there are more.
+const DECK = 8;
+const WIDE_DECK = 10;
+const WIDE_FROM = 4;
 const FIRST_YEAR = 2027;
 const LAST_YEAR = 2052;
 // Smallest changes worth showing on the results screen, in priority order.
@@ -98,7 +102,8 @@ export function createRules(cardList, regions) {
     return result;
   }
 
-  function available(round, active, retained, row) {
+  /** The projects on offer. `seen` holds the ones of earlier rounds. */
+  function available(round, active, retained, row, seen = []) {
     if (round > ROUNDS) return [];
     const hungry = row.land > 85 || row.food < 99.9;
     // Give food, land and electricity remedies priority in a shortfall.
@@ -108,22 +113,37 @@ export function createRules(cardList, regions) {
       (row.bio > 110 && [21, 22, 29, 28].includes(id));
     const eligible = cardList.filter(
       (c) =>
-        (c.round === round ||
-          // Second chances. Fish farms add food but harm biodiversity.
-          (c.id === 22 && round === 3 && row.bio >= 110) ||
-          (c.id === 7 && round === 3 && hungry)) &&
         within(c.requires, active) &&
         // Projects that leave this one little or nothing to do. See audit.py.
         !c.overlaps?.some((id) => active.includes(id) || retained.includes(id)),
     );
+    const current = eligible.filter(
+      (c) =>
+        c.round === round ||
+        // Second chances. Fish farms add food but harm biodiversity.
+        (c.id === 22 && round === 3 && row.bio >= 110) ||
+        (c.id === 7 && round === 3 && hungry),
+    );
     const deck = [
       ...retained,
-      ...eligible
+      ...current
         .sort((a, b) => urgent(b) - urgent(a) || a.rank - b.rank)
         .map((c) => c.id),
     ];
-    check(deck.length >= 8, "Insufficient eligible projects");
-    return deck.slice(0, 8);
+    check(deck.length >= DECK, "Insufficient eligible projects");
+    if (round < WIDE_FROM) return deck.slice(0, DECK);
+    // Later rounds add places for projects the group has never seen, while there
+    // is time to complete them. The ones that nearly made it come first.
+    const missed = eligible
+      .filter(
+        (c) =>
+          c.round < round &&
+          !seen.includes(c.id) &&
+          online([roundYear(round - 1), c.id]) <= LAST_YEAR,
+      )
+      .sort((a, b) => urgent(b) - urgent(a) || a.rank - b.rank || b.round - a.round)
+      .map((c) => c.id);
+    return [...deck.slice(0, DECK), ...missed, ...deck.slice(DECK)].slice(0, WIDE_DECK);
   }
 
   function keepable(deck, retained, year) {
@@ -195,7 +215,7 @@ export function createRules(cardList, regions) {
   function checkCards(ids) {
     check(
       Array.isArray(ids) &&
-        ids.length <= 8 &&
+        ids.length <= WIDE_DECK &&
         new Set(ids).size === ids.length &&
         ids.every((id) => cards.has(id)),
       "Invalid cards",
@@ -284,6 +304,7 @@ export function createRules(cardList, regions) {
     let retained = [];
     let row, year, active, pending, deck, budget;
     const funded = [];
+    const seen = [];
     for (let index = 0; ; index++) {
       if (index > known) {
         // Rankings need this round's budget, so the world runs up to the next
@@ -298,7 +319,8 @@ export function createRules(cardList, regions) {
       const ids = (entries) => entries.map(([, id]) => id);
       active = ids(funded.filter((entry) => online(entry) <= year));
       pending = ids(funded.filter((entry) => online(entry) > year));
-      deck = available(index + 1, active, retained, row);
+      deck = available(index + 1, active, retained, row, seen);
+      seen.push(...deck);
       budget = allocation(row.mood) + reserve;
       if (index === history.length) break;
       const d = history[index];

@@ -251,6 +251,8 @@ function render() {
       )
       .join("")}`;
   $("deck").replaceChildren();
+  $("deck").classList.toggle("wide", state.deck.length > 8);
+  $("rankings").style.setProperty("--offers", state.deck.length || 8);
   (state.deck || []).forEach((id) => {
     const c = cards.find((x) => x.id === id);
     if (!c) return;

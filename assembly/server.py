@@ -20,6 +20,10 @@ if not ENGINE.exists():
 CARDS = {c["id"]: c for c in json.loads((HERE / "cards.json").read_text())}
 # Projects each region ranks on its ballot.
 RANKED = 3
+# Projects on offer, and from which round there are more.
+DECK = 8
+WIDE_DECK = 10
+WIDE_FROM = 4
 MANDATES = json.loads((HERE / "mandates.json").read_text())["regions"]
 
 
@@ -67,7 +71,8 @@ def allocation(mood):
     return 160 if mood >= 30 else 150 if mood >= 20 else 140 if mood >= 10 else 130
 
 
-def available(round_no, active, retained, row):
+def available(round_no, active, retained, row, seen=()):
+    """The projects on offer. `seen` holds the ones of earlier rounds."""
     if round_no > 5:
         return []
 
@@ -89,19 +94,33 @@ def available(round_no, active, retained, row):
     eligible = [
         c
         for c in CARDS.values()
-        if (
-            c["round"] == round_no
-            # Second chances. Fish farms add food but harm biodiversity.
-            or (c["id"] == 22 and round_no == 3 and row["bio"] >= 110)
-            or (c["id"] == 7 and round_no == 3 and hungry)
-        )
-        and set(c["requires"]) <= set(active)
+        if set(c["requires"]) <= set(active)
         # Projects that leave this one little or nothing to do. See audit.py.
         and not set(c.get("overlaps", ())) & {*active, *retained}
     ]
-    deck = retained + [c["id"] for c in sorted(eligible, key=priority)]
-    check(len(deck) >= 8, "Insufficient eligible projects")
-    return deck[:8]
+    current = [
+        c
+        for c in eligible
+        if c["round"] == round_no
+        # Second chances. Fish farms add food but harm biodiversity.
+        or (c["id"] == 22 and round_no == 3 and row["bio"] >= 110)
+        or (c["id"] == 7 and round_no == 3 and hungry)
+    ]
+    deck = retained + [c["id"] for c in sorted(current, key=priority)]
+    check(len(deck) >= DECK, "Insufficient eligible projects")
+    if round_no < WIDE_FROM:
+        return deck[:DECK]
+    # Later rounds add places for projects the group has never seen, while there
+    # is time to complete them. The ones that nearly made it come first.
+    missed = [
+        c
+        for c in eligible
+        if c["round"] < round_no
+        and c["id"] not in seen
+        and 2022 + 5 * round_no + c["delay"] <= 2052
+    ]
+    missed.sort(key=lambda c: (*priority(c), -c["round"]))
+    return (deck[:DECK] + [c["id"] for c in missed] + deck[DECK:])[:WIDE_DECK]
 
 
 def keepable(deck, retained, year):
@@ -175,7 +194,7 @@ def allocate(pot, rankings):
 def check_cards(ids):
     check(
         isinstance(ids, list)
-        and len(ids) <= 8
+        and len(ids) <= WIDE_DECK
         and len(set(ids)) == len(ids)
         and all(type(i) is int and i in CARDS for i in ids),
         "Invalid cards",
@@ -246,6 +265,7 @@ def session(data, model=simulate):
     reserve = spent = 0
     retained = []
     funded = []
+    seen = set()
     for index in range(len(history) + 1):
         if index > known:
             # Rankings need this round's budget, so the world runs up to the next
@@ -264,7 +284,8 @@ def session(data, model=simulate):
         year = row["year"]
         active = [i for y, i in funded if y + CARDS[i]["delay"] <= year]
         pending = [i for y, i in funded if y + CARDS[i]["delay"] > year]
-        deck = available(index + 1, active, retained, row)
+        deck = available(index + 1, active, retained, row, seen)
+        seen.update(deck)
         budget = allocation(row["mood"]) + reserve
         if index == len(history):
             break

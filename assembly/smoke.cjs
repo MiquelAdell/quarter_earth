@@ -152,7 +152,7 @@ const assert = require("node:assert/strict");
     assert.equal(await yearOpen(), true);
     assert.equal(await p.locator("#yearBack").isVisible(), false);
     assert.equal(await p.locator(".year-headlines svg").count(), 0);
-    assert.match(await p.locator(".year-headlines").innerText(), /1\.49 °C/);
+    assert.match(await p.locator(".year-headlines").innerText(), /1\.48 °C/);
     for (const [lang, title] of [
       ["1", /2027\s+El món d’avui/],
       ["2", /2027\s+El mundo de hoy/],
@@ -353,7 +353,7 @@ const assert = require("node:assert/strict");
         assert.equal(await animating(), 1);
         await p.selectOption("#lang", "1");
         assert.equal(await animating(), 0);
-        assert.match(await p.locator(".year-change").nth(1).innerText(), /−0,5 Gt des del 2027/);
+        assert.match(await p.locator(".year-change").nth(1).innerText(), /−0,8 Gt des del 2027/);
         await p.selectOption("#lang", "0");
         assert.equal(await p.locator(".year-headlines svg").count(), 4);
         assert.equal(await p.locator(".year-supplies svg").count(), 5);

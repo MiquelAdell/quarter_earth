@@ -58,7 +58,7 @@
         ]
       }
     ],
-    "rank": 6,
+    "rank": 8,
     "art": "1F408",
     "category": "bio",
     "theme": [
@@ -259,7 +259,7 @@
         ]
       }
     ],
-    "rank": 8,
+    "rank": 9,
     "art": "1F41F",
     "category": "foo",
     "theme": [
@@ -350,9 +350,9 @@
       "Impulso eólico"
     ],
     "text": [
-      "25% of electricity moves from gas to wind.",
-      "El 25% de l’electricitat passa del gas a l’eòlica.",
-      "El 25% de la electricidad pasa del gas a la eólica."
+      "25% of electricity moves from gas and coal to wind.",
+      "El 25% de l’electricitat passa del gas i el carbó a l’eòlica.",
+      "El 25% de la electricidad pasa del gas y el carbón a la eólica."
     ],
     "source": "Wind Push",
     "effects": [
@@ -360,7 +360,14 @@
         "TransferMixShare": [
           "a889227c-784e-4b7d-8d13-93cab8ffde4a",
           "92b188fc-1461-4ea0-9aef-7f38eab7a76d",
-          5
+          4
+        ]
+      },
+      {
+        "TransferMixShare": [
+          "98c7946e-bcac-403a-b3ed-23bb2af6c7bb",
+          "92b188fc-1461-4ea0-9aef-7f38eab7a76d",
+          1
         ]
       }
     ],
@@ -385,9 +392,9 @@
       "Expansión nuclear"
     ],
     "text": [
-      "15% of electricity moves from coal and oil to nuclear. The model omits waste and accidents.",
-      "El 15% de l’electricitat passa del carbó i el petroli a la nuclear. El model omet residus i accidents.",
-      "El 15% de la electricidad pasa del carbón y el petróleo a la nuclear. El modelo omite residuos y accidentes."
+      "Up to 15% of electricity moves from coal and gas to nuclear. The model omits waste and accidents.",
+      "Fins a un 15% de l’electricitat passa del carbó i el gas a la nuclear. El model omet residus i accidents.",
+      "Hasta un 15% de la electricidad pasa del carbón y el gas a la nuclear. El modelo omite residuos y accidentes."
     ],
     "source": "Nuclear Expansion",
     "effects": [
@@ -395,12 +402,19 @@
         "TransferMixShare": [
           "98c7946e-bcac-403a-b3ed-23bb2af6c7bb",
           "c0e2a590-0165-4957-ad7e-eb81749a4223",
-          2
+          1
         ]
       },
       {
         "TransferMixShare": [
-          "31cbb42e-f7a4-4e07-9a02-9f2fe2669a4b",
+          "98c7946e-bcac-403a-b3ed-23bb2af6c7bb",
+          "c0e2a590-0165-4957-ad7e-eb81749a4223",
+          1
+        ]
+      },
+      {
+        "TransferMixShare": [
+          "a889227c-784e-4b7d-8d13-93cab8ffde4a",
           "c0e2a590-0165-4957-ad7e-eb81749a4223",
           1
         ]
@@ -606,14 +620,14 @@
     "requires": [],
     "delay": 5,
     "name": [
-      "A shorter working week",
-      "Una setmana laboral més curta",
-      "Una semana laboral más corta"
+      "30-Hour Working Week",
+      "Setmana laboral de 30 hores",
+      "Semana laboral de 30 horas"
     ],
     "text": [
-      "Increase leisure and contentedness while reducing energy demand. Who does the work that remains?",
-      "Augmenta l’oci i la satisfacció i redueix la demanda energètica. Qui farà la feina que queda?",
-      "Aumenta el ocio y la satisfacción y reduce la demanda energética. ¿Quién hará el trabajo que queda?"
+      "Full-time work falls to 30 hours a week with the same pay. Contentedness rises and energy demand falls. Who does the work that remains?",
+      "La jornada completa baixa a 30 hores setmanals amb el mateix sou. Puja la satisfacció i baixa la demanda d’energia. Qui farà la feina que queda?",
+      "La jornada completa baja a 30 horas semanales con el mismo sueldo. Sube la satisfacción y baja la demanda de energía. ¿Quién hará el trabajo que queda?"
     ],
     "source": "Rien Faire Comme une Bête",
     "effects": [
@@ -848,7 +862,7 @@
         ]
       }
     ],
-    "rank": 9,
+    "rank": 10,
     "art": "1F3A3",
     "category": "bio",
     "theme": [
@@ -2039,7 +2053,7 @@
   {
     "id": 51,
     "round": 2,
-    "cost": 50,
+    "cost": 40,
     "requires": [
       9,
       10
@@ -2051,22 +2065,15 @@
       "Completar la red limpia"
     ],
     "text": [
-      "15% of electricity moves from coal and oil to wind. So does 10% from hydropower, which has little room to grow.",
-      "El 15% de l’electricitat passa del carbó i el petroli a l’eòlica. També hi passa un 10% de la hidràulica, que té poc marge per créixer.",
-      "El 15% de la electricidad pasa del carbón y el petróleo a la eólica. También pasa un 10% de la hidráulica, que tiene poco margen para crecer."
+      "The last 5% of coal power and 10% of hydropower move to wind. With new batteries, solar and wind deliver 10% more.",
+      "L’últim 5% de carbó i un 10% de la hidràulica passen a l’eòlica. Amb bateries noves, la solar i l’eòlica rendeixen un 10% més.",
+      "El último 5% de carbón y un 10% de la hidráulica pasan a la eólica. Con baterías nuevas, la solar y la eólica rinden un 10% más."
     ],
     "source": "Finish the Clean Grid",
     "effects": [
       {
         "TransferMixShare": [
           "98c7946e-bcac-403a-b3ed-23bb2af6c7bb",
-          "92b188fc-1461-4ea0-9aef-7f38eab7a76d",
-          2
-        ]
-      },
-      {
-        "TransferMixShare": [
-          "31cbb42e-f7a4-4e07-9a02-9f2fe2669a4b",
           "92b188fc-1461-4ea0-9aef-7f38eab7a76d",
           1
         ]
@@ -2076,6 +2083,12 @@
           "1db29e91-98a7-4264-bb2b-874458ea44b7",
           "92b188fc-1461-4ea0-9aef-7f38eab7a76d",
           2
+        ]
+      },
+      {
+        "OutputForFeature": [
+          "IsIntermittent",
+          0.1
         ]
       }
     ],
@@ -2205,6 +2218,52 @@
       "Biodiversity",
       "Biodiversitat",
       "Biodiversidad"
+    ]
+  },
+  {
+    "id": 55,
+    "round": 1,
+    "cost": 15,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Animal Ethics in Schools",
+      "Ètica animal a l’escola",
+      "Ética animal en la escuela"
+    ],
+    "text": [
+      "Pupils discuss how we treat animals. People eat 10% less meat, dairy and eggs.",
+      "A l’escola es debat com tractem els animals. Es consumeix un 10% menys de carn, lactis i ous.",
+      "En la escuela se debate cómo tratamos a los animales. Se consume un 10% menos de carne, lácteos y huevos."
+    ],
+    "source": "Animal Liberationist Curriculum",
+    "effects": [
+      {
+        "Demand": [
+          "AnimalCalories",
+          -0.1
+        ]
+      },
+      {
+        "Demand": [
+          "PlantCalories",
+          0.025
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Outlook",
+          1.0
+        ]
+      }
+    ],
+    "rank": 6,
+    "art": "1F404",
+    "category": "soc",
+    "theme": [
+      "Society",
+      "Societat",
+      "Sociedad"
     ]
   }
 ]

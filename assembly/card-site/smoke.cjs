@@ -81,7 +81,7 @@ const server = http.createServer((req, res) => {
 
       await p.goto(url);
       await p.waitForSelector("#cards a");
-      assert.equal((await ids()).length, 54);
+      assert.equal((await ids()).length, 55);
       await fits("list");
       await shot("list");
       for (const query of ["14", "#14", "014"]) {
@@ -124,7 +124,7 @@ const server = http.createServer((req, res) => {
         const bad = [];
         for (const button of document.querySelectorAll("#langs button")) {
           button.click();
-          for (let id = 1; id <= 54; id++) {
+          for (let id = 1; id <= 55; id++) {
             location.hash = id;
             await new Promise((r) => addEventListener("hashchange", r, { once: true }));
             if (document.documentElement.scrollWidth > innerWidth || /undefined|null|NaN/.test(document.querySelector("#card").innerText))
@@ -144,7 +144,7 @@ const server = http.createServer((req, res) => {
       assert.equal(await p.locator("h1").innerText(), "Crèdits de les fotos");
       assert.equal(await p.title(), "Crèdits de les fotos · AlmostHalfEarth");
       assert.equal(await p.locator("main > p:visible").count(), 1);
-      assert.equal(await p.locator("h2 span:visible").count(), 54);
+      assert.equal(await p.locator("h2 span:visible").count(), 55);
       await shot("credits");
       await p.click("header a");
       await p.waitForSelector("#cards a");
