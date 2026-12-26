@@ -86,7 +86,7 @@ function release(from, number) {
       while (await p.locator("#year").isVisible()) await p.keyboard.press("Escape");
     };
     const playRound = async () => {
-      await p.keyboard.press("1");
+      await p.locator("#deck .card button").first().click();
       for (let i = 0; i < 3; i++) await p.locator("#votes input").nth(i).check();
       await p.click("#advance");
       await p.click("#askConfirm");

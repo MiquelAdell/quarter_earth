@@ -6,9 +6,9 @@ This edition replaces the earlier workshop rules. It uses the fork’s native si
 
 Open AlmostHalfEarth.command in the packaged folder. Keep its Terminal window open. The browser uses http://127.0.0.1:8727 and stores confirmed rounds in this browser profile. If the tab closes, reopen the same address. Closing Terminal stops the local server. A new session replaces the previous save. Unconfirmed choices and the timer reset on reload.
 
-Use a 1366 × 768 or larger display. Choose the language and number of regions, then start. The All option rotates English, Catalan and Spanish every 20 seconds, and waits while the mouse or keyboard is in use. CYCLE_MS in app.js sets the interval. Practice a copy before the first vote. Restore the original to begin. The two randomly ordered rotations cover the presidency and the right to retain projects independently. Keep the two agenda markers at the named tables. When a table votes, it also writes its top three projects on paper, in order. Each region votes once. Ticked boxes mean yes, unchecked means no.
+Use a 1366 × 768 or larger display. Choose the language and number of regions, then start. The All option rotates English, Catalan and Spanish every 20 seconds, and waits while the mouse or keyboard is in use. CYCLE_MS in app.js sets the interval. The decision history at the bottom of the page is closed until someone opens it. It holds past results, replay and practice, and it opens by itself during a replay or practice. Practice a copy before the first vote. Restore the original to begin. The two randomly ordered rotations cover the presidency and the right to retain projects independently. Keep the two agenda markers at the named tables. When a table votes, it also writes its top three projects on paper, in order. Each region votes once. Ticked boxes mean yes, unchecked means no.
 
-The cost line turns amber for an invalid combination. Keys 1–8 follow screen positions. Match printed cards using # numbers. Green cards form the global proposal. If it fails, enter each region’s top three in order. The app shows what is funded and who pays. Select reserves after that. Ineligible projects include previous reserves and projects that would finish after 2052. The timer is manual. Reset it each round. Confirming a round, replaying and starting a new session ask first. Esc cancels, and the number keys do nothing while a question is open. Replay saves the original and attempts to reuse later decisions until one needs revision.
+The cost line turns amber for an invalid combination. Choose cards with the mouse. Match printed cards using # numbers. Green cards form the global proposal. If it fails, enter each region’s top three in order. The app shows what is funded and who pays. Select reserves after that. The list leaves out projects that this round funds. After an approved plan, enter the top three of the two agenda regions only. The app then selects the first choice of each that is still free, and so it does after a rejected plan. A click changes the selection, which from then on stays manual for that round. Ineligible projects include previous reserves and projects that would finish after 2052. The timer is manual. Reset it each round. Confirming a round, replaying and starting a new session ask first. Esc cancels. Replay saves the original and attempts to reuse later decisions until one needs revision.
 
 ## Introduction
 
@@ -28,7 +28,7 @@ Regions pool across ranks because a share is only 12 to 24 PC and most projects 
 
 ## Opening each year
 
-Starting a session and closing the results of a new round open the year screen. The year and its numbers animate for about five seconds. From 2032 each indicator also has a graph of its path since 2027, where the dashed line marks the 2027 value. The four main graphs keep the same scale in every round, so a small change looks small. A value beyond the scale extends it. The five supply graphs are all percentages and share one scale.
+Starting a session and closing the results of a new round open the year screen. The year and its numbers animate for about five seconds. From 2032 each indicator also has a graph of its path since 2027, where the dashed line marks the 2027 value. The dotted line shows the same years without any project, up to the current year. The four main graphs keep the same scale in every round, so a small change looks small. A value beyond the scale extends it. The five supply graphs are all percentages and share one scale.
 
 The first press of the right arrow, Space or a presenter remote shows the final numbers. The next one starts the round. Esc or the button starts it at once. The left arrow returns to the results. The animation plays once per year, and never when the system asks for reduced motion. The 2052 screen shows the complete graphs before the final comparison.
 
@@ -36,13 +36,17 @@ The screen does not open on reload, from the Results buttons in the history, whe
 
 ## Results after each vote
 
-After the moderator confirms a round, the result of the vote covers the screen for five seconds. It shows each region’s vote, whether the plan passed and how many projects are funded, also from regional priorities after a rejected plan. A tie names the presidency’s vote. A click, Esc, Enter, Space or a presenter remote skips it. It appears once per confirmed round and stays still when the system asks for reduced motion. SHOW_MS in dialog.js sets the duration.
+After the moderator confirms a round, the result of the vote covers the screen until the moderator moves on. It shows each region’s vote, whether the plan passed and how many projects are funded, also from regional priorities after a rejected plan. A tie names the presidency’s vote. A click, Esc, Enter, Space or a presenter remote closes it. It appears once per confirmed round and stays still when the system asks for reduced motion.
 
 The results screen follows, also after a rejected plan. It shows the funded projects, every world indicator before and after the five years, and the same year without that round’s projects. Next round or Esc closes it and opens the new year. A presenter remote scrolls to the end first when a long list does not fit. The Results buttons in the decision history reopen any round.
 
 Each project’s effect is the difference between the world and the same world without that one project. The native model reruns once per project, which takes a few seconds. Projects interact, so the effects do not add up to the total. Changes below the thresholds in VISIBLE in server.py are left out.
 
 Still to come names up to three indicators that a project has not visibly changed yet, or whose change will reverse by 2052 if nothing else is decided. It gives no direction or size, so the groups can discuss it. Shortages come first. Solar Push cuts emissions at once and temperature later. Expand Nature Preserves first takes land, and food, electricity and fuel run short in the next period.
+
+## Colours
+
+Green and red mean better and worse, or yes and no. Categories and indicators use other colours. The category colours live in poster.css, which the printed kit and the card website share. The indicator colours are variables in style.css.
 
 ## Print
 

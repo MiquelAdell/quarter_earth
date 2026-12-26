@@ -374,13 +374,13 @@ body:not(.intro-open) #intro {
   padding: 0 1.4em;
 }
 .intro-metrics li:nth-child(2) {
-  background: #ff8969;
+  background: var(--emissions);
 }
 .intro-metrics li:nth-child(3) {
-  background: var(--leaf);
+  background: var(--bio);
 }
 .intro-metrics li:nth-child(4) {
-  background: var(--blue);
+  background: var(--mood);
 }
 .intro-metrics i {
   font: 900 3.6em/1 var(--display);

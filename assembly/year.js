@@ -20,6 +20,8 @@ const year = (() => {
     same: ["No change", "Sense canvis", "Sin cambios"],
     lower: ["Lower is better", "Com menys, millor", "Cuanto menos, mejor"],
     higher: ["Higher is better", "Com més, millor", "Cuanto más, mejor"],
+    ours: ["Our world", "El nostre món", "Nuestro mundo"],
+    idle: ["No intervention", "Sense intervenció", "Sin intervención"],
     demand: ["Demand met", "Demanda coberta", "Demanda cubierta"],
     pressure: [
       "Pressure on resources",
@@ -64,9 +66,11 @@ const year = (() => {
     return `<span data-from="${state.rows.at(-2)?.[key] ?? 0}" data-to="${to}" data-digits="${digitsOf(key)}">${number(to, digitsOf(key))}</span>`;
   };
 
+  const path = (list) => "M" + list.map((p) => p.join(" ")).join("L");
+  // The path of the world without any project. It goes under the main line.
+  const idleLine = (points) => `<path class="idle" d="${path(points)}"/>`;
   // Draws the rounds so far. The last segment is separate so it can animate.
   function lines(points) {
-    const path = (list) => "M" + list.map((p) => p.join(" ")).join("L");
     const [x, y] = points.at(-1);
     return (
       (points.length > 2 ? `<path class="line" d="${path(points.slice(0, -1))}"/>` : "") +
@@ -78,16 +82,18 @@ const year = (() => {
     const { name, unit } = results.INDICATORS[key];
     const digits = digitsOf(key);
     const values = state.rows.map((row) => row[key]);
+    const idle = state.idle.map((row) => row[key]);
     const ticks = HEADLINES[key];
-    const low = Math.min(ticks[0], ...values),
-      high = Math.max(ticks.at(-1), ...values);
+    const low = Math.min(ticks[0], ...values, ...idle),
+      high = Math.max(ticks.at(-1), ...values, ...idle);
     const x = (when) => 52 + ((when - FIRST) / (LAST - FIRST)) * 418;
     const y = (value) => 212 - ((value - low) / (high - low)) * 190;
     const start = y(values[0]);
     // Keep the reference label on the side the line has moved away from.
     const label = start + (values.at(-1) > values[0] ? 21 : -8);
     const years = [0, 1, 2, 3, 4, 5].map((i) => FIRST + i * 5);
-    const readout = (row) => `${row.year}: ${number(row[key], digits)}${tr(unit)}`;
+    const readout = (row, i) =>
+      `${row.year}: ${number(row[key], digits)}${tr(unit)} (${tr(TEXT.idle)}: ${number(idle[i], digits)}${tr(unit)})`;
     return (
       `<svg viewBox="0 0 500 250" role="img" aria-label="${tr(name)}. ${state.rows.map(readout).join(", ")}">` +
       ticks
@@ -103,12 +109,13 @@ const year = (() => {
         )
         .join("") +
       `<path class="start" d="M52 ${start}H470"/>` +
+      idleLine(state.idle.map((row, i) => [x(row.year), y(idle[i])])) +
       lines(state.rows.map((row, i) => [x(row.year), y(values[i])])) +
       `<text class="start-label" x="470" y="${label}">2027: ${number(values[0], digits)}</text>` +
       state.rows
         .map(
-          (row) =>
-            `<rect x="${x(row.year) - 40}" y="0" width="80" height="220"><title>${readout(row)}</title></rect>`,
+          (row, i) =>
+            `<rect x="${x(row.year) - 40}" y="0" width="80" height="220"><title>${readout(row, i)}</title></rect>`,
         )
         .join("") +
       "</svg>"
@@ -131,16 +138,17 @@ const year = (() => {
     const delta = change(key);
     const start = state.rows[0][key];
     const y = (v) => 30 - ((v - start) / range) * 24;
+    const points = (rows) => rows.map((row, i) => [8 + i * 20.8, y(row[key])]);
     const spark =
       state.rows.length > 1
-        ? `<svg viewBox="0 0 120 60" aria-hidden="true"><path class="start" d="M8 30H112"/>${lines(state.rows.map((row, i) => [8 + i * 20.8, y(row[key])]))}</svg>`
+        ? `<svg viewBox="0 0 120 60" aria-hidden="true"><path class="start" d="M8 30H112"/>${idleLine(points(state.idle))}${lines(points(state.rows))}</svg>`
         : "";
     return `<li${warn ? ' class="short"' : ""}><div><h4>${warn ? "⚠ " : ""}${tr(results.INDICATORS[key].name)}</h4><p><b>${count(key)}%</b>${spark ? ` <small>${signed(delta, 1)}</small>` : ""}</p></div>${spark}</li>`;
   }
   function supplies() {
     const range = Math.max(
       25,
-      ...state.rows.flatMap((row) =>
+      ...[...state.rows, ...state.idle].flatMap((row) =>
         [...DEMAND, ...PRESSURE].map((key) => Math.abs(row[key] - state.rows[0][key])),
       ),
     );
@@ -170,10 +178,14 @@ const year = (() => {
     frame = 0;
     const now = state.year;
     const title = now === FIRST ? TEXT.first : now === LAST ? TEXT.last : TEXT.now;
+    const legend =
+      state.rows.length > 1
+        ? `<ul class="year-legend"><li>${tr(TEXT.ours)}</li><li class="idle">${tr(TEXT.idle)}</li></ul>`
+        : "";
     const stage = $("yearStage");
     delete stage.dataset.enter;
     stage.innerHTML =
-      `<div class="year-head"><strong>${now}</strong><h2>${tr(title)}</h2><p>${population()}</p></div>` +
+      `<div class="year-head"><strong>${now}</strong><h2>${tr(title)}</h2>${legend}<p>${population()}</p></div>` +
       `<ul class="year-headlines">${Object.keys(HEADLINES).map(headline).join("")}</ul>` +
       `<div class="year-supplies">${supplies()}</div>` +
       `<div class="year-hero" aria-hidden="true"><span>${now}</span></div>`;

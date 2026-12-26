@@ -274,6 +274,7 @@ def session(data, model=simulate):
         )
         retained = keep
         funded.extend((year, i) for i in selected)
+    reference = model(())
     return dict(
         keepable=keepable(deck, retained, year),
         online=[i for y, i in funded if y + CARDS[i]["delay"] == year],
@@ -289,7 +290,9 @@ def session(data, model=simulate):
         retained=retained,
         agenda=[agenda_order[(2 * index + j) % n] for j in (0, 1)] if index < 4 else [],
         president=order[index - (5 - n)] if 5 - n <= index < 5 else -1,
-        baseline=model(())[-1],
+        baseline=reference[-1],
+        # The same years without any project, for the graphs.
+        idle=reference[: len(rows)],
         mandates=mandates(row, [i for _, i in funded]),
     )
 

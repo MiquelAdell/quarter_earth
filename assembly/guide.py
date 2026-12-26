@@ -26,7 +26,7 @@ GUIDE = {
                     "story",
                     "The situation",
                     [
-                        "2027. The world assembly has voted to move beyond capitalism. We still depend on fossil fuels, industrial farming and unequal supply chains. You can change them. Who should carry the cost?",
+                        "2027. The world assembly has voted to move beyond capitalism. The world has already warmed by 1.5 °C. We still depend on fossil fuels, industrial farming and unequal supply chains. You can change them. Who should carry the cost?",
                     ],
                 ),
                 (
@@ -85,7 +85,7 @@ GUIDE = {
                                 ["Tables", "5 min", "Agree what you want and your conditions for a yes."],
                                 ["Negotiation", "5 min", "Representatives negotiate one shared plan. They may consult their tables."],
                                 ["Vote", "2 min", "Each table decides and writes its top three projects on paper, in order. Reveal all votes together."],
-                                ["Resolution", "2 min", "Enter the votes and reserves. If the plan fails, enter each region’s top three."],
+                                ["Resolution", "2 min", "Enter the votes, then the top three of the two agenda regions. If the plan fails, enter every region’s top three. Check the reserves."],
                                 ["Results", "2 min", "Read the new world. Ask the three questions in “Reading the results”."],
                             ],
                         ),
@@ -148,7 +148,7 @@ GUIDE = {
                     "keep",
                     "Saving projects for later",
                     [
-                        "Two regions can each save one project that was not funded. The app shows which two regions and marks the eligible projects.",
+                        "Two regions can each save one project that was not funded. The app shows which two regions and suggests each one’s first choice that can be saved. They can pick another.",
                         "Saved projects take up places in the next round. A project cannot be saved twice. Nothing is saved after round five.",
                     ],
                 ),
@@ -177,11 +177,12 @@ GUIDE = {
                     [
                         [
                             "Introduction: use the arrow keys or a presenter remote to change slides. Press Esc to skip it. The Introduction button at the bottom of the page reopens it.",
-                            "Choose projects: click them or press 1–8 by screen position.",
+                            "Choose projects: click them.",
                             "Vote: tick only the regions that said yes.",
                             "If the plan fails: click each region’s three projects in order. The app shows what is funded and who pays.",
-                            "Confirm: only after choosing any reserves.",
-                            "Results: after each vote the app shows the funded projects, how the world changed and what is still to come. To see a round again, use its Results button in the decision history.",
+                            "Reserves: the app selects them from the top three of the agenda regions. Click to change them.",
+                            "Confirm: only after checking the reserves.",
+                            "Results: after each vote the app shows the funded projects, how the world changed and what is still to come. To see a round again, open the decision history at the bottom of the page and use its Results button.",
                             "Timer: reset it each round.",
                             "Cards: the button at the top shows a QR code. It opens almosthalf.earth/cards, where players can look up every project on their phones. The table reference has the same code. Phones need an internet connection. The app does not.",
                             "Practice or replay: restore the original session afterwards.",
@@ -260,7 +261,7 @@ GUIDE = {
                     "story",
                     "La situació",
                     [
-                        "2027. L’assemblea mundial ha decidit superar el capitalisme. Encara depenem dels combustibles fòssils, de l’agricultura industrial i de cadenes de subministrament desiguals. Podeu canviar-ho. Qui n’hauria d’assumir el cost?",
+                        "2027. L’assemblea mundial ha decidit superar el capitalisme. El món ja s’ha escalfat 1,5 °C. Encara depenem dels combustibles fòssils, de l’agricultura industrial i de cadenes de subministrament desiguals. Podeu canviar-ho. Qui n’hauria d’assumir el cost?",
                     ],
                 ),
                 (
@@ -319,7 +320,7 @@ GUIDE = {
                                 ["Taules", "5 min", "Acordeu què voleu i amb quines condicions votaríeu que sí."],
                                 ["Negociació", "5 min", "Les persones representants negocien un sol pla comú. Poden consultar la seva taula."],
                                 ["Votació", "2 min", "Cada taula decideix i escriu en un paper els seus tres projectes prioritaris, en ordre. Mostreu tots els vots alhora."],
-                                ["Resolució", "2 min", "Introduïu els vots i les reserves. Si el pla es rebutja, introduïu els tres projectes de cada regió."],
+                                ["Resolució", "2 min", "Introduïu els vots i els tres projectes de les dues regions amb agenda. Si el pla es rebutja, introduïu els de totes les regions. Reviseu les reserves."],
                                 ["Resultats", "2 min", "Mireu com ha quedat el món. Feu les tres preguntes de «Llegir els resultats»."],
                             ],
                         ),
@@ -359,15 +360,15 @@ GUIDE = {
                     "budget",
                     "Pressupost",
                     [
-                        "Els projectes costen capital polític (PC). El benestar del món determina quant en rebeu a cada ronda.",
+                        "Els projectes costen capital polític (CP). El benestar del món determina quant en rebeu a cada ronda.",
                         (
                             "table",
                             [
                                 ["Benestar", "Menys de 10", "De 10 a 19", "De 20 a 29", "30 o més"],
-                                ["Pressupost", "80 PC", "90 PC", "100 PC", "110 PC"],
+                                ["Pressupost", "80 CP", "90 CP", "100 CP", "110 CP"],
                             ],
                         ),
-                        "Fins a 20 PC sobrants passen a la ronda següent.",
+                        "Fins a 20 CP sobrants passen a la ronda següent.",
                     ],
                 ),
                 (
@@ -382,7 +383,7 @@ GUIDE = {
                     "keep",
                     "Reservar projectes per a més endavant",
                     [
-                        "Dues regions poden reservar cadascuna un projecte que no s’hagi finançat. L’aplicació mostra quines dues regions són i quins projectes es poden reservar.",
+                        "Dues regions poden reservar cadascuna un projecte que no s’hagi finançat. L’aplicació mostra quines dues regions són i proposa la primera opció de cadascuna que es pugui reservar. En poden triar una altra.",
                         "Els projectes reservats ocupen lloc a la ronda següent. No es pot reservar cap projecte dos cops. Després de la cinquena ronda no se’n reserva cap.",
                     ],
                 ),
@@ -411,11 +412,12 @@ GUIDE = {
                     [
                         [
                             "Introducció: canvieu de diapositiva amb les fletxes o un comandament de presentacions. Premeu Esc per ometre-la. El botó Introducció, al peu de la pàgina, la torna a obrir.",
-                            "Triar projectes: feu-hi clic o premeu 1–8 segons la posició a la pantalla.",
+                            "Triar projectes: feu-hi clic.",
                             "Votar: marqueu només les regions que han votat que sí.",
                             "Si el pla es rebutja: feu clic als tres projectes de cada regió, en ordre. L’aplicació mostra què es finança i qui ho paga.",
-                            "Confirmar: només després de triar les reserves, si n’hi ha.",
-                            "Resultats: després de cada votació, l’aplicació mostra els projectes finançats, com ha canviat el món i què encara ha d’arribar. Per tornar a veure una ronda, feu servir el botó Resultats de l’historial.",
+                            "Reserves: l’aplicació les selecciona a partir dels tres projectes de les regions amb agenda. Feu-hi clic per canviar-les.",
+                            "Confirmar: només després de revisar les reserves.",
+                            "Resultats: després de cada votació, l’aplicació mostra els projectes finançats, com ha canviat el món i què encara ha d’arribar. Per tornar a veure una ronda, obriu l’historial, al peu de la pàgina, i feu servir el botó Resultats.",
                             "Temps: reinicieu-lo a cada ronda.",
                             "Cartes: el botó de dalt mostra un codi QR. Obre almosthalf.earth/cards, on es pot consultar cada projecte des del mòbil. La referència de taula porta el mateix codi. Els mòbils necessiten connexió a internet. L’aplicació, no.",
                             "Pràctica o repetició: en acabar, recupereu la sessió original.",
@@ -494,7 +496,7 @@ GUIDE = {
                     "story",
                     "La situación",
                     [
-                        "2027. La asamblea mundial ha decidido superar el capitalismo. Aún dependemos de los combustibles fósiles, de la agricultura industrial y de cadenas de suministro desiguales. Podéis cambiarlo. ¿Quién debería asumir el coste?",
+                        "2027. La asamblea mundial ha decidido superar el capitalismo. El mundo ya se ha calentado 1,5 °C. Aún dependemos de los combustibles fósiles, de la agricultura industrial y de cadenas de suministro desiguales. Podéis cambiarlo. ¿Quién debería asumir el coste?",
                     ],
                 ),
                 (
@@ -553,7 +555,7 @@ GUIDE = {
                                 ["Mesas", "5 min", "Acordad qué queréis y con qué condiciones votaríais que sí."],
                                 ["Negociación", "5 min", "Las personas representantes negocian un solo plan común. Pueden consultar a su mesa."],
                                 ["Votación", "2 min", "Cada mesa decide y escribe en un papel sus tres proyectos prioritarios, en orden. Mostrad todos los votos a la vez."],
-                                ["Resolución", "2 min", "Introducid los votos y las reservas. Si el plan se rechaza, introducid los tres proyectos de cada región."],
+                                ["Resolución", "2 min", "Introducid los votos y los tres proyectos de las dos regiones con agenda. Si el plan se rechaza, introducid los de todas las regiones. Revisad las reservas."],
                                 ["Resultados", "2 min", "Mirad cómo ha quedado el mundo. Haced las tres preguntas de «Leer los resultados»."],
                             ],
                         ),
@@ -593,15 +595,15 @@ GUIDE = {
                     "budget",
                     "Presupuesto",
                     [
-                        "Los proyectos cuestan capital político (PC). El bienestar del mundo determina cuánto recibís en cada ronda.",
+                        "Los proyectos cuestan capital político (CP). El bienestar del mundo determina cuánto recibís en cada ronda.",
                         (
                             "table",
                             [
                                 ["Bienestar", "Menos de 10", "De 10 a 19", "De 20 a 29", "30 o más"],
-                                ["Presupuesto", "80 PC", "90 PC", "100 PC", "110 PC"],
+                                ["Presupuesto", "80 CP", "90 CP", "100 CP", "110 CP"],
                             ],
                         ),
-                        "Hasta 20 PC sobrantes pasan a la ronda siguiente.",
+                        "Hasta 20 CP sobrantes pasan a la ronda siguiente.",
                     ],
                 ),
                 (
@@ -616,7 +618,7 @@ GUIDE = {
                     "keep",
                     "Reservar proyectos para más adelante",
                     [
-                        "Dos regiones pueden reservar cada una un proyecto que no se haya financiado. La aplicación muestra qué dos regiones son y qué proyectos se pueden reservar.",
+                        "Dos regiones pueden reservar cada una un proyecto que no se haya financiado. La aplicación muestra qué dos regiones son y propone la primera opción de cada una que se pueda reservar. Pueden elegir otra.",
                         "Los proyectos reservados ocupan sitio en la ronda siguiente. No se puede reservar ningún proyecto dos veces. Tras la quinta ronda no se reserva ninguno.",
                     ],
                 ),
@@ -645,11 +647,12 @@ GUIDE = {
                     [
                         [
                             "Introducción: cambiad de diapositiva con las flechas o un mando de presentaciones. Pulsad Esc para omitirla. El botón Introducción, al pie de la página, la vuelve a abrir.",
-                            "Elegir proyectos: haced clic en ellos o pulsad 1–8 según su posición en pantalla.",
+                            "Elegir proyectos: haced clic en ellos.",
                             "Votar: marcad solo las regiones que han votado que sí.",
                             "Si el plan se rechaza: haced clic en los tres proyectos de cada región, en orden. La aplicación muestra qué se financia y quién lo paga.",
-                            "Confirmar: solo después de elegir las reservas, si las hay.",
-                            "Resultados: después de cada votación, la aplicación muestra los proyectos financiados, cómo ha cambiado el mundo y qué está todavía por llegar. Para volver a ver una ronda, usad su botón Resultados en el historial.",
+                            "Reservas: la aplicación las selecciona a partir de los tres proyectos de las regiones con agenda. Haced clic para cambiarlas.",
+                            "Confirmar: solo después de revisar las reservas.",
+                            "Resultados: después de cada votación, la aplicación muestra los proyectos financiados, cómo ha cambiado el mundo y qué está todavía por llegar. Para volver a ver una ronda, abrid el historial, al pie de la página, y usad su botón Resultados.",
                             "Tiempo: reiniciadlo en cada ronda.",
                             "Cartas: el botón de arriba muestra un código QR. Abre almosthalf.earth/cards, donde se puede consultar cada proyecto desde el móvil. La referencia de mesa lleva el mismo código. Los móviles necesitan conexión a internet. La aplicación, no.",
                             "Práctica o repetición: al terminar, recuperad la sesión original.",

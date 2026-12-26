@@ -317,6 +317,7 @@ export function createRules(cardList, regions) {
     }
     const index = history.length;
     const first = ROUNDS - n;
+    const reference = await model([]);
     return {
       keepable: keepable(deck, retained, year),
       online: funded.filter((e) => online(e) === year).map(([, id]) => id),
@@ -335,7 +336,9 @@ export function createRules(cardList, regions) {
           ? [0, 1].map((j) => agendaOrder[(2 * index + j) % n])
           : [],
       president: first <= index && index < ROUNDS ? order[index - first] : -1,
-      baseline: (await model([])).at(-1),
+      baseline: reference.at(-1),
+      // The same years without any project, for the graphs.
+      idle: reference.slice(0, rows.length),
       mandates: mandates(
         row,
         funded.map(([, id]) => id),
