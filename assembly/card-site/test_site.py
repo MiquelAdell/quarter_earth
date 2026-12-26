@@ -1,3 +1,4 @@
+import html
 import importlib.util
 import json
 import re
@@ -24,6 +25,9 @@ class CardSite(unittest.TestCase):
         cls.site = Path(cls.dir.name)
         cls.out = cls.site / "cards"
         cls.cards = build.build(cls.site, build.APP / "cards.json")
+        # The introduction links to the game.
+        (cls.site / "play").mkdir()
+        play.build(cls.site / "play")
 
     def test_every_card_has_information(self):
         self.assertEqual(sorted(map(int, INFO)), [c["id"] for c in CARDS])
@@ -61,6 +65,15 @@ class CardSite(unittest.TestCase):
             self.assertTrue(built["credit"])
             self.assertTrue((self.out / f"photos/{card['id']}.jpg").exists())
 
+    def test_credits_name_every_card_in_each_language(self):
+        page = (self.out / "photos/credits.html").read_text()
+        for card in CARDS:
+            names = "".join(
+                f'<span lang="{lang}">{html.escape(name, quote=False)}</span>'
+                for lang, name in zip(("en", "ca", "es"), card["name"])
+            )
+            self.assertIn(f"<h2>#{card['id']:02} {names}</h2>", page)
+
     def test_site_works_under_a_subpath(self):
         for name in ("index.html", "cards/index.html", "cards/photos/credits.html"):
             path = self.site / name
@@ -82,7 +95,8 @@ class CardSite(unittest.TestCase):
         self.assertEqual(shapes[1:], shapes[:1] * 2)
         self.assertEqual(links[1:], links[:1] * 2)
         for lang, body in blocks:
-            self.assertIn(f'href="cards/?lang={lang}"', body)
+            for target in (f"play/?lang={lang}", f"cards/?lang={lang}", f"play/guide-{lang}.html"):
+                self.assertIn(f'href="{target}"', body)
             self.assertNotIn("'", body, "Straight apostrophe")
 
 

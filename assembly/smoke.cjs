@@ -46,6 +46,9 @@ const assert = require("node:assert/strict");
       await p.selectOption("#lang", value);
       assert.equal(await p.locator("#introStage h3").first().innerText(), name);
       assert.equal(await slide(), "4");
+      const code = ["en", "ca", "es"][value];
+      assert.equal(await p.locator("#guide").getAttribute("href"), `guide-${code}.html`);
+      assert.equal(await p.locator("#credits").getAttribute("href"), `photos/credits.html?lang=${code}`);
     }
     await p.keyboard.press("ArrowLeft");
     assert.equal(await slide(), "3");

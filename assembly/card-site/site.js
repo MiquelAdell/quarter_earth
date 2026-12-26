@@ -135,6 +135,7 @@ function render() {
   $("search").placeholder = tr(TEXT.search);
   $("search").setAttribute("aria-label", tr(TEXT.search));
   $("credits").textContent = tr(TEXT.credits);
+  $("credits").href = `photos/credits.html?lang=${lang}`;
   $("source").textContent = tr(TEXT.source);
   const card = cards.find((c) => c.id === Number(location.hash.slice(1)));
   $("list").hidden = Boolean(card);

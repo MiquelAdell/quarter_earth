@@ -4,16 +4,16 @@
 main { max-width: 44rem; padding-block: 1.5rem 3rem; }
 h1 { font-size: clamp(2rem, 8vw, 3.4rem); line-height: 1; }
 .lead { margin-top: 0.75rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.25rem; }
+.actions a { font-weight: 800; }
 .button {
-  display: inline-block;
-  margin-top: 1.25rem;
   padding: 0.75rem 1.25rem;
   border: 2px solid var(--ink);
   border-radius: 8px;
   background: var(--sun);
-  font-weight: 800;
   text-decoration: none;
 }
+.plain { background: var(--cream); }
 section { margin-top: 2.25rem; }
 h2 { font: 900 1.6rem/1.1 var(--display); }
 section p { margin-top: 0.6rem; }

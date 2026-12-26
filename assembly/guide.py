@@ -923,7 +923,7 @@ def document(lang, title, name, body):
         f"<b>{label}</b>"
         if code == lang
         else f'<a href="{name}-{code}.html" lang="{code}">{label}</a>'
-        for code, label in zip(LANGS, ("English", "Català", "Español"))
+        for code, label in zip(LANGS, ("English", "Català", "Castellano"))
     )
     return (
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'

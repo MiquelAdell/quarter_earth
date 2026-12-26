@@ -17,6 +17,8 @@ const words = {
     "Comenzar una asamblea",
   ],
   tables: ["Tables", "Taules", "Mesas"],
+  guide: ["Guide", "Guia", "Guía"],
+  credits: ["Photo credits", "Crèdits de les fotos", "Créditos de las fotos"],
   start: [
     "Start · randomise presidency",
     "Comença · sorteja la presidència",
@@ -81,7 +83,16 @@ function asDraft(decision = {}) {
   return structuredClone({ proposal, votes, keep, rankings });
 }
 const CYCLE_MS = 20000,
-  IDLE_MS = 3000;
+  IDLE_MS = 3000,
+  LANGS = ["en", "ca", "es"];
+// The website opens the game in the language of the visitor. Forget the address
+// afterwards, so that a reload keeps the menu. "All" already includes it.
+const asked = LANGS.indexOf(new URLSearchParams(location.search).get("lang"));
+if (asked >= 0) {
+  if (localStorage.getItem("qe-language") !== "all")
+    localStorage.setItem("qe-language", asked);
+  history.replaceState(null, "", location.pathname + location.hash);
+}
 let cycling = localStorage.getItem("qe-language") === "all",
   language = cycling ? 0 : Number(localStorage.getItem("qe-language") || 0),
   nextSwitch = Date.now() + CYCLE_MS,
@@ -118,7 +129,10 @@ const $ = (id) => document.getElementById(id),
         })[c],
     );
 function localise() {
-  document.documentElement.lang = ["en", "ca", "es"][language];
+  const lang = LANGS[language];
+  document.documentElement.lang = lang;
+  $("guide").href = `guide-${lang}.html`;
+  $("credits").href = `photos/credits.html?lang=${lang}`;
   document
     .querySelectorAll("[data-i]")
     .forEach((e) => (e.textContent = tr(words[e.dataset.i])));

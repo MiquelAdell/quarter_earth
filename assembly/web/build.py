@@ -39,7 +39,7 @@ def index():
     page = replace_once(page, "</title>", "</title>" + NO_ICON)
     # The AGPL asks for a link to the source.
     link = f'\n        · <a href="{SOURCE}">AGPL-3.0</a>'
-    credits = "Photo credits · Crèdits · Créditos</a>"
+    credits = "Photo credits</a>"
     return replace_once(page, credits, credits + link)
 
 

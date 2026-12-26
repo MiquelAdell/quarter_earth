@@ -15,7 +15,7 @@
       <a class="brand" href="./"><i></i>AlmostHalfEarth</a>
       <nav id="langs">
         <button type="button" lang="ca" aria-label="Català">CA</button>
-        <button type="button" lang="es" aria-label="Español">ES</button>
+        <button type="button" lang="es" aria-label="Castellano">ES</button>
         <button type="button" lang="en" aria-label="English">EN</button>
       </nav>
     </header>
@@ -31,7 +31,11 @@
     <main lang="en">
       <h1>A cooperative game about planning a planet</h1>
       <p class="lead">12 to 30 people, one projector and 150 minutes to agree on what to change.</p>
-      <a class="button" href="cards/?lang=en">Look up the cards</a>
+      <div class="actions">
+        <a class="button" href="play/?lang=en">Play</a>
+        <a class="button plain" href="cards/?lang=en">Look up the cards</a>
+        <a href="play/guide-en.html">Moderator guide</a>
+      </div>
       <section>
         <h2>It is 2027</h2>
         <p>The world assembly has voted to move beyond capitalism, but the world still depends on fossil fuels, industrial farming and unequal supply chains. You can change them. Who should carry the cost?</p>
@@ -66,7 +70,11 @@
     <main lang="ca" hidden>
       <h1>Un joc cooperatiu sobre com planificar un planeta</h1>
       <p class="lead">De 12 a 30 persones, un projector i 150 minuts per acordar què cal canviar.</p>
-      <a class="button" href="cards/?lang=ca">Consulteu les cartes</a>
+      <div class="actions">
+        <a class="button" href="play/?lang=ca">Jugueu</a>
+        <a class="button plain" href="cards/?lang=ca">Consulteu les cartes</a>
+        <a href="play/guide-ca.html">Guia de moderació</a>
+      </div>
       <section>
         <h2>Som al 2027</h2>
         <p>L’assemblea mundial ha decidit superar el capitalisme, però el món encara depèn dels combustibles fòssils, de l’agricultura industrial i de cadenes de subministrament desiguals. Ho podeu canviar. Qui n’ha d’assumir el cost?</p>
@@ -101,7 +109,11 @@
     <main lang="es" hidden>
       <h1>Un juego cooperativo sobre cómo planificar un planeta</h1>
       <p class="lead">De 12 a 30 personas, un proyector y 150 minutos para acordar qué hay que cambiar.</p>
-      <a class="button" href="cards/?lang=es">Consultad las cartas</a>
+      <div class="actions">
+        <a class="button" href="play/?lang=es">Jugad</a>
+        <a class="button plain" href="cards/?lang=es">Consultad las cartas</a>
+        <a href="play/guide-es.html">Guía de moderación</a>
+      </div>
       <section>
         <h2>Estamos en 2027</h2>
         <p>La asamblea mundial ha decidido superar el capitalismo, pero el mundo aún depende de los combustibles fósiles, de la agricultura industrial y de cadenas de suministro desiguales. Podéis cambiarlo. ¿Quién debe asumir el coste?</p>
@@ -134,7 +146,9 @@
       </section>
     </main>
     <footer>
-      <a href="cards/photos/credits.html">Photo credits · Crèdits · Créditos</a>
+      <a lang="en" href="cards/photos/credits.html?lang=en">Photo credits</a>
+      <a lang="ca" href="cards/photos/credits.html?lang=ca" hidden>Crèdits de les fotos</a>
+      <a lang="es" href="cards/photos/credits.html?lang=es" hidden>Créditos de las fotos</a>
       <a href="https://github.com/MiquelAdell/quarter_earth">AGPL-3.0</a>
     </footer>
     <script src="home.js"></script>

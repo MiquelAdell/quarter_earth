@@ -10,7 +10,7 @@ python3 build.py OUTPUT_DIR
 
 The output folder is the whole site. Try it with `python3 ../web/serve.py OUTPUT_DIR`, and open the address without `play/`. All its links are relative, so it can be hosted under any address. Build again after any change to `../cards.json`: names, texts, costs, delays and rounds come from there. `--cards FILE` reads another copy.
 
-`cards/?lang=ca#14` opens card 14 in Catalan. Use such an address for a QR code. The cards used to be at the root, so `home.js` sends addresses like `/?lang=ca#14` to the card. QR codes printed before the move open the introduction, which starts with a button to the cards.
+`cards/?lang=ca#14` opens card 14 in Catalan. Use such an address for a QR code. The cards used to be at the root, so `home.js` sends addresses like `/?lang=ca#14` to the card. QR codes printed before the move open the introduction, which has a button to the cards at the top.
 
 ## Publish
 
@@ -18,7 +18,7 @@ The output folder is the whole site. Try it with `python3 ../web/serve.py OUTPUT
 ./publish.sh
 ```
 
-It builds the site and the browser version of the game, and pushes both to the `gh-pages` branch. GitHub Pages serves them at https://almosthalf.earth, with https://almosthalf.earth/cards/ and https://almosthalf.earth/play/. That branch holds only the built files, so publishing does not push any other branch. The game links to its source on GitHub, so push `main` as well. The website does not link to the game, because players use the website during one. See "Browser version" in `../README.md` for what the build needs. The domain is registered at OVH, where its DNS records point to GitHub. `CNAME` holds the address.
+It builds the site and the browser version of the game, and pushes both to the `gh-pages` branch. GitHub Pages serves them at https://almosthalf.earth, with https://almosthalf.earth/cards/ and https://almosthalf.earth/play/. That branch holds only the built files, so publishing does not push any other branch. The game links to its source on GitHub, so push `main` as well. The introduction links to the game and to the moderator guide, which is published in `play/`. The cards do not, because players use them during a game. See "Browser version" in `../README.md` for what the build needs. The domain is registered at OVH, where its DNS records point to GitHub. `CNAME` holds the address.
 
 ## Text
 

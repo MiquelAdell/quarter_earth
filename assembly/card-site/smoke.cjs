@@ -39,7 +39,7 @@ const server = http.createServer((req, res) => {
         assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${size} ${where} overflows`);
 
       // The introduction, with the cards one tap away without scrolling.
-      const button = p.locator("main:visible .button");
+      const button = p.locator('main:visible .button[href^="cards/"]');
       await p.goto(home);
       assert.equal(await p.locator("main:visible").getAttribute("lang"), "en");
       for (const lang of ["en", "es", "ca"]) {
@@ -49,13 +49,16 @@ const server = http.createServer((req, res) => {
         await fits(`introduction ${lang}`);
         const box = await button.boundingBox();
         assert.equal(box.y + box.height <= viewport.height, true, `${size} ${lang} button is below the fold`);
+        const hrefs = await p.locator("a:visible").evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+        for (const href of [`play/?lang=${lang}`, `play/guide-${lang}.html`, `cards/photos/credits.html?lang=${lang}`])
+          assert.equal(hrefs.filter((h) => h === href).length, 1, href);
         await shot(`home-${lang}`);
       }
       await button.click();
       await p.waitForSelector("#cards a");
       assert.equal(p.url(), `${url}?lang=ca`);
       await p.click("header .brand");
-      await p.waitForSelector(".button:visible");
+      await p.waitForSelector("main:not([hidden]) .button");
       assert.equal(p.url(), `${home}?lang=ca`);
       // Addresses from when the cards were at the root.
       await p.goto(`${home}?lang=es#14`);
@@ -124,8 +127,14 @@ const server = http.createServer((req, res) => {
       await p.click("#credits");
       await p.waitForLoadState("networkidle");
       await fits("credits");
+      assert.equal(await p.locator("h1").innerText(), "Crèdits de les fotos");
+      assert.equal(await p.title(), "Crèdits de les fotos · AlmostHalfEarth");
+      assert.equal(await p.locator("main > p:visible").count(), 1);
+      assert.equal(await p.locator("h2 span:visible").count(), 50);
+      await shot("credits");
       await p.click("header a");
       await p.waitForSelector("#cards a");
+      assert.equal(p.url(), `${url}?lang=ca`);
       assert.deepEqual(problems, []);
       await p.close();
     }
