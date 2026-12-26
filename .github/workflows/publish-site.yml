@@ -1,0 +1,68 @@
+# Publish almosthalf.earth (website, cards and game) after every push to main
+# that can change it. GitHub Pages serves the gh-pages branch.
+name: Publish site
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - assembly/**
+      - engine/**
+      - game/assets/js/**
+      - .cargo/**
+      - Cargo.toml
+      - Cargo.lock
+      - LICENSE
+      - .github/workflows/publish-site.yml
+
+concurrency:
+  group: publish-site
+
+permissions:
+  contents: write
+  pages: write
+
+env:
+  # Pinned, so that the game only changes when its source does.
+  RUST_VERSION: 1.98.0
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --target wasm32-unknown-unknown
+          rustup default "$RUST_VERSION"
+
+      - name: Install the wasm-bindgen version of Cargo.lock
+        run: |
+          version=$(grep -A1 '^name = "wasm-bindgen"$' Cargo.lock | sed -n 's/version = "\(.*\)"/\1/p')
+          name=wasm-bindgen-$version-x86_64-unknown-linux-musl
+          curl -fsSL "https://github.com/rustwasm/wasm-bindgen/releases/download/$version/$name.tar.gz" |
+            tar xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/$name" >> "$GITHUB_PATH"
+
+      - name: Install esbuild
+        run: npm ci
+        working-directory: game/assets/js
+
+      - name: Test, build and push to gh-pages
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+          assembly/card-site/publish.sh
+
+      # A push with the workflow's own token may not start a Pages build.
+      - name: Ask GitHub Pages to build
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -95,7 +95,7 @@ The same interface also runs as static files, without Python or a server. `backe
 
 Build it with `web/build.sh OUTPUT_DIR`, which writes `OUTPUT_DIR/play`. It needs Rust with the `wasm32-unknown-unknown` target, the `wasm-bindgen` command in the version of `Cargo.lock`, and esbuild (`npm install -d` in `game/assets/js`). Try it with `python3 web/serve.py OUTPUT_DIR`, which prints the address. Before an assembly, open the page with a connection, wait a minute and reload it. The laptop then has the latest version and works offline.
 
-The kits are pages to print there, because the nine PDFs take 165 MB. `card-site/publish.sh` publishes it with the card website.
+The kits are pages to print there, because the nine PDFs take 165 MB. Every push to `main` that changes it publishes it with the card website. See `card-site/README.md`.
 
 The model gives the same numbers in both versions, to the last bit, in every case checked. This depends on functions that round alike on every platform. Avoid `powf` in the engine where a result decides between two outcomes. `update_pop` in `engine/src/regions.rs` shows why.
 

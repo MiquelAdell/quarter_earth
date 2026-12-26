@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 test_site.py
-node --test ../web/rules.test.mjs >/dev/null
+node --test ../web/rules.test.mjs
 remote=$(git remote get-url origin)
 version=$(git rev-parse --short HEAD)
 name=$(git config user.name)

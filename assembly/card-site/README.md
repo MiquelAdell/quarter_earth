@@ -14,11 +14,15 @@ The output folder is the whole site. Try it with `python3 ../web/serve.py OUTPUT
 
 ## Publish
 
+Every push to `main` that can change the site publishes it. The workflow is `.github/workflows/publish-site.yml`, and it runs `publish.sh`, which starts with the tests. If one fails, the site stays as it was. The workflow can also be started by hand on GitHub, under Actions.
+
+To publish from this computer instead, for example when GitHub Actions is down:
+
 ```bash
 ./publish.sh
 ```
 
-It builds the site and the browser version of the game, and pushes both to the `gh-pages` branch. GitHub Pages serves them at https://almosthalf.earth, with https://almosthalf.earth/cards/ and https://almosthalf.earth/play/. That branch holds only the built files, so publishing does not push any other branch. The game links to its source on GitHub, so push `main` as well. The introduction links to the game and to the facilitator guide, which is published in `play/`. The cards do not, because players use them during a game. See "Browser version" in `../README.md` for what the build needs. The domain is registered at OVH, where its DNS records point to GitHub. `CNAME` holds the address.
+This publishes the files in this folder, including changes that are not committed. It builds the site and the browser version of the game, and pushes both to the `gh-pages` branch. GitHub Pages serves them at https://almosthalf.earth, with https://almosthalf.earth/cards/ and https://almosthalf.earth/play/. That branch holds only the built files, so publishing does not push any other branch. The game links to its source on GitHub, so push `main` as well when publishing from this computer. The introduction links to the game and to the facilitator guide, which is published in `play/`. The cards do not, because players use them during a game. See "Browser version" in `../README.md` for what the build needs. The domain is registered at OVH, where its DNS records point to GitHub. `CNAME` holds the address.
 
 ## Text
 
