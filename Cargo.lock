@@ -232,6 +232,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "assembly-engine"
+version = "0.1.0"
+dependencies = [
+ "hes-engine",
+ "serde_json",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "async-broadcast"
 version = "0.7.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

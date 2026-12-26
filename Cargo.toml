@@ -6,6 +6,7 @@ members = [
     "editor",
     "images",
     "util/*",
+    "assembly/web/engine",
 ]
 default-members = [
     "game",
@@ -34,3 +35,9 @@ codegen-units = 1
 
 [profile.wasm-release]
 inherits = "release"
+
+# The assembly model in the browser. Size matters more than speed there, because
+# Hector takes most of the time.
+[profile.assembly-web]
+inherits = "release"
+opt-level = "s"

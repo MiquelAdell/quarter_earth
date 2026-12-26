@@ -101,10 +101,12 @@ impl Region {
 
     pub fn update_pop(&mut self, year: f32, modifier: f32, income_pop_coefs: &[[f32; 4]; 4]) {
         let coefs = income_pop_coefs[self.income.level()];
-        let change = coefs[0]
-            + (coefs[1] * year)
-            + (coefs[2] * year.powf(2.0))
-            + (coefs[3] * year.powf(3.0));
+        // The cube is exact before it is rounded once. `powf` rounds differently
+        // on each platform, and `demand_level` compares values that can tie, so
+        // the last bit of the population decides a region's level.
+        let cube = f64::from(year).powi(3) as f32;
+        let change =
+            coefs[0] + (coefs[1] * year) + (coefs[2] * (year * year)) + (coefs[3] * cube);
         self.population *= 1. + (change * modifier);
     }
 
