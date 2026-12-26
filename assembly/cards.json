@@ -1284,6 +1284,10 @@
     "round": 4,
     "cost": 20,
     "requires": [],
+    "overlaps": [
+      13,
+      14
+    ],
     "delay": 5,
     "name": [
       "Flexitarian",
@@ -1640,6 +1644,10 @@
     "cost": 30,
     "requires": [
       15
+    ],
+    "overlaps": [
+      6,
+      40
     ],
     "delay": 5,
     "name": [

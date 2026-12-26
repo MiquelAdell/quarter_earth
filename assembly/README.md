@@ -82,6 +82,8 @@ Some cards depart from the original projects:
 
 The deck moves remedies forward in a shortfall. Open-Ocean Fish Farms and Factory Farming Reform raise biodiversity pressure, so high pressure no longer brings them in. Fish Farms counts as a food remedy instead.
 
+A card is not offered once a project listed under its overlaps in cards.json is active or reserved, because little would be left for it to do. Flexitarian drops out after the Vegetarian or Vegan Mandate, and Electrify Road Vehicles after Expand Public Transit or Ban Cars. Each round needs eight cards on offer, so a new overlap may need another card in that round. A card that is weak only because of a shortage stays on offer.
+
 Two engine errors were corrected on 2026-12-25. Cards that change crop, livestock or energy yields now also change the land and water needed. Before, they changed only output. The process CO₂ of concrete and chemicals is now read in the right unit. The source world gives it in kilograms per person and the engine reads grams, so util/workshop_world.py multiplies it by 1,000. This adds about 3.2 Gt a year in 2027 and gives Low-Carbon Concrete and Biofabrication a visible effect. The unit correction applies only to the workshop world. The yield correction is in the shared engine, so it also affects the other game modes.
 
 ## Browser version
@@ -112,7 +114,7 @@ From the repository root, run assembly/run.command for a source build with Cargo
 
 - python3 -m unittest -v test_game checks reference values, voting, budgets, prerequisites, retention and three complete native sessions.
 - python3 verify_native.py records isolated effects in commissioning.csv. It bypasses offering and prerequisite rules to measure each card against no intervention. Online is the commissioning year. First observed is the first report with a detectable difference. Columns are changes at that report. Isolated effects do not add linearly.
-- python3 audit.py screens 2,000 seeded legal trajectories with the reference climate held fixed. This tests selection and numerical edge cases cheaply. The live game always recalculates climate.
+- python3 audit.py screens 2,000 seeded legal trajectories with the reference climate held fixed. This tests selection and numerical edge cases cheaply. It also tries each card after each earlier one, and fails if a card keeps under 40% of its main benefits without a declared overlap. It lists the pairs that shortages make impossible to judge. The live game always recalculates climate.
 - With Node, Playwright and Chrome installed, node smoke.cjs checks the running server. After a release build, ./package.sh /absolute/output/folder copies the Mac executable and runtime and exports the guides and the nine kit PDFs.
 
 Three scripted strategies informed by simulated players reached 2052. The third strategy was adjusted twice, when changes to the model changed its menu. Results below use the final model. They illustrate tradeoffs and cannot establish balance.

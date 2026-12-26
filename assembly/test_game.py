@@ -1,6 +1,7 @@
 import csv
 import re
 import unittest
+from itertools import combinations
 from pathlib import Path
 from unittest.mock import patch
 from audit import REFERENCE
@@ -130,6 +131,35 @@ class Workshop(unittest.TestCase):
         self.assertNotIn(7, deck(bio=120))
         self.assertNotIn(35, deck(bio=120))
         self.assertEqual(deck(land=90)[0], 7)
+
+    def test_overlaps(self):
+        row = dict(land=70, food=100, power=100, bio=100)
+        self.assertIn(42, available(5, [15], [], row))
+        for active, retained in (([15, 6], []), ([15, 6, 40], []), ([15], [40])):
+            self.assertNotIn(42, available(5, active, retained, row))
+
+    def test_every_deck_is_full(self):
+        # Only these decide which cards of a round are on offer.
+        gates = sorted(
+            {i for c in CARDS.values() for i in c["requires"] + c.get("overlaps", [])}
+        )
+        row = dict(land=70, food=100, power=100, bio=100)
+        for size in range(len(gates) + 1):
+            for active in combinations(gates, size):
+                for round_no in range(1, 6):
+                    with self.subTest(round=round_no, active=active):
+                        deck = available(round_no, list(active), [], row)
+                        self.assertEqual(len(set(deck)), 8)
+
+    def test_flexitarian_after_mandates(self):
+        def deck(*active):
+            # A food shortage moves Flexitarian forward while it is on offer.
+            row = dict(land=70, food=99, power=100, bio=100)
+            return available(4, list(active), [], row)
+
+        self.assertEqual(deck()[:3], [34, 32, 28])
+        for active in ([13], [13, 14]):
+            self.assertEqual(deck(*active), [32, 28, 47, 20, 31, 38, 43, 25])
 
     def test_round_effects(self):
         def shown(round_no, *history):

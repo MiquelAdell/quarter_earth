@@ -86,7 +86,8 @@ def available(round_no, active, retained, row):
             or (c["id"] == 7 and round_no == 3 and hungry)
         )
         and set(c["requires"]) <= set(active)
-        and not (c["id"] == 42 and (6 in active or 40 in active or 40 in retained))
+        # Projects that leave this one little or nothing to do. See audit.py.
+        and not set(c.get("overlaps", ())) & {*active, *retained}
     ]
     deck = retained + [c["id"] for c in sorted(eligible, key=priority)]
     check(len(deck) >= 8, "Insufficient eligible projects")
@@ -204,7 +205,10 @@ def mandates(row, funded):
 def session(data, model=simulate):
     n, order, history = data["tables"], data["order"], data["history"]
     check(
-        n in (4, 5) and sorted(order) == list(range(n)) and len(history) <= 5,
+        n in (4, 5)
+        and sorted(order) == list(range(n))
+        and isinstance(history, (list, tuple))
+        and len(history) <= 5,
         "Invalid session",
     )
     agenda_order = data.get("agendaOrder", order)

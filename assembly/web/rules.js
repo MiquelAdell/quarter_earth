@@ -102,10 +102,8 @@ export function createRules(cardList, regions) {
           (c.id === 22 && round === 3 && row.bio >= 110) ||
           (c.id === 7 && round === 3 && hungry)) &&
         within(c.requires, active) &&
-        !(
-          c.id === 42 &&
-          (active.includes(6) || active.includes(40) || retained.includes(40))
-        ),
+        // Projects that leave this one little or nothing to do. See audit.py.
+        !c.overlaps?.some((id) => active.includes(id) || retained.includes(id)),
     );
     const deck = [
       ...retained,
@@ -249,7 +247,10 @@ export function createRules(cardList, regions) {
       list.length === n &&
       list.toSorted(ascending).every((v, i) => v === i);
     check(
-      [4, 5].includes(n) && permutation(order) && history.length <= ROUNDS,
+      [4, 5].includes(n) &&
+        permutation(order) &&
+        Array.isArray(history) &&
+        history.length <= ROUNDS,
       "Invalid session",
     );
     const agendaOrder = "agendaOrder" in data ? data.agendaOrder : order;
