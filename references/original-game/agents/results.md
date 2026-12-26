@@ -43,6 +43,8 @@ Steps that the change makes impossible are refused, so these are comparisons of 
 
 The assembly starts in 2027 at 1.49 °C and 60 Gt. Its lower limit for warming is therefore higher than the original's. Emissions and biodiversity pressure can come close.
 
+**The original's 1.1 °C in 2022 is only a starting value on screen.** Its climate model gives 1.36 °C for 2023 and 1.48 °C for 2027 without intervention, almost the same as the assembly. The later start costs about 0.15 °C at the outset, not 0.39 °C.
+
 Best games found with the 53 cards of `feature/production-shift-cards`, no geoengineering, two searches of 45 seconds each. Costs were not rebalanced:
 
 | Cards | Warming 2052 | Emissions 2052 | Biodiversity pressure |
@@ -59,3 +61,23 @@ The bundles were three. The best games used the first two and never the third:
 3. Direct Air Capture (#19) got its first four upgrades.
 
 The assembly also lacks the culture and education policies that most agents used, such as the Animal Liberationist Curriculum and Rien Faire.
+
+## What was built
+
+On `feature/production-shift-cards`, 2026-12-26:
+
+- **Clean Industry** (#47) joins the four projects, for 40 PC in round 3 with a five-year delay. The trial had it in round 2 with ten years. Both come online in 2042, and round 2 had no free slot.
+- **Restore Ecosystems** (#54) is a card of its own, for 45 PC in round 4. Indigenous Sovereignty stays as it was.
+- **Electrify Road Vehicles** (#42) moved from round 5 to round 2, has no prerequisite and costs 40 PC. In a strong plan without other car projects it cuts 11 Gt and 0.10 °C. In round 5 it changed warming by 0.00 °C.
+- **Solar Push** (#9) starts in its first year. Effect about 0.01 °C.
+
+Best games found, 40 seconds per search:
+
+| Search | Warming 2052 | Emissions 2052 | Biodiversity pressure |
+|---|---|---|---|
+| No geoengineering, two seeds | 1.69 °C | −1 and 0 Gt | 40 and 33 |
+| With geoengineering, for the three winning conditions | 0.96 °C | 5 Gt | 28 |
+
+No search met all three conditions (1.0 °C, 0 Gt, 20). The first with these cards but electric vehicles at 30 PC came to 0.97 °C, 4 Gt and 26.
+
+Mass Electrification (#15) is the strongest card: about −19 Gt and −0.22 °C with a clean grid, for 35 PC. It is probably underpriced.
