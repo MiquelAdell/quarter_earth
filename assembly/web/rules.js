@@ -105,7 +105,7 @@ export function createRules(cardList, regions) {
     const urgent = ({ id }) =>
       (hungry && [3, 7, 13, 30, 37, 32, 28, 34].includes(id)) ||
       (row.power < 99.9 && [4, 43, 49].includes(id)) ||
-      (row.bio > 110 && [22, 29, 28].includes(id));
+      (row.bio > 110 && [21, 22, 29, 28].includes(id));
     const eligible = cardList.filter(
       (c) =>
         (c.round === round ||

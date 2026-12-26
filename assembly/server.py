@@ -82,7 +82,7 @@ def available(round_no, active, retained, row):
             or row["power"] < 99.9
             and i in (4, 43, 49)
             or row["bio"] > 110
-            and i in (22, 29, 28)
+            and i in (21, 22, 29, 28)
         )
         return (not urgent, c["rank"])
 
@@ -108,6 +108,11 @@ def keepable(deck, retained, year):
     return [
         i for i in deck if i not in retained and year + 5 + CARDS[i]["delay"] <= 2052
     ]
+
+
+def permutation(order, n):
+    # Python counts True as 1, but JSON true is not a region.
+    return all(type(i) is int for i in order) and sorted(order) == list(range(n))
 
 
 def passes(tables, order, index, votes):
@@ -216,13 +221,13 @@ def session(data, model=simulate):
     n, order, history = data["tables"], data["order"], data["history"]
     check(
         n in (4, 5)
-        and sorted(order) == list(range(n))
+        and permutation(order, n)
         and isinstance(history, (list, tuple))
         and len(history) <= 5,
         "Invalid session",
     )
     agenda_order = data.get("agendaOrder", order)
-    check(sorted(agenda_order) == list(range(n)), "Invalid agenda order")
+    check(permutation(agenda_order, n), "Invalid agenda order")
     actions = []
     for index, d in enumerate(history):
         passed = passes(n, order, index, d["votes"])

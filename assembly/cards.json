@@ -138,7 +138,7 @@
         ]
       }
     ],
-    "rank": 6,
+    "rank": 12,
     "art": "1F50C",
     "category": "ene",
     "theme": [
@@ -314,9 +314,9 @@
       "Impulso solar"
     ],
     "text": [
-      "25% of electricity moves from coal to solar.",
-      "El 25% de l’electricitat passa del carbó a la solar.",
-      "El 25% de la electricidad pasa del carbón a la solar."
+      "25% of electricity moves from coal to solar. Panels are quick to install, so the change starts straight away.",
+      "El 25% de l’electricitat passa del carbó a la solar. Les plaques s’instal·len de pressa i el canvi comença de seguida.",
+      "El 25% de la electricidad pasa del carbón a la solar. Las placas se instalan deprisa y el cambio empieza enseguida."
     ],
     "source": "Solar Push",
     "effects": [
@@ -335,7 +335,8 @@
       "Energy",
       "Energia",
       "Energía"
-    ]
+    ],
+    "gradual": true
   },
   {
     "id": 10,
@@ -405,7 +406,7 @@
         ]
       }
     ],
-    "rank": 3,
+    "rank": 4,
     "art": "E2D4",
     "category": "ene",
     "theme": [
@@ -486,7 +487,7 @@
         ]
       }
     ],
-    "rank": 2,
+    "rank": 3,
     "art": "1F957",
     "category": "foo",
     "theme": [
@@ -807,7 +808,7 @@
         ]
       }
     ],
-    "rank": 10,
+    "rank": 11,
     "art": "1F9A9",
     "category": "bio",
     "theme": [
@@ -1089,7 +1090,7 @@
         ]
       }
     ],
-    "rank": 9,
+    "rank": 10,
     "art": "1F333",
     "category": "foo",
     "theme": [
@@ -1243,7 +1244,7 @@
         ]
       }
     ],
-    "rank": 8,
+    "rank": 9,
     "art": "1FAB1",
     "category": "foo",
     "theme": [
@@ -1361,7 +1362,7 @@
         ]
       }
     ],
-    "rank": 11,
+    "rank": 10,
     "art": "1F404",
     "category": "foo",
     "theme": [
@@ -1413,7 +1414,7 @@
         ]
       }
     ],
-    "rank": 5,
+    "rank": 6,
     "art": "1F3E1",
     "category": "soc",
     "theme": [
@@ -1615,6 +1616,9 @@
       "Infrastructure",
       "Infraestructures",
       "Infraestructuras"
+    ],
+    "overlaps": [
+      42
     ]
   },
   {
@@ -1653,16 +1657,9 @@
   },
   {
     "id": 42,
-    "round": 5,
-    "cost": 30,
-    "requires": [
-      15
-    ],
-    "overlaps": [
-      6,
-      40,
-      51
-    ],
+    "round": 2,
+    "cost": 40,
+    "requires": [],
     "delay": 5,
     "name": [
       "Electrify Road Vehicles",
@@ -1670,9 +1667,9 @@
       "Electrificar los vehículos de carretera"
     ],
     "text": [
-      "Replace the fuel still used in road transport with more efficient electric vehicles.",
-      "Substitueix el combustible que encara fa servir el transport per carretera per vehicles elèctrics més eficients.",
-      "Sustituye el combustible que aún usa el transporte por carretera por vehículos eléctricos más eficientes."
+      "Replace petrol and diesel on the roads with electric vehicles. The cleaner the electricity, the more emissions fall.",
+      "Substitueix la gasolina i el dièsel de les carreteres per vehicles elèctrics. Com més neta és l’electricitat, més baixen les emissions.",
+      "Sustituye la gasolina y el diésel de las carreteras por vehículos eléctricos. Cuanto más limpia es la electricidad, más bajan las emisiones."
     ],
     "source": "Electrify Road Vehicles",
     "effects": [
@@ -1697,7 +1694,7 @@
         ]
       }
     ],
-    "rank": 0,
+    "rank": 2,
     "art": "1F697",
     "category": "cit",
     "theme": [
@@ -1858,21 +1855,21 @@
   },
   {
     "id": 47,
-    "round": 4,
-    "cost": 25,
+    "round": 3,
+    "cost": 40,
     "requires": [],
-    "delay": 10,
+    "delay": 5,
     "name": [
-      "Low-Carbon Concrete",
-      "Formigó baix en carboni",
-      "Hormigón bajo en carbono"
+      "Clean Industry",
+      "Indústria neta",
+      "Industria limpia"
     ],
     "text": [
-      "Reduce cement industry carbon emissions.",
-      "Redueix les emissions de carboni de la indústria del ciment.",
-      "Reduce las emisiones de carbono de la industria del cemento."
+      "Low-carbon concrete, electric steel furnaces, cleaner ships and wooden buildings. Steel needs more electricity.",
+      "Formigó baix en carboni, forns elèctrics per a l’acer, vaixells més nets i edificis de fusta. L’acer necessita més electricitat.",
+      "Hormigón bajo en carbono, hornos eléctricos para el acero, barcos más limpios y edificios de madera. El acero necesita más electricidad."
     ],
-    "source": "Carbon-Negative Concrete",
+    "source": "Clean Industry",
     "effects": [
       {
         "ModifyIndustryByproducts": [
@@ -1880,9 +1877,48 @@
           "Co2",
           -0.5
         ]
+      },
+      {
+        "ModifyIndustryResources": [
+          "d630701f-8c2d-4a1f-b5fb-d92ad9199d57",
+          "Fuel",
+          -1.0
+        ]
+      },
+      {
+        "ModifyIndustryResourcesAmount": [
+          "d630701f-8c2d-4a1f-b5fb-d92ad9199d57",
+          "Electricity",
+          20.7
+        ]
+      },
+      {
+        "ModifyIndustryDemand": [
+          "d630701f-8c2d-4a1f-b5fb-d92ad9199d57",
+          -0.45
+        ]
+      },
+      {
+        "ModifyIndustryResources": [
+          "3e171a02-8708-47ea-a10c-66e9c199f383",
+          "Fuel",
+          -0.66
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Emissions",
+          -0.367
+        ]
+      },
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -1.0
+        ]
       }
     ],
-    "rank": 0,
+    "rank": 3,
     "art": "1F3D7",
     "category": "cit",
     "theme": [
@@ -1893,21 +1929,21 @@
   },
   {
     "id": 48,
-    "round": 2,
+    "round": 4,
     "cost": 20,
     "requires": [
       9
     ],
-    "delay": 10,
+    "delay": 5,
     "name": [
       "Solar cell research",
       "Recerca en cèl·lules solars",
       "Investigación en células solares"
     ],
     "text": [
-      "Research higher yields per solar panel. Benefits arrive in ten years.",
-      "Investiga com millorar el rendiment de les plaques solars. Resultats en deu anys.",
-      "Investiga cómo mejorar el rendimiento de las placas solares. Resultados en diez años."
+      "Research panels that produce more electricity on less land.",
+      "Investiga plaques que produeixin més electricitat amb menys terra.",
+      "Investiga placas que produzcan más electricidad con menos tierra."
     ],
     "source": "Next-Gen Solar PV",
     "effects": [
@@ -1918,7 +1954,7 @@
         ]
       }
     ],
-    "rank": 4,
+    "rank": 8,
     "art": "E1D6",
     "category": "ene",
     "theme": [
@@ -2079,7 +2115,7 @@
         ]
       }
     ],
-    "rank": 3,
+    "rank": 4,
     "art": "1F4A7",
     "category": "ene",
     "theme": [
@@ -2115,7 +2151,7 @@
         ]
       }
     ],
-    "rank": 4,
+    "rank": 5,
     "art": "1F404",
     "category": "foo",
     "theme": [
@@ -2126,6 +2162,49 @@
     "overlaps": [
       13,
       14
+    ]
+  },
+  {
+    "id": 54,
+    "round": 4,
+    "cost": 45,
+    "requires": [],
+    "delay": 5,
+    "name": [
+      "Restore Ecosystems",
+      "Restaurar els ecosistemes",
+      "Restaurar los ecosistemas"
+    ],
+    "text": [
+      "Restore and protect another 25% of land. Nature recovers and absorbs CO₂. If farming has not freed land first, food and energy run short.",
+      "Restaura i protegeix un altre 25% del sòl. La natura es recupera i absorbeix CO₂. Si abans no s’ha alliberat terra agrícola, faltaran aliments i energia.",
+      "Restaura y protege otro 25% del suelo. La naturaleza se recupera y absorbe CO₂. Si antes no se ha liberado tierra agrícola, faltarán alimentos y energía."
+    ],
+    "source": "Remediate and Protect Ecosystems",
+    "effects": [
+      {
+        "ProtectLand": 0.25
+      },
+      {
+        "WorldVariable": [
+          "ExtinctionRate",
+          -10.0
+        ]
+      },
+      {
+        "WorldVariable": [
+          "Emissions",
+          -5.0
+        ]
+      }
+    ],
+    "rank": 0,
+    "art": "1F331",
+    "category": "bio",
+    "theme": [
+      "Biodiversity",
+      "Biodiversitat",
+      "Biodiversidad"
     ]
   }
 ]

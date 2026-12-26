@@ -149,9 +149,9 @@ def broken(rng, data):
         elif change == "drop":
             target[key].pop(i)
         elif isinstance(target[key][i], list) and target[key][i]:
-            target[key][i][0] = rng.randint(1, 53)
+            target[key][i][0] = rng.randint(1, 54)
         elif key != "history":
-            target[key][i] = rng.randint(1, 53)
+            target[key][i] = rng.randint(1, 54)
     else:
         target[key] = rng.choice(WRONG)
     return data

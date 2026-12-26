@@ -68,7 +68,7 @@ class Workshop(unittest.TestCase):
 
         # A first and a second choice pool: 15 + 15 pays exactly 30.
         self.assertEqual(
-            funded(75, [10, 12, 13], [12, 19, 21], [24, 27, 42], [19, 27, 13], [42, 24, 10]),
+            funded(75, [10, 12, 13], [12, 19, 21], [24, 27, 43], [19, 27, 13], [43, 24, 10]),
             [(12, [0, 1]), (24, [2, 4])],
         )
         # Region 0 has 7 PC left after its first choice. The others cover the rest.
@@ -116,11 +116,12 @@ class Workshop(unittest.TestCase):
 
     def test_deferred(self):
         start = vote([9, 1])
-        self.assertIn(48, play(start)["deck"])
-        self.assertNotIn(48, play(vote())["deck"])
-        self.assertEqual(play(start, vote([48]))["pending"], [48])
-        self.assertEqual(play(start, vote([48]), vote())["online"], [48])
-        self.assertEqual(len(CARDS), 53)
+        self.assertIn(15, play(start)["deck"])
+        self.assertNotIn(15, play(vote())["deck"])
+        # Direct Air Capture needs nothing before it and takes ten years.
+        self.assertEqual(play(start, vote([19]))["pending"], [19])
+        self.assertEqual(play(start, vote([19]), vote())["online"], [19])
+        self.assertEqual(len(CARDS), 54)
 
     def test_remedies(self):
         def deck(**change):
@@ -135,9 +136,11 @@ class Workshop(unittest.TestCase):
 
     def test_overlaps(self):
         row = dict(land=70, food=100, power=100, bio=100)
-        self.assertIn(42, available(5, [15], [], row))
-        for active, retained in (([15, 6], []), ([15, 6, 40], []), ([15], [40])):
-            self.assertNotIn(42, available(5, active, retained, row))
+        # Banning cars leaves little to do for electric vehicles, and the reverse.
+        self.assertIn(42, available(2, [6], [], row))
+        self.assertIn(40, available(3, [6], [], row))
+        for active, retained in (([6, 42], []), ([6], [42])):
+            self.assertNotIn(40, available(3, active, retained, row))
 
     def test_production_shifts(self):
         shifts = {
@@ -171,6 +174,14 @@ class Workshop(unittest.TestCase):
         self.assertGreater(change(52), 0)
         self.assertGreater(change(53), 0)
         self.assertLess(change(52, [9, 10], [51]), 0)
+
+    def test_restoration_needs_free_land(self):
+        # The card text says that food and energy run short without it.
+        crowded = simulate(((2042, 54),))[-1]
+        self.assertGreater(crowded["land"], 100)
+        self.assertLess(min(crowded["food"], crowded["power"]), 90)
+        freed = simulate(((2032, 13), (2042, 54)))[-1]
+        self.assertGreaterEqual(min(freed["food"], freed["power"]), 98)
 
     def test_gradual_shifts_arrive_without_a_shortage(self):
         before = tuple((2027, i) for i in (9, 10)) + ((2032, 51),)
@@ -210,7 +221,7 @@ class Workshop(unittest.TestCase):
 
         self.assertEqual(deck()[:3], [34, 32, 28])
         for active in ([13], [13, 14]):
-            self.assertEqual(deck(*active), [32, 28, 47, 20, 31, 38, 43, 25])
+            self.assertEqual(deck(*active), [32, 28, 54, 20, 31, 38, 43, 25])
 
     def test_round_effects(self):
         def shown(round_no, *history):
@@ -230,10 +241,10 @@ class Workshop(unittest.TestCase):
         climate = {"temp": -1, "mood": 1}
         self.assertEqual({i: p["later"] for i, p in saving.items()}, {1: climate, 2: {}, 33: climate})
         # A ten-year project appears when funded and again when it is ready.
-        rounds = [vote([9]), vote([48]), vote()]
+        rounds = [vote([9]), vote([19]), vote()]
         funded = shown(1, *rounds)
-        self.assertEqual(funded, {48: {**funded[48], "online": 2042, "now": {}}})
-        self.assertEqual(list(shown(2, *rounds)), [48])
+        self.assertEqual(funded, {19: {**funded[19], "online": 2042, "now": {}}})
+        self.assertEqual(list(shown(2, *rounds)), [19])
         # The last round has nothing left to come.
         final = shown(4, *rounds, vote(), vote([44]))
         self.assertEqual(final[44]["later"], {})
@@ -264,7 +275,7 @@ class Workshop(unittest.TestCase):
                 [[33, 6], [], [], [34], []],
             ),
             (
-                [[1, 10, 9, 3], [15, 6, 48, 33], [17, 23, 36], [24, 47, 25, 38], [34, 45, 44, 50]],
+                [[1, 10, 9, 3], [15, 6, 42, 33], [17, 23, 36], [24, 31, 25, 38], [34, 45, 44, 50]],
                 [[33, 6], [], [], [43, 34], []],
             ),
         ]
@@ -279,9 +290,9 @@ class Workshop(unittest.TestCase):
                 5,
                 [
                     [9, 10, 6, 1],
-                    [51, 15, 48],
+                    [51, 15, 42],
                     [17, 26, 36],
-                    [43, 47, 38, 31],
+                    [43, 25, 38, 31],
                     [46, 50, 44],
                 ],
                 {},

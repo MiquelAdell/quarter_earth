@@ -749,7 +749,7 @@ PRINTING = {
                         "table",
                         [
                             ["Pages", "Material", "Copies"],
-                            ["1–6", "53 project cards", "One set per table plus one for the assembly. Six sets for five tables, five for four."],
+                            ["1–6", "54 project cards", "One set per table plus one for the assembly. Six sets for five tables, five for four."],
                             ["7", "Regions", "One per table"],
                             ["8", "Ministries", "One per table"],
                             ["9", "Table reference", "One per table"],
@@ -798,7 +798,7 @@ PRINTING = {
                         "table",
                         [
                             ["Pàgines", "Material", "Còpies"],
-                            ["1–6", "53 cartes de projectes", "Un joc per taula i un per a l’assemblea. Sis jocs per a cinc taules, cinc per a quatre."],
+                            ["1–6", "54 cartes de projectes", "Un joc per taula i un per a l’assemblea. Sis jocs per a cinc taules, cinc per a quatre."],
                             ["7", "Regions", "Una per taula"],
                             ["8", "Ministeris", "Una per taula"],
                             ["9", "Referència de taula", "Una per taula"],
@@ -847,7 +847,7 @@ PRINTING = {
                         "table",
                         [
                             ["Páginas", "Material", "Copias"],
-                            ["1–6", "53 cartas de proyectos", "Un juego por mesa y uno para la asamblea. Seis juegos para cinco mesas, cinco para cuatro."],
+                            ["1–6", "54 cartas de proyectos", "Un juego por mesa y uno para la asamblea. Seis juegos para cinco mesas, cinco para cuatro."],
                             ["7", "Regiones", "Una por mesa"],
                             ["8", "Ministerios", "Una por mesa"],
                             ["9", "Referencia de mesa", "Una por mesa"],

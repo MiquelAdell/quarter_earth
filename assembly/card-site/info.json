@@ -253,9 +253,9 @@
       "Las placas solares sustituyen una gran parte de la electricidad mundial hecha con carbón."
     ],
     "for": [
-      "Coal is the dirtiest and deadliest source of electricity. Solar is among the safest. It supplied 7% of the world’s electricity in 2024 and is growing fast.",
-      "El carbó és la font d’electricitat més bruta i mortal. La solar és de les més segures. El 2024 va cobrir el 7% de l’electricitat mundial i creix de pressa.",
-      "El carbón es la fuente de electricidad más sucia y mortal. La solar es de las más seguras. En 2024 cubrió el 7% de la electricidad mundial y crece deprisa."
+      "Coal is the dirtiest and deadliest source of electricity. Solar is among the safest. Its output doubled in the three years to 2025, when it supplied almost 9% of the world’s electricity.",
+      "El carbó és la font d’electricitat més bruta i mortal. La solar és de les més segures. En els tres anys fins al 2025 va doblar la producció i va arribar a gairebé el 9% de l’electricitat mundial.",
+      "El carbón es la fuente de electricidad más sucia y mortal. La solar es de las más seguras. En los tres años hasta 2025 dobló su producción y llegó a casi el 9% de la electricidad mundial."
     ],
     "against": [
       "Panels produce nothing at night, so a grid with a lot of solar needs storage, links to other grids or flexible demand. Solar farms also take up land.",
@@ -280,6 +280,10 @@
       {
         "title": "Our World in Data: Safest and cleanest energy",
         "url": "https://ourworldindata.org/safest-sources-of-energy"
+      },
+      {
+        "title": "Ember: Global Electricity Review 2026",
+        "url": "https://ember-energy.org/latest-insights/global-electricity-review-2026/"
       }
     ],
     "daybreak": 1014
@@ -1401,9 +1405,9 @@
       "Los coches, autobuses y camiones de gasolina o diésel se sustituyen por vehículos eléctricos."
     ],
     "for": [
-      "Electric vehicles have no exhaust fumes, so city air gets cleaner. As the electricity gets cleaner, so does every trip.",
-      "Els vehicles elèctrics no treuen fums i l’aire de les ciutats millora. Com més neta és l’electricitat, més net és cada trajecte.",
-      "Los vehículos eléctricos no echan humos y el aire de las ciudades mejora. Cuanto más limpia es la electricidad, más limpio es cada trayecto."
+      "In 2025 a quarter of all new cars sold were electric. They have no exhaust fumes, so city air gets cleaner. As the electricity gets cleaner, so does every trip.",
+      "El 2025 una quarta part dels cotxes nous venuts ja eren elèctrics. No treuen fums i l’aire de les ciutats millora. Com més neta és l’electricitat, més net és cada trajecte.",
+      "En 2025 una cuarta parte de los coches nuevos vendidos ya eran eléctricos. No echan humos y el aire de las ciudades mejora. Cuanto más limpia es la electricidad, más limpio es cada trayecto."
     ],
     "against": [
       "With coal power, much of the benefit disappears. Batteries need mined metals. An electric car also takes up as much street space as any other.",
@@ -1424,7 +1428,12 @@
         "url": "https://es.wikipedia.org/wiki/Veh%C3%ADculo_el%C3%A9ctrico"
       }
     },
-    "sources": [],
+    "sources": [
+      {
+        "title": "IEA: Global EV Outlook 2026",
+        "url": "https://www.iea.org/reports/global-ev-outlook-2026/executive-summary"
+      }
+    ],
     "daybreak": 1075
   },
   "43": {
@@ -1566,19 +1575,19 @@
   },
   "47": {
     "what": [
-      "New kinds of cement and concrete give off less CO₂, or absorb some while they harden.",
-      "Nous tipus de ciment i formigó desprenen menys CO₂, o n’absorbeixen una part mentre s’endureixen.",
-      "Nuevos tipos de cemento y hormigón desprenden menos CO₂, o absorben una parte mientras se endurecen."
+      "Cement and concrete that give off less CO₂, steel made in electric furnaces, ships that burn less fuel and more buildings made of wood.",
+      "Ciment i formigó que desprenen menys CO₂, acer fet en forns elèctrics, vaixells que cremen menys combustible i més edificis de fusta.",
+      "Cemento y hormigón que desprenden menos CO₂, acero hecho en hornos eléctricos, barcos que queman menos combustible y más edificios de madera."
     ],
     "for": [
-      "Concrete causes between 4% and 8% of the world’s CO₂ emissions. Most of that comes from making cement.",
-      "El formigó causa entre el 4% i el 8% de les emissions mundials de CO₂. La major part ve de la fabricació del ciment.",
-      "El hormigón causa entre el 4% y el 8% de las emisiones mundiales de CO₂. La mayor parte viene de la fabricación del cemento."
+      "Concrete causes between 4% and 8% of the world’s CO₂ emissions, and steel is another large source. Neither can be solved by cleaning up power stations alone.",
+      "El formigó causa entre el 4% i el 8% de les emissions mundials de CO₂, i l’acer n’és una altra font important. Cap dels dos no se soluciona només amb centrals elèctriques netes.",
+      "El hormigón causa entre el 4% y el 8% de las emisiones mundiales de CO₂, y el acero es otra fuente importante. Ninguno de los dos se soluciona solo con centrales eléctricas limpias."
     ],
     "against": [
-      "Clean fuel alone does not solve it, because the CO₂ comes mainly from a chemical reaction in the limestone. New mixes must also prove that they are safe and last for decades.",
-      "Amb combustible net no n’hi ha prou, perquè el CO₂ ve sobretot d’una reacció química de la pedra calcària. Les mescles noves també han de demostrar que són segures i duren dècades.",
-      "No basta con combustible limpio, porque el CO₂ viene sobre todo de una reacción química de la piedra caliza. Las mezclas nuevas también deben demostrar que son seguras y duran décadas."
+      "Electric furnaces work best with scrap steel, and there is not enough of it. More wooden buildings need more forest. New concrete mixes must prove that they are safe and last for decades.",
+      "Els forns elèctrics funcionen millor amb ferralla, i no n’hi ha prou. Més edificis de fusta demanen més bosc. Les mescles noves de formigó han de demostrar que són segures i duren dècades.",
+      "Los hornos eléctricos funcionan mejor con chatarra, y no hay suficiente. Más edificios de madera exigen más bosque. Las mezclas nuevas de hormigón deben demostrar que son seguras y duran décadas."
     ],
     "wikipedia": {
       "en": {
@@ -1591,7 +1600,12 @@
       }
     },
     "sources": [],
-    "daybreak": 1066
+    "daybreak": 1066,
+    "game": [
+      "This card joins four projects of the original game: concrete, steel, ships and wooden buildings.",
+      "Aquesta carta ajunta quatre projectes del joc original: formigó, acer, vaixells i edificis de fusta.",
+      "Esta carta une cuatro proyectos del juego original: hormigón, acero, barcos y edificios de madera."
+    ]
   },
   "48": {
     "what": [
@@ -1830,6 +1844,48 @@
       {
         "title": "Sinke et al. 2023: Life cycle assessment of cultivated meat",
         "url": "https://link.springer.com/article/10.1007/s11367-022-02128-8"
+      }
+    ]
+  },
+  "54": {
+    "what": [
+      "Damaged forests, wetlands and grasslands are cleaned up, replanted and then protected.",
+      "Es netegen boscos, zones humides i prats degradats, s’hi torna a plantar i després es protegeixen.",
+      "Se limpian bosques, humedales y praderas degradados, se replantan y después se protegen."
+    ],
+    "for": [
+      "Restored land gives species room to return, and growing plants take CO₂ from the air. Countries have agreed to have 30% of degraded ecosystems under restoration by 2030.",
+      "La terra restaurada dona espai perquè tornin les espècies, i les plantes que creixen retiren CO₂ de l’aire. Els països han acordat tenir en restauració el 30% dels ecosistemes degradats el 2030.",
+      "La tierra restaurada da espacio para que vuelvan las especies, y las plantas que crecen retiran CO₂ del aire. Los países han acordado tener en restauración el 30% de los ecosistemas degradados en 2030."
+    ],
+    "against": [
+      "It needs land that today mostly feeds people and livestock. Recovery takes decades, and planting the wrong trees can harm the place it was meant to help.",
+      "Necessita terra que avui sobretot alimenta persones i bestiar. La recuperació demana dècades, i plantar arbres inadequats pot perjudicar el lloc que es volia ajudar.",
+      "Necesita tierra que hoy sobre todo alimenta a personas y ganado. La recuperación exige décadas, y plantar árboles inadecuados puede perjudicar el lugar que se quería ayudar."
+    ],
+    "game": [
+      "In the original game this project has four steps. The card gives the effect of the last one.",
+      "Al joc original aquest projecte té quatre passos. La carta dona l’efecte de l’últim.",
+      "En el juego original este proyecto tiene cuatro pasos. La carta da el efecto del último."
+    ],
+    "wikipedia": {
+      "en": {
+        "title": "Restoration ecology",
+        "url": "https://en.wikipedia.org/wiki/Restoration_ecology"
+      },
+      "ca": {
+        "title": "Restauració ecològica",
+        "url": "https://ca.wikipedia.org/wiki/Restauraci%C3%B3_ecol%C3%B2gica"
+      },
+      "es": {
+        "title": "Restauración ecológica",
+        "url": "https://es.wikipedia.org/wiki/Restauraci%C3%B3n_ecol%C3%B3gica"
+      }
+    },
+    "sources": [
+      {
+        "title": "Convention on Biological Diversity: Target 2",
+        "url": "https://www.cbd.int/gbf/targets/2"
       }
     ]
   }
