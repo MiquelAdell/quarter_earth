@@ -48,8 +48,9 @@ function set_emissions(h, scenario, wasm) {
   });
 }
 
-async function initHector(config, outputs) {
-  return new wasmHector().then((wasm) => {
+// `options` go to Emscripten, for example to supply a compiled module.
+async function initHector(config, outputs, options) {
+  return new wasmHector(options).then((wasm) => {
     const hector = new wasm.Hector();
 
     // Set config
