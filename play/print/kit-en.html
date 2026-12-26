@@ -1,0 +1,357 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>AlmostHalfEarth · Assembly kit</title><link rel="icon" href="data:," /><style>.ene {
+  --paper: #ffba25;
+  --hill: #963603;
+}
+.bio {
+  --paper: #96ed8b;
+  --hill: #006046;
+}
+.foo {
+  --paper: #ff8271;
+  --hill: #9f1935;
+}
+.cit {
+  --paper: #5ecdfa;
+  --hill: #084896;
+}
+.cli {
+  --paper: #4cead8;
+  --hill: #005969;
+}
+.soc {
+  --paper: #c19afa;
+  --hill: #5c318b;
+}
+.poster {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(145deg, #fff1bc -22%, var(--paper) 63%);
+}
+.poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.23) brightness(1.1);
+  mix-blend-mode: multiply;
+}
+.poster::before,
+.poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.poster::before {
+  z-index: 1;
+  background: #102745;
+  mix-blend-mode: screen;
+}
+.poster::after {
+  z-index: 2;
+  background: radial-gradient(circle, #0c212d 0.38px, transparent 0.64px) 0
+    0/2.5px 2.5px;
+  opacity: 0.18;
+}
+.poster span {
+  z-index: 3;
+}
+.poster .photo-1,
+.poster img[src$="/1.jpg"] {
+  filter: grayscale(100%) contrast(1.05) brightness(1.65);
+}
+.poster .photo-2,
+.poster img[src$="/2.jpg"] {
+  object-position: 50% 24%;
+}
+.poster .photo-29,
+.poster img[src$="/29.jpg"] {
+  object-position: 50% 20%;
+}
+.poster .photo-25,
+.poster img[src$="/25.jpg"] {
+  object-position: 50% 30%;
+}
+.poster .photo-1,
+.poster img[src$="/1.jpg"] {
+  object-position: 50% 35%;
+}
+.poster .photo-14,
+.poster img[src$="/14.jpg"] {
+  object-position: 50% 65%;
+}
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+  print-color-adjust: exact;
+}
+body {
+  margin: 0;
+  color: #153a34;
+  font: 11pt/1.35 system-ui;
+}
+section {
+  width: 210mm;
+  height: 296mm;
+  padding: 10mm;
+  break-after: page;
+  margin: auto;
+}
+section:last-child {
+  break-after: auto;
+}
+h2 {
+  font-size: 16pt;
+  margin: 0 0 4mm;
+  border-bottom: 1pt solid;
+  padding-bottom: 2mm;
+  white-space: pre;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 60mm);
+  gap: 4mm;
+  justify-content: center;
+}
+article {
+  height: 81mm;
+  position: relative;
+  padding: 4mm;
+  border: 0.25mm dashed #85a398;
+  overflow-wrap: anywhere;
+}
+article small {
+  white-space: pre;
+  font-weight: 700;
+  color: #236558;
+}
+h3 {
+  margin: 3mm 0 2mm;
+  font-size: 13pt;
+  line-height: 1.13;
+}
+article p {
+  font-size: 10pt;
+  margin: 0;
+}
+b {
+  position: absolute;
+  bottom: 4mm;
+  left: 4mm;
+  right: 4mm;
+  font-size: 9pt;
+}
+.marker {
+  height: 23mm;
+  text-align: center;
+  padding: 1mm;
+}
+.marker h3 {
+  margin: 3mm 0;
+  font-size: 10pt;
+}
+.write {
+  height: 115mm;
+  background: repeating-linear-gradient(white 0 9.7mm, #baccc8 9.7mm 10mm)
+    bottom/100% 60mm no-repeat;
+}
+.square {
+  height: 50mm;
+  width: 50mm;
+  border: 1px solid;
+  text-align: center;
+}
+.press .grid {
+  gap: 6mm;
+}
+.press article {
+  border: 0;
+  background: #eff6f0;
+  box-shadow: 0 0 0 3mm #eff6f0;
+  outline: 0.15mm dotted #8aa89b;
+}
+.press .write {
+  background: repeating-linear-gradient(#eff6f0 0 9.7mm, #baccc8 9.7mm 10mm)
+    bottom/100% 60mm no-repeat;
+}
+@media screen {
+  body {
+    background: #dce7df;
+  }
+  section {
+    background: white;
+    margin: 1rem auto;
+  }
+}
+article.project {
+  border: 0.2mm solid #233b42;
+  background: #fffbef;
+  padding: 0;
+  color: #112f39;
+}
+.project .poster {
+  height: 30mm;
+}
+.project small {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1mm 2.8mm;
+  background: var(--paper);
+  color: #102641;
+  border-block: 0.3mm solid #102641;
+  font:
+    700 9pt/1.2 Arial,
+    sans-serif;
+}
+.project h3 {
+  margin: 2.2mm 3mm 1.2mm;
+  font:
+    900 12.5pt/1.04 "Avenir Next Condensed",
+    "Arial Narrow",
+    sans-serif;
+}
+.project p {
+  margin: 0 3mm;
+  font:
+    10pt/1.13 Arial,
+    sans-serif;
+}
+.project b {
+  bottom: 2.2mm;
+  left: 3mm;
+  right: 3mm;
+  font:
+    700 8.5pt/1 Arial,
+    sans-serif;
+  color: var(--hill);
+}
+.press .project {
+  box-shadow: 0 0 0 3mm var(--hill);
+}
+.region h4 {
+  margin: 2.5mm 0 0.8mm;
+  font: 700 8pt/1.1 Arial, sans-serif;
+}
+.region ul {
+  margin: 0;
+  padding-left: 4mm;
+  font: 9.5pt/1.2 Arial, sans-serif;
+}
+.credit {
+  position: absolute;
+  bottom: 4mm;
+  left: 11mm;
+  font: 8pt Arial;
+}
+section {
+  position: relative;
+}
+.sources {
+  font:
+    9.5pt/1.1 Arial,
+    sans-serif;
+}
+.sources p {
+  margin: 0 0 1.65mm;
+}
+.sources a {
+  color: #174152;
+  text-decoration: underline;
+}
+
+section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  color: #102641;
+  font:
+    900 17pt/1.1 "Avenir Next Condensed",
+    sans-serif;
+}
+section > h2::before {
+  content: "";
+  width: 8mm;
+  height: 8mm;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(
+    #ffbf26 25%,
+    #ff7152 25% 50%,
+    #91e982 50% 75%,
+    #6ccdf9 75%
+  );
+}
+section > h2::after {
+  content: "";
+  width: 20mm;
+  height: 6mm;
+  transform: skew(-22deg);
+  margin-left: auto;
+  background: repeating-linear-gradient(
+    90deg,
+    #ff7152 0 2.5mm,
+    #ffbf26 2.5mm 5mm,
+    #91e982 5mm 7.5mm,
+    #6ccdf9 7.5mm 10mm
+  );
+}
+.reference {
+  columns: 2;
+  column-gap: 8mm;
+  font-size: 10pt;
+}
+.reference .topic {
+  break-inside: avoid;
+  margin-bottom: 5mm;
+}
+.reference h3 {
+  margin-top: 0;
+}
+.lookup {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+}
+.lookup svg {
+  width: 34mm;
+  flex: none;
+}
+.reference p,
+.reference ul {
+  margin: 1.5mm 0;
+}
+.reference ul {
+  padding-left: 4.5mm;
+}
+.reference th,
+.reference td {
+  padding: 1mm 1.5mm 1mm 0;
+  text-align: left;
+  vertical-align: top;
+}
+article:not(.project) h3 {
+  font:
+    900 13pt/1.08 "Avenir Next Condensed",
+    sans-serif;
+  color: #102641;
+}
+article:not(.project):not(.write) {
+  border-top: 1.5mm solid #ffbf26;
+}
+article:not(.project):nth-child(4n + 2) {
+  border-top-color: #ff7152;
+}
+article:not(.project):nth-child(4n + 3) {
+  border-top-color: #91e982;
+}
+article:not(.project):nth-child(4n + 4) {
+  border-top-color: #6ccdf9;
+}
+</style><body class="home"><section><h2>Project cards    /    1</h2><div class="grid"><article class="project ene"><div class="poster"><img class="photo-1" alt="" src="../photos/1.jpg"></div><small><span>#01</span>Energy<span>15 PC</span></small><h3>Energy Conservation Campaign</h3><p>Reduces electricity demand by 10%.</p><b>5 years</b></article><article class="project bio"><div class="poster"><img class="photo-2" alt="" src="../photos/2.jpg"></div><small><span>#02</span>Biodiversity<span>10 PC</span></small><h3>Ban Outdoor Cats</h3><p>Reduces biodiversity pressure. Raises animal welfare questions.</p><b>5 years</b></article><article class="project foo"><div class="poster"><img class="photo-3" alt="" src="../photos/3.jpg"></div><small><span>#03</span>Food<span>20 PC</span></small><h3>Food Waste Campaign</h3><p>Increases plant food output and reduces emissions.</p><b>5 years</b></article><article class="project ene"><div class="poster"><img class="photo-4" alt="" src="../photos/4.jpg"></div><small><span>#04</span>Energy<span>20 PC</span></small><h3>Energy Quotas</h3><p>Cut electricity demand 20%. Wellbeing falls.</p><b>5 years</b></article><article class="project bio"><div class="poster"><img class="photo-5" alt="" src="../photos/5.jpg"></div><small><span>#05</span>Biodiversity<span>40 PC</span></small><h3>Expand Nature Preserves</h3><p>Protect another 30% of land and reduce biodiversity pressure. Will there be enough food and energy?</p><b>5 years</b></article><article class="project cit"><div class="poster"><img class="photo-6" alt="" src="../photos/6.jpg"></div><small><span>#06</span>Infrastructure<span>20 PC</span></small><h3>Expand Public Transit</h3><p>Increases wellbeing and reduces transport fuel use.</p><b>5 years</b></article><article class="project foo"><div class="poster"><img class="photo-7" alt="" src="../photos/7.jpg"></div><small><span>#07</span>Food<span>20 PC</span></small><h3>Open-Ocean Fish Farms</h3><p>Increases animal food output and biodiversity pressure.</p><b>5 years</b></article><article class="project cli"><div class="poster"><img class="photo-8" alt="" src="../photos/8.jpg"></div><small><span>#08</span>Climate<span>30 PC</span></small><h3>Cloud Brightening</h3><p>Lowers temperature by 0.25 °C but not CO₂. Wellbeing rises. The model omits changes in rainfall and the rebound if it stops.</p><b>5 years</b></article><article class="project ene"><div class="poster"><img class="photo-9" alt="" src="../photos/9.jpg"></div><small><span>#09</span>Energy<span>35 PC</span></small><h3>Solar Push</h3><p>Electricity mix · 20 points of coal to solar.</p><b>5 years</b></article></div></section><section><h2>Project cards    /    2</h2><div class="grid"><article class="project ene"><div class="poster"><img class="photo-10" alt="" src="../photos/10.jpg"></div><small><span>#10</span>Energy<span>30 PC</span></small><h3>Wind Push</h3><p>Electricity mix · 20 points of gas to wind.</p><b>5 years</b></article><article class="project ene"><div class="poster"><img class="photo-11" alt="" src="../photos/11.jpg"></div><small><span>#11</span>Energy<span>40 PC</span></small><h3>Nuclear Expansion</h3><p>Electricity mix · 15 points of coal to nuclear. The model omits waste and accidents.</p><b>10 years</b></article><article class="project foo"><div class="poster"><img class="photo-12" alt="" src="../photos/12.jpg"></div><small><span>#12</span>Food<span>30 PC</span></small><h3>Organic Transition</h3><p>Shift crop production to organic farming, which needs more land.</p><b>5 years</b></article><article class="project foo"><div class="poster"><img class="photo-13" alt="" src="../photos/13.jpg"></div><small><span>#13</span>Food<span>30 PC</span></small><h3>Vegetarian Mandate</h3><p>Replace 75% of animal calories with plant foods. Frees a lot of land. Wellbeing falls.</p><b>5 years</b></article><article class="project foo"><div class="poster"><img class="photo-14" alt="" src="../photos/14.jpg"></div><small><span>#14</span>Food<span>25 PC</span></small><h3>Vegan Mandate</h3><p>Raise the shift to plant foods from 75% to 90%. Wellbeing falls again.</p><b>5 years · Requires project 13</b></article><article class="project ene"><div class="poster"><img class="photo-15" alt="" src="../photos/15.jpg"></div><small><span>#15</span>Energy<span>35 PC</span></small><h3>Mass Electrification</h3><p>Shift 80% of fuel demand to electricity. If that electricity still comes from coal and gas, emissions rise. Can the grid cope?</p><b>5 years · Requires project 1</b></article><article class="project soc"><div class="poster"><img class="photo-16" alt="" src="../photos/16.jpg"></div><small><span>#16</span>Society<span>40 PC</span></small><h3>Degrowth in Developed Regions</h3><p>Reduce income and consumption in richer regions. The effect builds slowly.</p><b>5 years</b></article><article class="project soc"><div class="poster"><img class="photo-17" alt="" src="../photos/17.jpg"></div><small><span>#17</span>Society<span>35 PC</span></small><h3>A shorter working week</h3><p>Increase leisure and wellbeing while reducing energy demand. Who does the work that remains?</p><b>5 years</b></article><article class="project soc"><div class="poster"><img class="photo-18" alt="" src="../photos/18.jpg"></div><small><span>#18</span>Society<span>50 PC</span></small><h3>Luxury for All</h3><p>Raise wellbeing and double electricity and fuel demand. Emissions soar.</p><b>5 years</b></article></div></section><section><h2>Project cards    /    3</h2><div class="grid"><article class="project cli"><div class="poster"><img class="photo-19" alt="" src="../photos/19.jpg"></div><small><span>#19</span>Climate<span>30 PC</span></small><h3>Direct Air Capture</h3><p>Remove 1.5 Gt CO₂ a year. Requires 4,700 TWh a year. With fossil electricity it emits more than it removes.</p><b>10 years</b></article><article class="project cli"><div class="poster"><img class="photo-20" alt="" src="../photos/20.jpg"></div><small><span>#20</span>Climate<span>50 PC</span></small><h3>Solar Radiation Management (SRM)</h3><p>Cool by 0.5 °C. Wellbeing rises. Solar panels and crops yield 10% less. Other risks are outside the model.</p><b>5 years</b></article><article class="project bio"><div class="poster"><img class="photo-21" alt="" src="../photos/21.jpg"></div><small><span>#21</span>Biodiversity<span>30 PC</span></small><h3>Coastal Wetland Protection and Restoration</h3><p>Protect coastal land, reducing biodiversity pressure and emissions.</p><b>5 years</b></article><article class="project bio"><div class="poster"><img class="photo-22" alt="" src="../photos/22.jpg"></div><small><span>#22</span>Biodiversity<span>20 PC</span></small><h3>Ban High-Seas Fishing</h3><p>Ban high-seas fishing to reduce biodiversity pressure and emissions.</p><b>5 years</b></article><article class="project bio"><div class="poster"><img class="photo-23" alt="" src="../photos/23.jpg"></div><small><span>#23</span>Biodiversity<span>20 PC</span></small><h3>Marine Protected Areas</h3><p>Protect marine ecosystems, reducing animal food demand and emissions.</p><b>5 years</b></article><article class="project foo"><div class="poster"><img class="photo-24" alt="" src="../photos/24.jpg"></div><small><span>#24</span>Food<span>30 PC</span></small><h3>Phase Out Commercial Fishing</h3><p>End commercial fishing, reducing biodiversity pressure and animal food demand.</p><b>5 years · Requires project 23</b></article><article class="project bio"><div class="poster"><img class="photo-25" alt="" src="../photos/25.jpg"></div><small><span>#25</span>Biodiversity<span>20 PC</span></small><h3>Reintroduce Apex Predators</h3><p>Reintroduce predators, reducing biodiversity pressure and emissions.</p><b>5 years</b></article><article class="project soc"><div class="poster"><img class="photo-26" alt="" src="../photos/26.jpg"></div><small><span>#26</span>Society<span>25 PC</span></small><h3>Indigenous Sovereignty</h3><p>Support Indigenous sovereignty and reduce biodiversity pressure.</p><b>5 years</b></article><article class="project bio"><div class="poster"><img class="photo-27" alt="" src="../photos/27.jpg"></div><small><span>#27</span>Biodiversity<span>30 PC</span></small><h3>Restore Desert Habitats</h3><p>Restore desert habitats to reduce biodiversity pressure.</p><b>5 years</b></article></div></section><section><h2>Project cards    /    4</h2><div class="grid"><article class="project foo"><div class="poster"><img class="photo-28" alt="" src="../photos/28.jpg"></div><small><span>#28</span>Food<span>20 PC</span></small><h3>Multistrata Agroforestry</h3><p>Combine trees and farming to reduce biodiversity pressure and emissions.</p><b>5 years</b></article><article class="project bio"><div class="poster"><img class="photo-29" alt="" src="../photos/29.jpg"></div><small><span>#29</span>Biodiversity<span>20 PC</span></small><h3>Ban Exotic Animal Trade</h3><p>Ban trade in exotic animals to reduce biodiversity pressure.</p><b>5 years</b></article><article class="project foo"><div class="poster"><img class="photo-30" alt="" src="../photos/30.jpg"></div><small><span>#30</span>Food<span>25 PC</span></small><h3>Agricultural Robotics</h3><p>Increase crop output and public wellbeing through automation. What happens to jobs?</p><b>5 years</b></article><article class="project foo"><div class="poster"><img class="photo-31" alt="" src="../photos/31.jpg"></div><small><span>#31</span>Food<span>20 PC</span></small><h3>Biochar</h3><p>Improve crop output and reduce emissions with biochar.</p><b>5 years</b></article><article class="project foo"><div class="poster"><img class="photo-32" alt="" src="../photos/32.jpg"></div><small><span>#32</span>Food<span>20 PC</span></small><h3>Compost</h3><p>Compost waste to improve crop output and reduce emissions.</p><b>5 years</b></article><article class="project foo"><div class="poster"><img class="photo-33" alt="" src="../photos/33.jpg"></div><small><span>#33</span>Food<span>15 PC</span></small><h3>Meatless Mondays</h3><p>Replace some animal calories with plant calories.</p><b>5 years</b></article><article class="project foo"><div class="poster"><img class="photo-34" alt="" src="../photos/34.jpg"></div><small><span>#34</span>Food<span>20 PC</span></small><h3>Flexitarian</h3><p>Reduce demand for animal products.</p><b>5 years</b></article><article class="project foo"><div class="poster"><img class="photo-35" alt="" src="../photos/35.jpg"></div><small><span>#35</span>Food<span>20 PC</span></small><h3>Factory Farming Reform</h3><p>Factory farms yield 20% less. Public wellbeing improves, but land use, emissions and biodiversity pressure rise.</p><b>5 years</b></article><article class="project soc"><div class="poster"><img class="photo-36" alt="" src="../photos/36.jpg"></div><small><span>#36</span>Society<span>35 PC</span></small><h3>Reconcile Town and Country</h3><p>Increase food output and public wellbeing by reconnecting town and country.</p><b>5 years</b></article></div></section><section><h2>Project cards    /    5</h2><div class="grid"><article class="project foo"><div class="poster"><img class="photo-37" alt="" src="../photos/37.jpg"></div><small><span>#37</span>Food<span>20 PC</span></small><h3>Soil Fertility AI</h3><p>Use soil modelling to increase crop output.</p><b>5 years</b></article><article class="project cit"><div class="poster"><img class="photo-38" alt="" src="../photos/38.jpg"></div><small><span>#38</span>Infrastructure<span>25 PC</span></small><h3>Expand Recycling</h3><p>Expand recycling to improve wellbeing and reduce industrial resource use and biodiversity pressure.</p><b>5 years</b></article><article class="project cit"><div class="poster"><img class="photo-39" alt="" src="../photos/39.jpg"></div><small><span>#39</span>Infrastructure<span>25 PC</span></small><h3>Restrict Air Travel</h3><p>Reduce aviation fuel use. Wellbeing falls.</p><b>5 years</b></article><article class="project cit"><div class="poster"><img class="photo-40" alt="" src="../photos/40.jpg"></div><small><span>#40</span>Infrastructure<span>40 PC</span></small><h3>Ban Cars</h3><p>Reduce car fuel and industrial demand. Wellbeing falls.</p><b>5 years · Requires project 6</b></article><article class="project cit"><div class="poster"><img class="photo-41" alt="" src="../photos/41.jpg"></div><small><span>#41</span>Infrastructure<span>20 PC</span></small><h3>Pedestrian and Bike-Friendly Cities</h3><p>Build walkable and cycle-friendly cities to reduce emissions.</p><b>5 years</b></article><article class="project cit"><div class="poster"><img class="photo-42" alt="" src="../photos/42.jpg"></div><small><span>#42</span>Infrastructure<span>30 PC</span></small><h3>Electrify Road Vehicles</h3><p>Replace the fuel still used in road transport with more efficient electric vehicles.</p><b>5 years · Requires project 15</b></article><article class="project cit"><div class="poster"><img class="photo-43" alt="" src="../photos/43.jpg"></div><small><span>#43</span>Infrastructure<span>30 PC</span></small><h3>Passive Building Mandate &amp; Retrofit</h3><p>Retrofit buildings to reduce electricity and fuel use.</p><b>5 years</b></article><article class="project soc"><div class="poster"><img class="photo-44" alt="" src="../photos/44.jpg"></div><small><span>#44</span>Society<span>35 PC</span></small><h3>Global Demilitarization</h3><p>Demilitarise globally. The model assumes wellbeing improves.</p><b>5 years</b></article><article class="project soc"><div class="poster"><img class="photo-45" alt="" src="../photos/45.jpg"></div><small><span>#45</span>Society<span>30 PC</span></small><h3>Abolish Prisons</h3><p>Abolish prisons. The model assumes wellbeing improves.</p><b>5 years</b></article></div></section><section><h2>Project cards    /    6</h2><div class="grid"><article class="project cli"><div class="poster"><img class="photo-46" alt="" src="../photos/46.jpg"></div><small><span>#46</span>Climate<span>30 PC</span></small><h3>Desalination Plants</h3><p>Increase water supply at the cost of electricity.</p><b>5 years</b></article><article class="project cit"><div class="poster"><img class="photo-47" alt="" src="../photos/47.jpg"></div><small><span>#47</span>Infrastructure<span>25 PC</span></small><h3>Low-Carbon Concrete</h3><p>Reduce cement industry carbon emissions.</p><b>10 years</b></article><article class="project ene"><div class="poster"><img class="photo-48" alt="" src="../photos/48.jpg"></div><small><span>#48</span>Energy<span>20 PC</span></small><h3>Solar cell research</h3><p>Research higher yields per solar panel. Benefits arrive in ten years.</p><b>10 years · Requires project 9</b></article><article class="project cli"><div class="poster"><img class="photo-49" alt="" src="../photos/49.jpg"></div><small><span>#49</span>Climate<span>20 PC</span></small><h3>Alternative Refrigerants</h3><p>Reduce electricity use in buildings with alternative refrigerants.</p><b>5 years</b></article><article class="project cit"><div class="poster"><img class="photo-50" alt="" src="../photos/50.jpg"></div><small><span>#50</span>Infrastructure<span>25 PC</span></small><h3>Biofabrication</h3><p>Reduce emissions from industrial production through biofabrication.</p><b>5 years</b></article></div></section><section><h2>Regional briefs</h2><div class="grid"><article class="region"><h3>Industrial Federation</h3><p>Protect livelihoods while transforming an energy-intensive economy.</p></article><article class="region"><h3>Equatorial Union</h3><p>Protect ecosystems while improving material conditions.</p></article><article class="region"><h3>Coastal Alliance</h3><p>Cut warming and protect vulnerable coastal communities.</p></article><article class="region"><h3>Agricultural Commonwealth</h3><p>Secure food and care for agricultural land.</p></article><article class="region"><h3>Emerging Republics</h3><p>Expand access to energy and basic services.</p></article></div></section><section><h2>Ministry cards</h2><div class="grid"><article class=""><small>Ministry cards</small><h3>Environment</h3><p>How will this affect biodiversity and land?</p><b></b></article><article class=""><small>Ministry cards</small><h3>Energy</h3><p>Will energy remain available as emissions fall?</p><b></b></article><article class=""><small>Ministry cards</small><h3>Agriculture</h3><p>Can people be fed within land and water limits?</p><b></b></article><article class=""><small>Ministry cards</small><h3>Social affairs</h3><p>Who bears the costs? What happens to wellbeing?</p><b></b></article><article class=""><small>Ministry cards</small><h3>Industry and research</h3><p>What production and research will this future need?</p><b></b></article><article class=""><small>Ministry cards</small><h3>Industry</h3><p>What production will this future need? What resources and workers does it require?</p><b></b></article><article class=""><small>Ministry cards</small><h3>Research</h3><p>What research will this future need? When will it produce results?</p><b></b></article><div class="square">50 mm</div></div></section><section><h2>Table reference</h2><div class="reference"><div class="topic" id="round"><h3>Each round · 18 minutes</h3><table><tr><th scope="row">Reveal</th><td>2 min</td><td>Show the eight available projects.</td></tr><tr><th scope="row">Tables</th><td>5 min</td><td>Agree what you want and your conditions for a yes.</td></tr><tr><th scope="row">Negotiation</th><td>5 min</td><td>Representatives negotiate one shared plan. They may consult their tables.</td></tr><tr><th scope="row">Vote</th><td>2 min</td><td>Each table decides and writes its top three projects on paper, in order. Reveal all votes together.</td></tr><tr><th scope="row">Resolution</th><td>2 min</td><td>Enter the votes and reserves. If the plan fails, enter each region’s top three.</td></tr><tr><th scope="row">Results</th><td>2 min</td><td>Read the new world. Ask the three questions in “Reading the results”.</td></tr></table><p>Change representatives each round so everyone serves before anyone repeats.</p></div><div class="topic" id="vote"><h3>Proposal and vote</h3><ul><li><strong>The plan:</strong> the assembly controls production. The chair drafts one plan.</li><li><strong>Inside each table:</strong> simple majority. The representative breaks ties.</li><li><strong>In the assembly:</strong> each region has one vote. More than half must say yes.</li><li><strong>A 2–2 tie with four regions:</strong> the chairing region’s vote decides. If the moderator chairs, the plan fails.</li><li><strong>Promises:</strong> non-binding.</li></ul><p>The app draws the order of the chair. With five tables each region chairs once. With four the moderator chairs round one, then each region chairs once.</p></div><div class="topic" id="budget"><h3>Budget</h3><p>Projects cost political capital (PC). World wellbeing sets how much you receive each round.</p><table><tr><th scope="row">Wellbeing</th><td>Below 10</td><td>10 to 19</td><td>20 to 29</td><td>30 or more</td></tr><tr><th scope="row">Budget</th><td>80 PC</td><td>90 PC</td><td>100 PC</td><td>110 PC</td></tr></table><p>Up to 20 unused PC carry over to the next round.</p></div><div class="topic" id="fail"><h3>If the vote fails</h3><p>75% of the budget remains, split equally between regions. It goes towards projects on the regions’ priority lists.</p><p>First choices count first, then second and third. A project is funded once the regions that chose it can pay for it together. Most projects need two or more regions.</p></div><div class="topic" id="keep"><h3>Saving projects for later</h3><p>Two regions can each save one project that was not funded. The app shows which two regions and marks the eligible projects.</p><p>Saved projects take up places in the next round. A project cannot be saved twice. Nothing is saved after round five.</p></div><div class="topic" id="metrics"><h3>What the indicators mean</h3><ul><li><strong>Warming:</strong> temperature rise since preindustrial times. Lower is better.</li><li><strong>Emissions:</strong> greenhouse gases per year, in Gt of CO₂ equivalent. Lower is better.</li><li><strong>Biodiversity pressure:</strong> a model index of harm to nature. Lower is better.</li><li><strong>Wellbeing:</strong> a model index of living conditions. Higher is better.</li></ul><p>Warnings appear when food, electricity or fuel runs short, and when land or water use passes 90%.</p></div><div class="topic" id="questions"><h3>Reading the results · three questions</h3><p>After each round, ask the group:</p><ul><li><strong>What changed?</strong> Which indicators moved, and which decisions might explain it?</li><li><strong>What do the numbers not show?</strong> They describe the whole world. They can hide inequality between regions, working conditions or conflict.</li><li><strong>Who lost out?</strong> When an indicator improves, which people, regions or ecosystems carried the cost?</li></ul></div><div class="topic lookup"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h33v33H0z"/><path fill="#102641" d="M4 4h7v1h-7zM14 4h2v1h-2zM18 4h2v1h-2zM22 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h2v1h-2zM18 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1zM24 6h3v1h-3zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h3v1h-3zM22 7h1v1h-1zM24 7h3v1h-3zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h3v1h-3zM16 8h4v1h-4zM22 8h1v1h-1zM24 8h3v1h-3zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM18 9h3v1h-3zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h7v1h-7zM13 11h2v1h-2zM17 11h1v1h-1zM19 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h2v1h-2zM16 12h2v1h-2zM20 12h1v1h-1zM24 12h1v1h-1zM27 12h1v1h-1zM4 13h2v1h-2zM7 13h2v1h-2zM11 13h2v1h-2zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h3v1h-3zM28 13h1v1h-1zM4 14h2v1h-2zM7 14h1v1h-1zM9 14h2v1h-2zM13 14h1v1h-1zM20 14h2v1h-2zM23 14h2v1h-2zM26 14h3v1h-3zM4 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h2v1h-2zM15 15h1v1h-1zM17 15h3v1h-3zM21 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM4 16h3v1h-3zM9 16h2v1h-2zM12 16h1v1h-1zM17 16h1v1h-1zM19 16h4v1h-4zM25 16h1v1h-1zM27 16h2v1h-2zM6 17h2v1h-2zM11 17h1v1h-1zM14 17h2v1h-2zM17 17h1v1h-1zM20 17h3v1h-3zM25 17h1v1h-1zM28 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h3v1h-3zM14 18h1v1h-1zM18 18h1v1h-1zM20 18h2v1h-2zM23 18h1v1h-1zM26 18h3v1h-3zM5 19h1v1h-1zM9 19h1v1h-1zM12 19h4v1h-4zM17 19h4v1h-4zM24 19h1v1h-1zM27 19h1v1h-1zM4 20h1v1h-1zM6 20h2v1h-2zM10 20h4v1h-4zM16 20h2v1h-2zM20 20h6v1h-6zM12 21h1v1h-1zM15 21h4v1h-4zM20 21h1v1h-1zM24 21h2v1h-2zM27 21h2v1h-2zM4 22h7v1h-7zM15 22h6v1h-6zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM4 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM16 23h2v1h-2zM20 23h1v1h-1zM24 23h2v1h-2zM27 23h1v1h-1zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM12 24h1v1h-1zM15 24h3v1h-3zM20 24h6v1h-6zM4 25h1v1h-1zM6 25h3v1h-3zM10 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM17 25h2v1h-2zM20 25h1v1h-1zM23 25h4v1h-4zM4 26h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM12 26h3v1h-3zM16 26h1v1h-1zM20 26h1v1h-1zM24 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h3v1h-3zM17 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h2v1h-2zM27 27h1v1h-1zM4 28h7v1h-7zM12 28h1v1h-1zM15 28h3v1h-3zM19 28h3v1h-3zM23 28h1v1h-1zM27 28h2v1h-2z"/></svg>
+<div><h3>Look up the cards</h3><p>Explanations, arguments for and against, and sources for every project.</p><p><strong>almosthalf.earth</strong></p></div></div></div></section><section><h2>Personal objective</h2><div class="grid"><article class="write"><small></small><h3>Personal objective</h3><p>What outcome would make this assembly a success? What are you unwilling to sacrifice? Keep this private until the debrief.</p><b></b></article><article class="write"><small></small><h3>Personal objective</h3><p>What outcome would make this assembly a success? What are you unwilling to sacrifice? Keep this private until the debrief.</p><b></b></article><article class="write"><small></small><h3>Personal objective</h3><p>What outcome would make this assembly a success? What are you unwilling to sacrifice? Keep this private until the debrief.</p><b></b></article><article class="write"><small></small><h3>Personal objective</h3><p>What outcome would make this assembly a success? What are you unwilling to sacrifice? Keep this private until the debrief.</p><b></b></article><article class="write"><small></small><h3>Personal objective</h3><p>What outcome would make this assembly a success? What are you unwilling to sacrifice? Keep this private until the debrief.</p><b></b></article><article class="write"><small></small><h3>Personal objective</h3><p>What outcome would make this assembly a success? What are you unwilling to sacrifice? Keep this private until the debrief.</p><b></b></article></div></section><section><h2>AlmostHalfEarth · Assembly kit</h2><div class="grid"><article class="marker"><small></small><h3>YES</h3><p></p><b></b></article><article class="marker"><small></small><h3>YES</h3><p></p><b></b></article><article class="marker"><small></small><h3>YES</h3><p></p><b></b></article><article class="marker"><small></small><h3>YES</h3><p></p><b></b></article><article class="marker"><small></small><h3>YES</h3><p></p><b></b></article><article class="marker"><small></small><h3>NO</h3><p></p><b></b></article><article class="marker"><small></small><h3>NO</h3><p></p><b></b></article><article class="marker"><small></small><h3>NO</h3><p></p><b></b></article><article class="marker"><small></small><h3>NO</h3><p></p><b></b></article><article class="marker"><small></small><h3>NO</h3><p></p><b></b></article><article class="marker"><small></small><h3>AGENDA</h3><p></p><b></b></article><article class="marker"><small></small><h3>AGENDA</h3><p></p><b></b></article><article class="marker"><small></small><h3>AGENDA</h3><p></p><b></b></article><article class="marker"><small></small><h3>AGENDA</h3><p></p><b></b></article><article class="marker"><small></small><h3>AGENDA</h3><p></p><b></b></article><article class="marker"><small></small><h3>PRESIDENT</h3><p></p><b></b></article><article class="marker"><small></small><h3>PRESIDENT</h3><p></p><b></b></article><article class="marker"><small></small><h3>PRESIDENT</h3><p></p><b></b></article><article class="marker"><small></small><h3>PRESIDENT</h3><p></p><b></b></article><article class="marker"><small></small><h3>PRESIDENT</h3><p></p><b></b></article><article class="marker"><small></small><h3>REPRESENTATIVE</h3><p></p><b></b></article><article class="marker"><small></small><h3>REPRESENTATIVE</h3><p></p><b></b></article><article class="marker"><small></small><h3>REPRESENTATIVE</h3><p></p><b></b></article><article class="marker"><small></small><h3>REPRESENTATIVE</h3><p></p><b></b></article><article class="marker"><small></small><h3>REPRESENTATIVE</h3><p></p><b></b></article></div></section><section><h2>POLITICAL CAPITAL</h2><div class="grid"><article class="marker"><small></small><h3>5</h3><p></p><b></b></article><article class="marker"><small></small><h3>5</h3><p></p><b></b></article><article class="marker"><small></small><h3>5</h3><p></p><b></b></article><article class="marker"><small></small><h3>5</h3><p></p><b></b></article><article class="marker"><small></small><h3>5</h3><p></p><b></b></article><article class="marker"><small></small><h3>5</h3><p></p><b></b></article><article class="marker"><small></small><h3>10</h3><p></p><b></b></article><article class="marker"><small></small><h3>10</h3><p></p><b></b></article><article class="marker"><small></small><h3>10</h3><p></p><b></b></article><article class="marker"><small></small><h3>10</h3><p></p><b></b></article><article class="marker"><small></small><h3>10</h3><p></p><b></b></article><article class="marker"><small></small><h3>10</h3><p></p><b></b></article><article class="marker"><small></small><h3>20</h3><p></p><b></b></article><article class="marker"><small></small><h3>20</h3><p></p><b></b></article><article class="marker"><small></small><h3>20</h3><p></p><b></b></article><article class="marker"><small></small><h3>20</h3><p></p><b></b></article><article class="marker"><small></small><h3>20</h3><p></p><b></b></article><article class="marker"><small></small><h3>20</h3><p></p><b></b></article><article class="marker"><small></small><h3>50</h3><p></p><b></b></article><article class="marker"><small></small><h3>50</h3><p></p><b></b></article><article class="marker"><small></small><h3>50</h3><p></p><b></b></article><article class="marker"><small></small><h3>50</h3><p></p><b></b></article><article class="marker"><small></small><h3>50</h3><p></p><b></b></article><article class="marker"><small></small><h3>50</h3><p></p><b></b></article></div></section></body></html>

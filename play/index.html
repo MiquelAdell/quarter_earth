@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-backend="browser">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AlmostHalfEarth · Assembly</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="poster.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="intro.css" />
+    <link rel="stylesheet" href="results.css" />
+    <link rel="stylesheet" href="dialog.css" />
+    <link rel="stylesheet" href="year.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="brand"><i aria-hidden="true"></i>AlmostHalfEarth</div>
+        <h1 data-i="title">The Assembly</h1>
+      </div>
+      <div class="spectrum" aria-hidden="true"></div>
+      <div class="tools">
+        <select id="lang" aria-label="Language">
+          <option value="0">English</option>
+          <option value="1">Català</option>
+          <option value="2">Español</option>
+          <option value="all" id="langAll">All</option></select
+        ><button id="timer">18:00 ▶</button
+        ><button id="resetTimer" data-i="resetTimer">Reset timer</button
+        ><button id="lookupOpen" data-i="cards">Cards</button>
+      </div>
+    </header>
+    <section id="intro">
+      <div id="introStage" aria-live="off"></div>
+      <nav id="introNav">
+        <button id="introSkip">Skip introduction</button>
+        <div id="introLanguages" hidden></div>
+        <div id="introDots"></div>
+        <button id="introBack">Back</button>
+        <button id="introNext">Next</button>
+      </nav>
+    </section>
+    <section id="results">
+      <div id="resultsStage"></div>
+      <nav id="resultsNav"><button id="resultsClose">Next round</button></nav>
+    </section>
+    <section id="year">
+      <div id="yearStage"></div>
+      <nav id="yearNav">
+        <button id="yearBack">Back to the results</button>
+        <button id="yearClose">Start round</button>
+      </nav>
+    </section>
+    <main>
+      <div id="error" role="alert"></div>
+      <section id="setup">
+        <div class="landscape bio">
+          <div class="poster"><img src="photos/26.jpg" alt="" /></div>
+        </div>
+        <div class="entry">
+          <h2 data-i="setup">Start an assembly</h2>
+          <label
+            ><span data-i="tables">Tables</span>
+            <select id="tables">
+              <option>4</option>
+              <option>5</option>
+            </select></label
+          >
+          <button id="start" data-i="start">
+            Start · randomise presidency
+          </button>
+        </div>
+      </section>
+      <div id="game" hidden>
+        <section id="summary"></section>
+        <section>
+          <div class="sectionhead">
+            <h2 data-i="projects">Available projects</h2>
+            <span data-i="hint">Select cards for the proposal</span>
+          </div>
+          <div id="deck" class="deck"></div>
+        </section>
+        <section class="panel">
+          <h2 data-i="vote">Assembly vote</h2>
+          <div id="proposal"></div>
+          <div id="votes" class="votes"></div>
+          <div id="fallbackWrap">
+            <h3 data-i="fallback">
+              Plan rejected: enter each region’s top three, in order
+            </h3>
+            <div id="rankings"></div>
+            <div id="contingency" role="status"></div>
+          </div>
+          <h3 data-i="retain">
+            Keep up to two unfunded projects for the next round
+          </h3>
+          <div id="keep"></div>
+          <button id="advance" class="primary" data-i="advance">
+            Confirm vote and advance
+          </button>
+        </section>
+        <section id="mandateSection" hidden>
+          <h2 data-i="mandates">Regional mandates</h2>
+          <p data-i="mandateHint"></p>
+          <table id="mandates" class="comparison"></table>
+        </section>
+        <section>
+          <h2 data-i="history">Decision history and replay</h2>
+          <div id="history"></div>
+        </section>
+        <section id="ending"></section>
+      </div>
+      <footer>
+        <a href="guide-en.html">Guide</a> ·
+        <a href="guide-ca.html">Guia</a> ·
+        <a href="guide-es.html">Guía</a>
+        · <a href="photos/credits.html">Photo credits · Crèdits · Créditos</a>
+        · <a href="https://github.com/MiquelAdell/quarter_earth">AGPL-3.0</a>
+        <button id="introOpen" data-i="intro">Introduction</button>
+        <button id="new" data-i="new">New session</button>
+      </footer>
+    </main>
+    <dialog id="ask" aria-labelledby="askTitle" aria-describedby="askText">
+      <h2 id="askTitle"></h2>
+      <p id="askText"></p>
+      <div>
+        <button id="askCancel"></button>
+        <button id="askConfirm"></button>
+      </div>
+    </dialog>
+    <dialog id="lookup" aria-labelledby="lookupTitle">
+      <img src="qr.svg" alt="QR · almosthalf.earth" />
+      <div>
+        <h2 id="lookupTitle" data-i="lookup">Look up the cards</h2>
+        <p data-i="lookupText"></p>
+        <strong>almosthalf.earth</strong>
+        <button id="lookupClose" data-i="close">Close</button>
+      </div>
+    </dialog>
+    <dialog
+      id="verdict"
+      aria-labelledby="verdictTitle"
+      aria-describedby="verdictCount verdictOutcome"
+    >
+      <div id="verdictRays" aria-hidden="true"></div>
+      <p id="verdictKicker"></p>
+      <ul id="verdictVotes"></ul>
+      <div id="verdictMain">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path class="tick" pathLength="1" d="M10 54 38 82 91 18" />
+          <path class="cross" pathLength="1" d="M15 15 85 85" />
+          <path class="cross" pathLength="1" d="M85 15 15 85" />
+        </svg>
+        <h2 id="verdictTitle"></h2>
+      </div>
+      <p id="verdictCount"></p>
+      <p id="verdictOutcome"></p>
+      <button id="verdictSkip"></button>
+    </dialog>
+    <div id="calculating" role="status" data-i="calculating">Calculating…</div>
+    <script src="backend.js"></script>
+    <script src="intro.js"></script>
+    <script src="results.js"></script>
+    <script src="dialog.js"></script>
+    <script src="year.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

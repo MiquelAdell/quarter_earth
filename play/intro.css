@@ -1,0 +1,527 @@
+/* One em is 1/85 of the width or 1/44 of the height below the header, so slides scale with the window. */
+body.intro-open {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+body.intro-open main,
+body:not(.intro-open) #intro {
+  display: none;
+}
+#intro {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: min(1.171vw, (100vh - 4.1rem) / 44);
+}
+#introStage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3em;
+  padding: 1.8em 3em 1.4em;
+}
+:where(#introStage) :where(h3, h4, ul, ol, li) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(#introStage) :where(h2, h3) {
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 1.04;
+}
+.intro-head h2 {
+  font-size: 3.1em;
+}
+.intro-head p {
+  font-size: 1.45em;
+  font-weight: 600;
+  margin-top: 0.25em;
+}
+.intro-note {
+  font-size: 1.2em;
+  font-weight: 650;
+  padding-left: 0.8em;
+  border-left: 0.5em solid var(--coral);
+}
+
+/* Cover */
+#introStage[data-slide="1"],
+#introStage[data-slide="2"] {
+  padding: 0;
+}
+.intro-cover {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: var(--ink);
+}
+.intro-strips {
+  position: absolute;
+  inset: 0 -8em;
+  display: flex;
+  gap: 0.6em;
+  transform: skewX(-12deg);
+}
+.intro-strips .poster {
+  flex: 1;
+}
+.intro-strips img {
+  left: -30%;
+  width: 160%;
+  transform: skewX(12deg);
+}
+.intro-title {
+  position: absolute;
+  left: 0;
+  bottom: 4em;
+  padding: 1.8em 5em 1.8em 3em;
+  background: var(--ink);
+  color: var(--cream);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 3em) 100%, 0 100%);
+}
+.intro-title .brand {
+  font-size: 6em;
+  gap: 0.25em;
+  transform-origin: left bottom;
+}
+.intro-title .brand i {
+  width: 1em;
+}
+.intro-title .brand i:after {
+  background: repeating-linear-gradient(
+    transparent 0 0.09em,
+    var(--ink) 0.09em 0.14em
+  );
+}
+.intro-title h2 {
+  font-size: 3em;
+  color: var(--sun);
+  margin-top: 0.3em;
+}
+.intro-title p {
+  font: 900 1.9em/1.2 var(--display);
+}
+
+/* Situation */
+.intro-split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+}
+.intro-split > .poster {
+  border-right: 0.2em solid var(--ink);
+}
+.intro-split > div:last-child {
+  padding: 0 3.5em;
+  align-self: center;
+}
+.intro-year {
+  display: inline-block;
+  font: 900 2em/1 var(--display);
+  background: var(--ink);
+  color: var(--sun);
+  padding: 0.25em 0.5em;
+}
+.intro-split h2 {
+  font-size: 3.6em;
+  margin: 0.35em 0;
+}
+.intro-split p {
+  font-size: 1.55em;
+  font-weight: 500;
+}
+.intro-split .intro-question {
+  display: inline-block;
+  font: 900 2.3em/1.1 var(--display);
+  margin-top: 0.7em;
+  padding: 0.3em 0.6em;
+  background: var(--sun);
+  border: 0.08em solid var(--ink);
+  box-shadow: 0.15em 0.15em var(--ink);
+}
+
+/* Card grids. Subgrid keeps titles and text level across the row. */
+.intro-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  column-gap: 1em;
+}
+.intro-grid article {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  overflow: hidden;
+  background: var(--cream);
+  border: 0.15em solid var(--ink);
+  border-radius: 0.5em;
+  box-shadow: 0 0.25em var(--ink);
+}
+.intro-grid h3 {
+  display: flex;
+  align-items: center;
+  font-size: 1.65em;
+  padding: 0.4em 0.5em;
+  background: var(--paper);
+  border-block: 0.09em solid var(--ink);
+}
+.intro-grid[style*=":3"] h3 {
+  font-size: 2.2em;
+}
+.intro-grid article > p {
+  font-size: 1.25em;
+  font-weight: 500;
+  padding: 0.65em 0.7em 0.9em;
+}
+.intro-grid[style*=":3"] article > p,
+.intro-grid[style*=":4"] article > p {
+  font-size: 1.4em;
+}
+
+/* Timeline */
+.intro-timeline {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  font: 900 1.7em/1 var(--display);
+}
+.intro-timeline::before {
+  content: "";
+  position: absolute;
+  inset: 0.7em 1em auto;
+  height: 0.5em;
+  border: 0.1em solid var(--ink);
+  background: linear-gradient(
+    90deg,
+    var(--sun) 20%,
+    var(--coral) 20% 40%,
+    var(--leaf) 40% 60%,
+    var(--blue) 60% 80%,
+    #c19afa 80%
+  );
+}
+.intro-timeline li {
+  position: relative;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 0.45em 0.6em;
+  border-radius: 0.25em;
+}
+
+/* Mandates */
+.intro-mandates {
+  grid-template-rows: auto auto 1fr auto auto;
+}
+.intro-mandates article {
+  grid-row: span 5;
+}
+.intro-mandates h3 {
+  border-top: 0;
+}
+.intro-mandates h4 {
+  font-size: 1.1em;
+  text-transform: uppercase;
+  padding: 0.6em 0.75em 0;
+}
+.intro-mandates h4.red {
+  color: #a3141f;
+  margin: 0 0.75em;
+  padding: 0.6em 0 0;
+  border-top: 0.2em solid #a3141f;
+}
+.intro-mandates ul {
+  font-size: 1.15em;
+  font-weight: 500;
+  padding: 0.15em 0.7em 0.4em;
+}
+.intro-mandates li {
+  padding: 0.14em 0;
+}
+.intro-mandates b {
+  white-space: nowrap;
+}
+
+/* Round */
+.intro-steps {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.intro-steps li {
+  --step: var(--sun);
+  position: relative;
+  background: var(--step);
+  border: 0.15em solid var(--ink);
+  border-left-width: 0;
+}
+.intro-steps li {
+  padding: 1.2em 0.9em;
+}
+.intro-steps li:first-child {
+  border-left-width: 0.15em;
+}
+.intro-steps li:nth-child(2) {
+  --step: #ff8969;
+}
+.intro-steps li:nth-child(3) {
+  --step: var(--leaf);
+}
+.intro-steps li:nth-child(4) {
+  --step: var(--blue);
+}
+.intro-steps li:nth-child(5) {
+  --step: #c19afa;
+}
+.intro-steps li:nth-child(6) {
+  --step: #4cead8;
+}
+.intro-steps span {
+  display: inline-block;
+  font: 900 1.4em/1 var(--display);
+  background: var(--ink);
+  color: var(--cream);
+  padding: 0.35em 0.5em;
+}
+.intro-steps h3 {
+  font-size: 1.95em;
+}
+.intro-steps h3 {
+  margin: 0.8em 0 0.4em;
+}
+.intro-steps p {
+  font-size: 1.3em;
+  font-weight: 550;
+}
+.intro-outcomes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+}
+.intro-outcomes p {
+  font-size: 1.3em;
+  font-weight: 500;
+  padding: 0.7em 1em;
+  background: var(--cream);
+  border: 0.12em solid var(--ink);
+  box-shadow: 0 0.2em var(--ink);
+}
+.intro-outcomes b {
+  display: block;
+  font: 900 1.35em/1.2 var(--display);
+}
+
+/* Card and indicators */
+.intro-world {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 2.5em;
+}
+.intro-world > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+}
+.intro-world .card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 1.25em;
+}
+.intro-world .card .poster {
+  flex: 1;
+  height: auto;
+}
+.intro-world .card :is(small, strong, p) {
+  font-size: 1.05em;
+}
+.intro-world .card strong {
+  font-size: 1.6em;
+}
+.intro-world > div > p {
+  font-size: 1.25em;
+}
+.intro-world > div > p b {
+  background: var(--sun);
+  border: 0.1em solid var(--ink);
+  padding: 0.05em 0.4em;
+  margin-right: 0.3em;
+}
+.intro-metrics {
+  display: grid;
+  gap: 0.8em;
+}
+.intro-metrics li {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+  background: var(--sun);
+  border: 0.15em solid var(--ink);
+  box-shadow: 0 0.25em var(--ink);
+}
+.intro-metrics li {
+  padding: 0 1.4em;
+}
+.intro-metrics li:nth-child(2) {
+  background: #ff8969;
+}
+.intro-metrics li:nth-child(3) {
+  background: var(--leaf);
+}
+.intro-metrics li:nth-child(4) {
+  background: var(--blue);
+}
+.intro-metrics i {
+  font: 900 3.6em/1 var(--display);
+}
+.intro-metrics div {
+  flex: 1;
+}
+.intro-metrics h3 {
+  font-size: 2em;
+}
+.intro-metrics p {
+  font-size: 1.25em;
+  font-weight: 550;
+}
+.intro-metrics li > b {
+  font-size: 1.1em;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 0.35em 0.7em;
+  border-radius: 0.3em;
+}
+
+/* Controls */
+#introNav {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  padding: 0.7em 3em;
+  background: var(--ink);
+  color: var(--cream);
+}
+#introNav button {
+  font-size: 1.05em;
+}
+#introSkip,
+#introBack {
+  background: transparent;
+  color: var(--cream);
+  border-color: #aeb9c4;
+}
+#introNext {
+  background: var(--sun);
+  border-color: var(--sun);
+  min-width: 8em;
+}
+#introDots {
+  display: flex;
+  gap: 0.55em;
+  margin: 0 auto;
+}
+#introDots button {
+  width: 1.1em;
+  height: 1.1em;
+  padding: 0;
+  border: 0.15em solid var(--cream);
+  background: transparent;
+  transform: skewX(-15deg);
+  border-radius: 0.15em;
+}
+#introDots [aria-current="true"] {
+  background: var(--sun);
+  border-color: var(--sun);
+  width: 2.4em;
+}
+#introLanguages {
+  display: flex;
+  gap: 0.4em;
+  font-weight: 800;
+}
+#introLanguages span {
+  position: relative;
+  overflow: hidden;
+  padding: 0.2em 0.5em;
+  opacity: 0.6;
+}
+#introLanguages .on {
+  opacity: 1;
+}
+#introLanguages .on::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.2em;
+  background: var(--sun);
+  transform-origin: left;
+  animation: intro-cycle var(--cycle) linear both;
+}
+@keyframes intro-cycle {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #introStage[data-enter] > * {
+    animation: intro-enter 0.35s ease-out both;
+  }
+  @keyframes intro-enter {
+    from {
+      opacity: 0;
+      transform: translateX(1.5em);
+    }
+  }
+}
+/* Narrow windows scroll instead of shrinking the text. */
+@media (max-width: 800px) {
+  #intro {
+    font-size: 11px;
+  }
+  #introStage {
+    overflow: auto;
+  }
+  #introStage > * {
+    flex-shrink: 0;
+  }
+  .intro-grid {
+    grid-template-rows: none;
+    row-gap: 1em;
+  }
+  .intro-grid article {
+    display: block;
+    grid-row: auto;
+  }
+  .intro-grid,
+  .intro-steps,
+  .intro-outcomes,
+  .intro-world {
+    grid-template-columns: 1fr;
+    flex: none;
+  }
+  .intro-grid .poster,
+  .intro-world .card .poster {
+    flex: none;
+    height: 9em;
+  }
+  .intro-title .brand {
+    font-size: 3em;
+  }
+  #introDots {
+    display: none;
+  }
+  #introNext {
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,283 @@
+/* Questions before a decision. */
+#ask {
+  width: min(44rem, 92vw);
+  padding: 2rem 2.2rem 1.8rem;
+  color: var(--ink);
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-top: 1rem solid var(--sun);
+  box-shadow: 8px 8px var(--ink);
+}
+#ask::backdrop {
+  background: #102641b8;
+}
+#ask h2 {
+  font-size: 2.5rem;
+}
+#ask h2,
+#ask p {
+  text-wrap: balance;
+}
+#ask p {
+  margin-top: 0.8rem;
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+#ask div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.8rem;
+}
+#ask button {
+  font-size: 1.3rem;
+  padding: 0.7rem 1.2rem;
+}
+#askConfirm {
+  background: var(--sun);
+  box-shadow: 3px 3px var(--ink);
+}
+
+/* QR code of the card website. */
+#lookup {
+  width: min(94vw, 150vh);
+  max-width: none;
+  max-height: 96vh;
+  padding: 0;
+  overflow: auto;
+  color: var(--ink);
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px var(--ink);
+  font-size: min(2vw, 3.2vh);
+}
+#lookup[open] {
+  display: flex;
+  align-items: center;
+}
+#lookup::backdrop {
+  background: #102641b8;
+}
+#lookup img {
+  width: min(50vw, 82vh);
+  aspect-ratio: 1;
+}
+#lookup div {
+  flex: 1;
+  padding: 1em 1.6em;
+}
+#lookup h2 {
+  font-size: 2.4em;
+  text-wrap: balance;
+}
+#lookup p {
+  margin: 0.8em 0;
+  font-weight: 600;
+}
+#lookup strong {
+  display: block;
+  font: 900 1.9em/1.1 var(--display);
+}
+#lookup button {
+  margin-top: 1.6em;
+  font-size: 1.3rem;
+  padding: 0.7rem 1.2rem;
+  background: var(--sun);
+}
+@media (max-width: 800px) {
+  #lookup[open] {
+    flex-direction: column;
+    font-size: 1rem;
+  }
+  #lookup img {
+    width: min(80vw, 50vh);
+  }
+}
+
+/* Result of a vote. It uses the same scale as the introduction. The mark, the
+   words and the motion differ, so the result does not depend on colour. */
+#verdict {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 1em 3em;
+  border: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: max(9px, min(1.171vw, 100vh / 48));
+}
+#verdict[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1em;
+  text-align: center;
+}
+#verdict > * {
+  position: relative;
+}
+#verdict[data-result="passed"] {
+  background: var(--leaf);
+}
+#verdict[data-result="rejected"] {
+  background: repeating-linear-gradient(135deg, #ff8d73 0 3em, #ff7f62 3em 6em);
+}
+#verdictRays {
+  position: absolute !important;
+  left: 50%;
+  top: 50%;
+  width: 130vmax;
+  aspect-ratio: 1;
+  margin: -65vmax;
+  background: repeating-conic-gradient(#ffe27a 0 9deg, transparent 9deg 18deg);
+  border-radius: 50%;
+  animation: verdict-rays 1.4s ease-out both;
+}
+[data-result="rejected"] #verdictRays {
+  display: none;
+}
+#verdictKicker {
+  font-size: 1.9em;
+  font-weight: 750;
+}
+#verdictVotes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#verdictVotes li {
+  display: grid;
+  gap: 0.2em;
+  align-content: space-between;
+  width: 11.6em;
+  padding: 0.5em 0.4em;
+  border: 0.2em solid var(--ink);
+  border-radius: 0.5em;
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1.1;
+  animation: verdict-vote 0.25s calc(0.15s + var(--turn) * 0.12s) ease-out both;
+}
+#verdictVotes b {
+  font: 900 1.8em/1 var(--display);
+}
+#verdictVotes .yes {
+  background: var(--cream);
+}
+#verdictVotes .no {
+  background: var(--ink);
+  color: var(--cream);
+}
+#verdictMain {
+  display: flex;
+  align-items: center;
+  gap: 2em;
+  padding: 1em 2.4em;
+  background: var(--cream);
+  border: 0.5em solid var(--ink);
+}
+#verdictMain svg {
+  flex: none;
+  width: 9em;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 15;
+}
+#verdictMain path {
+  stroke-dasharray: 1;
+  animation: verdict-draw 0.35s 1.15s ease-out both;
+}
+#verdictMain path:last-child {
+  animation-delay: 1.4s;
+}
+[data-result="passed"] .cross,
+[data-result="rejected"] .tick {
+  display: none;
+}
+#verdictTitle {
+  font-size: 7em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+[data-result="passed"] #verdictMain {
+  border-radius: 2em;
+  box-shadow: 0 0.6em var(--ink);
+  animation: verdict-rise 0.6s 0.85s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+[data-result="rejected"] #verdictMain {
+  margin-block: 1em 0.8em;
+  rotate: -2deg;
+  animation: verdict-stamp 0.45s 0.85s cubic-bezier(0.6, 0, 0.9, 0.6) both;
+}
+#verdictCount,
+#verdictOutcome {
+  max-width: 38em;
+  text-wrap: balance;
+  font-size: 2em;
+  font-weight: 700;
+  animation: verdict-text 0.3s 1.5s both;
+}
+#verdictOutcome {
+  padding: 0.35em 0.8em;
+  background: var(--ink);
+  color: var(--cream);
+}
+#verdictSkip {
+  font-size: 1.4em;
+}
+@keyframes verdict-rays {
+  from {
+    transform: scale(0.2) rotate(-50deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes verdict-vote {
+  from {
+    transform: translateY(1em);
+    opacity: 0;
+  }
+}
+@keyframes verdict-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes verdict-rise {
+  from {
+    transform: translateY(5em) scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes verdict-stamp {
+  from {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(0.94);
+    opacity: 1;
+  }
+}
+@keyframes verdict-text {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #verdict * {
+    animation: none !important;
+  }
+}

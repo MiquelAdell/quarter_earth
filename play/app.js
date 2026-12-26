@@ -1,0 +1,850 @@
+"use strict";
+const words = {
+  title: ["The Assembly", "L’Assemblea", "La Asamblea"],
+  resetTimer: ["Reset timer", "Reinicia el temps", "Reiniciar tiempo"],
+  cards: ["Cards", "Cartes", "Cartas"],
+  lookup: ["Look up the cards", "Consulteu les cartes", "Consultad las cartas"],
+  lookupText: [
+    "Explanations, arguments for and against, and sources for every project.",
+    "Explicacions, arguments a favor i en contra, i fonts de cada projecte.",
+    "Explicaciones, argumentos a favor y en contra, y fuentes de cada proyecto.",
+  ],
+  close: ["Close", "Tanca", "Cerrar"],
+  calculating: ["Calculating…", "S’està calculant…", "Calculando…"],
+  setup: [
+    "Start an assembly",
+    "Comença una assemblea",
+    "Comenzar una asamblea",
+  ],
+  tables: ["Tables", "Taules", "Mesas"],
+  start: [
+    "Start · randomise presidency",
+    "Comença · sorteja la presidència",
+    "Empezar · sortear la presidencia",
+  ],
+  projects: [
+    "Available projects",
+    "Projectes disponibles",
+    "Proyectos disponibles",
+  ],
+  hint: [
+    "Select cards for the proposal",
+    "Seleccioneu les cartes de la proposta",
+    "Seleccionad las cartas de la propuesta",
+  ],
+  vote: ["Assembly vote", "Votació de l’assemblea", "Votación de la asamblea"],
+  fallback: [
+    "Plan rejected: enter each region’s top three, in order",
+    "Pla rebutjat: introduïu els tres projectes prioritaris de cada regió, en ordre",
+    "Plan rechazado: introducid los tres proyectos prioritarios de cada región, en orden",
+  ],
+  retain: [
+    "Keep up to two unfunded projects for the next round",
+    "Reserveu per a la ronda següent fins a dos projectes no finançats",
+    "Reservad para la ronda siguiente hasta dos proyectos no financiados",
+  ],
+  advance: [
+    "Confirm vote and advance",
+    "Confirma la votació i avança",
+    "Confirmar votación y avanzar",
+  ],
+  history: [
+    "Decision history and replay",
+    "Historial i repetició",
+    "Historial y repetición",
+  ],
+  mandates: ["Regional mandates", "Mandats regionals", "Mandatos regionales"],
+  mandateHint: [
+    "Current world value (2052 condition) → 2052 without intervention. Verdicts come in 2052.",
+    "Valor actual del món (condició per al 2052) → 2052 sense intervenció. El resultat es decideix el 2052.",
+    "Valor actual del mundo (condición para 2052) → 2052 sin intervención. El resultado se decide en 2052.",
+  ],
+  intro: ["Introduction", "Introducció", "Introducción"],
+  new: ["New session", "Nova sessió", "Nueva sesión"],
+};
+const regions = [
+  ["Industrial Federation", "Federació Industrial", "Federación Industrial"],
+  ["Equatorial Union", "Unió Equatorial", "Unión Ecuatorial"],
+  ["Coastal Alliance", "Aliança Costanera", "Alianza Costera"],
+  [
+    "Agricultural Commonwealth",
+    "Mancomunitat Agrícola",
+    "Mancomunidad Agrícola",
+  ],
+  ["Emerging Republics", "Repúbliques Emergents", "Repúblicas Emergentes"],
+];
+const RANKED = 3;
+const REPLAY = ["Replay from here", "Repeteix des d’aquí", "Repetir desde aquí"];
+// Rounds saved before regional rankings, and passed rounds, have no rankings.
+function asDraft(decision = {}) {
+  const { proposal = [], votes = [], keep = [], rankings = [] } = decision;
+  return structuredClone({ proposal, votes, keep, rankings });
+}
+const CYCLE_MS = 20000,
+  IDLE_MS = 3000;
+let cycling = localStorage.getItem("qe-language") === "all",
+  language = cycling ? 0 : Number(localStorage.getItem("qe-language") || 0),
+  nextSwitch = Date.now() + CYCLE_MS,
+  lastActivity = 0,
+  cards = [],
+  mandates = null,
+  config = null,
+  session = JSON.parse(localStorage.getItem("qe-session") || "null"),
+  state = null,
+  draft = asDraft(),
+  preview = { key: "" },
+  seconds = 1080,
+  clock = null,
+  replay = JSON.parse(localStorage.getItem("qe-replay") || "null");
+const $ = (id) => document.getElementById(id),
+  tr = (a) => a[language],
+  // Decimal commas in Catalan and Spanish, as on the cards.
+  number = (value, digits = 1) =>
+    Number(value).toLocaleString(["en", "ca", "es"][language], {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+      useGrouping: false,
+    }),
+  escapeHTML = (s) =>
+    String(s).replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
+    );
+function localise() {
+  document.documentElement.lang = ["en", "ca", "es"][language];
+  document
+    .querySelectorAll("[data-i]")
+    .forEach((e) => (e.textContent = tr(words[e.dataset.i])));
+  $("langAll").textContent =
+    tr(["All", "Tots", "Todos"]) +
+    (cycling ? " · " + ["EN", "CA", "ES"][language] : "");
+  $("lang").value = cycling ? "all" : language;
+  intro.render();
+  results.render();
+  dialog.render();
+  verdict.render();
+  year.render();
+  render();
+}
+// The backend reports problems in English.
+const PROBLEMS = {
+  "Proposal exceeds budget": [
+    "The proposal exceeds the budget.",
+    "La proposta supera el pressupost.",
+    "La propuesta supera el presupuesto.",
+  ],
+  "Budget exceeded": [
+    "The funded projects exceed the budget.",
+    "Els projectes finançats superen el pressupost.",
+    "Los proyectos financiados superan el presupuesto.",
+  ],
+  "Unavailable project": [
+    "A chosen project is not available this round.",
+    "Un dels projectes triats no està disponible en aquesta ronda.",
+    "Uno de los proyectos elegidos no está disponible en esta ronda.",
+  ],
+  "Invalid retention": [
+    "Check the projects saved for the next round.",
+    "Reviseu els projectes reservats per a la ronda següent.",
+    "Revisad los proyectos reservados para la ronda siguiente.",
+  ],
+};
+function problem(message) {
+  const known = Object.keys(PROBLEMS).find((key) => message.startsWith(key));
+  if (known) return tr(PROBLEMS[known]);
+  return `${tr(["Something went wrong", "Hi ha hagut un error", "Ha habido un error"])} (${message})`;
+}
+function saveReplay() {
+  if (replay) localStorage.setItem("qe-replay", JSON.stringify(replay));
+  else localStorage.removeItem("qe-replay");
+}
+function toggle(list, id) {
+  return list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+}
+async function update() {
+  document.body.classList.add("calculating");
+  try {
+    state = await backend.call("state", session);
+    localStorage.setItem("qe-session", JSON.stringify(session));
+    $("error").textContent = "";
+    render();
+    return true;
+  } catch (e) {
+    $("error").textContent = problem(e.message);
+    return false;
+  } finally {
+    document.body.classList.remove("calculating");
+  }
+}
+function btn(id, list, handler) {
+  const b = document.createElement("button");
+  b.setAttribute("aria-pressed", String(list.includes(id)));
+  b.textContent = `#${id} ${tr(cards.find((c) => c.id === id)?.name || ["?", "?", "?"])}`;
+  b.className = list.includes(id) ? "selected" : "";
+  b.onclick = () => handler(id);
+  return b;
+}
+function render() {
+  if (!session || !state) return;
+  $("setup").hidden = true;
+  $("game").hidden = false;
+  const row = state.rows.at(-1),
+    names = [
+      ["Warming", "Escalfament", "Calentamiento"],
+      ["Emissions", "Emissions", "Emisiones"],
+      [
+        "Biodiversity pressure",
+        "Pressió sobre la biodiversitat",
+        "Presión sobre la biodiversidad",
+      ],
+      ["Wellbeing", "Benestar", "Bienestar"],
+    ];
+  const vals = [
+    `${number(row.temp, 2)} °C`,
+    `${number(row.emissions)} Gt`,
+    number(row.bio),
+    number(row.mood),
+  ];
+  $("summary").innerHTML =
+    `<h2>${state.year} · ${state.budget} PC ${state.reserve ? "· " + tr(["Carryover", "Romanent", "Remanente"]) + " " + state.reserve : ""}</h2><p>${tr(["Presidency", "Presidència", "Presidencia"])}: ${state.president < 0 ? tr(["Moderator", "Moderació", "Moderación"]) : tr(regions[state.president])} · ${tr(["Agenda", "Agenda", "Agenda"])}: ${(state.agenda || []).map((i) => tr(regions[i])).join(", ")}</p><div class="metrics">${names.map((n, i) => `<div class="metric"><label>${tr(n)}</label><strong>${vals[i]}</strong></div>`).join("")}</div>${[
+      "food",
+      "power",
+      "fuel",
+    ]
+      .filter((k) => row[k] < 99.95)
+      .map(
+        (k) =>
+          `<p class="warn">⚠ ${tr({ food: ["Food", "Aliments", "Alimentos"], power: ["Electricity", "Electricitat", "Electricidad"], fuel: ["Fuel", "Combustible", "Combustible"] }[k])}: ${number(row[k])}% ${tr(["of demand met", "de la demanda coberta", "de la demanda cubierta"])}</p>`,
+      )
+      .join("")}`;
+  $("deck").replaceChildren();
+  (state.deck || []).forEach((id) => {
+    const c = cards.find((x) => x.id === id);
+    if (!c) return;
+    const el = document.createElement("article");
+    el.className = "card " + c.category;
+    el.innerHTML = `<div class="poster"><img alt="" src="photos/${id}.jpg"><span>#${String(id).padStart(2, "0")}</span></div><small><b>${escapeHTML(tr(c.theme))}</b><span>${c.cost} PC</span><span>${c.delay} ${tr(["years", "anys", "años"])}</span></small><strong>${escapeHTML(tr(c.name))}</strong><p>${escapeHTML(tr(c.text))}</p>`;
+    el.append(
+      btn(id, draft.proposal, (x) => {
+        draft.proposal = toggle(draft.proposal, x);
+        render();
+      }),
+    );
+    $("deck").append(el);
+  });
+  $("proposal").textContent =
+    `${tr(["Selected", "Seleccionats", "Seleccionados"])}: ${draft.proposal.join(", ") || "—"} · ${draft.proposal.reduce((s, id) => s + (cards.find((c) => c.id === id)?.cost || 0), 0)} PC`;
+  $("votes").replaceChildren();
+  for (let i = 0; i < session.tables; i++) {
+    const label = document.createElement("label");
+    label.textContent = tr(regions[i]) + " ";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = !!draft.votes[i];
+    input.setAttribute("aria-label", `${tr(regions[i])} YES`);
+    input.onchange = () => {
+      draft.votes[i] = input.checked;
+      render();
+    };
+    label.append(input, " " + tr(["Yes", "Sí", "Sí"]));
+    $("votes").append(label);
+  }
+  renderRankings();
+  $("keep").replaceChildren(
+    ...state.deck
+      .filter((id) => state.keepable.includes(id))
+      .map((id) =>
+        btn(id, draft.keep, (x) => {
+          draft.keep = toggle(draft.keep, x);
+          render();
+        }),
+      ),
+  );
+  $("keep").parentElement.hidden = session.history.length === 5;
+  $("deck").parentElement.hidden = session.history.length === 5;
+  $("keep").previousElementSibling.hidden = session.history.length >= 4;
+  report(row);
+  $("mandateSection").hidden = !config.regionalMandates;
+  if (config.regionalMandates) renderMandates(row);
+  renderControls();
+  $("history").replaceChildren();
+  session.history.forEach((h, i) => {
+    const year = 2027 + i * 5;
+    const p = document.createElement("p");
+    p.textContent = `${year}: ${state.decisions[i].funded.join(", ") || "—"} · ${state.decisions[i].passed ? "✓" : "✗"} ${h.votes.filter(Boolean).length}/${session.tables} `;
+    const b = document.createElement("button");
+    b.textContent = tr(REPLAY);
+    b.disabled = !!replay;
+    b.onclick = async () => {
+      if (
+        await dialog.ask({
+          title: [
+            "Explore an alternative?",
+            "Voleu explorar una alternativa?",
+            "¿Queréis explorar una alternativa?",
+          ],
+          text: [
+            `The assembly returns to ${year}. Your original session will be saved.`,
+            `L’assemblea torna al ${year}. Es desarà la sessió original.`,
+            `La asamblea vuelve a ${year}. Se guardará la sesión original.`,
+          ],
+          confirm: REPLAY,
+        })
+      ) {
+        replay = {
+          original: structuredClone(session),
+          later: structuredClone(session.history.slice(i + 1)),
+        };
+        saveReplay();
+        session.history = session.history.slice(0, i);
+        draft = asDraft(h);
+        await update();
+      }
+    };
+    const review = document.createElement("button");
+    review.textContent = tr(["Results", "Resultats", "Resultados"]);
+    review.onclick = () => results.open(i);
+    p.append(b, " ", review);
+    $("history").append(p);
+  });
+  $("advance").disabled =
+    session.history.length >= 5 || $("advance").dataset.invalid === "true";
+  $("ending").innerHTML = "";
+  if (session.history.length >= 5) {
+    const title = document.createElement("h2");
+    title.textContent = tr([
+      "The world we leave behind",
+      "El món que deixem",
+      "El mundo que dejamos",
+    ]);
+    $("ending").append(title);
+    const table = document.createElement("table");
+    table.className = "comparison";
+    const headings = [
+      tr(["Indicator", "Indicador", "Indicador"]),
+      tr(["Starting world", "Món inicial", "Mundo inicial"]),
+      tr(["No intervention", "Sense intervenció", "Sin intervención"]),
+      tr(["Our world", "El nostre món", "Nuestro mundo"]),
+    ];
+    const rows = [
+      ["temp", "Warming", "Escalfament", "Calentamiento"],
+      ["emissions", "Emissions", "Emissions", "Emisiones"],
+      [
+        "bio",
+        "Biodiversity pressure",
+        "Pressió sobre la biodiversitat",
+        "Presión sobre la biodiversidad",
+      ],
+      ["mood", "Wellbeing", "Benestar", "Bienestar"],
+      [
+        "food",
+        "Food availability (%)",
+        "Disponibilitat d’aliments (%)",
+        "Disponibilidad de alimentos (%)",
+      ],
+      [
+        "power",
+        "Electricity availability (%)",
+        "Disponibilitat elèctrica (%)",
+        "Disponibilidad eléctrica (%)",
+      ],
+      [
+        "fuel",
+        "Fuel availability (%)",
+        "Disponibilitat de combustible (%)",
+        "Disponibilidad de combustible (%)",
+      ],
+    ];
+    const fmt = (v) => (typeof v === "number" ? number(v) : "—");
+    table.innerHTML =
+      "<thead><tr>" +
+      headings
+        .map((h) => '<th scope="col">' + escapeHTML(h) + "</th>")
+        .join("") +
+      "</tr></thead><tbody>" +
+      rows
+        .map(
+          ([key, ...label]) =>
+            '<tr><th scope="row">' +
+            escapeHTML(tr(label)) +
+            "</th>" +
+            [state.rows[0], state.baseline, row]
+              .map((r) => "<td>" + fmt(r?.[key]) + "</td>")
+              .join("") +
+            "</tr>",
+        )
+        .join("") +
+      "</tbody>";
+    $("ending").append(table);
+    const question = document.createElement("h2");
+    question.textContent = tr([
+      "Have we left a better world for those who come after us?",
+      "Hem deixat un món millor a les generacions futures?",
+      "¿Hemos dejado un mundo mejor a las generaciones futuras?",
+    ]);
+    $("ending").append(question);
+  }
+}
+$("start").onclick = async () => {
+  const tables = Number($("tables").value);
+  function shuffle() {
+    const order = Array.from({ length: tables }, (_, i) => i);
+    for (let i = tables - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return order;
+  }
+  session = { tables, order: shuffle(), agendaOrder: shuffle(), history: [] };
+  draft = asDraft();
+  if (await update()) year.open();
+};
+$("advance").onclick = async () => {
+  const yes = draft.votes.filter(Boolean).length,
+    count = `${yes}/${session.tables}`,
+    next = state.year + 5;
+  const confirmed = await dialog.ask({
+    title: [
+      "Confirm this round?",
+      "Confirmeu aquesta ronda?",
+      "¿Confirmáis esta ronda?",
+    ],
+    text: [
+      `Votes in favour: ${count}. The world moves on to ${next}.`,
+      `Vots a favor: ${count}. El món avança fins al ${next}.`,
+      `Votos a favor: ${count}. El mundo avanza hasta ${next}.`,
+    ],
+    confirm: words.advance,
+  });
+  if (!confirmed) return;
+  $("game").inert = true;
+  const decision = {
+    proposal: draft.proposal,
+    votes: Array.from({ length: session.tables }, (_, i) => !!draft.votes[i]),
+    keep: draft.keep,
+  };
+  if (!planPasses()) decision.rankings = rankings();
+  session.history.push(decision);
+  const round = session.history.length - 1;
+  let show = await update();
+  if (show) {
+    draft = asDraft();
+    if (replay?.later?.length) {
+      while (replay.later.length) {
+        const next = replay.later[0];
+        session.history.push(next);
+        if (!(await update())) {
+          session.history.pop();
+          show = false;
+          const offered = (ids) => ids.filter((id) => state.deck.includes(id));
+          draft = asDraft(next);
+          draft.proposal = offered(draft.proposal);
+          draft.keep = draft.keep.filter((id) => state.keepable.includes(id));
+          draft.rankings = draft.rankings.map(offered);
+          replay.later.shift();
+          saveReplay();
+          await update();
+          $("error").textContent = tr([
+            "A later decision is no longer valid. Review it before continuing.",
+            "Una decisió posterior ja no és vàlida. Reviseu-la abans de continuar.",
+            "Una decisión posterior ya no es válida. Revisadla antes de continuar.",
+          ]);
+          break;
+        }
+        replay.later.shift();
+        saveReplay();
+      }
+    }
+  } else session.history.pop();
+  $("game").inert = false;
+  window.scrollTo(0, 0);
+  render();
+  if (show) {
+    results.open(round, true);
+    // The vote covers the results while their effects are calculated.
+    verdict.play(round);
+  }
+};
+$("new").onclick = async () => {
+  if (
+    await dialog.ask({
+      title: [
+        "Start a new session?",
+        "Voleu començar una nova sessió?",
+        "¿Queréis empezar una nueva sesión?",
+      ],
+      text: session && [
+        "The saved session will be deleted and cannot be recovered.",
+        "La sessió desada s’esborrarà i no es podrà recuperar.",
+        "La sesión guardada se borrará y no se podrá recuperar.",
+      ],
+      confirm: words.new,
+      careful: true,
+    })
+  ) {
+    localStorage.removeItem("qe-session");
+    localStorage.removeItem("qe-replay");
+    location.reload();
+  }
+};
+$("lang").onchange = (e) => {
+  cycling = e.target.value === "all";
+  if (!cycling) language = Number(e.target.value);
+  nextSwitch = Date.now() + CYCLE_MS;
+  localStorage.setItem("qe-language", e.target.value);
+  localise();
+  // Give the arrow keys back to the slides.
+  if (intro.isOpen() || results.isOpen() || year.isOpen()) e.target.blur();
+};
+// Switching redraws the page, so wait until the moderator pauses.
+for (const type of ["pointermove", "pointerdown", "keydown", "wheel"])
+  document.addEventListener(type, () => (lastActivity = Date.now()), {
+    passive: true,
+  });
+setInterval(() => {
+  const now = Date.now();
+  if (
+    !cycling ||
+    !cards.length ||
+    $("game").inert ||
+    now < nextSwitch ||
+    now - lastActivity < IDLE_MS
+  )
+    return;
+  language = (language + 1) % 3;
+  nextSwitch = now + CYCLE_MS;
+  localise();
+}, 250);
+function timerText() {
+  $("timer").textContent =
+    `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")} ${clock ? "❚❚" : "▶"}`;
+}
+$("timer").onclick = () => {
+  if (clock) {
+    clearInterval(clock);
+    clock = null;
+  } else
+    clock = setInterval(() => {
+      seconds = Math.max(0, seconds - 1);
+      if (!seconds) {
+        clearInterval(clock);
+        clock = null;
+      }
+      timerText();
+    }, 1000);
+  timerText();
+};
+$("resetTimer").onclick = () => {
+  seconds = 1080;
+  timerText();
+};
+Promise.all(
+  ["cards.json", "mandates.json", "config.json"].map((url) =>
+    fetch(url).then((r) => r.json()),
+  ),
+)
+  .then((data) => {
+    [cards, mandates, config] = data;
+    intro.setup();
+    results.setup();
+    dialog.setup();
+    verdict.setup();
+    lookup.setup();
+    year.setup();
+    localise();
+    if (session) update();
+    else intro.open();
+  })
+  .catch((e) => ($("error").textContent = problem(e.message)));
+
+const controls = document.createElement("div");
+controls.className = "replay-controls";
+$("history").before(controls);
+function renderControls() {
+  controls.replaceChildren();
+  if (replay) {
+    const label = document.createElement("p");
+    label.textContent = tr([
+      "Alternative session in progress. Original saved.",
+      "Sessió alternativa en curs. Original desada.",
+      "Sesión alternativa en curso. Original guardada.",
+    ]);
+    controls.append(label);
+    const restore = document.createElement("button");
+    restore.textContent = tr([
+      "Restore original",
+      "Recupera l’original",
+      "Recuperar la original",
+    ]);
+    restore.onclick = async () => {
+      session = replay.original;
+      replay = null;
+      saveReplay();
+      draft = asDraft();
+      await update();
+      renderControls();
+    };
+    controls.append(restore);
+  } else if (session) {
+    const practice = document.createElement("button");
+    practice.textContent = tr([
+      "Practice a copy",
+      "Practica amb una còpia",
+      "Practicar con una copia",
+    ]);
+    practice.onclick = async () => {
+      replay = { original: structuredClone(session), later: [] };
+      saveReplay();
+      session = { ...session, history: [] };
+      draft = asDraft();
+      await update();
+      renderControls();
+    };
+    controls.append(practice);
+  }
+}
+function renderMandates(row) {
+  // Early values can look safe and still fail by 2052, so verdicts wait.
+  const final = state.year === 2052;
+  const mark = (ok) => (final ? (ok ? "✓ " : "✗ ") : "");
+  const head = [
+    ["Region", "Regió", "Región"],
+    ["2052 conditions", "Condicions per al 2052", "Condiciones para 2052"],
+    ["Red line", "Línia vermella", "Línea roja"],
+  ];
+  const body = mandates.regions.map((region, i) => {
+    const status = state.mandates[i];
+    const goals = [
+      ...Object.entries(region.max).map((goal) => [...goal, "≤"]),
+      ...Object.entries(region.min).map((goal) => [...goal, "≥"]),
+    ].map(([key, target, sign]) => {
+      const [value, idle] = [row, state.baseline].map((r) =>
+        number(r[key], key === "temp" ? 2 : 1),
+      );
+      return `<div>${mark(status.goals[key])}${escapeHTML(tr(mandates.labels[key]))} ${value} (${sign} ${key === "temp" ? number(target) : target}${mandates.units[key]}) → ${idle}</div>`;
+    });
+    const lines = region.avoid.map((id) => {
+      const crossed = status.crossed.includes(id);
+      const label = crossed
+        ? ["Funded", "Finançat", "Financiado"]
+        : ["Not funded", "No finançat", "No financiado"];
+      return `<div${crossed ? ' class="crossed"' : ""}>#${id} ${escapeHTML(tr(cards.find((c) => c.id === id).name))} · ${tr(label)}</div>`;
+    });
+    const shared =
+      i >= session.tables
+        ? `<br><small>${tr(["Shared by all tables", "Compartit per totes les taules", "Compartido por todas las mesas"])}</small>`
+        : "";
+    return `<tr data-met="${status.met}"><th scope="row">${status.crossed.length ? "✗ " : mark(status.met)}${escapeHTML(tr(regions[i]))}${shared}</th><td>${goals.join("")}</td><td>${lines.join("")}</td></tr>`;
+  });
+  $("mandates").innerHTML =
+    `<thead><tr>${head.map((h) => `<th scope="col">${tr(h)}</th>`).join("")}</tr></thead><tbody>${body.join("")}</tbody>`;
+}
+function planPasses() {
+  const n = session.tables,
+    yes = draft.votes.filter(Boolean).length;
+  return yes * 2 > n || (yes * 2 === n && !!draft.votes[state.president]);
+}
+const rankings = () =>
+  Array.from({ length: session.tables }, (_, i) => draft.rankings[i] || []);
+const unranked = () =>
+  regions.filter((_, i) => rankings()[i]?.length < RANKED).map(tr);
+// The backend owns the funding rule. Null until the rankings are complete.
+function contingency() {
+  if (planPasses() || unranked().length || session.history.length >= 5)
+    return null;
+  const body = { budget: state.budget, rankings: rankings() };
+  const key = JSON.stringify(body);
+  if (preview.key !== key) {
+    const current = (preview = { key });
+    backend
+      .call("preview", body)
+      .then((result) => (current.result = result))
+      .catch((e) => (current.error = e.message))
+      .finally(() => {
+        if (preview === current) render();
+      });
+  }
+  return preview;
+}
+function renderRankings() {
+  const lists = rankings();
+  $("rankings").replaceChildren(
+    ...lists.map((list, i) => {
+      const line = document.createElement("div");
+      const name = document.createElement("b");
+      name.textContent = tr(regions[i]);
+      line.append(
+        name,
+        ...state.deck.map((id) => {
+          const place = list.indexOf(id) + 1;
+          const title = `#${id} ${tr(cards.find((c) => c.id === id).name)}`;
+          const b = document.createElement("button");
+          b.innerHTML = (place ? `<i>${place}</i>` : "") + `#${id}`;
+          b.className = place ? "selected" : "";
+          b.title = title;
+          b.setAttribute("aria-pressed", String(!!place));
+          b.setAttribute(
+            "aria-label",
+            `${tr(regions[i])} · ${title}${place ? ` · ${place}` : ""}`,
+          );
+          b.disabled = !place && list.length >= RANKED;
+          b.onclick = () => {
+            draft.rankings = lists.with(i, toggle(list, id));
+            render();
+          };
+          return b;
+        }),
+      );
+      return line;
+    }),
+  );
+}
+function renderContingency(plan) {
+  const missing = unranked();
+  if (missing.length) {
+    $("contingency").textContent =
+      `${tr(["Three projects needed from", "Falten els tres projectes de", "Faltan los tres proyectos de"])}: ${missing.join(", ")}`;
+    return;
+  }
+  if (!plan?.result) {
+    $("contingency").textContent = plan?.error ? problem(plan.error) : "…";
+    return;
+  }
+  const { funded, pot, left } = plan.result;
+  const items = funded.map(({ id, payers }) => {
+    const card = cards.find((c) => c.id === id);
+    return `<li><b>#${id} ${escapeHTML(tr(card.name))}</b> · ${card.cost} PC · ${payers.map((i) => escapeHTML(tr(regions[i]))).join(" + ")}</li>`;
+  });
+  $("contingency").innerHTML =
+    `<b>${tr(["Funded", "Finançat", "Financiado"])}: ${pot - left}/${pot} PC</b>` +
+    (items.length
+      ? `<ul>${items.join("")}</ul>`
+      : `<p>${tr(["No regions agree enough to pay for a project.", "Cap grup de regions coincideix prou per pagar un projecte.", "Ningún grupo de regiones coincide lo suficiente para pagar un proyecto."])}</p>`);
+}
+function report(row) {
+  const n = session.tables,
+    prev = state.rows.at(-2),
+    final = state.year === 2052;
+  const sum = (ids) =>
+    ids.reduce((total, id) => total + cards.find((c) => c.id === id).cost, 0);
+  const yes = draft.votes.filter(Boolean).length;
+  const passes = planPasses();
+  const plan = contingency();
+  $("fallbackWrap").hidden = passes;
+  if (!passes) renderContingency(plan);
+  $("proposal").textContent +=
+    " / " +
+    state.budget +
+    " · " +
+    yes +
+    "/" +
+    n +
+    " · " +
+    (passes
+      ? tr(["Passed", "Aprovat", "Aprobado"])
+      : tr(["Rejected", "Rebutjat", "Rechazado"]));
+  const funded = passes
+    ? draft.proposal
+    : (plan?.result?.funded || []).map((f) => f.id);
+  const invalid =
+    sum(draft.proposal) > state.budget ||
+    draft.keep.length > 2 ||
+    draft.keep.some((i) => funded.includes(i) || state.retained.includes(i));
+  if (invalid)
+    $("proposal").textContent +=
+      " · " +
+      tr([
+        "Check cost and retained cards",
+        "Reviseu cost i reserves",
+        "Revisad coste y reservas",
+      ]);
+  $("proposal").classList.toggle("warn", invalid);
+  $("advance").title = invalid
+    ? tr([
+        "Check cost and retained cards",
+        "Reviseu cost i reserves",
+        "Revisad coste y reservas",
+      ])
+    : "";
+  $("advance").dataset.invalid = String(
+    invalid || (!passes && !plan?.result),
+  );
+  const summary = $("summary");
+  if (final) {
+    summary.querySelector("h2").textContent = "2052";
+    summary.querySelector("p").remove();
+  }
+  if (prev)
+    summary.querySelectorAll(".metric").forEach((el, i) => {
+      const k = ["temp", "emissions", "bio", "mood"][i],
+        delta = row[k] - prev[k];
+      const change = document.createElement("span");
+      change.textContent =
+        (delta > 0 ? "+" : "") + number(delta, i === 0 ? 2 : 1);
+      el.append(change);
+    });
+  const pressure = document.createElement("p");
+  pressure.textContent =
+    tr(["Land use", "Ús del sòl", "Uso del suelo"]) +
+    " " +
+    number(row.land) +
+    "% · " +
+    tr(["Water use", "Ús d’aigua", "Uso de agua"]) +
+    " " +
+    number(row.water) +
+    "%";
+  if (Math.max(row.land, row.water) > 90) pressure.className = "warn";
+  summary.append(pressure);
+  const describe = (ids) =>
+    ids
+      .map((id) => "#" + id + " " + tr(cards.find((c) => c.id === id).name))
+      .join(" · ");
+  for (const [label, ids] of [
+    [["Online", "En funcionament", "En funcionamiento"], state.online],
+    [["Pending", "Pendents", "Pendientes"], state.pending],
+  ]) {
+    if (ids.length) {
+      const line = document.createElement("p");
+      line.textContent = tr(label) + " · " + describe(ids);
+      summary.append(line);
+    }
+  }
+  $("deck")
+    .querySelectorAll(".card")
+    .forEach((el, i) => {
+      const b = el.querySelector("button");
+      b.textContent =
+        (b.getAttribute("aria-pressed") === "true" ? "✓ " : "+ ") + (i + 1);
+      el.classList.toggle("chosen", b.getAttribute("aria-pressed") === "true");
+    });
+  document.querySelector(".sectionhead span").textContent =
+    tr(["Keys 1–8", "Tecles 1–8", "Teclas 1–8"]) +
+    " · " +
+    (state.budget - sum(draft.proposal)) +
+    " PC";
+}
+document.addEventListener("keydown", (e) => {
+  if (
+    e.repeat ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.altKey ||
+    !state ||
+    intro.isOpen() ||
+    results.isOpen() ||
+    modalOpen() ||
+    year.isOpen() ||
+    $("game").inert ||
+    e.target.matches("input,select")
+  )
+    return;
+  if (/^[1-8]$/.test(e.key))
+    $("deck").querySelectorAll("button")[+e.key - 1]?.click();
+});

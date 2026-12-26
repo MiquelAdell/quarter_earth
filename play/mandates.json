@@ -1,0 +1,20 @@
+{
+  "labels": {
+    "temp": ["Warming", "Escalfament", "Calentamiento"],
+    "emissions": ["Emissions", "Emissions", "Emisiones"],
+    "bio": ["Biodiversity pressure", "Pressió sobre la biodiversitat", "Presión sobre la biodiversidad"],
+    "mood": ["Wellbeing", "Benestar", "Bienestar"],
+    "food": ["Food demand met", "Demanda d’aliments coberta", "Demanda de alimentos cubierta"],
+    "power": ["Electricity demand met", "Demanda elèctrica coberta", "Demanda eléctrica cubierta"],
+    "fuel": ["Fuel demand met", "Demanda de combustible coberta", "Demanda de combustible cubierta"],
+    "land": ["Land use", "Ús del sòl", "Uso del suelo"]
+  },
+  "units": {"temp": " °C", "emissions": " Gt", "bio": "", "mood": "", "food": "%", "power": "%", "fuel": "%", "land": "%"},
+  "regions": [
+    {"max": {"emissions": 45}, "min": {"power": 98, "fuel": 98}, "avoid": [16, 40]},
+    {"max": {"bio": 85}, "min": {"mood": 20}, "avoid": [20]},
+    {"max": {"temp": 2.0}, "min": {"food": 98}, "avoid": [18]},
+    {"max": {"land": 75}, "min": {"food": 98}, "avoid": [5, 13]},
+    {"max": {}, "min": {"mood": 30, "power": 98}, "avoid": [4]}
+  ]
+}
