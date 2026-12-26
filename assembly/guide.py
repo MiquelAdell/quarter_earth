@@ -228,7 +228,7 @@ GUIDE = {
                                 ["5 min", "Open the personal objectives at the tables."],
                                 ["10 min", "Discuss together. What did we sacrifice? What surprised us? Whose voices were heard? Which promises were broken, and why? If you cooled the planet artificially, which risks did the model leave out?"],
                                 ["5 min", "Replay a disputed decision."],
-                                ["5 min", "Is this a world we want to leave to future generations?"],
+                                ["5 min", "Open “Compare with Half-Earth Socialism” below the final results. Is this a world we want to leave to future generations? What would you do with thirty more years?"],
                             ],
                         )
                     ],
@@ -463,7 +463,7 @@ GUIDE = {
                                 ["5 min", "Obriu els objectius personals a les taules."],
                                 ["10 min", "Debateu en comú. Què hem sacrificat? Què ens ha sorprès? Quines veus s’han escoltat? Quines promeses s’han trencat i per què? Si heu refredat el planeta artificialment, quins riscos omet el model?"],
                                 ["5 min", "Proveu una alternativa a una decisió controvertida."],
-                                ["5 min", "És aquest el món que volem deixar a les generacions futures?"],
+                                ["5 min", "Obriu «Compareu-ho amb Half-Earth Socialism», sota els resultats finals. És aquest el món que volem deixar a les generacions futures? Què faríeu amb trenta anys més?"],
                             ],
                         )
                     ],
@@ -698,7 +698,7 @@ GUIDE = {
                                 ["5 min", "Abrid los objetivos personales en las mesas."],
                                 ["10 min", "Debatid en común. ¿Qué hemos sacrificado? ¿Qué nos ha sorprendido? ¿Qué voces se han escuchado? ¿Qué promesas se han roto y por qué? Si habéis enfriado el planeta artificialmente, ¿qué riesgos omite el modelo?"],
                                 ["5 min", "Probad una alternativa a una decisión controvertida."],
-                                ["5 min", "¿Es este el mundo que queremos dejar a las generaciones futuras?"],
+                                ["5 min", "Abrid «Comparadlo con Half-Earth Socialism», debajo de los resultados finales. ¿Es este el mundo que queremos dejar a las generaciones futuras? ¿Qué haríais con treinta años más?"],
                             ],
                         )
                     ],

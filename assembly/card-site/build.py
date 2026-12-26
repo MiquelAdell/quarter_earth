@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build the public website: the introduction, and the cards in cards/.
+"""Build the public website: the introduction, the cards in cards/ and
+the comparison with the original game in half-earth/.
 
 python3 build.py OUTPUT_DIR [--cards CARDS_JSON]
 """
@@ -46,6 +47,8 @@ def build(site, cards_path):
     shutil.copy(HERE / "home.html", site / "index.html")
     for name in ("home.css", "home.js", "CNAME"):
         shutil.copy(HERE / name, site)
+    (site / "half-earth").mkdir(exist_ok=True)
+    shutil.copy(HERE / "half-earth.html", site / "half-earth/index.html")
     shutil.copy(APP.parent / "LICENSE", site)
     shutil.copy(HERE / "cards.html", out / "index.html")
     for name in ("site.css", "site.js"):

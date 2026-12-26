@@ -26,7 +26,7 @@ This publishes the files in this folder, including changes that are not committe
 
 ## Text
 
-The introduction is written in `home.html`, once per language. Change the three together.
+The introduction is written in `home.html`, once per language. Change the three together. `half-earth.html` compares the game with the original in the same way, at `/half-earth/`. It repeats the figures of `../epilogue.js`, the last slide of a game, and results that depend on the cards. Update both after changing effects or costs. `test_site.py` checks that they agree and that the number of cards is right.
 
 `info.json` holds the additional information for each card, always in the order English, Catalan, Spanish:
 

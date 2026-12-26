@@ -155,6 +155,7 @@ function localise() {
   dialog.render();
   verdict.render();
   year.render();
+  epilogue.render();
   render();
 }
 // The backend reports problems in English.
@@ -416,7 +417,7 @@ function render() {
       "Hem deixat un món millor a les generacions futures?",
       "¿Hemos dejado un mundo mejor a las generaciones futuras?",
     ]);
-    $("ending").append(question);
+    $("ending").append(question, epilogue.button());
   }
 }
 $("start").onclick = async () => {
@@ -528,7 +529,8 @@ $("lang").onchange = (e) => {
   localStorage.setItem("qe-language", e.target.value);
   localise();
   // Give the arrow keys back to the slides.
-  if (intro.isOpen() || results.isOpen() || year.isOpen()) e.target.blur();
+  if (intro.isOpen() || results.isOpen() || year.isOpen() || epilogue.isOpen())
+    e.target.blur();
 };
 // Switching redraws the page, so wait until the facilitator pauses.
 for (const type of ["pointermove", "pointerdown", "keydown", "wheel"])
@@ -585,6 +587,7 @@ Promise.all(
     verdict.setup();
     lookup.setup();
     year.setup();
+    epilogue.setup();
     localise();
     if (session) update();
     else intro.open();

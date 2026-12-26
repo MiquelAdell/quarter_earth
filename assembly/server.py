@@ -398,6 +398,8 @@ STATIC = [
     "dialog.css",
     "year.js",
     "year.css",
+    "epilogue.js",
+    "epilogue.css",
     "poster.css",
     "qr.svg",
     "cards.json",

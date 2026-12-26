@@ -329,6 +329,28 @@ const assert = require("node:assert/strict");
     }
     await p.waitForSelector("#ending table");
     assert.equal(await p.locator("#ending tbody tr").count(), 7);
+    // The comparison with the original game fits the projector in every language.
+    await p.click("#epilogueOpen");
+    for (const viewport of [{ width: 1280, height: 720 }, { width: 1920, height: 1080 }, { width: 1366, height: 768 }]) {
+      await p.setViewportSize(viewport);
+      for (const lang of ["1", "2", "0"]) {
+        await p.selectOption("#lang", lang);
+        assert.equal(
+          await p.locator("#epilogueStage").evaluate((el) =>
+            [el, ...el.querySelectorAll("*")].every(
+              (e) => e.scrollWidth <= e.clientWidth + 1 || getComputedStyle(e).display === "inline",
+            ) && el.scrollHeight <= el.clientHeight + 1),
+          true,
+        );
+        if (process.env.SHOTS)
+          await p.screenshot({ path: `${process.env.SHOTS}/epilogue-${viewport.width}-${lang}.png` });
+      }
+    }
+    assert.equal(await p.locator("#epilogueStage tbody tr").count(), 3);
+    assert.equal(await p.locator("#epilogueStage td:nth-child(3).met").count(), 3);
+    assert.equal(await visible("#ending"), false);
+    await p.click("#epilogueClose");
+    assert.equal(await visible("#epilogue"), false);
     assert.equal(await mandatesVisible(), regionalMandates);
     if (regionalMandates) {
       assert.equal(await p.locator("#mandates tbody tr").count(), 5);

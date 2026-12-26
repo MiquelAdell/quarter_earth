@@ -44,6 +44,10 @@ Each project’s effect is the difference between the world and the same world w
 
 Still to come names up to three indicators that a project has not visibly changed yet, or whose change will reverse by 2052 if nothing else is decided. It gives the direction of the next such change, compared with the same world without the project, but no size, so the groups can discuss it. Shortages come first. Solar Push cuts emissions at once and temperature later. Expand Nature Preserves first takes land, and food, electricity and fuel run short in the next period.
 
+## Comparison at the end
+
+After the last round, a button below the final table opens a slide that puts our 2052 beside a winning run of the original game. `epilogue.js` holds the figures of that run, one of 12 games played by agents. The website tells the same story at `/half-earth/`, and `card-site/test_site.py` checks that both agree. The slide marks conditions that the group met and never the ones it missed, because hardly any game meets one.
+
 ## Colours
 
 Green and red mean better and worse, or yes and no. Categories and indicators use other colours. The category colours live in poster.css, which the printed kit and the card website share. The indicator colours are variables in style.css.

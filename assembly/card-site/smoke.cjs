@@ -54,6 +54,20 @@ const server = http.createServer((req, res) => {
           assert.equal(hrefs.filter((h) => h === href).length, 1, href);
         await shot(`home-${lang}`);
       }
+      // The comparison with the original game.
+      await p.click('main:visible a[href^="half-earth/"]');
+      await p.waitForSelector("main:not([hidden]) table");
+      assert.equal(p.url(), `${home}half-earth/?lang=ca`);
+      for (const lang of ["en", "es", "ca"]) {
+        await p.click(`#langs [lang="${lang}"]`);
+        assert.equal(await p.locator("main:visible").getAttribute("lang"), lang);
+        assert.equal(await p.locator("main:visible table").count(), 3);
+        await fits(`comparison ${lang}`);
+        await shot(`comparison-${lang}`);
+      }
+      await p.click("header .brand");
+      await p.goto(`${home}?lang=ca`);
+
       await button.click();
       await p.waitForSelector("#cards a");
       assert.equal(p.url(), `${url}?lang=ca`);

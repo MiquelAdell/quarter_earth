@@ -75,7 +75,7 @@ class CardSite(unittest.TestCase):
             self.assertIn(f"<h2>#{card['id']:02} {names}</h2>", page)
 
     def test_site_works_under_a_subpath(self):
-        for name in ("index.html", "cards/index.html", "cards/photos/credits.html"):
+        for name in ("index.html", "half-earth/index.html", "cards/index.html", "cards/photos/credits.html"):
             path = self.site / name
             for link in re.findall(r'(?:src|href)="([^"#?]+)', path.read_text()):
                 if link.startswith(("https://", "data:")):
@@ -98,6 +98,37 @@ class CardSite(unittest.TestCase):
             for target in (f"play/?lang={lang}", f"cards/?lang={lang}", f"play/guide-{lang}.html"):
                 self.assertIn(f'href="{target}"', body)
             self.assertNotIn("'", body, "Straight apostrophe")
+
+
+    def test_comparison_is_complete_in_each_language(self):
+        page = (self.site / "half-earth/index.html").read_text()
+        blocks = re.findall(r'<main lang="(\w+)".*?>(.*?)</main>', page, re.S)
+        self.assertEqual([lang for lang, _ in blocks], ["en", "ca", "es"])
+        shapes = [re.findall(r"<(\w+)", body) for _, body in blocks]
+        links = [re.findall(r'href="(https[^"]+)"', body) for _, body in blocks]
+        self.assertEqual(shapes[1:], shapes[:1] * 2)
+        self.assertEqual(links[1:], links[:1] * 2)
+        cells = [
+            [re.sub(r"[^\d−]", "", cell) for cell in re.findall(r"<td>(.*?)</td>", body)]
+            for _, body in blocks
+        ]
+        self.assertEqual(cells[1:], cells[:1] * 2)
+        for _, body in blocks:
+            self.assertNotIn("'", re.sub(r"<[^>]+>", "", body), "Straight apostrophe")
+
+    def test_comparison_and_last_slide_agree(self):
+        page = (self.site / "half-earth/index.html").read_text().split("</main>")[0]
+        slide = (build.APP / "epilogue.js").read_text()
+        year, without = (
+            re.search(rf"{key}: ([\d.]+)", slide).group(1) for key in ("year", "without")
+        )
+        run = [float(v) for v in re.findall(r"run: (-?[\d.]+) }", slide)]
+        row = re.search(rf'<th scope="row">{year}</th>(.*?)</tr>', page).group(1)
+        shown = [float(v.replace("−", "-")) for v in re.findall(r"<td>(−?[\d.]+)", row)]
+        self.assertEqual(shown[:2], run[:2])
+        self.assertEqual(shown[2], round(run[2]))
+        self.assertIn(f"{without} °C", page)
+        self.assertEqual(f"{len(CARDS)} cards" in page, True)
 
 
 class Play(unittest.TestCase):
