@@ -32,7 +32,9 @@ self.addEventListener("activate", (event) =>
             .filter((name) => name.startsWith(PREFIX) && name !== NAME)
             .map((name) => caches.delete(name)),
         ),
-      ),
+      )
+      // Protect the first visit too, without waiting for a reload.
+      .then(() => self.clients.claim()),
   ),
 );
 self.addEventListener("message", ({ data }) => {

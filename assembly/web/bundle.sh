@@ -23,6 +23,8 @@ if [ -z "$bindgen" ]; then
   exit 1
 fi
 target=$(cargo metadata --format-version 1 --no-deps | python3 -c 'import json, sys; print(json.load(sys.stdin)["target_directory"])')
+# Error messages in the binary name source files. Leave out the home folder.
+export RUSTFLAGS="--remap-path-prefix=$HOME=/build ${RUSTFLAGS:-}"
 cargo build --quiet --profile assembly-web --target wasm32-unknown-unknown -p assembly-engine
 "$bindgen" --target web --no-typescript --out-dir engine/pkg \
   "$target/wasm32-unknown-unknown/assembly-web/assembly_engine.wasm"

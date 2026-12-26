@@ -40,6 +40,7 @@ function release(from, number) {
   const second = release(first, 2);
   let site = first;
   let stale = null;
+  let caching = "max-age=600";
   const server = http.createServer((request, response) => {
     if (!site) return request.socket.destroy();
     let name = new URL(request.url, "http://x").pathname;
@@ -48,7 +49,7 @@ function release(from, number) {
     const file = path.join(name === stale ? first : site, name);
     if (!fs.existsSync(file)) return response.writeHead(404).end();
     // GitHub Pages allows caching for ten minutes.
-    response.setHeader("Cache-Control", "max-age=600");
+    response.setHeader("Cache-Control", caching);
     response.setHeader("Content-Type", MIME[path.extname(file)] ?? "text/plain");
     response.end(fs.readFileSync(file));
   });
@@ -77,24 +78,45 @@ function release(from, number) {
           );
         return !!r.waiting;
       });
+    const start = async () => {
+      await p.click("#introSkip");
+      await p.click("#start");
+      await p.waitForSelector("#year", { state: "visible" });
+      // The first press can end the animation instead.
+      while (await p.locator("#year").isVisible()) await p.keyboard.press("Escape");
+    };
+    const playRound = async () => {
+      await p.keyboard.press("1");
+      for (let i = 0; i < 3; i++) await p.locator("#votes input").nth(i).check();
+      await p.click("#advance");
+      await p.click("#askConfirm");
+      await p.waitForSelector(".outcome li", { state: "attached", timeout: 20000 });
+    };
+    const photosShown = () =>
+      p.waitForFunction(
+        () => [...document.querySelectorAll("#deck img")].every((i) => i.complete && i.naturalWidth),
+        null,
+        { timeout: 5000 },
+      );
+
+    // The connection fails during the first visit, before any reload.
+    caching = "no-store";
     await open();
-    await p.evaluate(() => navigator.serviceWorker.ready.then(() => {}));
+    await p.waitForFunction(() => navigator.serviceWorker.controller);
+    site = null;
+    await start();
+    await playRound();
+    await photosShown();
+    console.log("Played a round when the first visit lost its connection");
+    await p.evaluate(() => localStorage.clear());
+    caching = "max-age=600";
 
     // Without a connection: reload, play a round and look at its effects.
-    site = null;
     await open();
     assert.equal(await released(), 1);
-    await p.click("#introSkip");
-    await p.click("#start");
-    await p.waitForSelector("#year", { state: "visible" });
-    await p.click("#yearClose");
-    await p.click("#yearClose", { timeout: 500 }).catch(() => {});
-    await p.keyboard.press("1");
-    for (let i = 0; i < 3; i++) await p.locator("#votes input").nth(i).check();
-    await p.click("#advance");
-    await p.click("#askConfirm");
-    await p.waitForSelector(".outcome li", { state: "attached", timeout: 20000 });
-    assert.ok(await p.evaluate(() => [...document.images].every((i) => !i.complete || i.naturalWidth)));
+    await start();
+    await playRound();
+    await photosShown();
     console.log("Played a round offline");
 
     // While a version is being published, a file can still be the old one.

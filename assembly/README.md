@@ -87,9 +87,11 @@ The same interface also runs as static files, without Python or a server. `backe
 - `web/rules.js` is a port of the rules in `server.py`. **Change both together.** `web/rules.test.mjs` compares them.
 - `web/engine` compiles the model to WebAssembly. The native adapter uses the same `assembly.rs`.
 - `web/worker.js` runs one world with a new Hector instance for every year, because a reused one continues from its previous state. `web/pool.js` runs up to four workers.
-- `web/sw.js` keeps one complete version for use without a connection. A new version waits until no game is saved, so it never arrives during one.
+- `web/sw.js` keeps one complete version for use without a connection. A new version downloads in the background and replaces the old one when the page opens without a saved game, or after all its tabs were closed. An open game keeps its version.
 
-Build it with `web/build.sh OUTPUT_DIR`, which writes `OUTPUT_DIR/play`. It needs Rust with the `wasm32-unknown-unknown` target, the `wasm-bindgen` command in the version of `Cargo.lock`, and esbuild (`npm install -d` in `game/assets/js`). Try it with `python3 -m http.server 8771 -d OUTPUT_DIR` at http://127.0.0.1:8771/play/. The kits are pages to print there, because the nine PDFs take 165 MB. `card-site/publish.sh` publishes it with the card website.
+Build it with `web/build.sh OUTPUT_DIR`, which writes `OUTPUT_DIR/play`. It needs Rust with the `wasm32-unknown-unknown` target, the `wasm-bindgen` command in the version of `Cargo.lock`, and esbuild (`npm install -d` in `game/assets/js`). Try it with `python3 web/serve.py OUTPUT_DIR`, which prints the address. Before an assembly, open the page with a connection, wait a minute and reload it. The laptop then has the latest version and works offline.
+
+The kits are pages to print there, because the nine PDFs take 165 MB. `card-site/publish.sh` publishes it with the card website.
 
 The model gives the same numbers in both versions, to the last bit, in every case checked. This depends on functions that round alike on every platform. Avoid `powf` in the engine where a result decides between two outcomes. `update_pop` in `engine/src/regions.rs` shows why.
 
