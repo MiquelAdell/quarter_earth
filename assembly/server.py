@@ -409,10 +409,7 @@ class Handler(BaseHTTPRequestHandler):
         if match := re.fullmatch(r"/print/printing-(en|ca|es)\.html", path):
             return self.send(render_printing(match[1]).encode(), "text/html")
         if match := re.fullmatch(r"/print/kit-(en|ca|es)(-press|-bw)?\.pdf", path):
-            pdf = HERE.parent / path[1:]
-            if pdf.exists():
-                return self.send(pdf.read_bytes(), "application/pdf")
-            # A source checkout has no PDFs until package.sh runs.
+            # A page to print. Only package.sh makes PDFs.
             kit = render(match[1], match[2] == "-press", match[2] == "-bw")
             return self.send(kit.encode(), "text/html")
         name = path[1:] or "index.html"

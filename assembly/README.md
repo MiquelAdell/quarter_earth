@@ -115,7 +115,7 @@ From the repository root, run assembly/run.command for a source build with Cargo
 - python3 -m unittest -v test_game checks reference values, voting, budgets, prerequisites, retention and three complete native sessions.
 - python3 verify_native.py records isolated effects in commissioning.csv. It bypasses offering and prerequisite rules to measure each card against no intervention. Online is the commissioning year. First observed is the first report with a detectable difference. Columns are changes at that report. Isolated effects do not add linearly.
 - python3 audit.py screens 2,000 seeded legal trajectories with the reference climate held fixed. This tests selection and numerical edge cases cheaply. It also tries each card after each earlier one, and fails if a card keeps under 40% of its main benefits without a declared overlap. It lists the pairs that shortages make impossible to judge. The live game always recalculates climate.
-- With Node, Playwright and Chrome installed, node smoke.cjs checks the running server. After a release build, ./package.sh /absolute/output/folder exports the guides and the nine kit PDFs, and reports text that does not fit on a card. It also still copies the retired Mac app.
+- With Node, Playwright and Chrome installed, node smoke.cjs checks the running server. ./package.sh /absolute/output/folder exports the guides and the nine kit PDFs, and reports text that does not fit on a card.
 
 Three scripted strategies informed by simulated players reached 2052. The third strategy was adjusted twice, when changes to the model changed its menu. Results below use the final model. They illustrate tradeoffs and cannot establish balance.
 
