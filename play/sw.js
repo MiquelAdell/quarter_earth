@@ -1,12 +1,12 @@
 // Keeps one complete version of the game in the browser, so that it works
 // without a connection. build.py fills in the version and the files.
-const VERSION = "a8c8909faaf7";
+const VERSION = "682bbbb28199";
 const FILES = {
  "LICENSE": "sha256-hIahDEOTzuHCU5J2nd07LWwkLW7Hko4UFO//ffsvB+8=",
  "app.js": "sha256-lwKiXZrpIhpt0A1qn8HhSkS9Hb47ulG5O9hQkC9VP6o=",
  "backend.js": "sha256-X78uX7a9J7TviT29JTvMoA6v5yICYPCiXEk9gHGg/i8=",
- "browser.js": "sha256-XeE1ZkTPCVwzGY+GZAWsNSNxNQDbhVoOw7jI8eIlazk=",
- "cards.json": "sha256-p8bLu6knOwqsLVIhcmvA+nWYdK1ijKdXAN62/eXSBKs=",
+ "browser.js": "sha256-1OI7yJouAUP5voPpr9kocn5TE0YcPsvNHAgl9FZce3w=",
+ "cards.json": "sha256-HopTKevOi/3DLzu0PUaRO+9cOu2xhkXJgdz8J7e2Y0I=",
  "config.json": "sha256-g7CsohuUzLLvjTPYxMGlY1vTGgLSvakpphSPmInA8Cg=",
  "dialog.css": "sha256-TmNDHCQw5oeKLs1Cs/sbSiOA6nyTWDNNH/f42581VzE=",
  "dialog.js": "sha256-xuAR4dvu/c097fdr9i1WwAq1nPtW2UHl0hch8YRbiWY=",
