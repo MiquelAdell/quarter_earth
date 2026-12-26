@@ -2,7 +2,7 @@
 
 **A cooperative game about planning a planet. 12 to 30 people, one projector and 150 minutes to agree on what to change.**
 
-[Website](https://almosthalf.earth) · [Look up the cards](https://almosthalf.earth/cards/) · [Català](#en-català) · [Español](#en-español) · [Run it](#run-the-assembly) · [Original game](https://github.com/frnsys/half_earth)
+[Website](https://almosthalf.earth) · [Play](https://almosthalf.earth/play/) · [Look up the cards](https://almosthalf.earth/cards/) · [Català](#en-català) · [Español](#en-español) · [Run it](#run-the-assembly) · [Original game](https://github.com/frnsys/half_earth)
 
 ![The screen that opens 2032, with warming, emissions, biodiversity pressure and contentedness since 2027](assembly/screenshots/year.png)
 
@@ -52,7 +52,15 @@ The [assembly documentation](assembly/README.md) lists the sources, assumptions 
 
 ## Run the assembly
 
-You need a Mac with [Rust](https://rustup.rs), Python 3 and [Homebrew](https://brew.sh). It has only been tested on macOS.
+Open <https://almosthalf.earth/play/> in a browser. There is nothing to install.
+
+- **Without a connection:** open the page once with a connection, wait a minute and reload it. That computer can then run the game offline.
+- **Facilitator's guide:** read it in [English](https://almosthalf.earth/play/guide-en.html), [Catalan](https://almosthalf.earth/play/guide-ca.html) or [Spanish](https://almosthalf.earth/play/guide-es.html).
+- **Cards and kits:** the [printing guide](https://almosthalf.earth/play/print/printing-en.html) links to the pages to print, in colour and in black and white.
+
+### Run it from source
+
+This is only needed to change the game. You need a Mac with [Rust](https://rustup.rs), Python 3 and [Homebrew](https://brew.sh). It has only been tested on macOS.
 
 ```bash
 brew install boost
@@ -61,16 +69,7 @@ cd quarter_earth
 ./assembly/run.command
 ```
 
-The first build takes several minutes. The game then opens at <http://127.0.0.1:8727> and needs no internet connection.
-
-To print the cards and read the facilitator's guide, build the full package. This also needs Node, Playwright and Google Chrome:
-
-```bash
-cd assembly
-./package.sh /absolute/path/to/output
-```
-
-The folder contains the app, the facilitator's guide and print-ready kits in each language, in colour and in black and white.
+The first build takes several minutes. The game then opens at <http://127.0.0.1:8727>.
 
 ## Other versions in this repository
 
@@ -130,6 +129,7 @@ El joc és una adaptació de [Half-Earth Socialism: The Game](https://play.half.
 
 Els resultats serveixen per debatre. No són una previsió.
 
+- [Jugueu-hi al navegador](https://almosthalf.earth/play/)
 - [Consulteu les cartes](https://almosthalf.earth/cards/?lang=ca)
 - [Com es posa en marxa](#run-the-assembly) (en anglès)
 
@@ -145,5 +145,6 @@ El juego es una adaptación de [Half-Earth Socialism: The Game](https://play.hal
 
 Los resultados sirven para debatir. No son una previsión.
 
+- [Jugad en el navegador](https://almosthalf.earth/play/)
 - [Consultad las cartas](https://almosthalf.earth/cards/?lang=es)
 - [Cómo se pone en marcha](#run-the-assembly) (en inglés)

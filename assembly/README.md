@@ -2,9 +2,9 @@
 
 This edition replaces the earlier workshop rules. It uses the fork’s native simulation and five political decisions. The rules and facilitator guide live in guide.py, the player text in print.py and cards.json. Start with the facilitator guide (guide-en, guide-ca or guide-es). The facilitator controls one browser and projector. Participants need only paper.
 
-## Run on this Mac
+## Run the game
 
-Open AlmostHalfEarth.command in the packaged folder. Keep its Terminal window open. The browser uses http://127.0.0.1:8727 and stores confirmed rounds in this browser profile. If the tab closes, reopen the same address. Closing Terminal stops the local server. A new session replaces the previous save. Unconfirmed choices and the timer reset on reload.
+Open https://almosthalf.earth/play/. To use it without a connection, prepare the laptop as described under Browser version. The browser stores confirmed rounds in its profile. If the tab closes, reopen the same address. A new session replaces the previous save. Unconfirmed choices and the timer reset on reload.
 
 Use a 1366 × 768 or larger display. Choose the language and number of regions, then start. The All option rotates English, Catalan and Spanish every 20 seconds, and waits while the mouse or keyboard is in use. CYCLE_MS in app.js sets the interval. The decision history at the bottom of the page is closed until someone opens it. It holds past results, replay and practice, and it opens by itself during a replay or practice. Practice a copy before the first vote. Restore the original to begin. The two randomly ordered rotations cover the presidency and the right to retain projects independently. Keep the two agenda markers at the named tables. When a table votes, it also writes its top three projects on paper, in order. Each region votes once. Ticked boxes mean yes, unchecked means no.
 
@@ -50,11 +50,11 @@ Green and red mean better and worse, or yes and no. Categories and indicators us
 
 ## Print
 
-The printing guide in the print folder covers file choice, scale and copies. It sits beside the kit PDFs and is linked from the facilitator guide. Its text lives in guide.py. If the page order in print.py changes, update the page numbers there. Do not mix the five regional identities with geographic model outputs.
+The printing guide in the print folder covers file choice, scale and copies. It sits beside the kits and is linked from the facilitator guide. Its text lives in guide.py. If the page order in print.py changes, update the page numbers there. Do not mix the five regional identities with geographic model outputs.
 
 ## Regional mandates
 
-The mandates are switched off. To show them, set regionalMandates to true in config.json, restart the server and run package.sh again to rebuild the guides and kits. The setting controls the app section, the introduction slide, the facilitator guide and the printed region cards. The rest of this section describes the game with mandates on.
+The mandates are switched off. To show them, set regionalMandates to true in config.json. Publishing then rebuilds the game, guides and kits with them. A local server needs a restart. The setting controls the app section, the introduction slide, the facilitator guide and the printed region cards. The rest of this section describes the game with mandates on.
 
 Each region has public 2052 conditions and one or two projects it does not want funded. mandates.json holds the values for the kit, app and tests. Conditions use world indicators. They make no claim about conditions inside a region, and votes, budgets and projects are the same for everyone. A red line records a political cost. It does not block a project. At four tables everyone shares the Emerging Republics’ mandate.
 
@@ -88,7 +88,7 @@ Two engine errors were corrected on 2026-12-25. Cards that change crop, livestoc
 
 ## Browser version
 
-The same interface also runs as static files, without Python or a server. `backend.js` chooses: the Mac app asks `server.py`, and the web version calculates in the browser. The Mac bundle stays the fallback for venues without a connection.
+The same interface also runs as static files, without Python or a server. `backend.js` chooses: the local server uses `server.py`, and the web version calculates in the browser. The packaged Mac app was retired on 2026-12-26. The Python server and the native model remain for development and for the tests that check the browser version.
 
 - `web/rules.js` is a port of the rules in `server.py`. **Change both together.** `web/rules.test.mjs` compares them.
 - `web/engine` compiles the model to WebAssembly. The native adapter uses the same `assembly.rs`.
@@ -115,7 +115,7 @@ From the repository root, run assembly/run.command for a source build with Cargo
 - python3 -m unittest -v test_game checks reference values, voting, budgets, prerequisites, retention and three complete native sessions.
 - python3 verify_native.py records isolated effects in commissioning.csv. It bypasses offering and prerequisite rules to measure each card against no intervention. Online is the commissioning year. First observed is the first report with a detectable difference. Columns are changes at that report. Isolated effects do not add linearly.
 - python3 audit.py screens 2,000 seeded legal trajectories with the reference climate held fixed. This tests selection and numerical edge cases cheaply. It also tries each card after each earlier one, and fails if a card keeps under 40% of its main benefits without a declared overlap. It lists the pairs that shortages make impossible to judge. The live game always recalculates climate.
-- With Node, Playwright and Chrome installed, node smoke.cjs checks the running server. After a release build, ./package.sh /absolute/output/folder copies the Mac executable and runtime and exports the guides and the nine kit PDFs.
+- With Node, Playwright and Chrome installed, node smoke.cjs checks the running server. After a release build, ./package.sh /absolute/output/folder exports the guides and the nine kit PDFs, and reports text that does not fit on a card. It also still copies the retired Mac app.
 
 Three scripted strategies informed by simulated players reached 2052. The third strategy was adjusted twice, when changes to the model changed its menu. Results below use the final model. They illustrate tradeoffs and cannot establish balance.
 
