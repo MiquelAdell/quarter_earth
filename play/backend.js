@@ -1,6 +1,6 @@
 "use strict";
-// Answers the requests for rounds, effects and previews. The Mac app asks its
-// server. The web version, which web/build.sh marks in index.html, calculates
+// Answers the requests for rounds, effects and previews. A source checkout asks
+// server.py. The web version, which web/build.sh marks in index.html, calculates
 // everything in this browser.
 const backend = (() => {
   const inBrowser = document.documentElement.dataset.backend === "browser";
