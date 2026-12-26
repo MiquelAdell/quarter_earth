@@ -60,7 +60,7 @@ The bundles were three. The best games used the first two and never the third:
 2. Indigenous Sovereignty (#26) also got Remediate and Protect Ecosystems with its three upgrades. The assembly has no card for this project.
 3. Direct Air Capture (#19) got its first four upgrades.
 
-The assembly also lacks the culture and education policies that most agents used, such as the Animal Liberationist Curriculum and Rien Faire.
+The assembly had Rien Faire Comme une Bête all along, as card #17. It lacked the Animal Liberationist Curriculum, which most agents used, until card #55 (2026-12-26).
 
 ## What was built
 
