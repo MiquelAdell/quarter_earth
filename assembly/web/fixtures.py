@@ -77,7 +77,7 @@ def case(kind, data):
     return dict(kind=kind, data=data, worlds=model.worlds, **got)
 
 
-def decide(rng, state, n, turn):
+def decide(rng, state, n, turn, model):
     deck, budget = state["deck"], state["budget"]
     cards = rng.sample(deck, len(deck))
     style = rng.choice(("pass", "pass", "ranked", "ranked", "older", "tie"))
@@ -101,7 +101,7 @@ def decide(rng, state, n, turn):
             decision.update(proposal=[], fallback=chosen)
     data = dict(state["data"], history=state["data"]["history"] + [decision])
     try:
-        funded = server.session(data, world)["decisions"][-1]["funded"]
+        funded = server.session(data, model)["decisions"][-1]["funded"]
     except ValueError:
         funded = deck
     free = [i for i in cards if i not in funded and i in state["keepable"]]
@@ -117,7 +117,7 @@ def play(rng):
     yield case("session", data)
     for turn in range(rng.choice((2, 3, 5, 5))):
         state = dict(server.session(data, world), data=data)
-        data = decide(rng, state, n, turn)
+        data = decide(rng, state, n, turn, world)
         last = case("session", data)
         yield last
         if "error" in last:
