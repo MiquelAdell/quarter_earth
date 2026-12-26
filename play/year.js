@@ -78,6 +78,31 @@ const year = (() => {
       `<circle cx="${x}" cy="${y}" r="6"/>`
     );
   }
+  // Places the reference label where no line crosses it. It prefers the right
+  // edge and the side the line has moved away from.
+  function labelSpot(start, rising, paths) {
+    const WIDTH = 100,
+      sides = rising ? [21, -8] : [-8, 21];
+    const spots = [470, 420, 370, 320, 270, 220, 170].flatMap((right) =>
+      sides.map((side) => ({ x: right, y: start + side })),
+    );
+    const heightAt = (points, at) => {
+      const i = points.findIndex(([px], n) => n && px >= at);
+      if (i < 1) return null;
+      const [[x0, y0], [x1, y1]] = [points[i - 1], points[i]];
+      return y0 + ((y1 - y0) * (at - x0)) / (x1 - x0);
+    };
+    const free = (spot) =>
+      spot.y > 16 &&
+      spot.y < 210 &&
+      paths.every((points) =>
+        Array.from({ length: 21 }, (_, i) => spot.x - (WIDTH * i) / 20).every((at) => {
+          const height = heightAt(points, at);
+          return height === null || height < spot.y - 18 || height > spot.y + 5;
+        }),
+      );
+    return spots.find(free) ?? spots[0];
+  }
   function graph(key) {
     const { name, unit } = results.INDICATORS[key];
     const digits = digitsOf(key);
@@ -89,8 +114,9 @@ const year = (() => {
     const x = (when) => 52 + ((when - FIRST) / (LAST - FIRST)) * 418;
     const y = (value) => 212 - ((value - low) / (high - low)) * 190;
     const start = y(values[0]);
-    // Keep the reference label on the side the line has moved away from.
-    const label = start + (values.at(-1) > values[0] ? 21 : -8);
+    const own = state.rows.map((row, i) => [x(row.year), y(values[i])]);
+    const without = state.idle.map((row, i) => [x(row.year), y(idle[i])]);
+    const label = labelSpot(start, values.at(-1) > values[0], [own, without]);
     const years = [0, 1, 2, 3, 4, 5].map((i) => FIRST + i * 5);
     const readout = (row, i) =>
       `${row.year}: ${number(row[key], digits)}${tr(unit)} (${tr(TEXT.idle)}: ${number(idle[i], digits)}${tr(unit)})`;
@@ -109,9 +135,9 @@ const year = (() => {
         )
         .join("") +
       `<path class="start" d="M52 ${start}H470"/>` +
-      idleLine(state.idle.map((row, i) => [x(row.year), y(idle[i])])) +
-      lines(state.rows.map((row, i) => [x(row.year), y(values[i])])) +
-      `<text class="start-label" x="470" y="${label}">2027: ${number(values[0], digits)}</text>` +
+      idleLine(without) +
+      lines(own) +
+      `<text class="start-label" x="${label.x}" y="${label.y}">2027: ${number(values[0], digits)}</text>` +
       state.rows
         .map(
           (row, i) =>

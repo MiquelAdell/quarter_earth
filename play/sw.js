@@ -1,16 +1,16 @@
 // Keeps one complete version of the game in the browser, so that it works
 // without a connection. build.py fills in the version and the files.
-const VERSION = "b642e6f11f7b";
+const VERSION = "d8af000d3150";
 const FILES = {
  "LICENSE": "sha256-hIahDEOTzuHCU5J2nd07LWwkLW7Hko4UFO//ffsvB+8=",
- "app.js": "sha256-ItlB7m57EHd3mJOfy8RgkY4uWygL97uwpdGQ6TPEEkc=",
+ "app.js": "sha256-EqUwCqclfIIw1Mg9bu1GBPOadNzMmwt1wIfGy6/g1ak=",
  "backend.js": "sha256-X78uX7a9J7TviT29JTvMoA6v5yICYPCiXEk9gHGg/i8=",
  "browser.js": "sha256-w6WzbZtZPiRvescIF8108agOtnQAH44fn5klHR5odhk=",
  "cards.json": "sha256-k+aDRshk8RSgJ0ZFmecHLRe/J319zu0HmxBMXKi4BZ0=",
  "config.json": "sha256-g7CsohuUzLLvjTPYxMGlY1vTGgLSvakpphSPmInA8Cg=",
  "dialog.css": "sha256-TmNDHCQw5oeKLs1Cs/sbSiOA6nyTWDNNH/f42581VzE=",
  "dialog.js": "sha256-xuAR4dvu/c097fdr9i1WwAq1nPtW2UHl0hch8YRbiWY=",
- "engine.wasm": "sha256-8d5sYLk4FLXk0RgB93i+vZs9JMeee3xyKyO+6ATOWY4=",
+ "engine.wasm": "sha256-IqlCdkIOGsUNkT29QFEMzZxdf8uqMg3vi9BIhGV063o=",
  "guide-ca.html": "sha256-1H25h0bT2bmjEVfvyL07FPbhCKavEFXLFmKL4cfNaVE=",
  "guide-en.html": "sha256-uExzw+4OEZyGrXjLo8fIJI5vIahTH33lfHJQukmOD+4=",
  "guide-es.html": "sha256-gr/2L6UFMHQ1cVZqVJ1aQQL+GnYnna/WTITwD1sqWU8=",
@@ -89,7 +89,7 @@ const FILES = {
  "style.css": "sha256-rCMwvXlksiF4pnidjsnQrua8M2LWFTYFJjGiNHL/ox0=",
  "worker.js": "sha256-JSV2K3xn4daU63NclsPsp3RuxVyvl3KjkkHBgMqbJdw=",
  "year.css": "sha256-ASeJEgFg9Nzo3ybSNMqqjeojS7fjHL7LsBwbAJ1BW9s=",
- "year.js": "sha256-7yZ4tYeEABkWTfAIjhIYEjz9tOvOEcJ5qKFPYnpth14="
+ "year.js": "sha256-Vi5E2pAfJ4rjAGWWgfG0mThafVjXgKQ7edQpOssC4NU="
 };
 // The origin also hosts the card website. Leave other caches alone.
 const PREFIX = "almosthalfearth-play-";
