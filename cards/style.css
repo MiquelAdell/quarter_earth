@@ -571,13 +571,6 @@ a {
 .card .poster:has(img) {
   border-bottom: 0;
 }
-.card button {
-  background: radial-gradient(
-    ellipse 4rem 3rem at 95% 0%,
-    #102641cc,
-    transparent
-  );
-}
 .card.chosen button {
   background: radial-gradient(
     ellipse 5rem 4rem at 95% 0%,
