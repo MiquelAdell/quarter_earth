@@ -52,3 +52,6 @@ Unmodified [OpenMoji](https://openmoji.org/) SVG illustrations by the OpenMoji c
 - #48 [solar cell](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/E1D6.svg) · E1D6.svg
 - #49 [snowflake](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/2744.svg) · 2744.svg
 - #50 [dna](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F9EC.svg) · 1F9EC.svg
+- #51 [electric plug](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F50C.svg) · 1F50C.svg
+- #52 [droplet](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F4A7.svg) · 1F4A7.svg
+- #53 [cow](https://github.com/hfg-gmuend/openmoji/blob/master/color/svg/1F404.svg) · 1F404.svg

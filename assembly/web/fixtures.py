@@ -127,7 +127,7 @@ def play(rng):
 
 
 WRONG = (
-    None, True, "1", 1.5, -1, 0, 3, 6, 51, 99, [], [1], [1, 1], [True, 2, 3], [9, 10], [1, 2, 50],
+    None, True, "1", 1.5, -1, 0, 3, 6, 54, 99, [], [1], [1, 1], [True, 2, 3], [9, 10], [1, 2, 50],
     [1.5, 2, 3], ["1", 2, 3], [0, 1, 2, 4], [[9, 10, 1]] * 4, [False] * 6, [1, 0, 1, 0, 1], {}, "abc",
 )  # fmt: skip
 
@@ -149,9 +149,9 @@ def broken(rng, data):
         elif change == "drop":
             target[key].pop(i)
         elif isinstance(target[key][i], list) and target[key][i]:
-            target[key][i][0] = rng.randint(1, 50)
+            target[key][i][0] = rng.randint(1, 53)
         elif key != "history":
-            target[key][i] = rng.randint(1, 50)
+            target[key][i] = rng.randint(1, 53)
     else:
         target[key] = rng.choice(WRONG)
     return data
@@ -184,7 +184,7 @@ def cases():
     for _ in range(1500):
         cards = rng.sample(sorted(server.CARDS), rng.choice((3, 4, 5, 8)))
         rankings = [rng.sample(cards, 3) for _ in range(rng.choice((4, 5)))]
-        yield case("preview", dict(budget=rng.randint(0, 130), rankings=rankings))
+        yield case("preview", dict(budget=rng.randint(0, 180), rankings=rankings))
     good = [[9, 10, 1]] * 4
     for wrong in WRONG:
         yield case("preview", dict(budget=wrong, rankings=good))

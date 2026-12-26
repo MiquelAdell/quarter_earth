@@ -1,4 +1,5 @@
 import csv
+import json
 import re
 import unittest
 from itertools import combinations
@@ -10,7 +11,7 @@ from guide import GUIDE, LANGS, PRINTING, render_guide, render_printing
 from print import CONFIG as PRINT_CONFIG
 from print import COPY, MANDATE, render
 from server import CARDS, MANDATES, session, simulate, allocation, mandates, effects
-from server import allocate, available, contingency, passes, preview
+from server import HERE, allocate, available, contingency, passes, preview, schedule
 
 
 def vote(ids=(), keep=(), fallback=None, n=5):
@@ -47,17 +48,17 @@ class Workshop(unittest.TestCase):
         self.assertEqual([x["year"] for x in simulate(())], list(range(2027, 2053, 5)))
 
     def test_rules(self):
-        self.assertEqual([allocation(i) for i in [-10, 10, 20, 30]], [80, 90, 100, 110])
+        self.assertEqual([allocation(i) for i in [-10, 10, 20, 30]], [130, 140, 150, 160])
         tie = [True, False, True, False]
         self.assertEqual(
             [passes(4, [0, 1, 2, 3], i, tie) for i in range(3)], [False, True, False]
         )
-        self.assertEqual(play(vote([9], fallback=[10, 1, 3]))["reserve"], 10)
+        self.assertEqual(play(vote([9], fallback=[9, 10]))["reserve"], 12)
         self.assertEqual(play(vote([], keep=[1]))["deck"][0], 1)
         with self.assertRaisesRegex(ValueError, "retention"):
             play(vote([], keep=[1]), vote([], keep=[1]))
         with self.assertRaisesRegex(ValueError, "exceeds"):
-            play(vote([9, 10, 5]))
+            play(vote([9, 10, 5, 3]))
         with self.assertRaisesRegex(ValueError, "exceeded"):
             play(vote([1], fallback=[9, 10, 6]))
 
@@ -70,18 +71,18 @@ class Workshop(unittest.TestCase):
             funded(75, [10, 12, 13], [12, 19, 21], [24, 27, 42], [19, 27, 13], [42, 24, 10]),
             [(12, [0, 1]), (24, [2, 4])],
         )
-        # Region 0 has 5 PC left after its first choice. The others cover the rest.
+        # Region 0 has 7 PC left after its first choice. The others cover the rest.
         short = [[1, 10, 2], [10, 20, 18], [5, 10, 9], [20, 18, 5]]
-        self.assertEqual(funded(80, *short), [(1, [0]), (10, [0, 1, 2])])
+        self.assertEqual(funded(88, *short), [(1, [0]), (10, [0, 1, 2])])
         # More backers win, then higher ranks, then lower cost, then lower number.
         self.assertEqual(funded(60, [8, 10, 1], [8, 10, 1], [10, 8, 1], [18, 20, 8])[0][0], 8)
         self.assertEqual(funded(80, [10, 6, 8], [8, 3, 10], [18, 20, 5], [18, 20, 5]), [(3, [1]), (6, [0]), (5, [2, 3])])
         self.assertEqual(
-            preview(dict(budget=100, rankings=[[9, 10, 1]] * 5)),
+            preview(dict(budget=150, rankings=[[9, 10, 1]] * 5)),
             dict(
                 funded=[dict(id=9, payers=[0, 1, 2, 3, 4]), dict(id=10, payers=[0, 1, 2, 3, 4])],
-                pot=75,
-                left=10,
+                pot=112,
+                left=12,
             ),
         )
 
@@ -92,7 +93,7 @@ class Workshop(unittest.TestCase):
             result["decisions"],
             [dict(passed=False, funded=[9, 10], payers=[[0, 1, 2, 3, 4]] * 2)],
         )
-        self.assertEqual((result["spent"], result["reserve"]), (65, 10))
+        self.assertEqual((result["spent"], result["reserve"]), (100, 12))
         # The same projects listed directly, as in older saves, give the same world.
         older = play(vote([], keep=[1], fallback=[9, 10]))
         self.assertEqual((result["rows"], result["budget"]), (older["rows"], older["budget"]))
@@ -119,7 +120,7 @@ class Workshop(unittest.TestCase):
         self.assertNotIn(48, play(vote())["deck"])
         self.assertEqual(play(start, vote([48]))["pending"], [48])
         self.assertEqual(play(start, vote([48]), vote())["online"], [48])
-        self.assertEqual(len(CARDS), 50)
+        self.assertEqual(len(CARDS), 53)
 
     def test_remedies(self):
         def deck(**change):
@@ -138,6 +139,49 @@ class Workshop(unittest.TestCase):
         for active, retained in (([15, 6], []), ([15, 6, 40], []), ([15], [40])):
             self.assertNotIn(42, available(5, active, retained, row))
 
+    def test_production_shifts(self):
+        shifts = {
+            i: [e["TransferMixShare"] for e in c["effects"] if "TransferMixShare" in e]
+            for i, c in CARDS.items()
+        }
+        world = HERE.parent / "engine/assets/WORKSHOP.world"
+        start = {p["id"]: p["mix_share"] for p in json.loads(world.read_text())["processes"]}
+        # A shift does nothing when its source has too few shares left. These orders
+        # cover both cards that take the last coal, which never share a game.
+        for order in ([9, 10, 51, 52, 12, 53], [10, 11, 52, 12, 53], [9, 10, 52, 11, 53]):
+            mix = dict(start)
+            for card in order:
+                for source, target, shares in shifts[card]:
+                    with self.subTest(order=order, card=card):
+                        self.assertGreaterEqual(mix[source], shares)
+                    mix[source] -= shares
+                    mix[target] += shares
+        row = dict(land=70, food=100, power=100, bio=100)
+        self.assertIn(11, available(3, [9, 10], [], row))
+        self.assertNotIn(11, available(3, [9, 10, 51], [], row))
+
+    def test_shifts_that_need_a_clean_grid(self):
+        # The card texts say that emissions rise with fossil electricity.
+        def change(card, *before):
+            base = tuple((2027 + 5 * i, c) for i, ids in enumerate(before) for c in ids)
+            year = 2022 + 5 * CARDS[card]["round"]
+            without, with_card = simulate(base), simulate((*base, (year, card)))
+            return with_card[-1]["emissions"] - without[-1]["emissions"]
+
+        self.assertGreater(change(52), 0)
+        self.assertGreater(change(53), 0)
+        self.assertLess(change(52, [9, 10], [51]), 0)
+
+    def test_gradual_shifts_arrive_without_a_shortage(self):
+        before = tuple((2027, i) for i in (9, 10)) + ((2032, 51),)
+        for enacted, year in (((2032, 52),), 2037), (((2037, 53),), 2042):
+            with self.subTest(enacted=enacted):
+                row = next(r for r in simulate((*before, *enacted)) if r["year"] == year)
+                for key in ("food", "power", "fuel"):
+                    self.assertGreaterEqual(row[key], 99.9)
+        steps = schedule([(2032, 52)])
+        self.assertEqual({y: len(e) for y, e in steps.items()}, dict.fromkeys(range(2033, 2038), 1))
+
     def test_every_deck_is_full(self):
         # Only these decide which cards of a round are on offer.
         gates = sorted(
@@ -147,6 +191,13 @@ class Workshop(unittest.TestCase):
         for size in range(len(gates) + 1):
             for active in combinations(gates, size):
                 for round_no in range(1, 6):
+                    # Skip combinations that no game can reach.
+                    if any(
+                        CARDS[i]["round"] >= round_no
+                        or not set(CARDS[i]["requires"]) <= set(active)
+                        for i in active
+                    ):
+                        continue
                     with self.subTest(round=round_no, active=active):
                         deck = available(round_no, list(active), [], row)
                         self.assertEqual(len(set(deck)), 8)
@@ -169,7 +220,7 @@ class Workshop(unittest.TestCase):
 
         projects = shown(0, vote([9, 5]))
         # Emissions fall at once. Temperature follows in later rounds.
-        self.assertAlmostEqual(projects[9]["now"]["emissions"], -6.48, delta=0.01)
+        self.assertAlmostEqual(projects[9]["now"]["emissions"], -8.10, delta=0.01)
         self.assertNotIn("temp", projects[9]["now"])
         # Protected land helps nature at once and causes shortages in the next period.
         self.assertEqual({k: round(v) for k, v in projects[5]["now"].items()}, {"bio": -8, "land": 30})
@@ -209,8 +260,8 @@ class Workshop(unittest.TestCase):
         # The first game funds Cloud Brightening. The second funds no geoengineering.
         games = [
             (
-                [[10, 3, 1, 9], [12, 15], [36, 23, 17], [43, 24, 38, 34], [44, 42, 8, 25]],
-                [[], [], [], [25], []],
+                [[10, 9, 1, 3], [15, 51, 33, 6], [17, 23, 36], [24, 25, 38, 43], [34, 44, 8, 45]],
+                [[33, 6], [], [], [34], []],
             ),
             (
                 [[1, 10, 9, 3], [15, 6, 48, 33], [17, 23, 36], [24, 47, 25, 38], [34, 45, 44, 50]],
@@ -228,8 +279,8 @@ class Workshop(unittest.TestCase):
                 5,
                 [
                     [9, 10, 6, 1],
-                    [48, 15, 19],
-                    [4, 17, 26],
+                    [51, 15, 48],
+                    [17, 26, 36],
                     [43, 47, 38, 31],
                     [46, 50, 44],
                 ],
@@ -252,12 +303,12 @@ class Workshop(unittest.TestCase):
                 5,
                 [
                     [6, 3, 1, 9, 2],
-                    [9, 10, 11],
-                    [15, 13, 26],
+                    [9, 10, 52],
+                    [15, 13, 17],
                     [20, 31, 43],
                     [38, 25, 49, 8],
                 ],
-                {0: [9, 10], 1: [15, 13], 2: [26, 17], 3: [38, 25]},
+                {0: [9, 10], 1: [15, 13], 2: [17, 36], 3: [38, 25]},
                 {0: [6, 3, 1, 33], 2: [15, 13]},
             ),
         ]

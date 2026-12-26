@@ -138,13 +138,16 @@
         ]
       }
     ],
-    "rank": 8,
+    "rank": 6,
     "art": "1F50C",
     "category": "ene",
     "theme": [
       "Energy",
       "Energia",
       "Energía"
+    ],
+    "overlaps": [
+      51
     ]
   },
   {
@@ -302,7 +305,7 @@
   {
     "id": 9,
     "round": 1,
-    "cost": 35,
+    "cost": 50,
     "requires": [],
     "delay": 5,
     "name": [
@@ -311,9 +314,9 @@
       "Impulso solar"
     ],
     "text": [
-      "20% of electricity moves from coal to solar.",
-      "El 20% de l’electricitat passa del carbó a la solar.",
-      "El 20% de la electricidad pasa del carbón a la solar."
+      "25% of electricity moves from coal to solar.",
+      "El 25% de l’electricitat passa del carbó a la solar.",
+      "El 25% de la electricidad pasa del carbón a la solar."
     ],
     "source": "Solar Push",
     "effects": [
@@ -321,7 +324,7 @@
         "TransferMixShare": [
           "98c7946e-bcac-403a-b3ed-23bb2af6c7bb",
           "17845046-c2c9-4862-88dd-abe0964e54e8",
-          4
+          5
         ]
       }
     ],
@@ -337,7 +340,7 @@
   {
     "id": 10,
     "round": 1,
-    "cost": 30,
+    "cost": 50,
     "requires": [],
     "delay": 5,
     "name": [
@@ -346,9 +349,9 @@
       "Impulso eólico"
     ],
     "text": [
-      "20% of electricity moves from gas to wind.",
-      "El 20% de l’electricitat passa del gas a l’eòlica.",
-      "El 20% de la electricidad pasa del gas a la eólica."
+      "25% of electricity moves from gas to wind.",
+      "El 25% de l’electricitat passa del gas a l’eòlica.",
+      "El 25% de la electricidad pasa del gas a la eólica."
     ],
     "source": "Wind Push",
     "effects": [
@@ -356,7 +359,7 @@
         "TransferMixShare": [
           "a889227c-784e-4b7d-8d13-93cab8ffde4a",
           "92b188fc-1461-4ea0-9aef-7f38eab7a76d",
-          4
+          5
         ]
       }
     ],
@@ -371,7 +374,7 @@
   },
   {
     "id": 11,
-    "round": 2,
+    "round": 3,
     "cost": 40,
     "requires": [],
     "delay": 10,
@@ -381,9 +384,9 @@
       "Expansión nuclear"
     ],
     "text": [
-      "15% of electricity moves from coal to nuclear. The model omits waste and accidents.",
-      "El 15% de l’electricitat passa del carbó a la nuclear. El model omet residus i accidents.",
-      "El 15% de la electricidad pasa del carbón a la nuclear. El modelo omite residuos y accidentes."
+      "15% of electricity moves from coal and oil to nuclear. The model omits waste and accidents.",
+      "El 15% de l’electricitat passa del carbó i el petroli a la nuclear. El model omet residus i accidents.",
+      "El 15% de la electricidad pasa del carbón y el petróleo a la nuclear. El modelo omite residuos y accidentes."
     ],
     "source": "Nuclear Expansion",
     "effects": [
@@ -391,17 +394,27 @@
         "TransferMixShare": [
           "98c7946e-bcac-403a-b3ed-23bb2af6c7bb",
           "c0e2a590-0165-4957-ad7e-eb81749a4223",
-          3
+          2
+        ]
+      },
+      {
+        "TransferMixShare": [
+          "31cbb42e-f7a4-4e07-9a02-9f2fe2669a4b",
+          "c0e2a590-0165-4957-ad7e-eb81749a4223",
+          1
         ]
       }
     ],
-    "rank": 1,
+    "rank": 3,
     "art": "E2D4",
     "category": "ene",
     "theme": [
       "Energy",
       "Energia",
       "Energía"
+    ],
+    "overlaps": [
+      51
     ]
   },
   {
@@ -430,7 +443,7 @@
         ]
       }
     ],
-    "rank": 7,
+    "rank": 8,
     "art": "1F33E",
     "category": "foo",
     "theme": [
@@ -473,7 +486,7 @@
         ]
       }
     ],
-    "rank": 3,
+    "rank": 2,
     "art": "1F957",
     "category": "foo",
     "theme": [
@@ -545,7 +558,7 @@
         "AddFlag": "Electrified"
       }
     ],
-    "rank": 2,
+    "rank": 1,
     "art": "26A1",
     "category": "ene",
     "theme": [
@@ -576,7 +589,7 @@
         "AddFlag": "Degrowth"
       }
     ],
-    "rank": 4,
+    "rank": 5,
     "art": "1F3ED",
     "category": "soc",
     "theme": [
@@ -671,7 +684,7 @@
         ]
       }
     ],
-    "rank": 5,
+    "rank": 6,
     "art": "1F3D9",
     "category": "soc",
     "theme": [
@@ -711,7 +724,7 @@
         ]
       }
     ],
-    "rank": 6,
+    "rank": 7,
     "art": "E2CC",
     "category": "cli",
     "theme": [
@@ -794,7 +807,7 @@
         ]
       }
     ],
-    "rank": 6,
+    "rank": 10,
     "art": "1F9A9",
     "category": "bio",
     "theme": [
@@ -1002,7 +1015,7 @@
         ]
       }
     ],
-    "rank": 2,
+    "rank": 8,
     "art": "1F30E",
     "category": "soc",
     "theme": [
@@ -1150,7 +1163,7 @@
         ]
       }
     ],
-    "rank": 8,
+    "rank": 9,
     "art": "1F916",
     "category": "foo",
     "theme": [
@@ -1348,7 +1361,7 @@
         ]
       }
     ],
-    "rank": 9,
+    "rank": 11,
     "art": "1F404",
     "category": "foo",
     "theme": [
@@ -1434,7 +1447,7 @@
         ]
       }
     ],
-    "rank": 9,
+    "rank": 10,
     "art": "1F52C",
     "category": "foo",
     "theme": [
@@ -1540,7 +1553,7 @@
         "IncomeOutlookChange": -1.0
       }
     ],
-    "rank": 3,
+    "rank": 9,
     "art": "2708",
     "category": "cit",
     "theme": [
@@ -1595,7 +1608,7 @@
         ]
       }
     ],
-    "rank": 4,
+    "rank": 2,
     "art": "E2CF",
     "category": "cit",
     "theme": [
@@ -1647,7 +1660,8 @@
     ],
     "overlaps": [
       6,
-      40
+      40,
+      51
     ],
     "delay": 5,
     "name": [
@@ -1904,7 +1918,7 @@
         ]
       }
     ],
-    "rank": 0,
+    "rank": 4,
     "art": "E1D6",
     "category": "ene",
     "theme": [
@@ -1946,6 +1960,9 @@
       "Climate",
       "Clima",
       "Clima"
+    ],
+    "overlaps": [
+      51
     ]
   },
   {
@@ -1981,6 +1998,134 @@
       "Infrastructure",
       "Infraestructures",
       "Infraestructuras"
+    ]
+  },
+  {
+    "id": 51,
+    "round": 2,
+    "cost": 50,
+    "requires": [
+      9,
+      10
+    ],
+    "delay": 5,
+    "name": [
+      "Finish the Clean Grid",
+      "Completar la xarxa neta",
+      "Completar la red limpia"
+    ],
+    "text": [
+      "15% of electricity moves from coal and oil to wind. So does 10% from hydropower, which has little room to grow.",
+      "El 15% de l’electricitat passa del carbó i el petroli a l’eòlica. També hi passa un 10% de la hidràulica, que té poc marge per créixer.",
+      "El 15% de la electricidad pasa del carbón y el petróleo a la eólica. También pasa un 10% de la hidráulica, que tiene poco margen para crecer."
+    ],
+    "source": "Finish the Clean Grid",
+    "effects": [
+      {
+        "TransferMixShare": [
+          "98c7946e-bcac-403a-b3ed-23bb2af6c7bb",
+          "92b188fc-1461-4ea0-9aef-7f38eab7a76d",
+          2
+        ]
+      },
+      {
+        "TransferMixShare": [
+          "31cbb42e-f7a4-4e07-9a02-9f2fe2669a4b",
+          "92b188fc-1461-4ea0-9aef-7f38eab7a76d",
+          1
+        ]
+      },
+      {
+        "TransferMixShare": [
+          "1db29e91-98a7-4264-bb2b-874458ea44b7",
+          "92b188fc-1461-4ea0-9aef-7f38eab7a76d",
+          2
+        ]
+      }
+    ],
+    "rank": 0,
+    "art": "1F50C",
+    "category": "ene",
+    "theme": [
+      "Energy",
+      "Energia",
+      "Energía"
+    ]
+  },
+  {
+    "id": 52,
+    "round": 2,
+    "cost": 50,
+    "requires": [],
+    "delay": 5,
+    "gradual": true,
+    "name": [
+      "Green Hydrogen",
+      "Hidrogen verd",
+      "Hidrógeno verde"
+    ],
+    "text": [
+      "25% of fuel moves from oil to hydrogen, which takes a lot of electricity to make. If that electricity still comes from coal and gas, emissions rise.",
+      "El 25% del combustible passa del petroli a l’hidrogen, que demana molta electricitat. Si l’electricitat encara ve del carbó i el gas, les emissions pugen.",
+      "El 25% del combustible pasa del petróleo al hidrógeno, que exige mucha electricidad. Si la electricidad aún viene del carbón y el gas, las emisiones suben."
+    ],
+    "source": "Green Hydrogen",
+    "effects": [
+      {
+        "TransferMixShare": [
+          "769e516d-c5ec-4633-aa9f-243c7242966e",
+          "d33b57e4-ad34-46fe-8330-acbbd12803df",
+          5
+        ]
+      }
+    ],
+    "rank": 3,
+    "art": "1F4A7",
+    "category": "ene",
+    "theme": [
+      "Energy",
+      "Energia",
+      "Energía"
+    ]
+  },
+  {
+    "id": 53,
+    "round": 3,
+    "cost": 50,
+    "requires": [],
+    "delay": 5,
+    "gradual": true,
+    "name": [
+      "Cultivated Meat",
+      "Carn cultivada",
+      "Carne cultivada"
+    ],
+    "text": [
+      "25% of animal foods are grown from cells. Frees a lot of land but uses much more electricity. With fossil electricity, emissions rise.",
+      "El 25% dels aliments animals es cultiven a partir de cèl·lules. Allibera molta terra, però gasta molta més electricitat. Amb electricitat fòssil, les emissions pugen.",
+      "El 25% de los alimentos animales se cultivan a partir de células. Libera mucha tierra, pero gasta mucha más electricidad. Con electricidad fósil, las emisiones suben."
+    ],
+    "source": "Cultivated Meat",
+    "effects": [
+      {
+        "TransferMixShare": [
+          "c0045e2a-e1d7-4cb7-9d36-870525b46c54",
+          "26713198-bbc6-4ecd-821f-eacfcff7c049",
+          5
+        ]
+      }
+    ],
+    "rank": 4,
+    "art": "1F404",
+    "category": "foo",
+    "theme": [
+      "Food",
+      "Alimentació",
+      "Alimentación"
+    ],
+    "overlaps": [
+      13,
+      14
     ]
   }
 ]

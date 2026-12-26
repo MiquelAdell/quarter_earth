@@ -324,9 +324,9 @@
   },
   "11": {
     "what": [
-      "New nuclear power stations replace part of the world’s coal power.",
-      "Noves centrals nuclears substitueixen una part de l’electricitat mundial feta amb carbó.",
-      "Nuevas centrales nucleares sustituyen una parte de la electricidad mundial hecha con carbón."
+      "New nuclear power stations replace part of the world’s coal and oil power.",
+      "Noves centrals nuclears substitueixen una part de l’electricitat mundial feta amb carbó i petroli.",
+      "Nuevas centrales nucleares sustituyen una parte de la electricidad mundial hecha con carbón y petróleo."
     ],
     "for": [
       "Nuclear works day and night with very low emissions. Per unit of electricity it causes 99.8% fewer deaths than coal, even counting accidents.",
@@ -1706,5 +1706,131 @@
       }
     },
     "sources": []
+  },
+  "51": {
+    "what": [
+      "The last coal and oil power stations close. More wind turbines and stronger power lines take over.",
+      "Tanquen les últimes centrals de carbó i de petroli. Les substitueixen més aerogeneradors i unes línies elèctriques més potents.",
+      "Cierran las últimas centrales de carbón y de petróleo. Las sustituyen más aerogeneradores y unas líneas eléctricas más potentes."
+    ],
+    "for": [
+      "A clean grid makes everything that runs on electricity cleaner too, such as trains and heat pumps. It also ends the air pollution from burning coal.",
+      "Una xarxa neta també fa més net tot el que va amb electricitat, com els trens i les bombes de calor. També acaba amb la contaminació de l’aire que causa el carbó.",
+      "Una red limpia también hace más limpio todo lo que va con electricidad, como los trenes y las bombas de calor. También acaba con la contaminación del aire que causa el carbón."
+    ],
+    "against": [
+      "The last part is the hardest, because the lights must stay on when the wind drops. New power lines can take 5 to 15 years. Mining towns lose jobs.",
+      "L’última part és la més difícil, perquè hi ha d’haver llum quan no fa vent. Les línies noves poden trigar de 5 a 15 anys. Els pobles miners perden feina.",
+      "La última parte es la más difícil, porque tiene que haber luz cuando no sopla el viento. Las líneas nuevas pueden tardar de 5 a 15 años. Los pueblos mineros pierden empleo."
+    ],
+    "game": [
+      "The model does not include calm days, storage or power lines. In the game wind always delivers.",
+      "El model no inclou els dies sense vent, l’emmagatzematge ni les línies elèctriques. Al joc, l’eòlica sempre produeix.",
+      "El modelo no incluye los días sin viento, el almacenamiento ni las líneas eléctricas. En el juego, la eólica siempre produce."
+    ],
+    "wikipedia": {
+      "en": {
+        "title": "Energy transition",
+        "url": "https://en.wikipedia.org/wiki/Energy_transition"
+      },
+      "ca": {
+        "title": "Transició energètica",
+        "url": "https://ca.wikipedia.org/wiki/Transici%C3%B3_energ%C3%A8tica"
+      },
+      "es": {
+        "title": "Transición energética",
+        "url": "https://es.wikipedia.org/wiki/Transici%C3%B3n_energ%C3%A9tica"
+      }
+    },
+    "sources": [
+      {
+        "title": "IEA: Electricity Grids and Secure Energy Transitions",
+        "url": "https://www.iea.org/reports/electricity-grids-and-secure-energy-transitions/executive-summary"
+      }
+    ]
+  },
+  "52": {
+    "what": [
+      "Clean electricity splits water to make hydrogen. The hydrogen replaces part of the oil that ships, factories and trucks burn.",
+      "L’electricitat neta separa l’aigua per obtenir hidrogen. L’hidrogen substitueix una part del petroli que cremen vaixells, fàbriques i camions.",
+      "La electricidad limpia separa el agua para obtener hidrógeno. El hidrógeno sustituye una parte del petróleo que queman barcos, fábricas y camiones."
+    ],
+    "for": [
+      "It releases no CO₂ when used. It can reach places where plugging in is hard, such as steelmaking and long sea routes.",
+      "No emet CO₂ quan es fa servir. Pot arribar on és difícil endollar-se, com la siderúrgia i les rutes marítimes llargues.",
+      "No emite CO₂ cuando se usa. Puede llegar donde es difícil enchufarse, como la siderurgia y las rutas marítimas largas."
+    ],
+    "against": [
+      "Making it wastes part of the electricity, so using that electricity directly is usually better. Under 1% of the hydrogen produced in 2024 was low-emission.",
+      "En produir-lo es perd una part de l’electricitat, i per això sol ser millor fer-la servir directament. El 2024 menys de l’1% de l’hidrogen produït era de baixes emissions.",
+      "Al producirlo se pierde una parte de la electricidad, y por eso suele ser mejor usarla directamente. En 2024 menos del 1% del hidrógeno producido era de bajas emisiones."
+    ],
+    "game": [
+      "The model leaves out leaks, tanks and pipelines. Replacing a quarter of the world’s fuel in five years is very optimistic.",
+      "El model omet les fuites, els dipòsits i les canonades. Substituir una quarta part del combustible mundial en cinc anys és molt optimista.",
+      "El modelo omite las fugas, los depósitos y las tuberías. Sustituir una cuarta parte del combustible mundial en cinco años es muy optimista."
+    ],
+    "wikipedia": {
+      "en": {
+        "title": "Green hydrogen",
+        "url": "https://en.wikipedia.org/wiki/Green_hydrogen"
+      },
+      "ca": {
+        "title": "Hidrogen verd",
+        "url": "https://ca.wikipedia.org/wiki/Hidrogen_verd"
+      },
+      "es": {
+        "title": "Hidrógeno verde",
+        "url": "https://es.wikipedia.org/wiki/Hidr%C3%B3geno_verde"
+      }
+    },
+    "sources": [
+      {
+        "title": "IEA: Global Hydrogen Review 2025",
+        "url": "https://www.iea.org/reports/global-hydrogen-review-2025/executive-summary"
+      }
+    ]
+  },
+  "53": {
+    "what": [
+      "Factories grow meat from animal cells, without raising and killing whole animals. It replaces a quarter of animal foods.",
+      "Unes fàbriques cultiven carn a partir de cèl·lules animals, sense criar ni matar animals sencers. Substitueix una quarta part dels aliments animals.",
+      "Unas fábricas cultivan carne a partir de células animales, sin criar ni matar animales enteros. Sustituye una cuarta parte de los alimentos animales."
+    ],
+    "for": [
+      "People can keep eating meat while pasture and feed crops shrink. Studies expect it to need far less farmland than ordinary meat.",
+      "La gent pot continuar menjant carn mentre es redueixen les pastures i els pinsos. Els estudis preveuen que necessiti molta menys terra que la carn habitual.",
+      "La gente puede seguir comiendo carne mientras se reducen los pastos y los piensos. Los estudios prevén que necesite mucha menos tierra que la carne habitual."
+    ],
+    "against": [
+      "It uses more energy than ordinary meat, so its climate benefit depends on clean electricity. It could leave food in the hands of a few companies, and farmers would lose work.",
+      "Gasta més energia que la carn habitual, i per això el benefici climàtic depèn de l’electricitat neta. Podria deixar l’alimentació en mans de poques empreses, i els ramaders perdrien feina.",
+      "Gasta más energía que la carne habitual, y por eso el beneficio climático depende de la electricidad limpia. Podría dejar la alimentación en manos de pocas empresas, y los ganaderos perderían trabajo."
+    ],
+    "game": [
+      "The game assumes that it works at a huge scale and that everyone accepts it. Neither has been shown yet.",
+      "El joc suposa que funciona a una escala enorme i que tothom l’accepta. Encara no s’ha demostrat cap de les dues coses.",
+      "El juego supone que funciona a una escala enorme y que todo el mundo la acepta. Aún no se ha demostrado ninguna de las dos cosas."
+    ],
+    "wikipedia": {
+      "en": {
+        "title": "Cultured meat",
+        "url": "https://en.wikipedia.org/wiki/Cultured_meat"
+      },
+      "ca": {
+        "title": "Carn cultivada",
+        "url": "https://ca.wikipedia.org/wiki/Carn_cultivada"
+      },
+      "es": {
+        "title": "Carne cultivada",
+        "url": "https://es.wikipedia.org/wiki/Carne_cultivada"
+      }
+    },
+    "sources": [
+      {
+        "title": "Sinke et al. 2023: Life cycle assessment of cultivated meat",
+        "url": "https://link.springer.com/article/10.1007/s11367-022-02128-8"
+      }
+    ]
   }
 }

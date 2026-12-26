@@ -24,7 +24,7 @@ The Cards button in the header shows a QR code for https://almosthalf.earth/card
 
 75% of the budget remains, in equal shares that are not rounded. allocate in server.py spends it. First choices count first, then second and third choices join them, and earlier choices stay active. A project is funded once the regions backing it can pay for it together. They split the cost equally, and the others cover a region that runs short. If several projects qualify, the order is most backers, then highest ranked, then cheapest, then lowest card number. Up to 20 PC carries over.
 
-Regions pool across ranks because a share is only 12 to 24 PC and most projects cost more. Requiring the same rank left most of the money unspent in simulated votes. RANKED sets the number of choices in server.py and app.js. Rounds saved before this rule list their funded projects under fallback and still load.
+Regions pool across ranks because a share is only 19 to 34 PC and many projects cost more, up to 50. Requiring the same rank left most of the money unspent in simulated votes. RANKED sets the number of choices in server.py and app.js. Rounds saved before this rule list their funded projects under fallback and still load.
 
 ## Opening each year
 
@@ -58,7 +58,7 @@ The mandates are switched off. To show them, set regionalMandates to true in con
 
 Each region has public 2052 conditions and one or two projects it does not want funded. mandates.json holds the values for the kit, app and tests. Conditions use world indicators. They make no claim about conditions inside a region, and votes, budgets and projects are the same for everyone. A red line records a political cost. It does not block a project. At four tables everyone shares the Emerging Republics’ mandate.
 
-No intervention fulfils none of the mandates. In 24,000 random legal games, run with a fitted temperature emulator, none fulfilled all five. A directed search found games that do. Ten of these were replayed on the native climate model and held, including one at four tables. Another 15 replayed solutions each targeted a single region. These searches predate the current effects of Nuclear Expansion, Expand Nature Preserves and Meatless Mondays, and the two engine corrections described below. The two example games in test_game.py were replaced after the corrections. Both meet all five mandates on the native climate model, and one funds no geoengineering. Repeat the searches before switching the mandates on.
+No intervention fulfils none of the mandates. In 24,000 random legal games, run with a fitted temperature emulator, none fulfilled all five. A directed search found games that do. Ten of these were replayed on the native climate model and held, including one at four tables. Another 15 replayed solutions each targeted a single region. These searches predate the budgets of 130 to 160 PC, the production shifts, the current effects of Nuclear Expansion, Expand Nature Preserves and Meatless Mondays, and the two engine corrections described below. The two example games in test_game.py were replaced after the corrections. Both meet all five mandates on the native climate model, and one funds no geoengineering. Repeat the searches before switching the mandates on.
 
 The Coastal Alliance’s warming limit is 2.0 °C so that all five mandates can be met without geoengineering. With both geoengineering projects removed, four of 13 searches succeeded, and the three replayed natively held. At 1.8 °C and 1.9 °C the same searches found none, and every all-five game found at 1.8 °C funds Cloud Brightening. A failed search does not prove that a game is impossible. The higher limit makes this the easiest mandate. Random play meets it in 29% of games, against 3% to 6% for the others. The temp value in mandates.json sets the limit.
 
@@ -72,11 +72,13 @@ Opening checks used published context from different years. The model gives 1.49
 
 Contentedness and biodiversity pressure are model indices. Regional outlook is identical across regions throughout the reference run, so the shared display makes no claims about regional inequality. Food compares total calories supplied with demand. Land and water show requirements relative to available resources. Pressure above 90% raises a warning. A falling emissions line can reflect shortages. Look at supply before drawing conclusions.
 
-The project source field names the original Half-Earth project. The deck retains selected direct effects, replaces the original political costs and gates, and excludes stochastic outcomes, NPC logic and automatic events. Effects begin before the final production step of the stated period. Climate feedback may follow later. Two workshop-specific adjustments keep effects measurable. Energy demand percentages apply to production orders because regional energy demand is ignored. Biodiversity modifiers are reapplied after the annual recalculation. Solar and nuclear together transfer exactly seven available coal shares. Road electrification excludes overlapping transport fuel cuts. These two adjustments leave earlier game modes untouched.
+The project source field names the original Half-Earth project. The deck retains selected direct effects, replaces the original political costs and gates, and excludes stochastic outcomes, NPC logic and automatic events. Effects begin before the final production step of the stated period. Climate feedback may follow later. Two workshop-specific adjustments keep effects measurable. Energy demand percentages apply to production orders because regional energy demand is ignored. Biodiversity modifiers are reapplied after the annual recalculation. A production shift only applies when its source still has enough shares, so the shifts are sized to fit in any order the deck allows. Solar Push takes five of the seven coal shares. Finish the Clean Grid and Nuclear Expansion both need the last two and the oil share, so the deck never offers nuclear once the grid card is funded. Road electrification excludes overlapping transport fuel cuts. These two adjustments leave earlier game modes untouched.
 
 Some cards depart from the original projects:
 
 - Nuclear Expansion takes ten years to come online instead of five.
+- Finish the Clean Grid, Green Hydrogen and Cultivated Meat are not projects in the original, where the player shifts production directly and for free. Here each shift is a card of 50 PC. The grid card also replaces some hydropower, because the model caps it at 16,000 TWh a year and demand outgrows that. The model has no calm days and no storage.
+- Green Hydrogen and Cultivated Meat convert one share a year and are complete when they come online (`gradual` in cards.json). The engine lets new plants use only last year’s electricity, so a sudden shift showed a food shortage of 42% for a single year.
 - Expand Nature Preserves lowers biodiversity pressure by 8 points. Coastal Wetlands gives 2 points per 7% of land, and this uses the same rate for 30%.
 - Meatless Mondays raises plant calories by 3.5%, about what replaces the animal calories it removes. The exact share runs from 3.1% in 2027 to 3.8% in 2052. After the Vegetarian Mandate the card adds more food than it replaces.
 
@@ -117,12 +119,12 @@ From the repository root, run assembly/run.command for a source build with Cargo
 - python3 audit.py screens 2,000 seeded legal trajectories with the reference climate held fixed. This tests selection and numerical edge cases cheaply. It also tries each card after each earlier one, and fails if a card keeps under 40% of its main benefits without a declared overlap. It lists the pairs that shortages make impossible to judge. The live game always recalculates climate.
 - With Node, Playwright and Chrome installed, node smoke.cjs checks the running server. ./package.sh /absolute/output/folder exports the guides and the nine kit PDFs, and reports text that does not fit on a card.
 
-Three scripted strategies informed by simulated players reached 2052. The third strategy was adjusted twice, when changes to the model changed its menu. Results below use the final model. They illustrate tradeoffs and cannot establish balance.
+Three scripted strategies informed by simulated players reached 2052. The third strategy was adjusted three times, when changes to the model or the cards changed its menu. Results below use the final model. They illustrate tradeoffs and cannot establish balance.
 
 | Programme | Warming °C | Gt CO₂e/year | Biodiversity pressure | Contentedness | Electricity met |
 |---|---:|---:|---:|---:|---:|
-| Technology and infrastructure | 1.97 | 37.50 | 129.72 | 24.93 | 100% |
+| Technology and infrastructure | 1.83 | 23.27 | 116.50 | 34.74 | 100% |
 | Sufficiency and conservation | 2.10 | 46.56 | 50.76 | 26.06 | 100% |
-| Two failed votes and solar intervention | 1.22 | 25.69 | 76.59 | 24.60 | 73.67% |
+| Two failed votes and solar intervention | 1.25 | 36.24 | 77.21 | 27.86 | 97.83% |
 
 For the first human rehearsal, time each phase including card distribution. Check that the people remaining at each table have real choices, all representatives rotate, and the summit fits. Ask participants to explain one unexpected consequence before revealing their objectives. Record unreadable cards, recurring choices and missed warnings. Review translations, numerical assumptions and physical prints before a public session.

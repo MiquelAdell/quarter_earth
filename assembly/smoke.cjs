@@ -271,7 +271,7 @@ const assert = require("node:assert/strict");
         assert.equal(await p.locator(".results-projects article").count(), 1);
         assert.equal(await p.locator(".results-details > div").count(), 5);
         await p.waitForSelector(".outcome .better", { timeout: 20000 });
-        assert.match(await p.locator(".outcome").innerText(), /Emissions −6\.5 Gt/);
+        assert.match(await p.locator(".outcome").innerText(), /Emissions −8\.1 Gt/);
         assert.match(await p.locator(".later").innerText(), /less warming, more contentedness/);
         await p.selectOption("#lang", "1");
         assert.match(await p.locator(".later").innerText(), /menys escalfament, més satisfacció/);
@@ -285,7 +285,7 @@ const assert = require("node:assert/strict");
         assert.equal(await animating(), 1);
         await p.selectOption("#lang", "1");
         assert.equal(await animating(), 0);
-        assert.match(await p.locator(".year-change").nth(1).innerText(), /\+1,1 Gt des del 2027/);
+        assert.match(await p.locator(".year-change").nth(1).innerText(), /−0,5 Gt des del 2027/);
         await p.selectOption("#lang", "0");
         assert.equal(await p.locator(".year-headlines svg").count(), 4);
         assert.equal(await p.locator(".year-supplies svg").count(), 5);
@@ -431,7 +431,7 @@ const assert = require("node:assert/strict");
     await p.waitForSelector("#contingency li");
     assert.match(
       await p.locator("#contingency li").first().innerText(),
-      /#9 .*35 PC · Industrial Federation \+ .*Emerging Republics/,
+      /#9 .*50 PC · Industrial Federation \+ .*Emerging Republics/,
     );
     // Reordering one region changes the preview. Funded projects cannot be kept.
     await rank(4, 0).click();

@@ -52,7 +52,7 @@ export function round(value, digits) {
 }
 
 export function allocation(mood) {
-  return mood >= 30 ? 110 : mood >= 20 ? 100 : mood >= 10 ? 90 : 80;
+  return mood >= 30 ? 160 : mood >= 20 ? 150 : mood >= 10 ? 140 : 130;
 }
 
 /** Political capital that remains after a rejected plan. */
@@ -82,8 +82,19 @@ export function createRules(cardList, regions) {
 
   function schedule(enacted) {
     const result = {};
-    for (const entry of enacted)
-      (result[online(entry)] ??= []).push(...cards.get(entry[1]).effects);
+    const add = (year, ...effects) => (result[year] ??= []).push(...effects);
+    for (const entry of enacted) {
+      const { effects, gradual } = cards.get(entry[1]);
+      if (!gradual) {
+        add(online(entry), ...effects);
+        continue;
+      }
+      // One share a year, complete when the card comes online. New plants can only
+      // use last year's electricity, so a sudden shift causes a one-year shortage.
+      for (const { TransferMixShare: [source, target, shares] } of effects)
+        for (let step = 0; step < shares; step++)
+          add(online(entry) - step, { TransferMixShare: [source, target, 1] });
+    }
     return result;
   }
 
@@ -205,7 +216,7 @@ export function createRules(cardList, regions) {
   /** What a rejected plan would fund, before the round is confirmed. */
   function preview({ budget, rankings }) {
     check(
-      Number.isInteger(budget) && 0 <= budget && budget <= 130,
+      Number.isInteger(budget) && 0 <= budget && budget <= 180,
       "Invalid budget",
     );
     check(

@@ -130,7 +130,7 @@ GUIDE = {
                             "table",
                             [
                                 ["Contentedness", "Below 10", "10 to 19", "20 to 29", "30 or more"],
-                                ["Budget", "80 PC", "90 PC", "100 PC", "110 PC"],
+                                ["Budget", "130 PC", "140 PC", "150 PC", "160 PC"],
                             ],
                         ),
                         "Up to 20 unused PC carry over to the next round.",
@@ -365,7 +365,7 @@ GUIDE = {
                             "table",
                             [
                                 ["Satisfacció", "Menys de 10", "De 10 a 19", "De 20 a 29", "30 o més"],
-                                ["Pressupost", "80 CP", "90 CP", "100 CP", "110 CP"],
+                                ["Pressupost", "130 CP", "140 CP", "150 CP", "160 CP"],
                             ],
                         ),
                         "Fins a 20 CP sobrants passen a la ronda següent.",
@@ -600,7 +600,7 @@ GUIDE = {
                             "table",
                             [
                                 ["Satisfacción", "Menos de 10", "De 10 a 19", "De 20 a 29", "30 o más"],
-                                ["Presupuesto", "80 CP", "90 CP", "100 CP", "110 CP"],
+                                ["Presupuesto", "130 CP", "140 CP", "150 CP", "160 CP"],
                             ],
                         ),
                         "Hasta 20 CP sobrantes pasan a la ronda siguiente.",
@@ -749,7 +749,7 @@ PRINTING = {
                         "table",
                         [
                             ["Pages", "Material", "Copies"],
-                            ["1–6", "50 project cards", "One set per table plus one for the assembly. Six sets for five tables, five for four."],
+                            ["1–6", "53 project cards", "One set per table plus one for the assembly. Six sets for five tables, five for four."],
                             ["7", "Regions", "One per table"],
                             ["8", "Ministries", "One per table"],
                             ["9", "Table reference", "One per table"],
@@ -798,7 +798,7 @@ PRINTING = {
                         "table",
                         [
                             ["Pàgines", "Material", "Còpies"],
-                            ["1–6", "50 cartes de projectes", "Un joc per taula i un per a l’assemblea. Sis jocs per a cinc taules, cinc per a quatre."],
+                            ["1–6", "53 cartes de projectes", "Un joc per taula i un per a l’assemblea. Sis jocs per a cinc taules, cinc per a quatre."],
                             ["7", "Regions", "Una per taula"],
                             ["8", "Ministeris", "Una per taula"],
                             ["9", "Referència de taula", "Una per taula"],
@@ -847,7 +847,7 @@ PRINTING = {
                         "table",
                         [
                             ["Páginas", "Material", "Copias"],
-                            ["1–6", "50 cartas de proyectos", "Un juego por mesa y uno para la asamblea. Seis juegos para cinco mesas, cinco para cuatro."],
+                            ["1–6", "53 cartas de proyectos", "Un juego por mesa y uno para la asamblea. Seis juegos para cinco mesas, cinco para cuatro."],
                             ["7", "Regiones", "Una por mesa"],
                             ["8", "Ministerios", "Una por mesa"],
                             ["9", "Referencia de mesa", "Una por mesa"],

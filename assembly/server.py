@@ -32,7 +32,17 @@ def schedule(enacted):
     result = {}
     for year, card in enacted:
         c = CARDS[card]
-        result.setdefault(year + c["delay"], []).extend(c["effects"])
+        online = year + c["delay"]
+        if not c.get("gradual"):
+            result.setdefault(online, []).extend(c["effects"])
+            continue
+        # One share a year, complete when the card comes online. New plants can only
+        # use last year's electricity, so a sudden shift causes a one-year shortage.
+        for effect in c["effects"]:
+            source, target, shares = effect["TransferMixShare"]
+            for step in range(shares):
+                part = {"TransferMixShare": [source, target, 1]}
+                result.setdefault(online - step, []).append(part)
     return result
 
 
@@ -54,7 +64,7 @@ def price(ids):
 
 
 def allocation(mood):
-    return 110 if mood >= 30 else 100 if mood >= 20 else 90 if mood >= 10 else 80
+    return 160 if mood >= 30 else 150 if mood >= 20 else 140 if mood >= 10 else 130
 
 
 def available(round_no, active, retained, row):
@@ -177,7 +187,7 @@ def check_rankings(rankings, tables):
 def preview(data):
     """What a rejected plan would fund, before the round is confirmed."""
     budget, rankings = data["budget"], data["rankings"]
-    check(type(budget) is int and 0 <= budget <= 130, "Invalid budget")
+    check(type(budget) is int and 0 <= budget <= 180, "Invalid budget")
     check(isinstance(rankings, list) and len(rankings) in (4, 5), "Invalid rankings")
     check_rankings(rankings, len(rankings))
     pot = contingency(budget)

@@ -16,7 +16,7 @@ const { pathToFileURL } = require("node:url");
           await Promise.all([...document.images].map(img=>img.decode()));
           return document.images.length;
         });
-        if (count!==50) throw Error("Expected 50 project photos");
+        if (count!==53) throw Error("Expected 53 project photos");
         const issues = await p.evaluate(() =>
           Array.from(document.querySelectorAll("section,article"))
             .filter(

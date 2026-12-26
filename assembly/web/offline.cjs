@@ -64,7 +64,7 @@ function release(from, number) {
     watch();
     const open = async () => {
       await p.goto(root + "play/");
-      await p.waitForFunction(() => cards.length === 50);
+      await p.waitForFunction(() => cards.length === 53);
     };
     const released = () => p.evaluate(() => window.release);
     const update = () =>
