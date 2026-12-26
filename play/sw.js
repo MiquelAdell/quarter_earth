@@ -1,11 +1,11 @@
 // Keeps one complete version of the game in the browser, so that it works
 // without a connection. build.py fills in the version and the files.
-const VERSION = "9dfd56b54f8f";
+const VERSION = "28a5fd937341";
 const FILES = {
  "LICENSE": "sha256-hIahDEOTzuHCU5J2nd07LWwkLW7Hko4UFO//ffsvB+8=",
  "app.js": "sha256-lwKiXZrpIhpt0A1qn8HhSkS9Hb47ulG5O9hQkC9VP6o=",
  "backend.js": "sha256-X78uX7a9J7TviT29JTvMoA6v5yICYPCiXEk9gHGg/i8=",
- "browser.js": "sha256-vpMYopt9Yk/BX5CiulRgKg16RNpDIXC1wwaBWfPkySE=",
+ "browser.js": "sha256-4sUNmMLD6Uf+4iHccD47DG9fpHVpAkOCAw+kw4d35cY=",
  "cards.json": "sha256-k+aDRshk8RSgJ0ZFmecHLRe/J319zu0HmxBMXKi4BZ0=",
  "config.json": "sha256-g7CsohuUzLLvjTPYxMGlY1vTGgLSvakpphSPmInA8Cg=",
  "dialog.css": "sha256-TmNDHCQw5oeKLs1Cs/sbSiOA6nyTWDNNH/f42581VzE=",
@@ -84,8 +84,8 @@ const FILES = {
  "print/printing-en.html": "sha256-Vv8/tubIqHA2wDLbphp4stxpgGhrBTnb3dqubpukbS0=",
  "print/printing-es.html": "sha256-Q/wJL4QlauJYmgPiz6WovokT4rkBLA5gIjPLk5qm2ms=",
  "qr.svg": "sha256-wxeLh1Xe9+qWAICJj/VZbxieOsVvixkX6Z6wwon3BBA=",
- "results.css": "sha256-/0vGsgHEgf+9d6u08DjZugNUgCIUR/jlZD8VozAtFqU=",
- "results.js": "sha256-vQVuAwa8sqVEGbkl9aR6mLe/i0O2/1//B1pD7ekA9xM=",
+ "results.css": "sha256-RSer8ah60wzooXaqCG6PuKfqOlj32ZO+A2J562XGdKw=",
+ "results.js": "sha256-/YKLUpTfaDy8RkX2VUQYNqFT6b4T6JwjlmH1JIiIGvY=",
  "style.css": "sha256-kMMbKXjBXnTWgBAuh2jFUTsKoOHlMNh8ALgHoxdqVsY=",
  "worker.js": "sha256-JSV2K3xn4daU63NclsPsp3RuxVyvl3KjkkHBgMqbJdw=",
  "year.css": "sha256-ASeJEgFg9Nzo3ybSNMqqjeojS7fjHL7LsBwbAJ1BW9s=",
