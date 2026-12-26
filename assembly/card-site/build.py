@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the public card website as static files.
+"""Build the public website: the introduction, and the cards in cards/.
 
 python3 build.py OUTPUT_DIR [--cards CARDS_JSON]
 """
@@ -34,7 +34,8 @@ def build_cards(cards, info, credit):
     ]
 
 
-def build(out, cards_path):
+def build(site, cards_path):
+    out = site / "cards"
     page = public_credits()
     cards = build_cards(
         json.loads(cards_path.read_text()),
@@ -42,9 +43,13 @@ def build(out, cards_path):
         credits(page),
     )
     (out / "photos").mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "site.css", "site.js", "CNAME"):
+    shutil.copy(HERE / "home.html", site / "index.html")
+    for name in ("home.css", "home.js", "CNAME"):
+        shutil.copy(HERE / name, site)
+    shutil.copy(APP.parent / "LICENSE", site)
+    shutil.copy(HERE / "cards.html", out / "index.html")
+    for name in ("site.css", "site.js"):
         shutil.copy(HERE / name, out)
-    shutil.copy(APP.parent / "LICENSE", out)
     for name in ("poster.css", "style.css"):
         shutil.copy(APP / name, out)
     for card in cards:

@@ -9,16 +9,17 @@ const path = require("node:path");
 const root = path.resolve(process.argv[2]);
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".jpg": "image/jpeg" };
 const server = http.createServer((req, res) => {
-  const name = decodeURIComponent(req.url.split("?")[0]).replace(/^\/cards\//, "") || "index.html";
+  const name = decodeURIComponent(req.url.split("?")[0]).replace(/^\/site\//, "").replace(/(^|\/)$/, "$1index.html");
   const file = path.join(root, name);
-  if (!req.url.startsWith("/cards/") || !fs.existsSync(file)) return res.writeHead(404).end();
+  if (!req.url.startsWith("/site/") || !fs.existsSync(file)) return res.writeHead(404).end();
   res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] });
   fs.createReadStream(file).pipe(res);
 });
 
 (async () => {
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
-  const url = `http://127.0.0.1:${server.address().port}/cards/`;
+  const url = `http://127.0.0.1:${server.address().port}/site/cards/`;
+  const home = url.replace(/cards\/$/, "");
   const b = await chromium.launch({ channel: "chrome", headless: true });
   try {
     for (const [size, viewport] of Object.entries({
@@ -36,6 +37,30 @@ const server = http.createServer((req, res) => {
       const ids = () => p.locator("#cards a").evaluateAll((a) => a.map((x) => Number(x.hash.slice(1))));
       const fits = async (where) =>
         assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${size} ${where} overflows`);
+
+      // The introduction, with the cards one tap away without scrolling.
+      const button = p.locator("main:visible .button");
+      await p.goto(home);
+      assert.equal(await p.locator("main:visible").getAttribute("lang"), "en");
+      for (const lang of ["en", "es", "ca"]) {
+        await p.click(`#langs [lang="${lang}"]`);
+        assert.equal(await p.locator("main:visible").getAttribute("lang"), lang);
+        await p.waitForLoadState("networkidle");
+        await fits(`introduction ${lang}`);
+        const box = await button.boundingBox();
+        assert.equal(box.y + box.height <= viewport.height, true, `${size} ${lang} button is below the fold`);
+        await shot(`home-${lang}`);
+      }
+      await button.click();
+      await p.waitForSelector("#cards a");
+      assert.equal(p.url(), `${url}?lang=ca`);
+      await p.click("header .brand");
+      await p.waitForSelector(".button:visible");
+      assert.equal(p.url(), `${home}?lang=ca`);
+      // Addresses from when the cards were at the root.
+      await p.goto(`${home}?lang=es#14`);
+      await p.waitForSelector("#card h1");
+      assert.equal(p.url(), `${url}?lang=es#14`);
 
       await p.goto(url);
       await p.waitForSelector("#cards a");
@@ -105,9 +130,9 @@ const server = http.createServer((req, res) => {
       await p.close();
     }
     const p = await b.newPage();
-    await p.goto(`file://${path.join(root, "index.html")}#14`);
+    await p.goto(`file://${path.join(root, "cards/index.html")}#14`);
     await p.waitForSelector("#card h1");
-    console.log("Card site OK");
+    console.log("Website OK");
   } finally {
     await b.close();
     server.close();

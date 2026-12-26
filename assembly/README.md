@@ -18,7 +18,7 @@ The slides follow the language menu. Three languages do not fit legibly on one s
 
 ## Card lookup
 
-The Cards button in the header shows a QR code for https://almosthalf.earth, on every screen. The website picks the phone’s language, so one code serves all three. The table reference in the printed kit carries the same code. Both read qr.svg. The app itself still works offline.
+The Cards button in the header shows a QR code for https://almosthalf.earth/cards/, on every screen. The website picks the phone’s language, so one code serves all three. The table reference in the printed kit carries the same code. Both read qr.svg. The app itself still works offline.
 
 ## After a rejected plan
 

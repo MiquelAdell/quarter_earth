@@ -2,7 +2,7 @@
 
 **A cooperative game about planning a planet. 12 to 30 people, one projector and 150 minutes to agree on what to change.**
 
-[Look up the cards](https://almosthalf.earth) · [Català](#en-català) · [Español](#en-español) · [Run it](#run-the-assembly) · [Original game](https://github.com/frnsys/half_earth)
+[Website](https://almosthalf.earth) · [Look up the cards](https://almosthalf.earth/cards/) · [Català](#en-català) · [Español](#en-español) · [Run it](#run-the-assembly) · [Original game](https://github.com/frnsys/half_earth)
 
 ![The screen that opens 2032, with warming, emissions, biodiversity pressure and wellbeing since 2027](assembly/screenshots/year.png)
 
@@ -92,7 +92,7 @@ This fork's engine differs from the original in how it allocates scarce resource
 | Folder | Contents |
 |---|---|
 | [`assembly/`](assembly/) | The assembly: app, cards, rules, guides, print kits and tests |
-| [`assembly/card-site/`](assembly/card-site/) | The public card website |
+| [`assembly/card-site/`](assembly/card-site/) | The public website: introduction and cards |
 | `engine/` | The simulation, in Rust |
 | `game/` | The original game and the hour-long workshop. The assembly's link to the engine is `game/examples/assembly_2027.rs`. |
 | `editor/` | The original editor for projects and world data |
@@ -114,7 +114,7 @@ The Catalan and Spanish texts, the assumptions behind the cards and reports from
 
 ## Licence and credits
 
-The code is under the [GNU AGPL 3.0](LICENSE), like the original game. The card photos come from Wikimedia Commons, each with its own licence, listed in the [photo credits](https://almosthalf.earth/photos/credits.html). The illustrations are from [OpenMoji](https://openmoji.org), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The code is under the [GNU AGPL 3.0](LICENSE), like the original game. The card photos come from Wikimedia Commons, each with its own licence, listed in the [photo credits](https://almosthalf.earth/cards/photos/credits.html). The illustrations are from [OpenMoji](https://openmoji.org), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ---
 
@@ -130,7 +130,7 @@ El joc és una adaptació de [Half-Earth Socialism: The Game](https://play.half.
 
 Els resultats serveixen per debatre. No són una previsió.
 
-- [Consulteu les cartes](https://almosthalf.earth/?lang=ca)
+- [Consulteu les cartes](https://almosthalf.earth/cards/?lang=ca)
 - [Com es posa en marxa](#run-the-assembly) (en anglès)
 
 ## En español
@@ -145,5 +145,5 @@ El juego es una adaptación de [Half-Earth Socialism: The Game](https://play.hal
 
 Los resultados sirven para debatir. No son una previsión.
 
-- [Consultad las cartas](https://almosthalf.earth/?lang=es)
+- [Consultad las cartas](https://almosthalf.earth/cards/?lang=es)
 - [Cómo se pone en marcha](#run-the-assembly) (en inglés)

@@ -21,8 +21,9 @@ class CardSite(unittest.TestCase):
     def setUpClass(cls):
         cls.dir = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.dir.cleanup)
-        cls.out = Path(cls.dir.name)
-        cls.cards = build.build(cls.out, build.APP / "cards.json")
+        cls.site = Path(cls.dir.name)
+        cls.out = cls.site / "cards"
+        cls.cards = build.build(cls.site, build.APP / "cards.json")
 
     def test_every_card_has_information(self):
         self.assertEqual(sorted(map(int, INFO)), [c["id"] for c in CARDS])
@@ -61,10 +62,28 @@ class CardSite(unittest.TestCase):
             self.assertTrue((self.out / f"photos/{card['id']}.jpg").exists())
 
     def test_site_works_under_a_subpath(self):
-        for name in ("index.html", "photos/credits.html"):
-            page = (self.out / name).read_text()
-            self.assertEqual(re.findall(r'(?:src|href)="/[^"]*"', page), [])
+        for name in ("index.html", "cards/index.html", "cards/photos/credits.html"):
+            path = self.site / name
+            for link in re.findall(r'(?:src|href)="([^"#?]+)', path.read_text()):
+                if link.startswith(("https://", "data:")):
+                    continue
+                with self.subTest(page=name, link=link):
+                    self.assertFalse(link.startswith("/"))
+                    target = path.parent / link
+                    self.assertTrue((target / "index.html" if target.is_dir() else target).is_file())
         self.assertNotRegex((self.out / "cards.js").read_text(), r"\w@\w+\.\w")
+
+    def test_introduction_is_complete_in_each_language(self):
+        page = (self.site / "index.html").read_text()
+        blocks = re.findall(r'<main lang="(\w+)".*?>(.*?)</main>', page, re.S)
+        self.assertEqual([lang for lang, _ in blocks], ["en", "ca", "es"])
+        shapes = [re.findall(r"<(\w+)", body) for _, body in blocks]
+        links = [re.findall(r'href="(https[^"]+)"', body) for _, body in blocks]
+        self.assertEqual(shapes[1:], shapes[:1] * 2)
+        self.assertEqual(links[1:], links[:1] * 2)
+        for lang, body in blocks:
+            self.assertIn(f'href="cards/?lang={lang}"', body)
+            self.assertNotIn("'", body, "Straight apostrophe")
 
 
 class Play(unittest.TestCase):

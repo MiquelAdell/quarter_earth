@@ -1,6 +1,6 @@
-# Card website
+# Website
 
-A static website where players look up the assembly cards on their phones, by number or by word, in English, Catalan or Spanish. It shows what the projected card shows, with an explanation, arguments on both sides, the gaps between the game and real life, and links to sources.
+The introduction to the game is at the root (`home.html`, `home.css`, `home.js`). The cards are in `cards/`, where players look up the assembly cards on their phones, by number or by word, in English, Catalan or Spanish. It shows what the projected card shows, with an explanation, arguments on both sides, the gaps between the game and real life, and links to sources.
 
 ## Build
 
@@ -8,9 +8,9 @@ A static website where players look up the assembly cards on their phones, by nu
 python3 build.py OUTPUT_DIR
 ```
 
-The output folder is the whole site. Open its `index.html` to try it. All its links are relative, so it can be hosted under any address. Build again after any change to `../cards.json`: names, texts, costs, delays and rounds come from there. `--cards FILE` reads another copy.
+The output folder is the whole site. Try it with `python3 ../web/serve.py OUTPUT_DIR`, and open the address without `play/`. All its links are relative, so it can be hosted under any address. Build again after any change to `../cards.json`: names, texts, costs, delays and rounds come from there. `--cards FILE` reads another copy.
 
-`?lang=ca#14` after the address opens card 14 in Catalan. Use such an address for a QR code.
+`cards/?lang=ca#14` opens card 14 in Catalan. Use such an address for a QR code. The cards used to be at the root, so `home.js` sends addresses like `/?lang=ca#14` to the card. QR codes printed before the move open the introduction, which starts with a button to the cards.
 
 ## Publish
 
@@ -18,9 +18,11 @@ The output folder is the whole site. Open its `index.html` to try it. All its li
 ./publish.sh
 ```
 
-It builds the site and the browser version of the game, and pushes both to the `gh-pages` branch. GitHub Pages serves them at https://almosthalf.earth and https://almosthalf.earth/play/. That branch holds only the built files, so publishing does not push any other branch. The game links to its source on GitHub, so push `main` as well. The website does not link to the game, because players use the website during one. See "Browser version" in `../README.md` for what the build needs. The domain is registered at OVH, where its DNS records point to GitHub. `CNAME` holds the address.
+It builds the site and the browser version of the game, and pushes both to the `gh-pages` branch. GitHub Pages serves them at https://almosthalf.earth, with https://almosthalf.earth/cards/ and https://almosthalf.earth/play/. That branch holds only the built files, so publishing does not push any other branch. The game links to its source on GitHub, so push `main` as well. The website does not link to the game, because players use the website during one. See "Browser version" in `../README.md` for what the build needs. The domain is registered at OVH, where its DNS records point to GitHub. `CNAME` holds the address.
 
 ## Text
+
+The introduction is written in `home.html`, once per language. Change the three together.
 
 `info.json` holds the additional information for each card, always in the order English, Catalan, Spanish:
 
@@ -37,4 +39,4 @@ python3 test_site.py
 node smoke.cjs OUTPUT_DIR
 ```
 
-The second needs Playwright and Chrome. It opens every card in every language at three screen sizes.
+The second needs Playwright and Chrome. It checks the introduction and opens every card in every language at three screen sizes.

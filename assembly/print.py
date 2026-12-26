@@ -297,7 +297,7 @@ def render(lang, press=False, bw=False):
             '<div class="reference">'
             + topics(lang, "round", "vote", "budget", "fail", "keep", "metrics", "questions")
             + f'<div class="topic lookup">{(HERE / "qr.svg").read_text()}<div><h3>{esc(LOOKUP[lang][0])}</h3>'
-            f"<p>{esc(LOOKUP[lang][1])}</p><p><strong>almosthalf.earth</strong></p></div></div>"
+            f"<p>{esc(LOOKUP[lang][1])}</p><p><strong>almosthalf.earth/cards</strong></p></div></div>"
             + "</div>",
         )
     )
