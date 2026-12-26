@@ -25,8 +25,8 @@ const recap = (() => {
       "Igual que sense intervenció",
       "Igual que sin intervención",
     ],
-    improved: ["Improved it most", "El que més l’ha millorat", "Lo que más lo ha mejorado"],
-    worsened: ["Worsened it most", "El que més l’ha empitjorat", "Lo que más lo ha empeorado"],
+    improved: ["Improved it most", "Els que més han ajudat", "Los que más han ayudado"],
+    worsened: ["Worsened it most", "Els que més han perjudicat", "Los que más han perjudicado"],
     method: [
       "Each figure compares our 2052 with the same world without that project. Projects affect each other, so the figures do not add up.",
       "Cada xifra compara el nostre 2052 amb el mateix món sense aquell projecte. Els projectes s’influeixen, així que les xifres no se sumen.",
@@ -54,7 +54,7 @@ const recap = (() => {
     ],
     retry: ["Try again", "Torna-ho a provar", "Volver a intentarlo"],
     funded: ["Funded in", "Finançat el", "Financiado en"],
-    measure: ["Measure", "Mesura", "Medida"],
+    indicator: ["Indicator", "Indicador", "Indicador"],
     question: [
       "Have we left a better world for those who come after us?",
       "Hem deixat un món millor a les generacions futures?",
@@ -64,9 +64,9 @@ const recap = (() => {
     next: ["Next", "Següent", "Siguiente"],
     close: ["Return to the game", "Torna al joc", "Volver al juego"],
     open: [
-      "See what changed each measure",
-      "Mira què ha canviat cada mesura",
-      "Ver qué ha cambiado cada medida",
+      "See which projects changed each indicator",
+      "Mira quins projectes han canviat cada indicador",
+      "Ver qué proyectos han cambiado cada indicador",
     ],
   };
   const HEADLINES = ["temp", "emissions", "bio", "mood"],
@@ -97,13 +97,27 @@ const recap = (() => {
   const cardOf = ({ id }) => cards.find((c) => c.id === id);
   const label = (project) => `#${project.id} ${escapeHTML(tr(cardOf(project).name))}`;
 
+  const bySize = (a, b) =>
+    Math.abs(b.gap) - Math.abs(a.gap) || Math.abs(b.exact) - Math.abs(a.exact);
+  // Subtracts the displayed values, so that the numbers on screen add up.
+  const shownGap = (rows, key) => {
+    const [ours, without] = [state.rows, rows].map((list) =>
+      list.at(-1)[key].toFixed(digitsOf(key)),
+    );
+    return Number((ours - without).toFixed(digitsOf(key)));
+  };
   /** The projects that moved a measure, strongest first, by direction. */
   function movers(key) {
     const { better } = results.INDICATORS[key];
     const all = current()
-      .result.projects.map((project, i) => ({ project, i, gap: project.impact[key] }))
+      .result.projects.map((project, i) => ({
+        project,
+        i,
+        gap: key in project.impact ? shownGap(project.rows, key) : 0,
+        exact: project.impact[key],
+      }))
       .filter(({ gap }) => gap)
-      .toSorted((a, b) => Math.abs(b.gap) - Math.abs(a.gap));
+      .toSorted(bySize);
     return {
       improved: all.filter(({ gap }) => gap * better > 0).slice(0, IMPROVED),
       worsened: all.filter(({ gap }) => gap * better < 0).slice(0, WORSENED),
@@ -113,8 +127,7 @@ const recap = (() => {
     const { improved, worsened } = movers(key);
     return [...improved, ...worsened];
   };
-  const strongest = (key) =>
-    listed(key).toSorted((a, b) => Math.abs(b.gap) - Math.abs(a.gap));
+  const strongest = (key) => listed(key).toSorted(bySize);
   // The strongest project starts selected, so that its line is in the graph.
   function preselect() {
     const key = STEPS[step];
@@ -204,7 +217,7 @@ const recap = (() => {
       return `<tr><th scope="row">${nameOf(key)}</th><td>${level(state.rows[0][key], key)}</td><td>${level(state.baseline[key], key)}</td><td class="${verdict(key)}">${level(state.rows.at(-1)[key], key)}</td>${found}</tr>`;
     };
     const heads = [
-      tr(TEXT.measure),
+      tr(TEXT.indicator),
       "2027",
       `2052 · ${tr(TEXT.idle)}`,
       `2052 · ${tr(TEXT.ours)}`,
@@ -223,7 +236,7 @@ const recap = (() => {
     stage.dataset.play = enter;
     stage.dataset.step = key;
     stage.innerHTML =
-      `<div class="recap-head"><strong>2052</strong><h2>${tr(TEXT.title)}</h2></div>` +
+      `<div class="recap-head"><strong>2052</strong><h2>${tr(TEXT.title)}</h2>${key === "summary" ? `<p><span class="better">${tr(TEXT.better)}</span> <span class="worse">${tr(TEXT.worse)}</span></p>` : ""}</div>` +
       `<div class="recap-body">${key === "supplies" ? supplies() : key === "summary" ? summary() : headline(key)}</div>`;
     if (focused)
       stage.querySelector(`[data-project="${selected}"]`)?.focus({ preventScroll: true });

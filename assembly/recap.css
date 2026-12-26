@@ -50,6 +50,16 @@ body:not(.recap-open) #recap {
 .recap-head h2 {
   font-size: 2.2em;
 }
+/* What the colours of the closing table mean. */
+.recap-head p {
+  margin-left: auto;
+  font-size: 1.05em;
+  font-weight: 650;
+}
+.recap-head span {
+  padding: 0.1em 0.5em;
+  border: 0.08em solid var(--ink);
+}
 .recap-body {
   flex: 1;
   min-height: 0;
