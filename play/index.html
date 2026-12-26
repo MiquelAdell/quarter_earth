@@ -85,7 +85,7 @@
           <div id="proposal"></div>
           <div id="votes" class="votes"></div>
           <div id="fallbackWrap">
-            <h3 data-i="fallback">
+            <h3 id="fallbackTitle">
               Plan rejected: enter each region’s top three, in order
             </h3>
             <div id="rankings"></div>
@@ -104,10 +104,10 @@
           <p data-i="mandateHint"></p>
           <table id="mandates" class="comparison"></table>
         </section>
-        <section>
-          <h2 data-i="history">Decision history and replay</h2>
+        <details id="historyWrap">
+          <summary data-i="history">Decision history and replay</summary>
           <div id="history"></div>
-        </section>
+        </details>
         <section id="ending"></section>
       </div>
       <footer>
@@ -142,7 +142,6 @@
       aria-labelledby="verdictTitle"
       aria-describedby="verdictCount verdictOutcome"
     >
-      <div id="verdictRays" aria-hidden="true"></div>
       <p id="verdictKicker"></p>
       <ul id="verdictVotes"></ul>
       <div id="verdictMain">

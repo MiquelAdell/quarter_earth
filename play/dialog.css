@@ -125,20 +125,6 @@
 #verdict[data-result="rejected"] {
   background: repeating-linear-gradient(135deg, #ff8d73 0 3em, #ff7f62 3em 6em);
 }
-#verdictRays {
-  position: absolute !important;
-  left: 50%;
-  top: 50%;
-  width: 130vmax;
-  aspect-ratio: 1;
-  margin: -65vmax;
-  background: repeating-conic-gradient(#ffe27a 0 9deg, transparent 9deg 18deg);
-  border-radius: 50%;
-  animation: verdict-rays 1.4s ease-out both;
-}
-[data-result="rejected"] #verdictRays {
-  display: none;
-}
 #verdictKicker {
   font-size: 1.9em;
   font-weight: 750;
@@ -209,7 +195,7 @@
 [data-result="passed"] #verdictMain {
   border-radius: 2em;
   box-shadow: 0 0.6em var(--ink);
-  animation: verdict-rise 0.6s 0.85s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  animation: verdict-text 0.4s 0.85s both;
 }
 [data-result="rejected"] #verdictMain {
   margin-block: 1em 0.8em;
@@ -232,15 +218,6 @@
 #verdictSkip {
   font-size: 1.4em;
 }
-@keyframes verdict-rays {
-  from {
-    transform: scale(0.2) rotate(-50deg);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-}
 @keyframes verdict-vote {
   from {
     transform: translateY(1em);
@@ -253,12 +230,6 @@
   }
   to {
     stroke-dashoffset: 0;
-  }
-}
-@keyframes verdict-rise {
-  from {
-    transform: translateY(5em) scale(0.6);
-    opacity: 0;
   }
 }
 @keyframes verdict-stamp {

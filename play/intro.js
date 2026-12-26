@@ -293,16 +293,16 @@ const intro = (() => {
       )}</div><div class="intro-title"><div class="brand"><i aria-hidden="true"></i>AlmostHalfEarth</div><h2>${tr(words.title)}</h2><p>2027 → 2052</p></div></div>`;
 
   const story = () =>
-    `<div class="intro-split">${photo(["foo", 16])}<div><strong class="intro-year">2027</strong><h2>${tr(
+    `<div class="intro-split">${photo(["ene", 16])}<div><strong class="intro-year">2027</strong><h2>${tr(
       [
         "The world assembly has voted to move beyond capitalism.",
         "L’assemblea mundial ha decidit superar el capitalisme.",
         "La asamblea mundial ha decidido superar el capitalismo.",
       ],
     )}</h2><p>${tr([
-      "We still depend on fossil fuels, industrial farming and unequal supply chains. You can change them.",
-      "Encara depenem dels combustibles fòssils, de l’agricultura industrial i de cadenes de subministrament desiguals. Podeu canviar-ho.",
-      "Todavía dependemos de los combustibles fósiles, de la agricultura industrial y de cadenas de suministro desiguales. Podéis cambiarlo.",
+      "The world has already warmed by 1.5 °C. We still depend on fossil fuels, industrial farming and unequal supply chains. You can change them.",
+      "El món ja s’ha escalfat 1,5 °C. Encara depenem dels combustibles fòssils, de l’agricultura industrial i de cadenes de subministrament desiguals. Podeu canviar-ho.",
+      "El mundo ya se ha calentado 1,5 °C. Todavía dependemos de los combustibles fósiles, de la agricultura industrial y de cadenas de suministro desiguales. Podéis cambiarlo.",
     ])}</p><p class="intro-question">${tr([
       "Who should carry the cost?",
       "Qui n’hauria d’assumir el cost?",
@@ -442,7 +442,7 @@ const intro = (() => {
         "Què veureu a la pantalla?",
         "¿Qué veréis en la pantalla?",
       ]) +
-      `<div class="intro-world"><div><article class="card ${card.category}"><div class="poster"><img alt="" src="photos/${card.id}.jpg"><span>#${String(card.id).padStart(2, "0")}</span></div><small><b>${escapeHTML(tr(card.theme))}</b><span>${card.cost} PC</span><span>${card.delay} ${tr(["years", "anys", "años"])}</span></small><strong>${escapeHTML(tr(card.name))}</strong><p>${escapeHTML(tr(card.text))}</p></article><p><b>PC</b> ${tr(
+      `<div class="intro-world"><div><article class="card ${card.category}"><div class="poster"><img alt="" src="photos/${card.id}.jpg"><span>#${String(card.id).padStart(2, "0")}</span></div><small><b>${escapeHTML(tr(card.theme))}</b><span>${card.cost} ${tr(words.unit)}</span><span>${card.delay} ${tr(["years", "anys", "años"])}</span></small><strong>${escapeHTML(tr(card.name))}</strong><p>${escapeHTML(tr(card.text))}</p></article><p><b>${tr(words.unit)}</b> ${tr(
         [
           "Political capital. What the project costs.",
           "Capital polític. El que costa el projecte.",

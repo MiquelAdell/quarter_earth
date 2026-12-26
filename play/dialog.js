@@ -85,8 +85,7 @@ const lookup = (() => {
 })();
 
 const verdict = (() => {
-  const SHOW_MS = 5000,
-    ARMED_MS = 500;
+  const ARMED_MS = 500;
   const TEXT = {
     kicker: ["Assembly vote", "Votació de l’assemblea", "Votación de la asamblea"],
     passed: ["Plan passed", "Pla aprovat", "Plan aprobado"],
@@ -129,8 +128,7 @@ const verdict = (() => {
     results: ["See the results", "Mira els resultats", "Ver los resultados"],
   };
   let round = null,
-    shownAt = 0,
-    timer = null;
+    shownAt = 0;
 
   function tie(votes) {
     if (votes.filter(Boolean).length * 2 !== votes.length) return "";
@@ -167,7 +165,6 @@ const verdict = (() => {
     });
   }
   function finish() {
-    clearTimeout(timer);
     round = null;
     if (!$("verdict").open) return;
     modalClosedAt = Date.now();
@@ -206,7 +203,6 @@ const verdict = (() => {
     shownAt = Date.now();
     $("verdict").showModal();
     $("verdictSkip").focus();
-    timer = setTimeout(finish, SHOW_MS);
   }
   function setup() {
     $("verdict").onclick = skip;

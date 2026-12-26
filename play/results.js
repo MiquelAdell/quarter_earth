@@ -113,18 +113,6 @@ const results = (() => {
     },
   };
   const percent = (key) => [(row) => number(row[key]), () => "%"];
-  const energy = (key) => [
-    (row) =>
-      Math.round(row[key] / 1e9).toLocaleString(["en", "ca", "es"][language]),
-    () => " TWh",
-  ];
-  const population = [
-    (row) => {
-      const people = row.regions.reduce((sum, region) => sum + region[2], 0);
-      return language ? (people / 1e6).toFixed(0) : number(people / 1e9, 2);
-    },
-    () => tr([" billion", " milions", " millones"]),
-  ];
   const DETAILS = [
     [
       ["Food available", "Aliments disponibles", "Alimentos disponibles"],
@@ -143,15 +131,6 @@ const results = (() => {
     ],
     [["Land use", "Ús del sòl", "Uso del suelo"], percent("land"), (row) => row.land > 90],
     [["Water use", "Ús d’aigua", "Uso de agua"], percent("water"), (row) => row.water > 90],
-    [
-      ["Power demand", "Demanda elèctrica", "Demanda eléctrica"],
-      energy("demand"),
-    ],
-    [
-      ["Fuel demand", "Demanda de combustible", "Demanda de combustible"],
-      energy("fuelDemand"),
-    ],
-    [["Population", "Població", "Población"], population],
   ];
 
   const signed = (value, digits) =>
@@ -236,7 +215,7 @@ const results = (() => {
     );
     const shown = [...funded, ...arriving(now.year)];
     const summary = funded.length
-      ? `${tr(passed ? TEXT.funded : TEXT.contingency)}: ${cost} PC`
+      ? `${tr(passed ? TEXT.funded : TEXT.contingency)}: ${cost} ${tr(words.unit)}`
       : tr(TEXT.none);
     $("resultsStage").innerHTML =
       `<div class="results-head"><strong>${before.year} → ${now.year}</strong><h2>${passed ? "✓" : "✗"} ${tr(passed ? TEXT.passed : TEXT.failed)}</h2><p>${yes}/${session.tables} ${tr(TEXT.votes)} · ${summary}</p></div>` +

@@ -311,9 +311,9 @@
       "Impulso solar"
     ],
     "text": [
-      "Electricity mix · 20 points of coal to solar.",
-      "Mix elèctric · 20 punts de carbó a solar.",
-      "Mix eléctrico · 20 puntos de carbón a solar."
+      "20% of electricity moves from coal to solar.",
+      "El 20% de l’electricitat passa del carbó a la solar.",
+      "El 20% de la electricidad pasa del carbón a la solar."
     ],
     "source": "Solar Push",
     "effects": [
@@ -346,9 +346,9 @@
       "Impulso eólico"
     ],
     "text": [
-      "Electricity mix · 20 points of gas to wind.",
-      "Mix elèctric · 20 punts de gas a eòlica.",
-      "Mix eléctrico · 20 puntos de gas a eólica."
+      "20% of electricity moves from gas to wind.",
+      "El 20% de l’electricitat passa del gas a l’eòlica.",
+      "El 20% de la electricidad pasa del gas a la eólica."
     ],
     "source": "Wind Push",
     "effects": [
@@ -381,9 +381,9 @@
       "Expansión nuclear"
     ],
     "text": [
-      "Electricity mix · 15 points of coal to nuclear. The model omits waste and accidents.",
-      "Mix elèctric · 15 punts de carbó a nuclear. El model omet residus i accidents.",
-      "Mix eléctrico · 15 puntos de carbón a nuclear. El modelo omite residuos y accidentes."
+      "15% of electricity moves from coal to nuclear. The model omits waste and accidents.",
+      "El 15% de l’electricitat passa del carbó a la nuclear. El model omet residus i accidents.",
+      "El 15% de la electricidad pasa del carbón a la nuclear. El modelo omite residuos y accidentes."
     ],
     "source": "Nuclear Expansion",
     "effects": [

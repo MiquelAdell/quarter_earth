@@ -4,6 +4,11 @@
   --coral: #ff7152;
   --leaf: #91e982;
   --blue: #6ccdf9;
+  /* Indicators. Green and red are kept for better and worse, yes and no. */
+  --temp: var(--sun);
+  --emissions: #d2bcfb;
+  --bio: #dfbd8b;
+  --mood: var(--blue);
   --cream: #fff9e9;
   --display: "Avenir Next Condensed", "Arial Narrow", sans-serif;
   color: var(--ink);
@@ -219,13 +224,13 @@ main {
   border-left: 2px solid var(--ink);
 }
 .metric:nth-child(2) {
-  background: #ff8969;
+  background: var(--emissions);
 }
 .metric:nth-child(3) {
-  background: var(--leaf);
+  background: var(--bio);
 }
 .metric:nth-child(4) {
-  background: var(--blue);
+  background: var(--mood);
 }
 .metric strong {
   margin-left: auto;
@@ -427,6 +432,14 @@ main {
   font-size: 1.45rem;
   margin-top: 0.7rem;
 }
+#historyWrap {
+  margin: 1.2rem 0;
+}
+#historyWrap summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 700;
+}
 #history p,
 .replay-controls p {
   margin: 0.5rem 0;
@@ -448,7 +461,7 @@ main {
   color: white;
 }
 .comparison tbody td:last-child {
-  background: var(--leaf);
+  background: var(--sun);
   font-weight: bold;
 }
 footer {
