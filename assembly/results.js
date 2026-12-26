@@ -22,11 +22,6 @@ const results = (() => {
       "No s’ha finançat cap projecte. El món ha seguit el seu curs.",
       "No se ha financiado ningún proyecto. El mundo ha seguido su curso.",
     ],
-    without: [
-      "Without these projects",
-      "Sense aquests projectes",
-      "Sin estos proyectos",
-    ],
     projects: [
       "What did each project change?",
       "Què ha canviat cada projecte?",
@@ -164,14 +159,7 @@ const results = (() => {
         // Subtract the displayed values so that the sum on screen adds up.
         const [from, to] = [before, now].map((r) => r[key].toFixed(digits));
         const change = Number((to - from).toFixed(digits));
-        const without = effects
-          ? number(effects.without[key], digits) + tr(unit)
-          : "…";
-        return `<li><h3>${tr(name)}</h3><p class="move">${number(from, digits)} → <strong>${number(to, digits)}${tr(unit)}</strong> <span>${signed(change, digits)}</span></p>${
-          state.decisions[index].funded.length
-            ? `<p>${tr(TEXT.without)}: <b>${without}</b></p>`
-            : ""
-        }</li>`;
+        return `<li><h3>${tr(name)}</h3><p class="move">${number(from, digits)} → <strong>${number(to, digits)}${tr(unit)}</strong> <span>${signed(change, digits)}</span></p></li>`;
       })
       .join("");
   }

@@ -135,11 +135,9 @@ class Workshop(unittest.TestCase):
         def shown(round_no, *history):
             data = dict(tables=5, order=list(range(5)), history=history)
             result = effects({**data, "round": round_no})
-            return result["without"], {p["id"]: p for p in result["projects"]}
+            return {p["id"]: p for p in result["projects"]}
 
-        without, projects = shown(0, vote([9, 5]))
-        base = simulate(())[1]
-        self.assertEqual(without, {k: base[k] for k in without})
+        projects = shown(0, vote([9, 5]))
         # Emissions fall at once. Temperature follows in later rounds.
         self.assertAlmostEqual(projects[9]["now"]["emissions"], -6.48, delta=0.01)
         self.assertNotIn("temp", projects[9]["now"])
@@ -147,16 +145,16 @@ class Workshop(unittest.TestCase):
         self.assertEqual({k: round(v) for k, v in projects[5]["now"].items()}, {"bio": -8, "land": 30})
         self.assertEqual(projects[5]["later"], {"food": -1, "power": -1, "fuel": -1})
         # Saved emissions mean less warming, which people feel as more wellbeing.
-        _, saving = shown(0, vote([1, 2, 33]))
+        saving = shown(0, vote([1, 2, 33]))
         climate = {"temp": -1, "mood": 1}
         self.assertEqual({i: p["later"] for i, p in saving.items()}, {1: climate, 2: {}, 33: climate})
         # A ten-year project appears when funded and again when it is ready.
         rounds = [vote([9]), vote([48]), vote()]
-        _, funded = shown(1, *rounds)
+        funded = shown(1, *rounds)
         self.assertEqual(funded, {48: {**funded[48], "online": 2042, "now": {}}})
-        self.assertEqual(list(shown(2, *rounds)[1]), [48])
+        self.assertEqual(list(shown(2, *rounds)), [48])
         # The last round has nothing left to come.
-        final = shown(4, *rounds, vote(), vote([44]))[1]
+        final = shown(4, *rounds, vote(), vote([44]))
         self.assertEqual(final[44]["later"], {})
         with self.assertRaisesRegex(ValueError, "round"):
             shown(1, vote())

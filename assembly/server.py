@@ -319,7 +319,6 @@ def effects(data, model=simulate):
         (y, i) for y, i in enacted if y < year - 5 and y + CARDS[i]["delay"] == year
     ]
     without = {(e,): tuple(x for x in enacted if x != e) for e in shown}
-    without[tuple(fresh)] = tuple(x for x in enacted if x not in fresh)
     # Each distinct world runs once, in its own engine process.
     worlds = list({enacted, *without.values()})
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -355,10 +354,7 @@ def effects(data, model=simulate):
             later=dict(later[:3]),
         )
 
-    base = rows[without[tuple(fresh)]][index + 1]
-    return dict(
-        without={k: base[k] for k in VISIBLE}, projects=[project(e) for e in shown]
-    )
+    return dict(projects=[project(e) for e in shown])
 
 
 MIME = {

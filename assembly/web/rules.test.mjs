@@ -68,11 +68,11 @@ for (const kind of ["session", "effects", "preview"])
     assert.ok(seen.result > 1000);
   });
 
-// `ours` with the keys of `now`, `without` and `goals` in Python's order.
+// `ours` with the keys of `now` and `goals` in Python's order.
 function sameOrder(ours, theirs) {
   if (Array.isArray(ours)) return ours.map((v, i) => sameOrder(v, theirs[i]));
   if (ours === null || typeof ours !== "object") return ours;
-  const ordered = ["online", "without", "goals", "now"];
+  const ordered = ["online", "goals", "now"];
   return Object.fromEntries(
     Object.keys(ours).map((key) => [
       key,

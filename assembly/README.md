@@ -38,7 +38,7 @@ The screen does not open on reload, from the Results buttons in the history, whe
 
 After the facilitator confirms a round, the result of the vote covers the screen until the facilitator moves on. It shows each region’s vote, whether the plan passed and how many projects are funded, also from regional priorities after a rejected plan. A tie names the presidency’s vote. A click, Esc, Enter, Space or a presenter remote closes it. It appears once per confirmed round and stays still when the system asks for reduced motion.
 
-The results screen follows, also after a rejected plan. It shows the funded projects, every world indicator before and after the five years, and the same year without that round’s projects. Next round or Esc closes it and opens the new year. A presenter remote scrolls to the end first when a long list does not fit. The Results buttons in the decision history reopen any round.
+The results screen follows, also after a rejected plan. It shows the funded projects and every world indicator before and after the five years. Next round or Esc closes it and opens the new year. A presenter remote scrolls to the end first when a long list does not fit. The Results buttons in the decision history reopen any round.
 
 Each project’s effect is the difference between the world and the same world without that one project. The native model reruns once per project, which takes a few seconds. Projects interact, so the effects do not add up to the total. Changes below the thresholds in VISIBLE in server.py are left out.
 

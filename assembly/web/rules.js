@@ -362,10 +362,10 @@ export function createRules(cardList, regions) {
       ...fresh,
       ...enacted.filter((e) => e[0] < start && online(e) === year),
     ];
-    const without = (entries) => enacted.filter((e) => !entries.includes(e));
+    const without = (entry) => enacted.filter((e) => e !== entry);
     // The model shares equal worlds, and its workers run the rest side by side.
-    const [ours, base, ...others] = await Promise.all(
-      [enacted, without(fresh), ...shown.map((e) => without([e]))].map(model),
+    const [ours, ...others] = await Promise.all(
+      [enacted, ...shown.map(without)].map(model),
     );
     const projects = shown.map((entry, i) => {
       const gaps = ours
@@ -401,11 +401,7 @@ export function createRules(cardList, regions) {
         ),
       };
     });
-    const row = base[index + 1];
-    return {
-      without: Object.fromEntries(INDICATORS.map((k) => [k, row[k]])),
-      projects,
-    };
+    return { projects };
   }
 
   return { schedule, available, allocate, preview, mandates, session, effects };
