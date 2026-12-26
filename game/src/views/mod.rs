@@ -3,6 +3,8 @@ mod ending;
 mod events;
 mod factors;
 mod globe;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod headless;
 mod hud;
 mod interstitial;
 mod intro;

@@ -39,7 +39,7 @@ pub struct Report {
     disasters: Vec<(String, Vec<IconEvent>)>,
     region_incomes: Vec<(String, Income)>,
     honeymoon_pc: isize,
-    pc_change: isize,
+    pub(super) pc_change: isize,
     workshop: Option<WorkshopReportData>,
 }
 impl Report {

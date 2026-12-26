@@ -270,31 +270,7 @@ impl WorldEvents {
             let cur_year = state.world.year;
             let cycle_start_year = state.ui.cycle_start_state.year;
             if cur_year > cycle_start_year && state.core.is_planning_year() {
-                state.finish_cycle();
-
-                // This has to happen before we enter the report
-                // phase and calculate changes
-                // so the upgrades' effects are taken into account.
-                state.core.upgrade_projects(&mut state.ui.queued_upgrades);
-                // Apply process mix changes.
-                state
-                    .core
-                    .update_processes(&mut state.ui.process_mix_changes);
-
-                let changes = state.ui.session_start_state.diff(&state.core);
-                let mixes = {
-                    let mut mixes: EnumMap<Output, BTreeMap<String, usize>> = EnumMap::default();
-                    for process in state.world.processes.iter() {
-                        if process.mix_share > 0 {
-                            mixes[process.output]
-                                .insert(process.name.to_string(), process.mix_share);
-                        }
-                    }
-                    mixes
-                };
-                state.ui.change_history.push((cur_year, changes));
-                state.ui.process_mix_history.push((cur_year, mixes));
-
+                finish_cycle(state);
                 next = Subphase::Done;
             } else {
                 let region_lookup: HashMap<_, _> = state
@@ -408,7 +384,36 @@ fn warming_colour(mut temp: f32) -> Color32 {
     Color32::from_rgb(r, g.round() as u8, b.round() as u8)
 }
 
-fn get_emissions(state: &State) -> HashMap<&'static str, f64> {
+/// Applies what the player planned at the end of a cycle.
+pub(super) fn finish_cycle(state: &mut GameState) {
+    state.finish_cycle();
+
+    // This has to happen before we enter the report
+    // phase and calculate changes
+    // so the upgrades' effects are taken into account.
+    state.core.upgrade_projects(&mut state.ui.queued_upgrades);
+    // Apply process mix changes.
+    state
+        .core
+        .update_processes(&mut state.ui.process_mix_changes);
+
+    let changes = state.ui.session_start_state.diff(&state.core);
+    let mixes = {
+        let mut mixes: EnumMap<Output, BTreeMap<String, usize>> = EnumMap::default();
+        for process in state.world.processes.iter() {
+            if process.mix_share > 0 {
+                mixes[process.output]
+                    .insert(process.name.to_string(), process.mix_share);
+            }
+        }
+        mixes
+    };
+    let cur_year = state.world.year;
+    state.ui.change_history.push((cur_year, changes));
+    state.ui.process_mix_history.push((cur_year, mixes));
+}
+
+pub(super) fn get_emissions(state: &State) -> HashMap<&'static str, f64> {
     // Set an upper cap to the amount of emissions we pass to hector,
     // because very large numbers end up breaking it.
     let emissions_factor = (consts::MAX_EMISSIONS / state.emissions.as_gtco2eq().abs()).min(1.0);

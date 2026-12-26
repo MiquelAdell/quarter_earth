@@ -14,6 +14,9 @@ mod vars;
 mod views;
 mod workshop;
 
+#[cfg(not(target_arch = "wasm32"))]
+pub use views::headless;
+
 use std::sync::Arc;
 
 use egui::Key;
