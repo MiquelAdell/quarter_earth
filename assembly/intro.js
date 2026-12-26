@@ -76,9 +76,9 @@ const intro = (() => {
       art: ["soc", 3],
       name: ["Social affairs", "Afers socials", "Asuntos sociales"],
       text: [
-        "Who bears the costs? What happens to wellbeing?",
-        "Qui assumeix els costos? Què passa amb el benestar?",
-        "¿Quién asume los costes? ¿Qué ocurre con el bienestar?",
+        "Who bears the costs? What happens to contentedness?",
+        "Qui assumeix els costos? Què passa amb la satisfacció?",
+        "¿Quién asume los costes? ¿Qué ocurre con la satisfacción?",
       ],
     },
     {
@@ -248,11 +248,11 @@ const intro = (() => {
     ],
     [
       "↑",
-      ["Wellbeing", "Benestar", "Bienestar"],
+      ["Contentedness", "Satisfacció", "Satisfacción"],
       [
-        "Living conditions. They set the budget for each round.",
-        "Condicions de vida. Determinen el pressupost de cada ronda.",
-        "Condiciones de vida. Determinan el presupuesto de cada ronda.",
+        "How satisfied people are. It sets the budget for each round.",
+        "Com de satisfeta està la gent. Determina el pressupost de cada ronda.",
+        "Lo satisfecha que está la gente. Determina el presupuesto de cada ronda.",
       ],
     ],
   ];

@@ -125,11 +125,11 @@ GUIDE = {
                     "budget",
                     "Budget",
                     [
-                        "Projects cost political capital (PC). World wellbeing sets how much you receive each round.",
+                        "Projects cost political capital (PC). World contentedness sets how much you receive each round.",
                         (
                             "table",
                             [
-                                ["Wellbeing", "Below 10", "10 to 19", "20 to 29", "30 or more"],
+                                ["Contentedness", "Below 10", "10 to 19", "20 to 29", "30 or more"],
                                 ["Budget", "80 PC", "90 PC", "100 PC", "110 PC"],
                             ],
                         ),
@@ -200,7 +200,7 @@ GUIDE = {
                             "Warming: temperature rise since preindustrial times. Lower is better.",
                             "Emissions: greenhouse gases per year, in Gt of CO₂ equivalent. Lower is better.",
                             "Biodiversity pressure: a model index of harm to nature. Lower is better.",
-                            "Wellbeing: a model index of living conditions. Higher is better.",
+                            "Contentedness: a model index of how satisfied people are. Higher is better.",
                         ],
                         "Warnings appear when food, electricity or fuel runs short, and when land or water use passes 90%.",
                     ],
@@ -360,11 +360,11 @@ GUIDE = {
                     "budget",
                     "Pressupost",
                     [
-                        "Els projectes costen capital polític (CP). El benestar del món determina quant en rebeu a cada ronda.",
+                        "Els projectes costen capital polític (CP). La satisfacció del món determina quant en rebeu a cada ronda.",
                         (
                             "table",
                             [
-                                ["Benestar", "Menys de 10", "De 10 a 19", "De 20 a 29", "30 o més"],
+                                ["Satisfacció", "Menys de 10", "De 10 a 19", "De 20 a 29", "30 o més"],
                                 ["Pressupost", "80 CP", "90 CP", "100 CP", "110 CP"],
                             ],
                         ),
@@ -435,7 +435,7 @@ GUIDE = {
                             "Escalfament: augment de la temperatura des de l’època preindustrial. Com més baix, millor.",
                             "Emissions: gasos d’efecte hivernacle per any, en Gt de CO₂ equivalent. Com més baixes, millor.",
                             "Pressió sobre la biodiversitat: índex del model sobre el dany a la natura. Com més baixa, millor.",
-                            "Benestar: índex del model sobre les condicions de vida. Com més alt, millor.",
+                            "Satisfacció: índex del model sobre com de satisfeta està la gent. Com més alt, millor.",
                         ],
                         "Apareixen avisos quan falten aliments, electricitat o combustible, i quan l’ús del sòl o de l’aigua supera el 90%.",
                     ],
@@ -595,11 +595,11 @@ GUIDE = {
                     "budget",
                     "Presupuesto",
                     [
-                        "Los proyectos cuestan capital político (CP). El bienestar del mundo determina cuánto recibís en cada ronda.",
+                        "Los proyectos cuestan capital político (CP). La satisfacción del mundo determina cuánto recibís en cada ronda.",
                         (
                             "table",
                             [
-                                ["Bienestar", "Menos de 10", "De 10 a 19", "De 20 a 29", "30 o más"],
+                                ["Satisfacción", "Menos de 10", "De 10 a 19", "De 20 a 29", "30 o más"],
                                 ["Presupuesto", "80 CP", "90 CP", "100 CP", "110 CP"],
                             ],
                         ),
@@ -670,7 +670,7 @@ GUIDE = {
                             "Calentamiento: aumento de la temperatura desde la época preindustrial. Cuanto más bajo, mejor.",
                             "Emisiones: gases de efecto invernadero al año, en Gt de CO₂ equivalente. Cuanto más bajas, mejor.",
                             "Presión sobre la biodiversidad: índice del modelo sobre el daño a la naturaleza. Cuanto más baja, mejor.",
-                            "Bienestar: índice del modelo sobre las condiciones de vida. Cuanto más alto, mejor.",
+                            "Satisfacción: índice del modelo sobre lo satisfecha que está la gente. Cuanto más alto, mejor.",
                         ],
                         "Aparecen avisos cuando faltan alimentos, electricidad o combustible, y cuando el uso del suelo o del agua supera el 90%.",
                     ],

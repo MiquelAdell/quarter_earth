@@ -3,7 +3,7 @@
     "temp": ["Warming", "Escalfament", "Calentamiento"],
     "emissions": ["Emissions", "Emissions", "Emisiones"],
     "bio": ["Biodiversity pressure", "Pressió sobre la biodiversitat", "Presión sobre la biodiversidad"],
-    "mood": ["Wellbeing", "Benestar", "Bienestar"],
+    "mood": ["Contentedness", "Satisfacció", "Satisfacción"],
     "food": ["Food demand met", "Demanda d’aliments coberta", "Demanda de alimentos cubierta"],
     "power": ["Electricity demand met", "Demanda elèctrica coberta", "Demanda eléctrica cubierta"],
     "fuel": ["Fuel demand met", "Demanda de combustible coberta", "Demanda de combustible cubierta"],

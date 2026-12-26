@@ -228,7 +228,7 @@ function render() {
         "Pressió sobre la biodiversitat",
         "Presión sobre la biodiversidad",
       ],
-      ["Wellbeing", "Benestar", "Bienestar"],
+      ["Contentedness", "Satisfacció", "Satisfacción"],
     ];
   const vals = [
     `${number(row.temp, 2)} °C`,
@@ -368,7 +368,7 @@ function render() {
         "Pressió sobre la biodiversitat",
         "Presión sobre la biodiversidad",
       ],
-      ["mood", "Wellbeing", "Benestar", "Bienestar"],
+      ["mood", "Contentedness", "Satisfacció", "Satisfacción"],
       [
         "food",
         "Food availability (%)",

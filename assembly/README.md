@@ -70,7 +70,7 @@ The opening world is a scenario. The native driver advances the 2022 workshop wo
 
 Opening checks used published context from different years. The model gives 1.49 °C warming and 60.19 Gt CO₂e per year. [WMO](https://wmo.int/media/press-release/wmo-confirms-2025-was-one-of-warmest-years-record) reports 1.44 ± 0.13 °C for 2025 and [UNEP](https://wedocs.unep.org/server/api/core/bitstreams/4830e1a8-14c0-44a5-a066-cdd2ba5b3e10/content#page=27) reports roughly 57.7 Gt in 2024. The model has 8.45 billion people and 28,889 TWh electricity demand. Compare [UN population estimates](https://www.un.org/sustainabledevelopment/blog/2024/07/press-release-wpp2024/) of 8.2 billion in 2024 and [IEA demand](https://www.iea.org/files/435d1d9e-2814-44a2-b059-e080987e3c79/Electrification.pdf#page=27) above 28,500 TWh in 2025. Different accounting boundaries limit these comparisons. [FAO agricultural area](https://www.fao.org/statistics/highlights-archive/highlights-detail/land-statistics-2001-2023.-global--regional-and-country-trends/en/) cannot directly calibrate a gauge combining production requirements and protected land. Food production and land use retain the original assumptions.
 
-Wellbeing and biodiversity pressure are model indices. Regional outlook is identical across regions throughout the reference run, so the shared display makes no claims about regional inequality. Food compares total calories supplied with demand. Land and water show requirements relative to available resources. Pressure above 90% raises a warning. A falling emissions line can reflect shortages. Look at supply before drawing conclusions.
+Contentedness and biodiversity pressure are model indices. Regional outlook is identical across regions throughout the reference run, so the shared display makes no claims about regional inequality. Food compares total calories supplied with demand. Land and water show requirements relative to available resources. Pressure above 90% raises a warning. A falling emissions line can reflect shortages. Look at supply before drawing conclusions.
 
 The project source field names the original Half-Earth project. The deck retains selected direct effects, replaces the original political costs and gates, and excludes stochastic outcomes, NPC logic and automatic events. Effects begin before the final production step of the stated period. Climate feedback may follow later. Two workshop-specific adjustments keep effects measurable. Energy demand percentages apply to production orders because regional energy demand is ignored. Biodiversity modifiers are reapplied after the annual recalculation. Solar and nuclear together transfer exactly seven available coal shares. Road electrification excludes overlapping transport fuel cuts. These two adjustments leave earlier game modes untouched.
 
@@ -117,7 +117,7 @@ From the repository root, run assembly/run.command for a source build with Cargo
 
 Three scripted strategies informed by simulated players reached 2052. The third strategy was adjusted twice, when changes to the model changed its menu. Results below use the final model. They illustrate tradeoffs and cannot establish balance.
 
-| Programme | Warming °C | Gt CO₂e/year | Biodiversity pressure | Wellbeing | Electricity met |
+| Programme | Warming °C | Gt CO₂e/year | Biodiversity pressure | Contentedness | Electricity met |
 |---|---:|---:|---:|---:|---:|
 | Technology and infrastructure | 1.97 | 37.50 | 129.72 | 24.93 | 100% |
 | Sufficiency and conservation | 2.10 | 46.56 | 50.76 | 26.06 | 100% |

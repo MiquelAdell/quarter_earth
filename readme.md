@@ -4,7 +4,7 @@
 
 [Website](https://almosthalf.earth) · [Look up the cards](https://almosthalf.earth/cards/) · [Català](#en-català) · [Español](#en-español) · [Run it](#run-the-assembly) · [Original game](https://github.com/frnsys/half_earth)
 
-![The screen that opens 2032, with warming, emissions, biodiversity pressure and wellbeing since 2027](assembly/screenshots/year.png)
+![The screen that opens 2032, with warming, emissions, biodiversity pressure and contentedness since 2027](assembly/screenshots/year.png)
 
 It is 2027. The world assembly has voted to move beyond capitalism, but the world still depends on fossil fuels, industrial farming and unequal supply chains. You can change them. Who should carry the cost?
 
@@ -24,7 +24,7 @@ There are five rounds, and each covers five years, from 2027 to 2052. In a round
 
 If the plan is rejected, three quarters of the budget remains. It pays for projects from each region's top three, when the regions that want them can afford them together.
 
-Wellbeing sets the budget for the next round, so a plan that people hate leaves less to work with. Some projects take ten years to arrive. Some solve one problem and worsen another: protecting 30% more land relieves biodiversity, then causes shortages of food and energy if nothing else changes.
+Contentedness sets the budget for the next round, so a plan that people hate leaves less to work with. Some projects take ten years to arrive. Some solve one problem and worsen another: protecting 30% more land relieves biodiversity, then causes shortages of food and energy if nothing else changes.
 
 The game ends with a debate about what the group gave up, whose voices were heard and which promises were broken.
 
@@ -46,7 +46,7 @@ AlmostHalfEarth is an independent adaptation. The authors of these works have no
 
 Warming comes from [Hector](https://jgcri.github.io/hector/), a simple climate model used in research. Energy, food, land, water and biodiversity come from the original game's model of production and demand.
 
-The results are a scenario for discussion, not a forecast. Wellbeing and biodiversity pressure are indices made for the game, and some card effects are our own estimates. The model also leaves things out, such as nuclear accidents or the effect of solar geoengineering on rainfall. Where that matters most, the card says so.
+The results are a scenario for discussion, not a forecast. Contentedness and biodiversity pressure are indices made for the game, and some card effects are our own estimates. The model also leaves things out, such as nuclear accidents or the effect of solar geoengineering on rainfall. Where that matters most, the card says so.
 
 The [assembly documentation](assembly/README.md) lists the sources, assumptions and known limits.
 

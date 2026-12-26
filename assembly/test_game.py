@@ -144,7 +144,7 @@ class Workshop(unittest.TestCase):
         # Protected land helps nature at once and causes shortages in the next period.
         self.assertEqual({k: round(v) for k, v in projects[5]["now"].items()}, {"bio": -8, "land": 30})
         self.assertEqual(projects[5]["later"], {"food": -1, "power": -1, "fuel": -1})
-        # Saved emissions mean less warming, which people feel as more wellbeing.
+        # Saved emissions mean less warming, which people feel as more contentedness.
         saving = shown(0, vote([1, 2, 33]))
         climate = {"temp": -1, "mood": 1}
         self.assertEqual({i: p["later"] for i, p in saving.items()}, {1: climate, 2: {}, 33: climate})
