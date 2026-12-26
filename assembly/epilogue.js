@@ -146,7 +146,9 @@ const epilogue = (() => {
       if (!["Escape", "ArrowRight", "ArrowLeft", "PageDown", "PageUp", " ", "Enter"].includes(e.key))
         return;
       e.preventDefault();
-      if (!e.repeat) close();
+      if (e.repeat) return;
+      close();
+      if (["ArrowLeft", "PageUp"].includes(e.key)) recap.openLast();
     });
   }
   return { setup, open, render, button, isOpen, RUN };

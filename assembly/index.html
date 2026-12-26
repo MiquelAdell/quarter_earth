@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="dialog.css" />
     <link rel="stylesheet" href="year.css" />
     <link rel="stylesheet" href="epilogue.css" />
+    <link rel="stylesheet" href="recap.css" />
   </head>
   <body>
     <header>
@@ -54,6 +55,14 @@
     <section id="epilogue">
       <div id="epilogueStage"></div>
       <nav id="epilogueNav"><button id="epilogueClose">Return to the game</button></nav>
+    </section>
+    <section id="recap">
+      <div id="recapStage"></div>
+      <nav id="recapNav">
+        <button id="recapBack">Back</button>
+        <div id="recapSteps"></div>
+        <button id="recapNext">Next</button>
+      </nav>
     </section>
     <main>
       <div id="error" role="alert"></div>
@@ -164,6 +173,7 @@
     <script src="dialog.js"></script>
     <script src="year.js"></script>
     <script src="epilogue.js"></script>
+    <script src="recap.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

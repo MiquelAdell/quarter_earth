@@ -10,7 +10,7 @@ from guide import CONFIG as GUIDE_CONFIG
 from guide import GUIDE, LANGS, PRINTING, render_guide, render_printing
 from print import CONFIG as PRINT_CONFIG
 from print import COPY, MANDATE, render
-from server import CARDS, MANDATES, session, simulate, allocation, mandates, effects
+from server import CARDS, MANDATES, session, simulate, allocation, mandates, effects, recap
 from server import HERE, allocate, available, contingency, passes, preview, schedule
 
 
@@ -250,6 +250,27 @@ class Workshop(unittest.TestCase):
         self.assertEqual(final[44]["later"], {})
         with self.assertRaisesRegex(ValueError, "round"):
             shown(1, vote())
+
+    def test_recap(self):
+        def finish(*history):
+            return recap(dict(tables=5, order=list(range(5)), history=history))["projects"]
+
+        # A ten-year project from the second round counts from 2042.
+        projects = finish(vote([9, 5]), vote([19]), vote(), vote(), vote())
+        self.assertEqual([(p["year"], p["id"]) for p in projects], [(2027, 5), (2027, 9), (2032, 19)])
+        ours = simulate(((2027, 5), (2027, 9), (2032, 19)))
+        without = simulate(((2027, 5), (2032, 19)))
+        solar = projects[1]
+        self.assertEqual([r["year"] for r in solar["rows"]], list(range(2027, 2053, 5)))
+        self.assertEqual([r["temp"] for r in solar["rows"]], [r["temp"] for r in without])
+        for key in ("temp", "emissions"):
+            self.assertEqual(solar["impact"][key], ours[-1][key] - without[-1][key])
+            self.assertLess(solar["impact"][key], 0)
+        # Differences too small to show are left out.
+        self.assertNotIn("land", solar["impact"])
+        self.assertEqual(finish(*[vote()] * 5), [])
+        with self.assertRaisesRegex(ValueError, "Unfinished"):
+            finish(vote())
 
     def test_mandates(self):
         edge = dict(temp=2.004, emissions=45, bio=85, mood=30, food=98, power=98, fuel=98, land=75)

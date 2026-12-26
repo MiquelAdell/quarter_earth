@@ -2176,9 +2176,9 @@
       "Restaurar los ecosistemas"
     ],
     "text": [
-      "Restore and protect another 25% of land. Nature recovers and absorbs CO₂. If farming has not freed land first, food and energy run short.",
-      "Restaura i protegeix un altre 25% del sòl. La natura es recupera i absorbeix CO₂. Si abans no s’ha alliberat terra agrícola, faltaran aliments i energia.",
-      "Restaura y protege otro 25% del suelo. La naturaleza se recupera y absorbe CO₂. Si antes no se ha liberado tierra agrícola, faltarán alimentos y energía."
+      "Restore and protect another 25% of land. Nature recovers and absorbs CO₂. Is there enough land to spare?",
+      "Restaura i protegeix un altre 25% del sòl. La natura es recupera i absorbeix CO₂. Hi haurà prou terra per a tot?",
+      "Restaura y protege otro 25% del suelo. La naturaleza se recupera y absorbe CO₂. ¿Habrá tierra suficiente para todo?"
     ],
     "source": "Remediate and Protect Ecosystems",
     "effects": [

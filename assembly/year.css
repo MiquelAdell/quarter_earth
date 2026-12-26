@@ -16,8 +16,11 @@ body:not(.year-open) #year {
   flex-direction: column;
   font-size: min(1.171vw, (100vh - 4.1rem) / 44);
 }
-#yearStage {
+#yearStage,
+#recapStage {
   --idle: #6d3fc0;
+}
+#yearStage {
   position: relative;
   flex: 1;
   min-height: 0;
@@ -166,59 +169,59 @@ body:not(.year-open) #year {
 }
 
 /* Graphs. One unit is 1/20 em, so their text matches the page. */
-#yearStage svg {
+:is(#yearStage, #recapStage) svg {
   display: block;
   width: 100%;
   height: 100%;
   min-height: 0;
   fill: var(--ink);
 }
-#yearStage svg path {
+:is(#yearStage, #recapStage) svg path {
   fill: none;
   stroke: var(--ink);
 }
-#yearStage svg .grid {
+:is(#yearStage, #recapStage) svg .grid {
   stroke: #ddd5bb;
 }
-#yearStage svg .start {
+:is(#yearStage, #recapStage) svg .start {
   stroke-width: 1.5;
   stroke-dasharray: 6 4;
   opacity: 0.7;
 }
-#yearStage svg .idle {
+:is(#yearStage, #recapStage) svg .idle {
   stroke: var(--idle);
   stroke-width: 4;
   stroke-linecap: round;
   stroke-dasharray: 0.1 8;
 }
-#yearStage svg .line {
+:is(#yearStage, #recapStage) svg .line {
   stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-#yearStage svg circle {
+:is(#yearStage, #recapStage) svg circle {
   stroke: var(--cream);
   stroke-width: 2;
 }
-#yearStage svg rect {
+:is(#yearStage, #recapStage) svg rect {
   fill: transparent;
 }
-#yearStage svg text {
+:is(#yearStage, #recapStage) svg text {
   font-size: 18px;
   font-weight: 600;
   text-anchor: middle;
 }
-#yearStage svg .tick,
-#yearStage svg .start-label {
+:is(#yearStage, #recapStage) svg .tick,
+:is(#yearStage, #recapStage) svg .start-label {
   text-anchor: end;
 }
-#yearStage svg .start-label {
+:is(#yearStage, #recapStage) svg .start-label {
   font-weight: 750;
   paint-order: stroke;
   stroke: var(--cream);
   stroke-width: 5;
 }
-#yearStage svg .ahead {
+:is(#yearStage, #recapStage) svg .ahead {
   opacity: 0.6;
 }
 

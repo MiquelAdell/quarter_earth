@@ -30,7 +30,7 @@ Regions pool across ranks because a share is only 19 to 34 PC and many projects 
 
 Starting a session and closing the results of a new round open the year screen. The year and its numbers animate for about five seconds. From 2032 each indicator also has a graph of its path since 2027, where the dashed line marks the 2027 value. The dotted line shows the same years without any project, up to the current year. The four main graphs keep the same scale in every round, so a small change looks small. A value beyond the scale extends it. The five supply graphs are all percentages and share one scale.
 
-The first press of the right arrow, Space or a presenter remote shows the final numbers. The next one starts the round. Esc or the button starts it at once. The left arrow returns to the results. The animation plays once per year, and never when the system asks for reduced motion. The 2052 screen shows the complete graphs before the final comparison.
+The first press of the right arrow, Space or a presenter remote shows the final numbers. The next one starts the round. Esc or the button starts it at once. The left arrow returns to the results. The animation plays once per year, and never when the system asks for reduced motion. The 2052 screen shows the complete graphs and leads to the recap below.
 
 The screen does not open on reload, from the Results buttons in the history, when a practice or replay starts, or when a replay reapplies later rounds. The text and scales live in year.js.
 
@@ -44,9 +44,17 @@ Each project’s effect is the difference between the world and the same world w
 
 Still to come names up to three indicators that a project has not visibly changed yet, or whose change will reverse by 2052 if nothing else is decided. It gives the direction of the next such change, compared with the same world without the project, but no size, so the groups can discuss it. Shortages come first. Solar Push cuts emissions at once and temperature later. Expand Nature Preserves first takes land, and food, electricity and fuel run short in the next period.
 
+## The world we leave behind
+
+After the 2052 screen, six steps show what the game changed. Each of the four main indicators has a step with its graph and up to eight projects: the five that improved it most and the three that worsened it most. The strongest one starts selected. The graph then shows our world, the world without any project and our world without the selected project. A click or the up and down arrows select another. The fifth step covers food, electricity, fuel, land and water. The last one names the strongest project each way for every indicator and asks the final question.
+
+The right arrow, Space or a presenter remote moves on and the left arrow goes back. Esc returns to the game page, where a button reopens the recap. After a reload or a replay that runs to 2052, start it from there.
+
+The size is the difference in 2052 between our world and the same world without that one project, as in the results. A project whose effect had faded by 2052 is not listed. Projects interact, so the sizes do not add up, and two projects that do the same job can both look small. recap in server.py runs the model once per funded project. That takes 10 to 20 seconds for about 20 projects, so it starts while the results of the last round are open. The text lives in recap.js.
+
 ## Comparison at the end
 
-After the last round, a button below the final table opens a slide that puts our 2052 beside a winning run of the original game. `epilogue.js` holds the figures of that run, one of 12 games played by agents. The website tells the same story at `/half-earth/`, and `card-site/test_site.py` checks that both agree. The slide marks conditions that the group met and never the ones it missed, because hardly any game meets one.
+After the last step of the recap, or from a button below the final table, a slide puts our 2052 beside a winning run of the original game. `epilogue.js` holds the figures of that run, one of 12 games played by agents. The website tells the same story at `/half-earth/`, and `card-site/test_site.py` checks that both agree. The slide marks conditions that the group met and never the ones it missed, because hardly any game meets one.
 
 ## Colours
 
@@ -84,7 +92,7 @@ Some cards depart from the original projects:
 - Finish the Clean Grid, Green Hydrogen and Cultivated Meat are not projects in the original, where the player shifts production directly and for free. Here each shift is a card of 50 PC. The grid card also replaces some hydropower, because the model caps it at 16,000 TWh a year and demand outgrows that. The model has no calm days and no storage.
 - Green Hydrogen and Cultivated Meat convert one share a year and are complete when they come online (`gradual` in cards.json). The engine lets new plants use only last year’s electricity, so a sudden shift showed a food shortage of 42% for a single year.
 - Clean Industry joins four projects of the original: Carbon-Negative Concrete, Electric-Arc Furnaces, 'Green' Container Ships and Wooden Skyscrapers. Restore Ecosystems is Remediate and Protect Ecosystems with all its upgrades. The original charges 55 and 50 PC for them, and lets a group spread the payments over several sessions. Here they cost 40 and 45 PC in one round.
-- Restore Ecosystems protects 25% of land. If farming has not freed land first, requirements pass 100% and supplies collapse, as the card says. After the Vegetarian Mandate alone it fits.
+- Restore Ecosystems protects 25% of land. If farming has not freed land first, requirements pass 100% and supplies collapse. The card only asks whether there is enough land, so the group finds out by playing. After the Vegetarian Mandate alone it fits.
 - Restore Desert Habitats leaves out the 0.25 °C of warming that the original project causes. This favours the assembly.
 - Three changes reflect progress since the original's world of 2022. Electrify Road Vehicles moved from round 5 to round 2 and no longer needs Mass Electrification, because a quarter of new cars sold in 2025 were electric (IEA). It costs 40 PC and not 30, because it now does much more. Solar Push starts converting in its first year (`gradual`), because solar output doubled between 2022 and 2025 (Ember). Moving 5% of electricity a year is still more than twice the growth of 2025. Solar cell research takes five years and not ten, and moved to round 4. Its effect stays small, because the model already has enough solar power and only saves land.
 - Expand Nature Preserves lowers biodiversity pressure by 8 points. Coastal Wetlands gives 2 points per 7% of land, and this uses the same rate for 30%.

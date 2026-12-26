@@ -224,11 +224,11 @@ GUIDE = {
                         (
                             "table",
                             [
-                                ["5 min", "Compare the final world with the world without intervention."],
+                                ["5 min", "Compare the final world with the world without intervention. The screen shows which projects changed each indicator most."],
                                 ["5 min", "Open the personal objectives at the tables."],
                                 ["10 min", "Discuss together. What did we sacrifice? What surprised us? Whose voices were heard? Which promises were broken, and why? If you cooled the planet artificially, which risks did the model leave out?"],
                                 ["5 min", "Replay a disputed decision."],
-                                ["5 min", "Open “Compare with Half-Earth Socialism” below the final results. Is this a world we want to leave to future generations? What would you do with thirty more years?"],
+                                ["5 min", "Show the last slide, which compares our world with Half-Earth Socialism. Is this a world we want to leave to future generations? What would you do with thirty more years?"],
                             ],
                         )
                     ],
@@ -459,11 +459,11 @@ GUIDE = {
                         (
                             "table",
                             [
-                                ["5 min", "Compareu el món final amb el món sense intervenció."],
+                                ["5 min", "Compareu el món final amb el món sense intervenció. La pantalla mostra quins projectes han canviat més cada indicador."],
                                 ["5 min", "Obriu els objectius personals a les taules."],
                                 ["10 min", "Debateu en comú. Què hem sacrificat? Què ens ha sorprès? Quines veus s’han escoltat? Quines promeses s’han trencat i per què? Si heu refredat el planeta artificialment, quins riscos omet el model?"],
                                 ["5 min", "Proveu una alternativa a una decisió controvertida."],
-                                ["5 min", "Obriu «Compareu-ho amb Half-Earth Socialism», sota els resultats finals. És aquest el món que volem deixar a les generacions futures? Què faríeu amb trenta anys més?"],
+                                ["5 min", "Mostreu l’última pantalla, que compara el nostre món amb Half-Earth Socialism. És aquest el món que volem deixar a les generacions futures? Què faríeu amb trenta anys més?"],
                             ],
                         )
                     ],
@@ -694,11 +694,11 @@ GUIDE = {
                         (
                             "table",
                             [
-                                ["5 min", "Comparad el mundo final con el mundo sin intervención."],
+                                ["5 min", "Comparad el mundo final con el mundo sin intervención. La pantalla muestra qué proyectos han cambiado más cada indicador."],
                                 ["5 min", "Abrid los objetivos personales en las mesas."],
                                 ["10 min", "Debatid en común. ¿Qué hemos sacrificado? ¿Qué nos ha sorprendido? ¿Qué voces se han escuchado? ¿Qué promesas se han roto y por qué? Si habéis enfriado el planeta artificialmente, ¿qué riesgos omite el modelo?"],
                                 ["5 min", "Probad una alternativa a una decisión controvertida."],
-                                ["5 min", "Abrid «Comparadlo con Half-Earth Socialism», debajo de los resultados finales. ¿Es este el mundo que queremos dejar a las generaciones futuras? ¿Qué haríais con treinta años más?"],
+                                ["5 min", "Mostrad la última pantalla, que compara nuestro mundo con Half-Earth Socialism. ¿Es este el mundo que queremos dejar a las generaciones futuras? ¿Qué haríais con treinta años más?"],
                             ],
                         )
                     ],

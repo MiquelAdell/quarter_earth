@@ -358,6 +358,14 @@ export function createRules(cardList, regions) {
     };
   }
 
+  // The enacted world, and the same world without each of the entries. The model
+  // shares equal worlds, and its workers run the rest side by side.
+  async function leaveOut(enacted, entries, model) {
+    const without = entries.map((entry) => enacted.filter((e) => e !== entry));
+    const [ours, ...others] = await Promise.all([enacted, ...without].map(model));
+    return [ours, others];
+  }
+
   /** Isolate a round's projects by rerunning the world without each of them. */
   async function effects(data, model) {
     const { round: index, history } = data;
@@ -374,11 +382,7 @@ export function createRules(cardList, regions) {
       ...fresh,
       ...enacted.filter((e) => e[0] < start && online(e) === year),
     ];
-    const without = (entry) => enacted.filter((e) => e !== entry);
-    // The model shares equal worlds, and its workers run the rest side by side.
-    const [ours, ...others] = await Promise.all(
-      [enacted, ...shown.map(without)].map(model),
-    );
+    const [ours, others] = await leaveOut(enacted, shown, model);
     const projects = shown.map((entry, i) => {
       const gaps = ours
         .map((row, k) =>
@@ -416,5 +420,28 @@ export function createRules(cardList, regions) {
     return { projects };
   }
 
-  return { schedule, available, allocate, preview, mandates, session, effects };
+  /**
+   * Rerun a finished game without each of its projects. The impact is the
+   * difference in 2052. Projects interact, so the impacts do not add up.
+   */
+  async function recap(data, model) {
+    check(data.history.length === ROUNDS, "Unfinished session");
+    const { decisions } = await session(data, model);
+    const enacted = enact(decisions);
+    const [ours, others] = await leaveOut(enacted, enacted, model);
+    const pick = (row, keys) => Object.fromEntries(keys.map((k) => [k, row[k]]));
+    const projects = enacted.map(([year, id], i) => {
+      const gaps = INDICATORS.map((k) => [k, ours.at(-1)[k] - others[i].at(-1)[k]]);
+      return {
+        id,
+        year,
+        impact: Object.fromEntries(gaps.filter(([k, v]) => Math.abs(v) >= VISIBLE[k])),
+        // The path of the world without this project, for the graphs.
+        rows: others[i].map((row) => pick(row, ["year", ...INDICATORS])),
+      };
+    });
+    return { projects };
+  }
+
+  return { schedule, available, allocate, preview, mandates, session, effects, recap };
 }

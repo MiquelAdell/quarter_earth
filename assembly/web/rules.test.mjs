@@ -46,7 +46,12 @@ async function answer({ kind, data, worlds }) {
   }
 }
 
-for (const kind of ["session", "effects", "preview"])
+for (const [kind, least] of [
+  ["session", 1000],
+  ["effects", 1000],
+  ["recap", 200],
+  ["preview", 1000],
+])
   test(`${kind} gives the same answers and errors as the server`, async () => {
     const seen = { result: 0, errors: new Map() };
     for (const item of cases.filter((c) => c.kind === kind)) {
@@ -65,7 +70,7 @@ for (const kind of ["session", "effects", "preview"])
       }
     }
     console.log(kind, seen);
-    assert.ok(seen.result > 1000);
+    assert.ok(seen.result > least);
   });
 
 // `ours` with the keys of `now` and `goals` in Python's order.

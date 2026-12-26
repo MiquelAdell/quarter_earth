@@ -124,6 +124,8 @@ def play(rng):
             return
     for index in range(len(data["history"])):
         yield case("effects", dict(data, round=index))
+    # Also unfinished games, which the rules refuse.
+    yield case("recap", data)
 
 
 WRONG = (
