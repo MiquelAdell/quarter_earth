@@ -27,7 +27,7 @@ const assert = require("node:assert/strict");
     };
     await p.goto(process.argv[2] || "http://127.0.0.1:8727");
     const { regionalMandates } = await p.evaluate(() =>
-      fetch("/config.json").then((r) => r.json()),
+      fetch("config.json").then((r) => r.json()),
     );
     const slideCount = regionalMandates ? 9 : 8;
     const slide = () => p.locator("#introStage").getAttribute("data-slide");

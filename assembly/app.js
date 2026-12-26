@@ -10,6 +10,7 @@ const words = {
     "Explicaciones, argumentos a favor y en contra, y fuentes de cada proyecto.",
   ],
   close: ["Close", "Tanca", "Cerrar"],
+  calculating: ["Calculating…", "S’està calculant…", "Calculando…"],
   setup: [
     "Start an assembly",
     "Comença una assemblea",
@@ -132,7 +133,7 @@ function localise() {
   year.render();
   render();
 }
-// The server reports problems in English.
+// The backend reports problems in English.
 const PROBLEMS = {
   "Proposal exceeds budget": [
     "The proposal exceeds the budget.",
@@ -168,15 +169,9 @@ function toggle(list, id) {
   return list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
 }
 async function update() {
+  document.body.classList.add("calculating");
   try {
-    const r = await fetch("/state", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(session),
-    });
-    const result = await r.json();
-    if (!r.ok || result.error) throw Error(result.error || r.statusText);
-    state = result;
+    state = await backend.call("state", session);
     localStorage.setItem("qe-session", JSON.stringify(session));
     $("error").textContent = "";
     render();
@@ -184,6 +179,8 @@ async function update() {
   } catch (e) {
     $("error").textContent = problem(e.message);
     return false;
+  } finally {
+    document.body.classList.remove("calculating");
   }
 }
 function btn(id, list, handler) {
@@ -233,7 +230,7 @@ function render() {
     if (!c) return;
     const el = document.createElement("article");
     el.className = "card " + c.category;
-    el.innerHTML = `<div class="poster"><img alt="" src="/photos/${id}.jpg"><span>#${String(id).padStart(2, "0")}</span></div><small><b>${escapeHTML(tr(c.theme))}</b><span>${c.cost} PC</span><span>${c.delay} ${tr(["years", "anys", "años"])}</span></small><strong>${escapeHTML(tr(c.name))}</strong><p>${escapeHTML(tr(c.text))}</p>`;
+    el.innerHTML = `<div class="poster"><img alt="" src="photos/${id}.jpg"><span>#${String(id).padStart(2, "0")}</span></div><small><b>${escapeHTML(tr(c.theme))}</b><span>${c.cost} PC</span><span>${c.delay} ${tr(["years", "anys", "años"])}</span></small><strong>${escapeHTML(tr(c.name))}</strong><p>${escapeHTML(tr(c.text))}</p>`;
     el.append(
       btn(id, draft.proposal, (x) => {
         draft.proposal = toggle(draft.proposal, x);
@@ -549,7 +546,7 @@ $("resetTimer").onclick = () => {
   timerText();
 };
 Promise.all(
-  ["/cards.json", "/mandates.json", "/config.json"].map((url) =>
+  ["cards.json", "mandates.json", "config.json"].map((url) =>
     fetch(url).then((r) => r.json()),
   ),
 )
@@ -658,23 +655,17 @@ const rankings = () =>
   Array.from({ length: session.tables }, (_, i) => draft.rankings[i] || []);
 const unranked = () =>
   regions.filter((_, i) => rankings()[i]?.length < RANKED).map(tr);
-// The server owns the funding rule. Null until the rankings are complete.
+// The backend owns the funding rule. Null until the rankings are complete.
 function contingency() {
   if (planPasses() || unranked().length || session.history.length >= 5)
     return null;
-  const body = JSON.stringify({ budget: state.budget, rankings: rankings() });
-  if (preview.key !== body) {
-    const current = (preview = { key: body });
-    fetch("/preview", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body,
-    })
-      .then(async (r) => {
-        const result = await r.json();
-        if (!r.ok) throw Error(result.error);
-        current.result = result;
-      })
+  const body = { budget: state.budget, rankings: rankings() };
+  const key = JSON.stringify(body);
+  if (preview.key !== key) {
+    const current = (preview = { key });
+    backend
+      .call("preview", body)
+      .then((result) => (current.result = result))
       .catch((e) => (current.error = e.message))
       .finally(() => {
         if (preview === current) render();

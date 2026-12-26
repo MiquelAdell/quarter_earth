@@ -215,7 +215,7 @@ const results = (() => {
     const backers = paid
       ? `<small>${tr(TEXT.payers)} ${paid.map((i) => escapeHTML(tr(regions[i]))).join(" + ")}</small>`
       : "";
-    return `<article class="${card.category}"><div class="poster"><img alt="" src="/photos/${id}.jpg"><span>#${String(id).padStart(2, "0")}</span></div><h3>${escapeHTML(tr(card.name))}</h3><div class="outcome">${origin}${backers}${outcome(id, year)}</div></article>`;
+    return `<article class="${card.category}"><div class="poster"><img alt="" src="photos/${id}.jpg"><span>#${String(id).padStart(2, "0")}</span></div><h3>${escapeHTML(tr(card.name))}</h3><div class="outcome">${origin}${backers}${outcome(id, year)}</div></article>`;
   }
   // Projects from earlier rounds that came into operation during this one.
   const arriving = (year) =>
@@ -257,13 +257,10 @@ const results = (() => {
     effects = null;
     failed = false;
     try {
-      const r = await fetch("/effects", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...session, round: index }),
+      const result = await backend.call("effects", {
+        ...session,
+        round: index,
       });
-      const result = await r.json();
-      if (!r.ok) throw Error(result.error);
       if (current === request) effects = result;
     } catch {
       if (current === request) failed = true;

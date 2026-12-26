@@ -376,6 +376,7 @@ class Handler(BaseHTTPRequestHandler):
         types = {
             "/": "text/html",
             "/app.js": "text/javascript",
+            "/backend.js": "text/javascript",
             "/style.css": "text/css",
             "/intro.js": "text/javascript",
             "/intro.css": "text/css",

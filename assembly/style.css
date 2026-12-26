@@ -464,6 +464,23 @@ footer button:first-of-type {
 a {
   color: inherit;
 }
+/* Only appears when a calculation takes long enough to notice. */
+#calculating {
+  position: fixed;
+  z-index: 11;
+  left: 50%;
+  bottom: 2rem;
+  translate: -50% 0;
+  padding: 0.6rem 1.2rem;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 700;
+  visibility: hidden;
+}
+.calculating #calculating {
+  visibility: visible;
+  transition: visibility 0s 0.4s;
+}
 #game[inert] {
   opacity: 0.6;
   cursor: progress;

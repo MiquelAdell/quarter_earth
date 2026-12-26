@@ -266,7 +266,7 @@ const intro = (() => {
   };
 
   const photo = ([category, id]) =>
-    `<div class="poster ${category}"><img alt="" src="/photos/${id}.jpg"></div>`;
+    `<div class="poster ${category}"><img alt="" src="photos/${id}.jpg"></div>`;
   const heading = (title, lead) =>
     `<div class="intro-head"><h2>${tr(title)}</h2>${lead ? `<p>${tr(lead)}</p>` : ""}</div>`;
   const people = (items) =>
@@ -442,7 +442,7 @@ const intro = (() => {
         "Què veureu a la pantalla?",
         "¿Qué veréis en la pantalla?",
       ]) +
-      `<div class="intro-world"><div><article class="card ${card.category}"><div class="poster"><img alt="" src="/photos/${card.id}.jpg"><span>#${String(card.id).padStart(2, "0")}</span></div><small><b>${escapeHTML(tr(card.theme))}</b><span>${card.cost} PC</span><span>${card.delay} ${tr(["years", "anys", "años"])}</span></small><strong>${escapeHTML(tr(card.name))}</strong><p>${escapeHTML(tr(card.text))}</p></article><p><b>PC</b> ${tr(
+      `<div class="intro-world"><div><article class="card ${card.category}"><div class="poster"><img alt="" src="photos/${card.id}.jpg"><span>#${String(card.id).padStart(2, "0")}</span></div><small><b>${escapeHTML(tr(card.theme))}</b><span>${card.cost} PC</span><span>${card.delay} ${tr(["years", "anys", "años"])}</span></small><strong>${escapeHTML(tr(card.name))}</strong><p>${escapeHTML(tr(card.text))}</p></article><p><b>PC</b> ${tr(
         [
           "Political capital. What the project costs.",
           "Capital polític. El que costa el projecte.",

@@ -48,9 +48,6 @@ def build(out, cards_path):
         shutil.copy(APP / name, out)
     for card in cards:
         shutil.copy(APP / f"photos/{card['id']}.jpg", out / "photos")
-    # The app serves the credits from its root. Here the links are relative.
-    page = page.replace('"/photos/', '"').replace('href="/"', 'href="../"')
-    page = re.sub(r'href="/(\w+\.css)"', r'href="../\1"', page)
     page = page.replace("</title>", '</title>\n    <link rel="icon" href="data:," />')
     (out / "photos/credits.html").write_text(page)
     # A script rather than JSON, so the page also opens straight from a folder.
