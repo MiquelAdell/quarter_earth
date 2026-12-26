@@ -25,7 +25,8 @@
           <option value="2">Español</option>
           <option value="all" id="langAll">All</option></select
         ><button id="timer">18:00 ▶</button
-        ><button id="resetTimer" data-i="resetTimer">Reset timer</button>
+        ><button id="resetTimer" data-i="resetTimer">Reset timer</button
+        ><button id="lookupOpen" data-i="cards">Cards</button>
       </div>
     </header>
     <section id="intro">
@@ -123,6 +124,15 @@
       <div>
         <button id="askCancel"></button>
         <button id="askConfirm"></button>
+      </div>
+    </dialog>
+    <dialog id="lookup" aria-labelledby="lookupTitle">
+      <img src="/qr.svg" alt="QR · almosthalf.earth" />
+      <div>
+        <h2 id="lookupTitle" data-i="lookup">Look up the cards</h2>
+        <p data-i="lookupText"></p>
+        <strong>almosthalf.earth</strong>
+        <button id="lookupClose" data-i="close">Close</button>
       </div>
     </dialog>
     <dialog

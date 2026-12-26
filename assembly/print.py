@@ -191,6 +191,22 @@ MANDATE = {
 }
 
 
+LOOKUP = {
+    "en": (
+        "Look up the cards",
+        "Explanations, arguments for and against, and sources for every project.",
+    ),
+    "ca": (
+        "Consulteu les cartes",
+        "Explicacions, arguments a favor i en contra, i fonts de cada projecte.",
+    ),
+    "es": (
+        "Consultad las cartas",
+        "Explicaciones, argumentos a favor y en contra, y fuentes de cada proyecto.",
+    ),
+}
+
+
 def render(lang, press=False, bw=False):
     c = COPY[lang]
     extra = SUPPLEMENT[lang]
@@ -280,6 +296,8 @@ def render(lang, press=False, bw=False):
             extra["reference"],
             '<div class="reference">'
             + topics(lang, "round", "vote", "budget", "fail", "keep", "metrics", "questions")
+            + f'<div class="topic lookup">{(HERE / "qr.svg").read_text()}<div><h3>{esc(LOOKUP[lang][0])}</h3>'
+            f"<p>{esc(LOOKUP[lang][1])}</p><p><strong>almosthalf.earth</strong></p></div></div>"
             + "</div>",
         )
     )

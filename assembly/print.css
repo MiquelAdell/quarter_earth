@@ -229,6 +229,15 @@ section > h2::after {
 .reference h3 {
   margin-top: 0;
 }
+.lookup {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+}
+.lookup svg {
+  width: 34mm;
+  flex: none;
+}
 .reference p,
 .reference ul {
   margin: 1.5mm 0;

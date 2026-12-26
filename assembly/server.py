@@ -385,6 +385,7 @@ class Handler(BaseHTTPRequestHandler):
             "/dialog.css": "text/css",
             "/year.js": "text/javascript",
             "/year.css": "text/css",
+            "/qr.svg": "image/svg+xml",
             "/cards.json": "application/json",
             "/mandates.json": "application/json",
             "/config.json": "application/json",

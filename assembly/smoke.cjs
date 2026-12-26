@@ -108,6 +108,18 @@ const assert = require("node:assert/strict");
     assert.equal((await p.locator("header").boundingBox()).y, 0);
     await p.click("#timer");
     await p.click("#timer");
+    // The QR code opens over the page. Keys must not reach the cards behind.
+    const lookupOpen = () => p.evaluate(() => document.querySelector("#lookup").open);
+    await p.click("#lookupOpen");
+    assert.equal(await lookupOpen(), true);
+    assert.ok(await p.evaluate(() => document.querySelector("#lookup img").naturalWidth) > 0);
+    await p.keyboard.press("1");
+    assert.equal(await p.locator(".card.chosen").count(), 0);
+    await p.keyboard.press("Escape");
+    assert.equal(await lookupOpen(), false);
+    await p.click("#lookupOpen");
+    await p.click("#lookupClose");
+    assert.equal(await lookupOpen(), false);
     for (const lang of ["1", "2", "0"]) {
       await p.selectOption("#lang", lang);
       console.log(lang, await p.locator("#deck").boundingBox());

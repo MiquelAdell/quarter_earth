@@ -1,7 +1,7 @@
 "use strict";
-// Everything that opens over the page: questions before a decision and the
-// result of a vote. app.js loads after this file and shares its state and
-// language. Both use a native modal, so the page behind cannot be operated.
+// Everything that opens over the page: questions before a decision, the QR
+// code of the card website and the result of a vote. app.js loads after this file and shares its state and
+// language. All use a native modal, so the page behind cannot be operated.
 const modalOpen = () => !!document.querySelector("dialog[open]");
 // Shortcuts of the page, slides and results listen on the document. Stop keys
 // here, before they arrive. A held key must not answer or skip anything, nor
@@ -69,6 +69,19 @@ const dialog = (() => {
     $("ask").addEventListener("close", () => $("ask").open || answer(false));
   }
   return { ask, render, setup, cancel: () => answer(false) };
+})();
+
+// The address of the card website, large enough to scan from the tables.
+const lookup = (() => {
+  function close() {
+    if ($("lookup").open) $("lookup").close();
+  }
+  function setup() {
+    $("lookupOpen").onclick = () => modalOpen() || $("lookup").showModal();
+    $("lookupClose").onclick = close;
+    $("lookup").addEventListener("close", () => (modalClosedAt = Date.now()));
+  }
+  return { setup, close };
 })();
 
 const verdict = (() => {
@@ -174,6 +187,7 @@ const verdict = (() => {
   function play(index) {
     // The footer stays available while a round is calculated.
     dialog.cancel();
+    lookup.close();
     round = index;
     const { votes } = session.history[index];
     $("verdict").dataset.result = state.decisions[index].passed

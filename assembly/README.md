@@ -16,6 +16,10 @@ Eight slides open before the start screen. They present the story, the game, the
 
 The slides follow the language menu. Three languages do not fit legibly on one slide, so All rotates them on the same timer and each new slide gets a full interval. The slides never advance by themselves. The text lives in intro.js. The mandates come from mandates.json and cards.json. Tests check that the region and ministry texts match the printed cards.
 
+## Card lookup
+
+The Cards button in the header shows a QR code for https://almosthalf.earth, on every screen. The website picks the phone’s language, so one code serves all three. The table reference in the printed kit carries the same code. Both read qr.svg. The app itself still works offline.
+
 ## After a rejected plan
 
 75% of the budget remains, in equal shares that are not rounded. allocate in server.py spends it. First choices count first, then second and third choices join them, and earlier choices stay active. A project is funded once the regions backing it can pay for it together. They split the cost equally, and the others cover a region that runs short. If several projects qualify, the order is most backers, then highest ranked, then cheapest, then lowest card number. Up to 20 PC carries over.

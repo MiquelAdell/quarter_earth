@@ -2,6 +2,14 @@
 const words = {
   title: ["The Assembly", "L’Assemblea", "La Asamblea"],
   resetTimer: ["Reset timer", "Reinicia el temps", "Reiniciar tiempo"],
+  cards: ["Cards", "Cartes", "Cartas"],
+  lookup: ["Look up the cards", "Consulteu les cartes", "Consultad las cartas"],
+  lookupText: [
+    "Explanations, arguments for and against, and sources for every project.",
+    "Explicacions, arguments a favor i en contra, i fonts de cada projecte.",
+    "Explicaciones, argumentos a favor y en contra, y fuentes de cada proyecto.",
+  ],
+  close: ["Close", "Tanca", "Cerrar"],
   setup: [
     "Start an assembly",
     "Comença una assemblea",
@@ -551,6 +559,7 @@ Promise.all(
     results.setup();
     dialog.setup();
     verdict.setup();
+    lookup.setup();
     year.setup();
     localise();
     if (session) update();
