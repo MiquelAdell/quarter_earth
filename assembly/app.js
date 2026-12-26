@@ -237,7 +237,7 @@ function render() {
     number(row.mood),
   ];
   $("summary").innerHTML =
-    `<h2>${state.year} · ${state.budget} ${tr(words.unit)} ${state.reserve ? "· " + tr(["Carryover", "Romanent", "Remanente"]) + " " + state.reserve : ""}</h2><p>${tr(["Presidency", "Presidència", "Presidencia"])}: ${state.president < 0 ? tr(["Facilitator", "Facilitació", "Facilitación"]) : tr(regions[state.president])} · ${tr(["Agenda", "Agenda", "Agenda"])}: ${(state.agenda || []).map((i) => tr(regions[i])).join(", ")}</p><div class="metrics">${names.map((n, i) => `<div class="metric"><label>${tr(n)}</label><strong>${vals[i]}</strong></div>`).join("")}</div>${[
+    `<h2>${state.year} · ${state.budget} ${tr(words.unit)} ${state.reserve ? "· " + tr(["Carryover", "Romanent", "Remanente"]) + " " + state.reserve : ""}</h2><p>${tr(["Presidency", "Presidència", "Presidencia"])}: ${state.president < 0 ? tr(["Facilitator", "Facilitació", "Facilitación"]) : tr(regions[state.president])}${state.agenda?.length ? ` · ${tr(["Agenda", "Agenda", "Agenda"])}: ${state.agenda.map((i) => tr(regions[i])).join(", ")}` : ""}</p><div class="metrics">${names.map((n, i) => `<div class="metric"><label>${tr(n)}</label><strong>${vals[i]}</strong></div>`).join("")}</div>${[
       "food",
       "power",
       "fuel",
@@ -388,7 +388,8 @@ function render() {
         "Disponibilidad de combustible (%)",
       ],
     ];
-    const fmt = (v) => (typeof v === "number" ? number(v) : "—");
+    const fmt = (v, key) =>
+      typeof v === "number" ? number(v, key === "temp" ? 2 : 1) : "—";
     table.innerHTML =
       "<thead><tr>" +
       headings
@@ -402,7 +403,7 @@ function render() {
             escapeHTML(tr(label)) +
             "</th>" +
             [state.rows[0], state.baseline, row]
-              .map((r) => "<td>" + fmt(r?.[key]) + "</td>")
+              .map((r) => "<td>" + fmt(r?.[key], key) + "</td>")
               .join("") +
             "</tr>",
         )
@@ -834,10 +835,13 @@ function report(row) {
   if (prev)
     summary.querySelectorAll(".metric").forEach((el, i) => {
       const k = ["temp", "emissions", "bio", "mood"][i],
-        delta = row[k] - prev[k];
+        digits = i === 0 ? 2 : 1,
+        // Subtract the displayed values, as the results do.
+        delta =
+          Number((row[k].toFixed(digits) - prev[k].toFixed(digits)).toFixed(digits));
       const change = document.createElement("span");
       change.textContent =
-        (delta > 0 ? "+" : "") + number(delta, i === 0 ? 2 : 1);
+        (delta > 0 ? "+" : delta < 0 ? "−" : "") + number(Math.abs(delta), digits);
       el.append(change);
     });
   const pressure = document.createElement("p");
