@@ -135,6 +135,6 @@ Three scripted strategies informed by simulated players reached 2052. The third 
 | Sufficiency and conservation | 2.10 | 46.56 | 50.76 | 26.06 | 100% |
 | Two failed votes and solar intervention | 1.24 | 36.24 | 77.17 | 28.07 | 97.83% |
 
-Searches of about 6,000 games each, replayed on the native model, give an idea of the limits. Without geoengineering the best two ended at 1.69 °C, with −1 and 0 Gt and biodiversity pressure of 33 and 40. With it, a search for the three winning conditions of the original (1.0 °C, 0 Gt, 20) ended at 0.96 °C, 5 Gt and 28. No search met all three. Better games may exist.
+Searches of about 6,000 games each, replayed on the native model, give an idea of the limits. Without geoengineering the best two ended at 1.69 °C, with −1 and 0 Gt and biodiversity pressure of 33 and 40. With it, a search for the three winning conditions of the original (1.0 °C, 0 Gt, 20) ended at 0.97 °C, 4 Gt and 27. It leaves out Restore Desert Habitats, whose card is more generous than the original. No search met all three. Better games may exist.
 
 For the first human rehearsal, time each phase including card distribution. Check that the people remaining at each table have real choices, all representatives rotate, and the summit fits. Ask participants to explain one unexpected consequence before revealing their objectives. Record unreadable cards, recurring choices and missed warnings. Review translations, numerical assumptions and physical prints before a public session.
