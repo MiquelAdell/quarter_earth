@@ -56,7 +56,7 @@ You need a Mac with [Rust](https://rustup.rs), Python 3 and [Homebrew](https://b
 
 ```bash
 brew install boost
-git clone --branch feature/assembly-2027 https://github.com/MiquelAdell/quarter_earth.git
+git clone https://github.com/MiquelAdell/quarter_earth.git
 cd quarter_earth
 ./assembly/run.command
 ```
