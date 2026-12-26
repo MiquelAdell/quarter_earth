@@ -82,3 +82,15 @@
 .poster img[src$="/14.jpg"] {
   object-position: 50% 65%;
 }
+.poster .photo-53,
+.poster img[src$="/53.jpg"] {
+  object-position: 50% 44%;
+}
+.poster .photo-54,
+.poster img[src$="/54.jpg"] {
+  object-position: 50% 32%;
+}
+.poster .photo-55,
+.poster img[src$="/55.jpg"] {
+  object-position: 50% 78%;
+}
