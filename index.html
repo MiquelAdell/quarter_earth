@@ -4,33 +4,139 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AlmostHalfEarth</title>
+    <meta name="description" content="A cooperative game about planning a planet, for 12 to 30 people." />
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="poster.css" />
-    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="cards/poster.css" />
+    <link rel="stylesheet" href="cards/site.css" />
+    <link rel="stylesheet" href="home.css" />
   </head>
   <body>
     <header>
-      <a class="brand" href="#"><i></i>AlmostHalfEarth</a>
+      <a class="brand" href="./"><i></i>AlmostHalfEarth</a>
       <nav id="langs">
         <button type="button" lang="ca" aria-label="Català">CA</button>
         <button type="button" lang="es" aria-label="Español">ES</button>
         <button type="button" lang="en" aria-label="English">EN</button>
       </nav>
     </header>
-    <main>
-      <section id="list">
-        <h1 id="title"></h1>
-        <input id="search" type="search" autocomplete="off" enterkeyhint="search" />
-        <p id="count" role="status"></p>
-        <ul id="cards"></ul>
+    <div class="strips" aria-hidden="true">
+      <div class="poster ene"><img alt="" src="cards/photos/10.jpg" /></div>
+      <div class="poster foo"><img alt="" src="cards/photos/12.jpg" /></div>
+      <div class="poster bio"><img alt="" src="cards/photos/5.jpg" /></div>
+      <div class="poster cit"><img alt="" src="cards/photos/6.jpg" /></div>
+      <div class="poster soc"><img alt="" src="cards/photos/44.jpg" /></div>
+      <div class="poster cli"><img alt="" src="cards/photos/23.jpg" /></div>
+    </div>
+    <!-- One block per language. home.js shows one of them. -->
+    <main lang="en">
+      <h1>A cooperative game about planning a planet</h1>
+      <p class="lead">12 to 30 people, one projector and 150 minutes to agree on what to change.</p>
+      <a class="button" href="cards/?lang=en">Look up the cards</a>
+      <section>
+        <h2>It is 2027</h2>
+        <p>The world assembly has voted to move beyond capitalism, but the world still depends on fossil fuels, industrial farming and unequal supply chains. You can change them. Who should carry the cost?</p>
+        <p>Players sit at regional tables, negotiate one shared plan and vote on it. A simulation of climate, energy, food and land then shows what the plan did to the world. Everyone shares the same planet, so nobody wins alone.</p>
       </section>
-      <article id="card" hidden></article>
+      <section>
+        <h2>How a game works</h2>
+        <p>The room splits into four or five regions. Each person at a table runs a ministry, such as energy, agriculture or social affairs. There are five rounds, and each covers five years, from 2027 to 2052.</p>
+        <ol>
+          <li>The screen shows eight projects. They range from solar power and rail to a vegetarian mandate, a shorter working week or cooling the planet artificially.</li>
+          <li>Each table decides what it wants and what it needs in return for a yes.</li>
+          <li>Representatives negotiate one plan within a shared budget.</li>
+          <li>Each region has one vote. More than half must say yes.</li>
+          <li>The model runs five years, and the screen shows what changed.</li>
+        </ol>
+        <p>The game ends with a debate about what the group gave up, whose voices were heard and which promises were broken.</p>
+      </section>
+      <section>
+        <h2>Where it comes from</h2>
+        <p>The game is an adaptation of <a href="https://play.half.earth">Half-Earth Socialism: The Game</a>, based on the <a href="https://www.versobooks.com/books/3818-half-earth-socialism">book</a> by Troy Vettese and Drew Pendergrass. It also draws on E. O. Wilson’s proposal to set aside half of the planet for nature and on the board game <a href="https://daybreakgame.org">Daybreak</a>. It started because <a href="https://assembleaecosocial.cat">acTe</a>, the Catalan Assembly for the Ecosocial Transition, wanted a version to play as a group.</p>
+        <p>This is an independent adaptation. The authors of these works have not endorsed it.</p>
+      </section>
+      <section>
+        <h2>What the results mean</h2>
+        <p>The results are a scenario for discussion, not a forecast. Warming comes from <a href="https://jgcri.github.io/hector/">Hector</a>, a simple climate model used in research. Wellbeing and biodiversity pressure are indices made for the game, and some card effects are our own estimates.</p>
+      </section>
+      <section>
+        <h2>Organise a game</h2>
+        <p>A moderator runs the app on one computer. Players need only paper. The app, the 50 cards and the guides are in English, Catalan and Spanish. The <a href="https://github.com/MiquelAdell/quarter_earth#run-the-assembly">instructions are on GitHub</a>.</p>
+      </section>
+    </main>
+    <main lang="ca" hidden>
+      <h1>Un joc cooperatiu sobre com planificar un planeta</h1>
+      <p class="lead">De 12 a 30 persones, un projector i 150 minuts per acordar què cal canviar.</p>
+      <a class="button" href="cards/?lang=ca">Consulteu les cartes</a>
+      <section>
+        <h2>Som al 2027</h2>
+        <p>L’assemblea mundial ha decidit superar el capitalisme, però el món encara depèn dels combustibles fòssils, de l’agricultura industrial i de cadenes de subministrament desiguals. Ho podeu canviar. Qui n’ha d’assumir el cost?</p>
+        <p>Cada taula és una regió. Totes negocien un sol pla comú i el voten. Una simulació del clima, l’energia, els aliments i el sòl mostra després com ha canviat el món. Tothom comparteix el mateix planeta: ningú no guanya sol.</p>
+      </section>
+      <section>
+        <h2>Com va una partida</h2>
+        <p>La sala es reparteix en quatre o cinc regions. Cada persona de la taula porta un ministeri, com ara energia, agricultura o afers socials. Hi ha cinc rondes de cinc anys cadascuna, del 2027 al 2052.</p>
+        <ol>
+          <li>La pantalla mostra vuit projectes. N’hi ha d’energia solar i de tren, però també un mandat vegetarià, una setmana laboral més curta o el refredament artificial del planeta.</li>
+          <li>Cada taula decideix què vol i amb quines condicions votaria que sí.</li>
+          <li>Les persones representants negocien un sol pla amb un pressupost comú.</li>
+          <li>Cada regió té un vot. Cal que més de la meitat votin que sí.</li>
+          <li>El model avança cinc anys i la pantalla mostra què ha canviat.</li>
+        </ol>
+        <p>La partida acaba amb un debat sobre a què ha renunciat el grup, quines veus s’han escoltat i quines promeses s’han trencat.</p>
+      </section>
+      <section>
+        <h2>D’on ve</h2>
+        <p>El joc és una adaptació de <a href="https://play.half.earth">Half-Earth Socialism: The Game</a>, basat en el <a href="https://www.versobooks.com/books/3818-half-earth-socialism">llibre</a> de Troy Vettese i Drew Pendergrass. També s’inspira en la proposta d’E. O. Wilson de reservar mig planeta per a la natura i en el joc de taula <a href="https://daybreakgame.org">Daybreak</a>. Va néixer perquè <a href="https://assembleaecosocial.cat">acTe</a>, l’Assemblea Catalana per la Transició Ecosocial, en volia una versió per jugar en grup.</p>
+        <p>És una adaptació independent. Les autores i els autors d’aquestes obres no l’han avalada.</p>
+      </section>
+      <section>
+        <h2>Què volen dir els resultats</h2>
+        <p>Els resultats són un escenari per debatre, no una previsió. L’escalfament es calcula amb <a href="https://jgcri.github.io/hector/">Hector</a>, un model climàtic senzill que es fa servir en recerca. El benestar i la pressió sobre la biodiversitat són índexs creats per al joc, i alguns efectes de les cartes són estimacions nostres.</p>
+      </section>
+      <section>
+        <h2>Organitzeu una partida</h2>
+        <p>Una persona modera i porta l’aplicació en un ordinador. La resta només necessita paper. L’aplicació, les 50 cartes i les guies són en català, castellà i anglès. Les <a href="https://github.com/MiquelAdell/quarter_earth#run-the-assembly">instruccions són a GitHub</a> (en anglès).</p>
+      </section>
+    </main>
+    <main lang="es" hidden>
+      <h1>Un juego cooperativo sobre cómo planificar un planeta</h1>
+      <p class="lead">De 12 a 30 personas, un proyector y 150 minutos para acordar qué hay que cambiar.</p>
+      <a class="button" href="cards/?lang=es">Consultad las cartas</a>
+      <section>
+        <h2>Estamos en 2027</h2>
+        <p>La asamblea mundial ha decidido superar el capitalismo, pero el mundo aún depende de los combustibles fósiles, de la agricultura industrial y de cadenas de suministro desiguales. Podéis cambiarlo. ¿Quién debe asumir el coste?</p>
+        <p>Cada mesa es una región. Todas negocian un solo plan común y lo votan. Una simulación del clima, la energía, los alimentos y el suelo muestra después cómo ha cambiado el mundo. Se comparte el mismo planeta: nadie gana por su cuenta.</p>
+      </section>
+      <section>
+        <h2>Cómo es una partida</h2>
+        <p>La sala se reparte en cuatro o cinco regiones. Cada persona de la mesa lleva un ministerio, como energía, agricultura o asuntos sociales. Hay cinco rondas de cinco años cada una, de 2027 a 2052.</p>
+        <ol>
+          <li>La pantalla muestra ocho proyectos. Los hay de energía solar y de tren, pero también un mandato vegetariano, una semana laboral más corta o el enfriamiento artificial del planeta.</li>
+          <li>Cada mesa decide qué quiere y con qué condiciones votaría que sí.</li>
+          <li>Las personas representantes negocian un solo plan con un presupuesto común.</li>
+          <li>Cada región tiene un voto. Más de la mitad debe votar que sí.</li>
+          <li>El modelo avanza cinco años y la pantalla muestra qué ha cambiado.</li>
+        </ol>
+        <p>La partida termina con un debate sobre a qué ha renunciado el grupo, qué voces se han escuchado y qué promesas se han roto.</p>
+      </section>
+      <section>
+        <h2>De dónde viene</h2>
+        <p>El juego es una adaptación de <a href="https://play.half.earth">Half-Earth Socialism: The Game</a>, basado en el <a href="https://www.versobooks.com/books/3818-half-earth-socialism">libro</a> de Troy Vettese y Drew Pendergrass. También se inspira en la propuesta de E. O. Wilson de reservar medio planeta para la naturaleza y en el juego de mesa <a href="https://daybreakgame.org">Daybreak</a>. Nació porque <a href="https://assembleaecosocial.cat">acTe</a>, la Asamblea Catalana por la Transición Ecosocial, quería una versión para jugar en grupo.</p>
+        <p>Es una adaptación independiente. Las autoras y los autores de estas obras no la han avalado.</p>
+      </section>
+      <section>
+        <h2>Qué significan los resultados</h2>
+        <p>Los resultados son un escenario para debatir, no una previsión. El calentamiento se calcula con <a href="https://jgcri.github.io/hector/">Hector</a>, un modelo climático sencillo que se usa en investigación. El bienestar y la presión sobre la biodiversidad son índices creados para el juego, y algunos efectos de las cartas son estimaciones nuestras.</p>
+      </section>
+      <section>
+        <h2>Organizad una partida</h2>
+        <p>Una persona modera y lleva la aplicación en un ordenador. El resto solo necesita papel. La aplicación, las 50 cartas y las guías están en castellano, catalán e inglés. Las <a href="https://github.com/MiquelAdell/quarter_earth#run-the-assembly">instrucciones están en GitHub</a> (en inglés).</p>
+      </section>
     </main>
     <footer>
-      <a id="credits" href="photos/credits.html"></a>
-      <a id="source" href="https://github.com/MiquelAdell/quarter_earth/tree/main/assembly/card-site"></a>
+      <a href="cards/photos/credits.html">Photo credits · Crèdits · Créditos</a>
+      <a href="https://github.com/MiquelAdell/quarter_earth">AGPL-3.0</a>
     </footer>
-    <script src="cards.js"></script>
-    <script src="site.js"></script>
+    <script src="home.js"></script>
   </body>
 </html>

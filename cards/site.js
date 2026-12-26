@@ -130,6 +130,7 @@ function render() {
   const lang = LANGS[language];
   document.documentElement.lang = lang;
   for (const b of $("langs").children) b.setAttribute("aria-pressed", b.lang === lang);
+  $("home").href = `../?lang=${lang}`;
   $("title").textContent = tr(TEXT.title);
   $("search").placeholder = tr(TEXT.search);
   $("search").setAttribute("aria-label", tr(TEXT.search));
@@ -138,7 +139,7 @@ function render() {
   const card = cards.find((c) => c.id === Number(location.hash.slice(1)));
   $("list").hidden = Boolean(card);
   $("card").hidden = !card;
-  document.title = card ? `#${card.id} ${tr(card.name)} · AlmostHalfEarth` : "AlmostHalfEarth";
+  document.title = card ? `#${card.id} ${tr(card.name)} · AlmostHalfEarth` : `${tr(TEXT.title)} · AlmostHalfEarth`;
   if (card) renderCard(card);
   else renderList();
   return card;
