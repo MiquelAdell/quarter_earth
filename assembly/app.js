@@ -10,6 +10,7 @@ const words = {
     "Explicaciones, argumentos a favor y en contra, y fuentes de cada proyecto.",
   ],
   close: ["Close", "Tanca", "Cerrar"],
+  unit: ["PC", "CP", "CP"],
   calculating: ["Calculating…", "S’està calculant…", "Calculando…"],
   setup: [
     "Start an assembly",
@@ -39,6 +40,11 @@ const words = {
     "Plan rejected: enter each region’s top three, in order",
     "Pla rebutjat: introduïu els tres projectes prioritaris de cada regió, en ordre",
     "Plan rechazado: introducid los tres proyectos prioritarios de cada región, en orden",
+  ],
+  agendaChoices: [
+    "Agenda regions: enter their top three to suggest the reserves",
+    "Regions amb agenda: introduïu els seus tres projectes prioritaris per proposar les reserves",
+    "Regiones con agenda: introducid sus tres proyectos prioritarios para proponer las reservas",
   ],
   retain: [
     "Keep up to two unfunded projects for the next round",
@@ -79,7 +85,8 @@ const RANKED = 3;
 const REPLAY = ["Replay from here", "Repeteix des d’aquí", "Repetir desde aquí"];
 // Rounds saved before regional rankings, and passed rounds, have no rankings.
 function asDraft(decision = {}) {
-  const { proposal = [], votes = [], keep = [], rankings = [] } = decision;
+  // Without a list of its own, the app suggests the reserves. See kept().
+  const { proposal = [], votes = [], keep = null, rankings = [] } = decision;
   return structuredClone({ proposal, votes, keep, rankings });
 }
 const CYCLE_MS = 20000,
@@ -128,6 +135,9 @@ const $ = (id) => document.getElementById(id),
           "'": "&#39;",
         })[c],
     );
+// A saved session takes seconds to recalculate. The start form would look like
+// a new game, and starting one would overwrite the saved session.
+$("setup").hidden = !!session;
 function localise() {
   const lang = LANGS[language];
   document.documentElement.lang = lang;
@@ -227,7 +237,7 @@ function render() {
     number(row.mood),
   ];
   $("summary").innerHTML =
-    `<h2>${state.year} · ${state.budget} PC ${state.reserve ? "· " + tr(["Carryover", "Romanent", "Remanente"]) + " " + state.reserve : ""}</h2><p>${tr(["Presidency", "Presidència", "Presidencia"])}: ${state.president < 0 ? tr(["Moderator", "Moderació", "Moderación"]) : tr(regions[state.president])} · ${tr(["Agenda", "Agenda", "Agenda"])}: ${(state.agenda || []).map((i) => tr(regions[i])).join(", ")}</p><div class="metrics">${names.map((n, i) => `<div class="metric"><label>${tr(n)}</label><strong>${vals[i]}</strong></div>`).join("")}</div>${[
+    `<h2>${state.year} · ${state.budget} ${tr(words.unit)} ${state.reserve ? "· " + tr(["Carryover", "Romanent", "Remanente"]) + " " + state.reserve : ""}</h2><p>${tr(["Presidency", "Presidència", "Presidencia"])}: ${state.president < 0 ? tr(["Moderator", "Moderació", "Moderación"]) : tr(regions[state.president])} · ${tr(["Agenda", "Agenda", "Agenda"])}: ${(state.agenda || []).map((i) => tr(regions[i])).join(", ")}</p><div class="metrics">${names.map((n, i) => `<div class="metric"><label>${tr(n)}</label><strong>${vals[i]}</strong></div>`).join("")}</div>${[
       "food",
       "power",
       "fuel",
@@ -244,7 +254,7 @@ function render() {
     if (!c) return;
     const el = document.createElement("article");
     el.className = "card " + c.category;
-    el.innerHTML = `<div class="poster"><img alt="" src="photos/${id}.jpg"><span>#${String(id).padStart(2, "0")}</span></div><small><b>${escapeHTML(tr(c.theme))}</b><span>${c.cost} PC</span><span>${c.delay} ${tr(["years", "anys", "años"])}</span></small><strong>${escapeHTML(tr(c.name))}</strong><p>${escapeHTML(tr(c.text))}</p>`;
+    el.innerHTML = `<div class="poster"><img alt="" src="photos/${id}.jpg"><span>#${String(id).padStart(2, "0")}</span></div><small><b>${escapeHTML(tr(c.theme))}</b><span>${c.cost} ${tr(words.unit)}</span><span>${c.delay} ${tr(["years", "anys", "años"])}</span></small><strong>${escapeHTML(tr(c.name))}</strong><p>${escapeHTML(tr(c.text))}</p>`;
     el.append(
       btn(id, draft.proposal, (x) => {
         draft.proposal = toggle(draft.proposal, x);
@@ -254,7 +264,7 @@ function render() {
     $("deck").append(el);
   });
   $("proposal").textContent =
-    `${tr(["Selected", "Seleccionats", "Seleccionados"])}: ${draft.proposal.join(", ") || "—"} · ${draft.proposal.reduce((s, id) => s + (cards.find((c) => c.id === id)?.cost || 0), 0)} PC`;
+    `${tr(["Selected", "Seleccionats", "Seleccionados"])}: ${draft.proposal.join(", ") || "—"} · ${draft.proposal.reduce((s, id) => s + (cards.find((c) => c.id === id)?.cost || 0), 0)} ${tr(words.unit)}`;
   $("votes").replaceChildren();
   for (let i = 0; i < session.tables; i++) {
     const label = document.createElement("label");
@@ -271,12 +281,14 @@ function render() {
     $("votes").append(label);
   }
   renderRankings();
+  const spoken = unkeepable(),
+    reserved = kept();
   $("keep").replaceChildren(
     ...state.deck
-      .filter((id) => state.keepable.includes(id))
+      .filter((id) => state.keepable.includes(id) && !spoken.includes(id))
       .map((id) =>
-        btn(id, draft.keep, (x) => {
-          draft.keep = toggle(draft.keep, x);
+        btn(id, reserved, (x) => {
+          draft.keep = toggle(draft.keep ?? reserved, x);
           render();
         }),
       ),
@@ -442,7 +454,7 @@ $("advance").onclick = async () => {
   const decision = {
     proposal: draft.proposal,
     votes: Array.from({ length: session.tables }, (_, i) => !!draft.votes[i]),
-    keep: draft.keep,
+    keep: kept(),
   };
   if (!planPasses()) decision.rankings = rankings();
   session.history.push(decision);
@@ -460,7 +472,7 @@ $("advance").onclick = async () => {
           const offered = (ids) => ids.filter((id) => state.deck.includes(id));
           draft = asDraft(next);
           draft.proposal = offered(draft.proposal);
-          draft.keep = draft.keep.filter((id) => state.keepable.includes(id));
+          draft.keep = draft.keep?.filter((id) => state.keepable.includes(id));
           draft.rankings = draft.rankings.map(offered);
           replay.later.shift();
           saveReplay();
@@ -584,6 +596,8 @@ $("history").before(controls);
 function renderControls() {
   controls.replaceChildren();
   if (replay) {
+    // The way back to the original must stay in sight.
+    $("historyWrap").open = true;
     const label = document.createElement("p");
     label.textContent = tr([
       "Alternative session in progress. Original saved.",
@@ -687,10 +701,34 @@ function contingency() {
   }
   return preview;
 }
+// Projects that this round funds cannot be reserved. Until a rejected plan has
+// its regional priorities, the proposal stands in for them.
+function unkeepable() {
+  const plan = contingency();
+  return plan?.result ? plan.result.funded.map((f) => f.id) : draft.proposal;
+}
+// The reserves of this round. Until the moderator changes them, they are the
+// first choice of each agenda region that is still free. A chosen reserve that
+// the round now funds stays in the draft, so it comes back if that is undone.
+function kept() {
+  const spoken = unkeepable();
+  const free = (id) => state.keepable.includes(id) && !spoken.includes(id);
+  if (draft.keep) return draft.keep.filter(free);
+  if (!planPasses() && !contingency()?.result) return [];
+  return state.agenda.reduce((chosen, region) => {
+    const first = rankings()[region].find(
+      (id) => free(id) && !chosen.includes(id),
+    );
+    return first ? [...chosen, first] : chosen;
+  }, []);
+}
 function renderRankings() {
   const lists = rankings();
+  // An approved plan only needs the choices of the regions that can reserve.
+  const shown = planPasses() ? state.agenda : lists.keys();
   $("rankings").replaceChildren(
-    ...lists.map((list, i) => {
+    ...[...shown].map((i) => {
+      const list = lists[i];
       const line = document.createElement("div");
       const name = document.createElement("b");
       name.textContent = tr(regions[i]);
@@ -734,10 +772,10 @@ function renderContingency(plan) {
   const { funded, pot, left } = plan.result;
   const items = funded.map(({ id, payers }) => {
     const card = cards.find((c) => c.id === id);
-    return `<li><b>#${id} ${escapeHTML(tr(card.name))}</b> · ${card.cost} PC · ${payers.map((i) => escapeHTML(tr(regions[i]))).join(" + ")}</li>`;
+    return `<li><b>#${id} ${escapeHTML(tr(card.name))}</b> · ${card.cost} ${tr(words.unit)} · ${payers.map((i) => escapeHTML(tr(regions[i]))).join(" + ")}</li>`;
   });
   $("contingency").innerHTML =
-    `<b>${tr(["Funded", "Finançat", "Financiado"])}: ${pot - left}/${pot} PC</b>` +
+    `<b>${tr(["Funded", "Finançat", "Financiado"])}: ${pot - left}/${pot} ${tr(words.unit)}</b>` +
     (items.length
       ? `<ul>${items.join("")}</ul>`
       : `<p>${tr(["No regions agree enough to pay for a project.", "Cap grup de regions coincideix prou per pagar un projecte.", "Ningún grupo de regiones coincide lo suficiente para pagar un proyecto."])}</p>`);
@@ -751,7 +789,11 @@ function report(row) {
   const yes = draft.votes.filter(Boolean).length;
   const passes = planPasses();
   const plan = contingency();
-  $("fallbackWrap").hidden = passes;
+  $("fallbackWrap").hidden = passes && !state.agenda.length;
+  $("contingency").hidden = passes;
+  $("fallbackTitle").textContent = tr(
+    passes ? words.agendaChoices : words.fallback,
+  );
   if (!passes) renderContingency(plan);
   $("proposal").textContent +=
     " / " +
@@ -764,13 +806,7 @@ function report(row) {
     (passes
       ? tr(["Passed", "Aprovat", "Aprobado"])
       : tr(["Rejected", "Rebutjat", "Rechazado"]));
-  const funded = passes
-    ? draft.proposal
-    : (plan?.result?.funded || []).map((f) => f.id);
-  const invalid =
-    sum(draft.proposal) > state.budget ||
-    draft.keep.length > 2 ||
-    draft.keep.some((i) => funded.includes(i) || state.retained.includes(i));
+  const invalid = sum(draft.proposal) > state.budget || kept().length > 2;
   if (invalid)
     $("proposal").textContent +=
       " · " +
@@ -832,33 +868,12 @@ function report(row) {
   }
   $("deck")
     .querySelectorAll(".card")
-    .forEach((el, i) => {
+    .forEach((el) => {
       const b = el.querySelector("button");
-      b.textContent =
-        (b.getAttribute("aria-pressed") === "true" ? "✓ " : "+ ") + (i + 1);
+      b.setAttribute("aria-label", b.textContent);
+      b.textContent = b.getAttribute("aria-pressed") === "true" ? "✓" : "+";
       el.classList.toggle("chosen", b.getAttribute("aria-pressed") === "true");
     });
   document.querySelector(".sectionhead span").textContent =
-    tr(["Keys 1–8", "Tecles 1–8", "Teclas 1–8"]) +
-    " · " +
-    (state.budget - sum(draft.proposal)) +
-    " PC";
+    `${tr(["Available", "Disponible", "Disponible"])}: ${state.budget - sum(draft.proposal)} ${tr(words.unit)}`;
 }
-document.addEventListener("keydown", (e) => {
-  if (
-    e.repeat ||
-    e.metaKey ||
-    e.ctrlKey ||
-    e.altKey ||
-    !state ||
-    intro.isOpen() ||
-    results.isOpen() ||
-    modalOpen() ||
-    year.isOpen() ||
-    $("game").inert ||
-    e.target.matches("input,select")
-  )
-    return;
-  if (/^[1-8]$/.test(e.key))
-    $("deck").querySelectorAll("button")[+e.key - 1]?.click();
-});

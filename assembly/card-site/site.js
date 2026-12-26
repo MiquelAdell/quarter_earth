@@ -72,7 +72,7 @@ function search(query) {
 const poster = (c, lazy) =>
   `<div class="poster ${c.category}"><img alt="" src="photos/${c.id}.jpg"${lazy ? ' loading="lazy"' : ""}><span>#${String(c.id).padStart(2, "0")}</span></div>`;
 const facts = (c) =>
-  `<p class="facts ${c.category}"><b>${html(c.theme)}</b><span>${c.cost} PC</span><span>${c.delay} ${tr(TEXT.years)}</span></p>`;
+  `<p class="facts ${c.category}"><b>${html(c.theme)}</b><span>${c.cost} ${tr(["PC", "CP", "CP"])}</span><span>${c.delay} ${tr(TEXT.years)}</span></p>`;
 
 function renderList() {
   const query = $("search").value;

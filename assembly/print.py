@@ -237,7 +237,7 @@ def render(lang, press=False, bw=False):
             items.append(
                 f'<article class="project {x["category"]}">'
                 f'<div class="poster"><img class="photo-{x["id"]}" alt="" src="data:image/jpeg;base64,{data}"></div>'
-                f'<small><span>#{x["id"]:02d}</span>{esc(x["theme"][i])}<span>{x["cost"]} PC</span></small>'
+                f'<small><span>#{x["id"]:02d}</span>{esc(x["theme"][i])}<span>{x["cost"]} {"PC" if lang == "en" else "CP"}</span></small>'
                 f'<h3>{esc(x["name"][i])}</h3><p>{esc(x["text"][i])}</p>'
                 f'<b>{x["delay"]} {esc(c["years"])}{esc(req)}</b></article>'
             )

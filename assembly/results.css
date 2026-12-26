@@ -71,13 +71,13 @@ body:not(.results-open) #results {
   border-left: 0.15em solid var(--ink);
 }
 .results-metrics li:nth-child(2) {
-  background: #ff8969;
+  background: var(--emissions);
 }
 .results-metrics li:nth-child(3) {
-  background: var(--leaf);
+  background: var(--bio);
 }
 .results-metrics li:nth-child(4) {
-  background: var(--blue);
+  background: var(--mood);
 }
 .results-metrics h3 {
   font-size: 1.25em;

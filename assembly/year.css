@@ -17,6 +17,7 @@ body:not(.year-open) #year {
   font-size: min(1.171vw, (100vh - 4.1rem) / 44);
 }
 #yearStage {
+  --idle: #6d3fc0;
   position: relative;
   flex: 1;
   min-height: 0;
@@ -54,6 +55,32 @@ body:not(.year-open) #year {
   font-size: 1.45em;
   font-weight: 650;
 }
+.year-head > * {
+  white-space: nowrap;
+}
+/* Stacked, because the 2052 heading leaves little room. */
+.year-legend {
+  display: grid;
+  margin-left: auto;
+  font-size: 1.15em;
+  font-weight: 650;
+}
+.year-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.year-legend li::before {
+  content: "";
+  width: 2em;
+  border-top: 0.22em solid var(--ink);
+}
+.year-legend .idle::before {
+  border-top: 0.2em dotted var(--idle);
+}
+.year-legend + p {
+  margin-left: 0;
+}
 .year-headlines {
   flex: 1;
   min-height: 0;
@@ -80,13 +107,13 @@ body:not(.year-open) #year {
   border-right: 0.15em solid var(--ink);
 }
 .year-headlines > li:nth-child(2) > div:first-child {
-  background: #ff8969;
+  background: var(--emissions);
 }
 .year-headlines > li:nth-child(3) > div:first-child {
-  background: var(--leaf);
+  background: var(--bio);
 }
 .year-headlines > li:nth-child(4) > div:first-child {
-  background: var(--blue);
+  background: var(--mood);
 }
 .year-headlines h3 {
   font-size: 1.6em;
@@ -157,6 +184,12 @@ body:not(.year-open) #year {
   stroke-width: 1.5;
   stroke-dasharray: 6 4;
   opacity: 0.7;
+}
+#yearStage svg .idle {
+  stroke: var(--idle);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 8;
 }
 #yearStage svg .line {
   stroke-width: 4;

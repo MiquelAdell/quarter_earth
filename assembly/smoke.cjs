@@ -69,6 +69,10 @@ const assert = require("node:assert/strict");
         const stage = document.querySelector("#yearStage");
         return (
           stage.scrollHeight <= stage.clientHeight &&
+          // A wrapped heading or a squeezed panel cuts off the years.
+          [...stage.querySelectorAll(".year-headlines > li")].every(
+            (el) => el.scrollHeight <= el.clientHeight + 1,
+          ) &&
           [...stage.querySelectorAll("li, p, h4")].every(
             (el) => el.scrollWidth <= el.clientWidth + 1,
           )
@@ -95,10 +99,8 @@ const assert = require("node:assert/strict");
       assert.equal(await animating(), 0);
       assert.equal(await yearFits(), true);
     }
-    await p.keyboard.press("1");
     await p.keyboard.press("PageDown");
     assert.equal(await yearOpen(), false);
-    assert.equal(await p.locator(".card.chosen").count(), 0);
     await p.waitForSelector(".card", { timeout: 10000 });
     assert.equal(await p.locator(".card").count(), 8);
     assert.equal(await p.locator("#summary .warn").count(), 0);
@@ -111,25 +113,30 @@ const assert = require("node:assert/strict");
     assert.equal((await p.locator("header").boundingBox()).y, 0);
     await p.click("#timer");
     await p.click("#timer");
-    // The QR code opens over the page. Keys must not reach the cards behind.
+    // The QR code opens over the page.
     const lookupOpen = () => p.evaluate(() => document.querySelector("#lookup").open);
     await p.click("#lookupOpen");
     assert.equal(await lookupOpen(), true);
     assert.ok(await p.evaluate(() => document.querySelector("#lookup img").naturalWidth) > 0);
-    await p.keyboard.press("1");
-    assert.equal(await p.locator(".card.chosen").count(), 0);
     await p.keyboard.press("Escape");
     assert.equal(await lookupOpen(), false);
     await p.click("#lookupOpen");
     await p.click("#lookupClose");
     assert.equal(await lookupOpen(), false);
-    for (const lang of ["1", "2", "0"]) {
+    for (const [lang, unit] of [["1", "CP"], ["2", "CP"], ["0", "PC"]]) {
       await p.selectOption("#lang", lang);
+      for (const place of ["#summary h2", ".card small", "#proposal", ".sectionhead span"])
+        assert.match(
+          await p.locator(place).first().innerText(),
+          new RegExp(`\\d ${unit}\\b`),
+        );
       console.log(lang, await p.locator("#deck").boundingBox());
     }
     const htmlLang = () => p.evaluate(() => document.documentElement.lang);
     await p.clock.install();
     await p.reload();
+    // A saved session never shows the start form while it is recalculated.
+    assert.equal(await visible("#setup"), false);
     await p.waitForSelector(".card");
     assert.equal(await introOpen(), false);
     assert.equal(await yearOpen(), false);
@@ -144,9 +151,7 @@ const assert = require("node:assert/strict");
     assert.equal(await htmlLang(), "ca");
     assert.equal(await slide(), "2");
     assert.equal(await p.locator("#introLanguages .on").innerText(), "CA");
-    await p.keyboard.press("1");
     await p.keyboard.press("Escape");
-    assert.equal(await p.locator(".card.chosen").count(), 0);
     await p.selectOption("#lang", "0");
     await p.selectOption("#lang", "all");
     for (const next of ["ca", "es", "en"]) {
@@ -173,16 +178,41 @@ const assert = require("node:assert/strict");
     assert.equal(await htmlLang(), "en");
     await p.clock.resume();
     await p.locator("#lang").blur();
+    // Cards are chosen with the mouse only.
+    const pick = (position) => p.locator(".card button").nth(position).click();
     await p.keyboard.press("1");
+    assert.equal(await p.locator(".card.chosen").count(), 0);
+    // The history stays closed until the moderator opens it.
+    assert.equal(await visible("#history"), false);
+    assert.equal(await visible(".replay-controls"), false);
+    const openHistory = async () => {
+      if (!(await visible("#history")) && !(await visible(".replay-controls")))
+        await p.click("#historyWrap summary");
+    };
+    // Choosing a reserved project takes it off the list, and undoing that
+    // brings the reserve back.
+    const reserves = () => p.locator("#keep button").allInnerTexts();
+    const offered = await reserves();
+    await p.locator("#keep button").first().click();
+    await pick(0);
+    assert.deepEqual(await reserves(), offered.slice(1));
+    assert.equal(await p.locator("#keep .selected").count(), 0);
+    assert.equal(await p.locator("#proposal.warn").count(), 0);
+    await pick(0);
+    assert.deepEqual(await reserves(), offered);
+    assert.equal(await p.locator("#keep .selected").count(), 1);
+    await pick(0);
     await p.locator("#votes input").first().check();
     await p.locator("#votes input").nth(1).check();
     await p.locator("#votes input").nth(2).check();
     for (let i = 0; i < 5; i++) {
       for (let v = 0; v < 3; v++)
         await p.locator("#votes input").nth(v).check();
-      assert.equal(await p.locator("#rankings").isVisible(), false);
+      // An approved plan asks only the agenda regions, and nobody in the last round.
+      assert.equal(await p.locator("#rankings div").count(), i < 4 ? 2 : 0);
+      assert.equal(await visible("#rankings"), i < 4);
       if (i === 0) {
-        // Cancelling leaves the round open. Shortcuts wait behind the question.
+        // Cancelling leaves the round open.
         const cancels = [
           () => p.click("#askCancel"),
           () => p.keyboard.press("Escape"),
@@ -190,7 +220,6 @@ const assert = require("node:assert/strict");
         for (const cancel of cancels) {
           await p.click("#advance");
           assert.match(await p.locator("#askText").innerText(), /3\/4.*2032/);
-          await p.keyboard.press("2");
           await cancel();
           assert.equal(await visible("#ask"), false);
           assert.match(await p.locator("#summary h2").innerText(), /^2027/);
@@ -228,12 +257,19 @@ const assert = require("node:assert/strict");
         await p.evaluate(() => session.history.length),
         i + 1,
       );
+      if (i === 0) {
+        // The result stays until the moderator moves on.
+        await p.waitForSelector("#verdict", { state: "visible", timeout: 20000 });
+        await p.waitForTimeout(6000);
+        assert.equal(await visible("#verdict"), true);
+      }
       if (i !== 1) await seeVerdict("passed", "Plan passed");
       // The results replace the page until the moderator moves on.
       assert.equal(await p.locator("#results").isVisible(), true);
       assert.equal(await p.locator("#deck").isVisible(), false);
       if (i === 0) {
         assert.equal(await p.locator(".results-projects article").count(), 1);
+        assert.equal(await p.locator(".results-details > div").count(), 5);
         await p.waitForSelector(".outcome .better", { timeout: 20000 });
         assert.match(await p.locator(".outcome").innerText(), /Emissions −6\.5 Gt/);
         assert.match(await p.locator(".later").innerText(), /Warming/);
@@ -241,7 +277,6 @@ const assert = require("node:assert/strict");
         assert.match(await p.locator(".later").innerText(), /Escalfament/);
         await p.selectOption("#lang", "0");
         assert.equal(await visible("#verdict"), false);
-        await p.keyboard.press("1");
         await p.keyboard.press("Escape");
         // The key that closes the results must not close the new year too.
         assert.equal(await yearOpen(), true);
@@ -252,7 +287,9 @@ const assert = require("node:assert/strict");
         await p.selectOption("#lang", "0");
         assert.equal(await p.locator(".year-headlines svg").count(), 4);
         assert.equal(await p.locator(".year-supplies svg").count(), 5);
-        await p.keyboard.press("1");
+        // Every graph also shows the world without any project.
+        assert.equal(await p.locator("#yearStage svg path.idle").count(), 9);
+        assert.match(await p.locator(".year-legend").innerText(), /No intervention/);
         // Going back and forward again does not repeat the animation.
         await p.keyboard.press("ArrowLeft");
         assert.equal(await yearOpen(), false);
@@ -261,7 +298,6 @@ const assert = require("node:assert/strict");
         assert.equal(await yearOpen(), true);
         assert.equal(await animating(), 0);
         await p.keyboard.press("Escape");
-        assert.equal(await p.locator(".card.chosen").count(), 0);
       } else if (i === 1) {
         await p.reload();
         await p.waitForSelector(".card");
@@ -296,6 +332,7 @@ const assert = require("node:assert/strict");
       assert.equal(await p.locator("#mandates tbody tr").count(), 5);
       assert.match(await p.locator("#mandates").innerText(), /[✓✗]/);
     }
+    await openHistory();
     await p.locator("#history p").first().locator("button").nth(1).click();
     assert.match(await p.locator(".results-head").innerText(), /2027 → 2032/);
     assert.equal(await visible("#verdict"), false);
@@ -310,7 +347,7 @@ const assert = require("node:assert/strict");
     await p.waitForFunction(() =>
       document.querySelector("#summary h2").textContent.startsWith("2027"),
     );
-    await p.keyboard.press("1");
+    await pick(0);
     await confirmRound();
     await seeVerdict("passed", "Plan passed");
     await p.keyboard.press("Escape");
@@ -334,8 +371,34 @@ const assert = require("node:assert/strict");
     await p.emulateMedia({ reducedMotion: null });
     await p.keyboard.press("Escape");
     await p.waitForSelector(".card");
+    await openHistory();
     await p.click(".replay-controls button");
     await p.waitForSelector(".replay-controls p");
+    // The first choices of the agenda regions are reserved until someone
+    // changes them. A project that the plan funds makes way for the next one.
+    for (let v = 0; v < 3; v++) await p.locator("#votes input").nth(v).check();
+    const reserved = () =>
+      p.locator("#keep .selected").evaluateAll((all) =>
+        all.map((b) => Number(b.textContent.match(/#(\d+)/)[1])),
+      );
+    const deck = await p.evaluate(() => state.deck);
+    const choose = (row, position) =>
+      p.locator("#rankings div").nth(row).locator("button").nth(position).click();
+    assert.deepEqual(await reserved(), []);
+    for (const position of [0, 1, 2]) await choose(0, position);
+    for (const position of [0, 1, 3]) await choose(1, position);
+    assert.deepEqual(await reserved(), [deck[0], deck[1]]);
+    await pick(0);
+    assert.deepEqual(await reserved(), [deck[1], deck[3]]);
+    await p.locator("#keep .selected").first().click();
+    assert.deepEqual(await reserved(), [deck[3]]);
+    await pick(1);
+    await pick(1);
+    assert.deepEqual(await reserved(), [deck[3]]);
+    await p.evaluate(() => {
+      draft = asDraft();
+      render();
+    });
     assert.equal(await yearOpen(), false);
     // A rejected plan cannot be confirmed until every region has three projects.
     // The second click of a double click must not reach the page behind.
@@ -377,10 +440,12 @@ const assert = require("node:assert/strict");
     await rank(4, 0).click();
     assert.equal(await rank(4, 0).locator("i").innerText(), "3");
     await p.waitForSelector("#contingency li");
-    await p.locator("#keep button").first().click();
-    assert.equal(await p.locator("#advance").isDisabled(), true);
-    await p.locator("#keep button").first().click();
-    await p.locator("#keep button").nth(1).click();
+    assert.doesNotMatch((await reserves()).join(), /#9 /);
+    // Replace the suggested reserves.
+    while (await p.locator("#keep .selected").count())
+      await p.locator("#keep .selected").first().click();
+    await p.locator("#keep button", { hasText: "#10 " }).click();
+    assert.equal(await p.locator("#advance").isDisabled(), false);
     if (process.argv[3])
       await p.locator(".panel").screenshot({ path: process.argv[3] + "/ranking.png" });
     await confirmRound();
