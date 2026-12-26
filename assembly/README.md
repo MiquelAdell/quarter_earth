@@ -42,7 +42,7 @@ The results screen follows, also after a rejected plan. It shows the funded proj
 
 Each project’s effect is the difference between the world and the same world without that one project. The native model reruns once per project, which takes a few seconds. Projects interact, so the effects do not add up to the total. Changes below the thresholds in VISIBLE in server.py are left out.
 
-Still to come names up to three indicators that a project has not visibly changed yet, or whose change will reverse by 2052 if nothing else is decided. It gives no direction or size, so the groups can discuss it. Shortages come first. Solar Push cuts emissions at once and temperature later. Expand Nature Preserves first takes land, and food, electricity and fuel run short in the next period.
+Still to come names up to three indicators that a project has not visibly changed yet, or whose change will reverse by 2052 if nothing else is decided. It gives the direction of the next such change, compared with the same world without the project, but no size, so the groups can discuss it. Shortages come first. Solar Push cuts emissions at once and temperature later. Expand Nature Preserves first takes land, and food, electricity and fuel run short in the next period.
 
 ## Colours
 

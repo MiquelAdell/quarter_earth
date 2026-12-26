@@ -333,19 +333,26 @@ def effects(data, model=simulate):
         ][index + 1 :]
         now = {k: v for k, v in gaps[0].items() if abs(v) >= VISIBLE[k]}
 
-        def hidden(k):
-            # Not visible yet, or about to change direction.
-            return any(
-                abs(gap[k]) >= max(VISIBLE[k], 0.5 if k != "temp" else 0)
-                and (k not in now or gap[k] * now[k] < 0)
-                for gap in gaps[1:]
+        def coming(k):
+            # Direction of the next change that is not visible yet or that reverses
+            # the current one. Zero without such a change.
+            return next(
+                (
+                    1 if gap[k] > 0 else -1
+                    for gap in gaps[1:]
+                    if abs(gap[k]) >= max(VISIBLE[k], 0.5 if k != "temp" else 0)
+                    and (k not in now or gap[k] * now[k] < 0)
+                ),
+                0,
             )
+
+        later = [(k, coming(k)) for k in VISIBLE if coming(k)]
 
         return dict(
             id=card,
             online=start + CARDS[card]["delay"],
             now=now,
-            later=[k for k in VISIBLE if hidden(k)][:3],
+            later=dict(later[:3]),
         )
 
     base = rows[without[tuple(fresh)]][index + 1]

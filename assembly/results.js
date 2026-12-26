@@ -58,6 +58,9 @@ const results = (() => {
       "Demasiado pequeño para notarse en los indicadores",
     ],
     later: ["Still to come", "Encara ha d’arribar", "Todavía por llegar"],
+    more: ["more", "més", "más"],
+    less: ["less", "menys", "menos"],
+    fewer: ["fewer", "menys", "menos"],
     next: ["Next round", "Ronda següent", "Ronda siguiente"],
     end: ["See the final world", "Mira el món final", "Ver el mundo final"],
     back: ["Return to the game", "Torna al joc", "Volver al juego"],
@@ -141,6 +144,12 @@ const results = (() => {
     return `<li class="${good ? "better" : "worse"}">${tr(name)} <b>${signed(value, digits)}${tr(unit)}</b></li>`;
   };
 
+  // Direction only. The size stays open for the groups to discuss.
+  const forecast = ([key, direction]) => {
+    const less = key === "emissions" ? TEXT.fewer : TEXT.less;
+    return `${tr(direction > 0 ? TEXT.more : less)} ${tr(INDICATORS[key].name).toLowerCase()}`;
+  };
+
   let index = null,
     fresh = false,
     request = 0,
@@ -171,14 +180,15 @@ const results = (() => {
     if (!effects) return `<p>${tr(TEXT.loading)}</p>`;
     const { online, now, later } = effects.projects.find((p) => p.id === id);
     const changes = Object.entries(now);
+    const coming = Object.entries(later);
     const status =
       online > year
         ? `<p class="building">${tr(TEXT.building)} ${online}</p>`
         : changes.length
           ? `<ul>${changes.map(effect).join("")}</ul>`
-          : `<p>${tr(later.length ? TEXT.unseen : TEXT.small)}</p>`;
-    const hint = later.length
-      ? `<p class="later"><b>${tr(TEXT.later)}</b> ${later.map((key) => tr(INDICATORS[key].name)).join(", ")}</p>`
+          : `<p>${tr(coming.length ? TEXT.unseen : TEXT.small)}</p>`;
+    const hint = coming.length
+      ? `<p class="later"><b>${tr(TEXT.later)}</b> ${coming.map(forecast).join(", ")}</p>`
       : "";
     return status + hint;
   }

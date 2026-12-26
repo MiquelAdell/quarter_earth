@@ -145,7 +145,11 @@ class Workshop(unittest.TestCase):
         self.assertNotIn("temp", projects[9]["now"])
         # Protected land helps nature at once and causes shortages in the next period.
         self.assertEqual({k: round(v) for k, v in projects[5]["now"].items()}, {"bio": -8, "land": 30})
-        self.assertEqual(projects[5]["later"], ["food", "power", "fuel"])
+        self.assertEqual(projects[5]["later"], {"food": -1, "power": -1, "fuel": -1})
+        # Saved emissions mean less warming, which people feel as more wellbeing.
+        _, saving = shown(0, vote([1, 2, 33]))
+        climate = {"temp": -1, "mood": 1}
+        self.assertEqual({i: p["later"] for i, p in saving.items()}, {1: climate, 2: {}, 33: climate})
         # A ten-year project appears when funded and again when it is ready.
         rounds = [vote([9]), vote([48]), vote()]
         _, funded = shown(1, *rounds)
@@ -153,7 +157,7 @@ class Workshop(unittest.TestCase):
         self.assertEqual(list(shown(2, *rounds)[1]), [48])
         # The last round has nothing left to come.
         final = shown(4, *rounds, vote(), vote([44]))[1]
-        self.assertEqual(final[44]["later"], [])
+        self.assertEqual(final[44]["later"], {})
         with self.assertRaisesRegex(ValueError, "round"):
             shown(1, vote())
 

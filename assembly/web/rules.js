@@ -378,20 +378,27 @@ export function createRules(cardList, regions) {
       const now = Object.fromEntries(
         Object.entries(gaps[0]).filter(([k, v]) => Math.abs(v) >= VISIBLE[k]),
       );
-      // Not visible yet, or about to change direction.
-      const hidden = (k) =>
-        gaps
+      // Direction of the next change that is not visible yet or that reverses
+      // the current one. Zero without such a change.
+      const coming = (k) => {
+        const next = gaps
           .slice(1)
-          .some(
+          .find(
             (gap) =>
               Math.abs(gap[k]) >= Math.max(VISIBLE[k], k === "temp" ? 0 : 0.5) &&
               (!(k in now) || gap[k] * now[k] < 0),
           );
+        return next ? Math.sign(next[k]) : 0;
+      };
       return {
         id: entry[1],
         online: online(entry),
         now,
-        later: INDICATORS.filter(hidden).slice(0, 3),
+        later: Object.fromEntries(
+          INDICATORS.map((k) => [k, coming(k)])
+            .filter(([, direction]) => direction)
+            .slice(0, 3),
+        ),
       };
     });
     const row = base[index + 1];
