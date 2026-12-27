@@ -32,10 +32,18 @@ def without_icon(page):
     return page.replace("</title>", "</title>" + NO_ICON.strip(), 1)
 
 
-def index():
+def rules_version(out):
+    """Names the cards, rules and model that a shared game was played with."""
+    names = ("cards.json", "mandates.json", "config.json", "browser.js", "engine.wasm", "hector.wasm")
+    content = b"".join(hashlib.sha256((out / name).read_bytes()).digest() for name in names)
+    return hashlib.sha256(content).hexdigest()[:12]
+
+
+def index(version):
     page = (APP / "index.html").read_text()
-    # backend.js reads this mark.
-    page = replace_once(page, '<html lang="en">', '<html lang="en" data-backend="browser">')
+    # backend.js reads the first mark and share.js the second.
+    marks = f'<html lang="en" data-backend="browser" data-version="{version}">'
+    page = replace_once(page, '<html lang="en">', marks)
     page = replace_once(page, "</title>", "</title>" + NO_ICON)
     # The AGPL asks for a link to the source.
     link = f'\n        · <a href="{SOURCE}">AGPL-3.0</a>'
@@ -74,7 +82,7 @@ def build(out):
     for name in STATIC:
         shutil.copyfile(APP / name, out / name)
     shutil.copyfile(APP.parent / "LICENSE", out / "LICENSE")
-    pages = {"index.html": index(), "photos/credits.html": public_credits()}
+    pages = {"index.html": index(rules_version(out)), "photos/credits.html": public_credits()}
     for lang in LANGS:
         pages[f"guide-{lang}.html"] = without_icon(render_guide(lang))
         pages[f"print/printing-{lang}.html"] = without_icon(

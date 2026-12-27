@@ -107,6 +107,14 @@ Rounds 4 and 5 offer ten projects. The two extra places go to cards of earlier r
 
 Two engine errors were corrected on 2026-12-25. Cards that change crop, livestock or energy yields now also change the land and water needed. Before, they changed only output. The process CO₂ of concrete and chemicals is now read in the right unit. The source world gives it in kilograms per person and the engine reads grams, so util/workshop_world.py multiplies it by 1,000. This adds about 3.2 Gt a year in 2027 and gives the concrete part of Clean Industry and Biofabrication a visible effect. The unit correction applies only to the workshop world. The yield correction is in the shared engine, so it also affects the other game modes.
 
+## Sharing a finished game
+
+After round 5, the last slide and the page offer "Share your game". The panel sends the decisions, the results and optional comments, and shows everything it sends. During a replay it still sends the original game. Its QR code opens https://almosthalf.earth/feedback/ with the code of the game, so that players can comment from their phones. If sending fails, the game can be saved as a file and sent later from that page.
+
+GitHub Pages cannot receive anything, so both send to a Google Apps Script, which saves them in a private spreadsheet. `feedbackUrl` in config.json holds its address. **While it is empty, the game hides the panel, the guide does not mention it** and the page says that it is not open yet. `feedback/README.md` explains the installation and the tests.
+
+`qr.js` draws the code without a connection. An address over 42 bytes does not fit. `send.js` holds the privacy note for the panel and the page. The script deletes email addresses after 12 months, as the note promises, so change both together.
+
 ## Browser version
 
 The same interface also runs as static files, without Python or a server. `backend.js` chooses: the local server uses `server.py`, and the web version calculates in the browser. The packaged Mac app was retired on 2026-12-26. The Python server and the native model remain for development and for the tests that check the browser version.

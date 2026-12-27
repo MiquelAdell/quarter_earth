@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="year.css" />
     <link rel="stylesheet" href="epilogue.css" />
     <link rel="stylesheet" href="recap.css" />
+    <link rel="stylesheet" href="share.css" />
   </head>
   <body>
     <header>
@@ -54,7 +55,7 @@
     </section>
     <section id="epilogue">
       <div id="epilogueStage"></div>
-      <nav id="epilogueNav"><button id="epilogueClose">Return to the game</button></nav>
+      <nav id="epilogueNav"><button id="epilogueShare" hidden>Share your game</button><button id="epilogueClose">Return to the game</button></nav>
     </section>
     <section id="recap">
       <div id="recapStage"></div>
@@ -147,6 +148,38 @@
         <button id="lookupClose" data-i="close">Close</button>
       </div>
     </dialog>
+    <dialog id="share" aria-labelledby="shareTitle">
+      <div>
+        <h2 id="shareTitle" data-share="open">Share your game</h2>
+        <p data-share="lead"></p>
+        <div class="share-fields">
+          <label><span data-share="comments"></span><textarea id="share-comments" maxlength="5000"></textarea></label>
+          <label><span data-share="group"></span><input id="share-group" maxlength="200" autocomplete="off" /></label>
+          <label><span data-share="place"></span><input id="share-place" maxlength="200" autocomplete="off" /></label>
+          <label><span data-share="players"></span><input id="share-players" maxlength="20" inputmode="numeric" autocomplete="off" /></label>
+          <label><span data-share="contact"></span><input id="share-contact" type="email" maxlength="200" autocomplete="off" /></label>
+        </div>
+        <p class="share-small" data-share="optional"></p>
+        <p class="share-small" id="sharePrivacy"></p>
+        <details id="shareIncluded">
+          <summary data-share="included"></summary>
+          <pre id="shareData"></pre>
+        </details>
+        <p id="shareStatus" role="status"></p>
+        <div class="share-actions">
+          <button id="shareSend" data-share="send">Send</button>
+          <button id="shareSave" data-share="save">Save as a file</button>
+          <button id="shareClose" data-share="close">Close</button>
+        </div>
+      </div>
+      <div class="share-phones">
+        <h2 data-share="phones"></h2>
+        <div id="shareQr"></div>
+        <strong>almosthalf.earth/feedback</strong>
+        <p><span data-share="code"></span>: <strong id="shareCode"></strong></p>
+        <p data-share="phonesText"></p>
+      </div>
+    </dialog>
     <dialog
       id="verdict"
       aria-labelledby="verdictTitle"
@@ -174,6 +207,9 @@
     <script src="year.js"></script>
     <script src="epilogue.js"></script>
     <script src="recap.js"></script>
+    <script src="qr.js"></script>
+    <script src="send.js"></script>
+    <script src="share.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

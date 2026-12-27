@@ -118,6 +118,8 @@ const epilogue = (() => {
       `<ul class="epilogue-facts">${TEXT.facts.map(({ title, text }) => `<li><h3>${tr(title)}</h3><p>${tr(text)}</p></li>`).join("")}</ul>` +
       `<p class="epilogue-question">${tr(TEXT.question)}</p>`;
     $("epilogueClose").textContent = tr(TEXT.close);
+    $("epilogueShare").textContent = tr(share.TEXT.open);
+    $("epilogueShare").hidden = !share.available();
   }
   function open() {
     document.body.classList.add("epilogue-open");
@@ -139,6 +141,7 @@ const epilogue = (() => {
   }
   function setup() {
     $("epilogueClose").onclick = close;
+    $("epilogueShare").onclick = share.open;
     document.addEventListener("keydown", (e) => {
       if (!isOpen() || e.defaultPrevented) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;

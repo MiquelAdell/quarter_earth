@@ -15,6 +15,15 @@ spec.loader.exec_module(play)
 CARDS = json.loads((build.APP / "cards.json").read_text())
 INFO = json.loads((build.HERE / "info.json").read_text())
 FIELDS = ("what", "for", "against")
+BUNDLED = ("browser.js", "worker.js", "engine.wasm", "hector.wasm")
+
+
+def build_play(out):
+    """The pages of the browser version, with stand-ins for what bundle.sh adds."""
+    out.mkdir()
+    for name in BUNDLED:
+        (out / name).write_text(name)
+    play.build(out)
 
 
 class CardSite(unittest.TestCase):
@@ -26,8 +35,7 @@ class CardSite(unittest.TestCase):
         cls.out = cls.site / "cards"
         cls.cards = build.build(cls.site, build.APP / "cards.json")
         # The introduction links to the game.
-        (cls.site / "play").mkdir()
-        play.build(cls.site / "play")
+        build_play(cls.site / "play")
 
     def test_every_card_has_information(self):
         self.assertEqual(sorted(map(int, INFO)), [c["id"] for c in CARDS])
@@ -75,7 +83,7 @@ class CardSite(unittest.TestCase):
             self.assertIn(f"<h2>#{card['id']:02} {names}</h2>", page)
 
     def test_site_works_under_a_subpath(self):
-        for name in ("index.html", "half-earth/index.html", "cards/index.html", "cards/photos/credits.html"):
+        for name in ("index.html", "half-earth/index.html", "cards/index.html", "cards/photos/credits.html", "feedback/index.html"):
             path = self.site / name
             for link in re.findall(r'(?:src|href)="([^"#?]+)', path.read_text()):
                 if link.startswith(("https://", "data:")):
@@ -99,6 +107,14 @@ class CardSite(unittest.TestCase):
                 self.assertIn(f'href="{target}"', body)
             self.assertNotIn("'", body, "Straight apostrophe")
 
+
+    def test_feedback_goes_where_the_game_sends(self):
+        url = json.loads((build.APP / "config.json").read_text())["feedbackUrl"]
+        self.assertRegex(url, r"^(https://script\.google\.com/macros/s/[\w-]+/exec)?$")
+        written = (self.site / "feedback/config.js").read_text()
+        self.assertEqual(written, f"const FEEDBACK_URL = {json.dumps(url)};\n")
+        sent = [(self.site / folder / "send.js").read_bytes() for folder in ("feedback", "play")]
+        self.assertEqual(sent[0], sent[1])
 
     def test_comparison_is_complete_in_each_language(self):
         page = (self.site / "half-earth/index.html").read_text()
@@ -132,19 +148,12 @@ class CardSite(unittest.TestCase):
 
 
 class Play(unittest.TestCase):
-    """The pages of the browser version. bundle.sh adds these scripts."""
-
-    BUNDLED = ("browser.js", "worker.js", "engine.wasm", "hector.wasm")
-
     @classmethod
     def setUpClass(cls):
         cls.dir = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.dir.cleanup)
         cls.out = Path(cls.dir.name) / "play"
-        cls.out.mkdir()
-        for name in cls.BUNDLED:
-            (cls.out / name).write_text(name)
-        play.build(cls.out)
+        build_play(cls.out)
 
     def test_every_link_leads_somewhere(self):
         for path in self.out.rglob("*.html"):

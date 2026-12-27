@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Build the public website: the introduction, the cards in cards/ and
-the comparison with the original game in half-earth/.
+"""Build the public website: the introduction, the cards in cards/, the
+comparison with the original game in half-earth/ and the form in feedback/.
 
 python3 build.py OUTPUT_DIR [--cards CARDS_JSON]
 """
@@ -35,6 +35,15 @@ def build_cards(cards, info, credit):
     ]
 
 
+def build_feedback(out):
+    out.mkdir(exist_ok=True)
+    shutil.copy(HERE / "feedback.html", out / "index.html")
+    for path in (HERE / "feedback.css", HERE / "feedback.js", APP / "send.js"):
+        shutil.copy(path, out)
+    url = json.loads((APP / "config.json").read_text())["feedbackUrl"]
+    (out / "config.js").write_text(f"const FEEDBACK_URL = {json.dumps(url)};\n")
+
+
 def build(site, cards_path):
     out = site / "cards"
     page = public_credits()
@@ -49,6 +58,7 @@ def build(site, cards_path):
         shutil.copy(HERE / name, site)
     (site / "half-earth").mkdir(exist_ok=True)
     shutil.copy(HERE / "half-earth.html", site / "half-earth/index.html")
+    build_feedback(site / "feedback")
     shutil.copy(APP.parent / "LICENSE", site)
     shutil.copy(HERE / "cards.html", out / "index.html")
     for name in ("site.css", "site.js"):

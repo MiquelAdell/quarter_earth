@@ -1,0 +1,139 @@
+/* The panel to share a finished game, projected beside its QR code. */
+#share {
+  width: min(94vw, 82rem);
+  max-width: none;
+  max-height: 96vh;
+  padding: 0;
+  overflow: auto;
+  color: var(--ink);
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-top: 0.8rem solid var(--sun);
+  box-shadow: 8px 8px var(--ink);
+}
+#share[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+}
+#share::backdrop {
+  background: #102641b8;
+}
+#share > div {
+  padding: 1.1rem 1.6rem;
+}
+#share h2 {
+  font-size: 2.1rem;
+}
+#share p {
+  margin-top: 0.4rem;
+  font-weight: 600;
+}
+.share-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1rem;
+  margin-top: 0.7rem;
+}
+.share-fields label {
+  font-weight: 700;
+}
+.share-fields label:first-child {
+  grid-column: 1 / -1;
+}
+#share :is(input, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 0.2rem;
+  padding: 0.45rem 0.6rem;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+#share textarea {
+  height: 6.5rem;
+  resize: vertical;
+}
+#share :is(input, textarea):disabled {
+  background: transparent;
+}
+#share .share-small {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+#share details {
+  margin-top: 0.5rem;
+}
+#share summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+#shareData {
+  max-height: 14rem;
+  margin: 0.4rem 0 0;
+  padding: 0.6rem;
+  overflow: auto;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #fff;
+  border: 1px solid var(--ink);
+}
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+.share-actions button {
+  font-size: 1.15rem;
+}
+#shareSend {
+  background: var(--sun);
+  box-shadow: 3px 3px var(--ink);
+}
+#shareStatus:empty {
+  display: none;
+}
+#shareStatus {
+  padding: 0.4rem 0.7rem;
+  border: 2px solid var(--ink);
+}
+#shareStatus[data-status="sent"] {
+  background: var(--leaf);
+}
+#shareStatus:is([data-status="failed"], [data-status="email"]) {
+  background: #ffd1b3;
+}
+#share .share-phones {
+  background: var(--sun);
+  border-left: 3px solid var(--ink);
+  text-align: center;
+}
+#shareQr svg {
+  display: block;
+  width: min(100%, 50vh);
+  margin: 0.8rem auto 0;
+}
+.share-phones strong {
+  font: 900 1.4rem/1.2 var(--display);
+}
+#shareCode {
+  letter-spacing: 0.12em;
+}
+#epilogueNav {
+  gap: 0.9em;
+}
+#epilogueShare {
+  font-size: 1.05em;
+}
+@media (max-width: 800px) {
+  #share[open] {
+    display: block;
+  }
+  #share .share-phones {
+    border: 0;
+  }
+}

@@ -2,6 +2,8 @@
 
 The introduction to the game is at the root (`home.html`, `home.css`, `home.js`). The cards are in `cards/`, where players look up the assembly cards on their phones, by number or by word, in English, Catalan or Spanish. It shows what the projected card shows, with an explanation, arguments on both sides, the gaps between the game and real life, and links to sources.
 
+The form for comments is in `feedback/` (`feedback.html`, `feedback.css`, `feedback.js`). The QR code of a finished game opens it. See `../feedback/README.md`.
+
 ## Build
 
 ```bash

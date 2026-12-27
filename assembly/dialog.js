@@ -1,6 +1,6 @@
 "use strict";
-// Everything that opens over the page: questions before a decision, the QR
-// code of the card website and the result of a vote. app.js loads after this file and shares its state and
+// What opens over the page: questions before a decision, the QR code of the
+// card website and the result of a vote. share.js adds the panel of a finished game. app.js loads after this file and shares its state and
 // language. All use a native modal, so the page behind cannot be operated.
 const modalOpen = () => !!document.querySelector("dialog[open]");
 // Shortcuts of the page, slides and results listen on the document. Stop keys
@@ -10,9 +10,12 @@ let modalClosedAt = 0;
 document.addEventListener(
   "keydown",
   (e) => {
-    if (e.repeat && e.key === "Enter") e.preventDefault();
+    const typing = e.target.matches?.("input,textarea");
+    if (e.repeat && e.key === "Enter" && !typing) e.preventDefault();
     if (!modalOpen()) return;
     e.stopPropagation();
+    // A held Backspace or arrow is normal in a text field.
+    if (typing) return;
     if (e.repeat && e.key !== "Tab") e.preventDefault();
     else verdict.key(e);
   },
