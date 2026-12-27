@@ -135,6 +135,7 @@ const $ = (id) => document.getElementById(id),
           "'": "&#39;",
         })[c],
     );
+share.adopt();
 // A saved session takes seconds to recalculate. The start form would look like
 // a new game, and starting one would overwrite the saved session.
 $("setup").hidden = !!session;
@@ -157,6 +158,7 @@ function localise() {
   year.render();
   recap.render();
   epilogue.render();
+  share.render();
   render();
 }
 // The backend reports problems in English.
@@ -417,6 +419,7 @@ function render() {
     const question = document.createElement("h2");
     question.textContent = tr(recap.TEXT.question);
     $("ending").append(question, epilogue.button());
+    if (share.available()) $("ending").append(" ", share.button());
   }
 }
 $("start").onclick = async () => {
@@ -429,7 +432,7 @@ $("start").onclick = async () => {
     }
     return order;
   }
-  session = { tables, order: shuffle(), agendaOrder: shuffle(), history: [] };
+  session = { ...share.start(), tables, order: shuffle(), agendaOrder: shuffle(), history: [] };
   draft = asDraft();
   if (await update()) year.open();
 };
@@ -456,6 +459,7 @@ $("advance").onclick = async () => {
     proposal: draft.proposal,
     votes: Array.from({ length: session.tables }, (_, i) => !!draft.votes[i]),
     keep: kept(),
+    at: new Date().toISOString(),
   };
   if (!planPasses()) decision.rankings = rankings();
   session.history.push(decision);
@@ -518,6 +522,7 @@ $("new").onclick = async () => {
   ) {
     localStorage.removeItem("qe-session");
     localStorage.removeItem("qe-replay");
+    localStorage.removeItem(share.STORE);
     location.reload();
   }
 };
@@ -594,6 +599,7 @@ Promise.all(
     year.setup();
     recap.setup();
     epilogue.setup();
+    share.setup();
     localise();
     if (session) update();
     else intro.open();

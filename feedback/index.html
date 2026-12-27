@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Feedback · AlmostHalfEarth</title>
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../cards/site.css" />
+    <link rel="stylesheet" href="../home.css" />
+    <link rel="stylesheet" href="feedback.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../"><i></i>AlmostHalfEarth</a>
+      <nav id="langs">
+        <button type="button" lang="ca" aria-label="Català">CA</button>
+        <button type="button" lang="es" aria-label="Castellano">ES</button>
+        <button type="button" lang="en" aria-label="English">EN</button>
+      </nav>
+    </header>
+    <main>
+      <h1 data-t="title"></h1>
+      <p id="closed" class="lead" data-t="closed" hidden></p>
+      <form id="form" novalidate>
+        <p class="lead" data-t="lead"></p>
+        <fieldset>
+          <legend data-t="type"></legend>
+          <label><input type="radio" name="type" value="comment" checked /><span data-t="comment"></span></label>
+          <label><input type="radio" name="type" value="bug" /><span data-t="bug"></span></label>
+          <label><input type="radio" name="type" value="suggestion" /><span data-t="suggestion"></span></label>
+        </fieldset>
+        <label><span id="prompt"></span><textarea id="comments" maxlength="5000" rows="6"></textarea></label>
+        <label><span data-t="contact"></span><input id="contact" type="email" maxlength="200" autocomplete="email" /></label>
+        <label><span data-t="code"></span><input id="code" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" /></label>
+        <!-- People do not see this field. Robots fill it in. Its name means nothing, so
+             that browsers do not fill it in too. -->
+        <label class="trap" aria-hidden="true">Extra<input id="extra" tabindex="-1" autocomplete="off" /></label>
+        <button id="send" class="button"></button>
+        <p id="status" role="status"></p>
+        <p class="privacy" data-t="privacy"></p>
+      </form>
+      <section id="done" hidden>
+        <p class="lead" data-t="sent"></p>
+        <button id="again" type="button" class="button plain" data-t="again"></button>
+      </section>
+      <details id="saved">
+        <summary data-t="saved"></summary>
+        <p data-t="savedText"></p>
+        <input id="file" type="file" accept=".json,application/json" />
+        <p id="fileStatus" role="status"></p>
+      </details>
+    </main>
+    <script src="config.js"></script>
+    <script src="send.js"></script>
+    <script src="feedback.js"></script>
+  </body>
+</html>
