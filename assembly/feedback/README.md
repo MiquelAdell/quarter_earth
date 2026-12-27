@@ -1,6 +1,6 @@
 # Feedback
 
-`Code.gs` receives finished games and comments, and saves them in a private Google spreadsheet. It has two tabs, `Games` and `Comments`, joined by the code of the game. Once a day it emails the owner if something arrived, and deletes email addresses older than 12 months.
+`Code.gs` receives finished games and comments, and saves them in a private Google spreadsheet. It has two tabs, `Games` and `Comments`, joined by the code of the game. Once a day it emails the owner if something arrived, and deletes email addresses after 360 days.
 
 ## Install
 

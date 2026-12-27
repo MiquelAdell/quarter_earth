@@ -123,7 +123,7 @@ describe("the script", () => {
     const script = fakeScript();
     send(script, comment({ contact: "old" }));
     send(script, comment({ contact: "new", submission: SECOND }));
-    script.sheet("Comments").rows[1][0] = new Date(Date.now() - 366 * 86400000);
+    script.sheet("Comments").rows[1][0] = new Date(Date.now() - 361 * 86400000);
     script.daily();
     script.daily();
     assert.deepEqual(script.read("Comments").map((row) => row.Contact), ["", "new"]);

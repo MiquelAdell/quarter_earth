@@ -113,7 +113,7 @@ After round 5, the last slide and the page offer "Share your game". The panel se
 
 GitHub Pages cannot receive anything, so both send to a Google Apps Script, which saves them in a private spreadsheet. `feedbackUrl` in config.json holds its address. **While it is empty, the game hides the panel, the guide does not mention it** and the page says that it is not open yet. `feedback/README.md` explains the installation and the tests.
 
-`qr.js` draws the code without a connection. An address over 42 bytes does not fit. `send.js` holds the privacy note for the panel and the page. The script deletes email addresses after 12 months, as the note promises, so change both together.
+`qr.js` draws the code without a connection. An address over 42 bytes does not fit. `send.js` holds the privacy note for the panel and the page. The script deletes email addresses after 360 days, because the note promises 12 months at most, so change both together.
 
 ## Browser version
 

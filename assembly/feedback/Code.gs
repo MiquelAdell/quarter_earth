@@ -6,7 +6,8 @@
  * @OnlyCurrentDoc
  */
 const LIMITS = { body: 40000, comments: 5000, line: 200 };
-const KEEP_CONTACT_DAYS = 365;
+// The privacy note promises 12 months at most, and the check runs once a day.
+const KEEP_CONTACT_DAYS = 360;
 const TYPES = ["comment", "bug", "suggestion"];
 const SUBMISSION = "Submission";
 const HEADERS = {
