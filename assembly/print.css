@@ -260,66 +260,52 @@ article:not(.project):nth-child(4n + 3) {
 article:not(.project):nth-child(4n + 4) {
   border-top-color: #6ccdf9;
 }
-/* Name tags: a coloured band to read, a white field that looks handwritten. */
+article.region:not(.project):not(.write) {
+  border-top: 3mm solid var(--paper);
+}
+/* Name tags: a coloured band to read, a white field to write the name. */
 .tags {
   grid-template-columns: repeat(2, 88mm);
-}
-.tag {
-  --tag: #6ccdf9;
-}
-.tag.president {
-  --tag: #ff7152;
-}
-.tag.agenda {
-  --tag: #ffbf26;
 }
 article.tag:not(.project):not(.write) {
   display: flex;
   flex-direction: column;
-  height: 60mm;
-  padding: 0 0 4mm;
+  height: 47mm;
+  padding: 0 0 3mm;
   border: 0.25mm solid #102641;
   border-radius: 4mm;
-  background: var(--tag);
+  background: var(--paper);
   text-align: center;
   overflow: hidden;
 }
 .tag header {
-  padding: 2.5mm 4mm 2mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1mm;
+  height: 15mm;
   color: #102641;
 }
 .tag header strong {
-  display: block;
   font:
-    900 25pt/1 "Avenir Next Condensed",
+    900 21pt/1 "Avenir Next Condensed",
     "Arial Narrow",
     sans-serif;
-  letter-spacing: 1.5mm;
-  /* Balances the space after the last letter. */
-  text-indent: 1.5mm;
+  letter-spacing: 0.5mm;
 }
 .tag header span {
   font:
     700 12pt/1.1 Arial,
     sans-serif;
 }
-article.tag:not(.project) h3 {
+.tag div {
   flex: 1;
-  display: grid;
-  place-items: center;
-  margin: 0;
-  padding: 0 4mm;
   background: white;
-  font:
-    400 23pt/1.1 "Marker Felt",
-    "Segoe Print",
-    "Comic Sans MS",
-    cursive;
 }
 .press article.tag:not(.project):not(.write) {
   border: 0;
   border-radius: 0;
-  box-shadow: 0 0 0 3mm var(--tag);
+  box-shadow: 0 0 0 3mm var(--paper);
 }
 .press .tags {
   gap: 6mm;

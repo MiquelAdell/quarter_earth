@@ -154,35 +154,23 @@ SUPPLEMENT = {
     },
 }
 
-# Name tags. The first line is printed, the second looks handwritten.
-# The regions follow the order of region_names.
+# Colour classes of poster.css, in the order of region_names. The introduction
+# uses the same ones, and test_game.py compares them.
+REGION_COLOURS = ["ene", "bio", "cit", "foo", "soc"]
+
+# Name tags. The role is printed and the person writes their name below.
 TAGS = {
     "en": {
         "title": "Name tags",
-        "hello": "HELLO",
-        "represent": "I represent",
-        "hold": "I hold",
-        "agenda": "the agenda",
-        "president": "the presidency",
-        "regions": ["the {}"] * 5,
+        "representative": "REPRESENTATIVE",
     },
     "ca": {
         "title": "Etiquetes",
-        "hello": "HOLA",
-        "represent": "represento",
-        "hold": "tinc",
-        "agenda": "l’agenda",
-        "president": "la presidència",
-        "regions": ["la {}", "la {}", "l’{}", "la {}", "les {}"],
+        "representative": "REPRESENTANT",
     },
     "es": {
         "title": "Etiquetas",
-        "hello": "HOLA",
-        "represent": "represento a",
-        "hold": "tengo",
-        "agenda": "la agenda",
-        "president": "la presidencia",
-        "regions": ["la {}", "la {}", "la {}", "la {}", "las {}"],
+        "representative": "REPRESENTANTE",
     },
 }
 
@@ -280,9 +268,12 @@ def render(lang, press=False, bw=False):
             c["regions"],
             grid(
                 [
-                    f'<article class="region"><h3>{esc(name)}</h3><p>{esc(desc)}</p>{mandate(region)}</article>'
-                    for name, desc, region in zip(
-                        c["region_names"], c["region_text"], terms["regions"]
+                    f'<article class="region {colour}"><h3>{esc(name)}</h3><p>{esc(desc)}</p>{mandate(region)}</article>'
+                    for name, desc, region, colour in zip(
+                        c["region_names"],
+                        c["region_text"],
+                        terms["regions"],
+                        REGION_COLOURS,
                     )
                 ]
             )
@@ -322,10 +313,10 @@ def render(lang, press=False, bw=False):
     )
     tags = TAGS[lang]
 
-    def tag(kind, line, name):
+    def tag(region, colour):
         return (
-            f'<article class="tag {kind}"><header><strong>{esc(tags["hello"])}</strong>'
-            f"<span>{esc(line)}</span></header><h3>{esc(name)}</h3></article>"
+            f'<article class="tag {colour}"><header><strong>{esc(tags["representative"])}</strong>'
+            f"<span>{esc(region)}</span></header><div></div></article>"
         )
 
     out.append(
@@ -333,12 +324,8 @@ def render(lang, press=False, bw=False):
             tags["title"],
             '<div class="grid tags">'
             + "".join(
-                [
-                    tag("representative", tags["represent"], article.format(name))
-                    for article, name in zip(tags["regions"], c["region_names"])
-                ]
-                + [tag("president", tags["hold"], tags["president"])]
-                + [tag("agenda", tags["hold"], tags["agenda"])] * 2
+                tag(region, colour) * 2
+                for region, colour in zip(c["region_names"], REGION_COLOURS)
             )
             + "</div>",
         )
