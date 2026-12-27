@@ -10,7 +10,7 @@ from audit import REFERENCE
 from guide import CONFIG as GUIDE_CONFIG
 from guide import GUIDE, LANGS, PRINTING, render_guide, render_printing
 from print import CONFIG as PRINT_CONFIG
-from print import COPY, MANDATE, render
+from print import COPY, MANDATE, REGION_COLOURS, render
 from server import CARDS, MANDATES, session, simulate, allocation, mandates, effects, recap
 from server import ENGINE, HERE, allocate, available, contingency, passes, preview, schedule
 
@@ -432,6 +432,8 @@ class Guides(unittest.TestCase):
             if f'"{text}"' not in slides
         ]
         self.assertEqual(missing, [])
+        regions = slides.split("const MINISTRIES")[0]
+        self.assertEqual(re.findall(r'art: \["(\w+)"', regions), REGION_COLOURS)
 
     def test_config_gates_regional_mandates(self):
         for shown in (False, True):
@@ -455,7 +457,7 @@ class Guides(unittest.TestCase):
             self.assertEqual(len(pages), 12)
             marks = {
                 "1–7": 'class="project ',
-                "8": 'class="region"',
+                "8": 'class="region ',
                 "9": 'class="square"',
                 "10": 'class="reference"',
                 "11": 'class="write"',

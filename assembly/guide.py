@@ -757,7 +757,7 @@ PRINTING = {
                             ["9", "Ministries", "One per table"],
                             ["10", "Table reference", "One per table"],
                             ["11", "Personal objectives", "One card per person. Six cards per sheet."],
-                            ["12", "Name tags", "One sheet"],
+                            ["12", "Name tags", "Three sheets"],
                         ],
                     ),
                 ],
@@ -768,8 +768,7 @@ PRINTING = {
                 [
                     [
                         "Project cards: cut along the borders and sort each set by number.",
-                        "Each table gets: the representative tag of its region. Whoever represents the region wears it that round.",
-                        "The assembly gets: one presidency tag and two agenda tags. Pass them on when the app names other regions.",
+                        "Each table gets: its region’s six representative tags, one per round and a spare. Each round, whoever represents the region writes their name on one and wears it.",
                     ],
                 ],
             ),
@@ -805,7 +804,7 @@ PRINTING = {
                             ["9", "Ministeris", "Una per taula"],
                             ["10", "Referència de taula", "Una per taula"],
                             ["11", "Objectius personals", "Una targeta per persona. Sis targetes per full."],
-                            ["12", "Etiquetes", "Un full"],
+                            ["12", "Etiquetes", "Tres fulls"],
                         ],
                     ),
                 ],
@@ -816,8 +815,7 @@ PRINTING = {
                 [
                     [
                         "Cartes de projectes: retalleu-les per les vores i ordeneu cada joc per número.",
-                        "Cada taula rep: l’etiqueta de representant de la seva regió. La porta qui la representa a cada ronda.",
-                        "L’assemblea rep: una etiqueta de presidència i dues d’agenda. Passeu-les quan l’aplicació anomeni altres regions.",
+                        "Cada taula rep: les sis etiquetes de representant de la seva regió, una per ronda i una de recanvi. A cada ronda, qui la representa n’omple una amb el seu nom i se la posa.",
                     ],
                 ],
             ),
@@ -853,7 +851,7 @@ PRINTING = {
                             ["9", "Ministerios", "Una por mesa"],
                             ["10", "Referencia de mesa", "Una por mesa"],
                             ["11", "Objetivos personales", "Una tarjeta por persona. Seis tarjetas por hoja."],
-                            ["12", "Etiquetas", "Una hoja"],
+                            ["12", "Etiquetas", "Tres hojas"],
                         ],
                     ),
                 ],
@@ -864,8 +862,7 @@ PRINTING = {
                 [
                     [
                         "Cartas de proyectos: recortadlas por los bordes y ordenad cada juego por número.",
-                        "Cada mesa recibe: la etiqueta de representante de su región. La lleva quien la representa en cada ronda.",
-                        "La asamblea recibe: una etiqueta de presidencia y dos de agenda. Pasadlas cuando la aplicación nombre otras regiones.",
+                        "Cada mesa recibe: las seis etiquetas de representante de su región, una por ronda y una de repuesto. En cada ronda, quien la representa escribe su nombre en una y se la pone.",
                     ],
                 ],
             ),
