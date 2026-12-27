@@ -13,9 +13,9 @@ const share = (() => {
   const TEXT = {
     open: ["Share your game", "Compartiu la partida", "Compartid la partida"],
     lead: [
-      "Send the decisions and results of this game to the person who makes it, with any comments.",
-      "Envieu les decisions i els resultats d’aquesta partida a qui fa el joc, amb els comentaris que vulgueu.",
-      "Enviad las decisiones y los resultados de esta partida a quien hace el juego, con los comentarios que queráis.",
+      "Send your decisions and results to help improve the game. You can add comments too.",
+      "Envieu les vostres decisions i els resultats per ajudar a millorar el joc. També hi podeu afegir comentaris.",
+      "Enviad vuestras decisiones y los resultados para ayudar a mejorar el juego. También podéis añadir comentarios.",
     ],
     comments: [
       "Comments, bugs and suggestions",
@@ -23,20 +23,20 @@ const share = (() => {
       "Comentarios, errores y sugerencias",
     ],
     hint: [
-      "What worked? What was confusing or broken? What would you change?",
-      "Què ha funcionat? Què ha estat confús o ha fallat? Què canviaríeu?",
-      "¿Qué ha funcionado? ¿Qué ha sido confuso o ha fallado? ¿Qué cambiaríais?",
+      "What worked well? What was confusing or went wrong? What would you change?",
+      "Què ha anat bé? Què no s’ha entès o ha fallat? Què canviaríeu?",
+      "¿Qué ha ido bien? ¿Qué no se ha entendido o ha fallado? ¿Qué cambiaríais?",
     ],
     group: ["Group", "Grup", "Grupo"],
     place: ["Town or city", "Població", "Población"],
     players: ["Number of players", "Nombre de participants", "Número de participantes"],
     contact: ["Email, if you want a reply", "Correu, si voleu resposta", "Correo, si queréis respuesta"],
     optional: [
-      "Every field is optional. The room can see this screen.",
-      "Tots els camps són opcionals. Tota la sala veu aquesta pantalla.",
-      "Todos los campos son opcionales. Toda la sala ve esta pantalla.",
+      "Every field is optional. Remember that the whole room can see this screen.",
+      "Tots els camps són opcionals. Recordeu que tota la sala veu aquesta pantalla.",
+      "Todos los campos son opcionales. Recordad que toda la sala ve esta pantalla.",
     ],
-    included: ["See everything that is sent", "Mireu tot el que s’envia", "Ver todo lo que se envía"],
+    included: ["See what will be sent", "Vegeu què s’enviarà", "Ver qué se enviará"],
     send: ["Send", "Envia", "Enviar"],
     save: ["Save as a file", "Desa en un fitxer", "Guardar en un archivo"],
     close: ["Close", "Tanca", "Cerrar"],
@@ -62,9 +62,9 @@ const share = (() => {
       "Comentad desde el móvil",
     ],
     phonesText: [
-      "Anyone can add a comment, report a bug or suggest a change. Only the person who makes the game sees it.",
-      "Tothom pot afegir un comentari, avisar d’un error o proposar un canvi. Només ho veu qui fa el joc.",
-      "Cualquiera puede añadir un comentario, avisar de un error o proponer un cambio. Solo lo ve quien hace el juego.",
+      "Anyone can add a comment, report a bug or suggest a change. Comments are not published.",
+      "Tothom pot afegir un comentari, avisar d’un error o proposar un canvi. Els comentaris no es publiquen.",
+      "Cualquiera puede añadir un comentario, avisar de un error o proponer un cambio. Los comentarios no se publican.",
     ],
     code: ["Game code", "Codi de la partida", "Código de la partida"],
   };

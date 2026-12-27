@@ -5,16 +5,16 @@ const LANGS = ["en", "ca", "es"];
 const TEXT = {
   title: ["What did you think?", "Què us ha semblat?", "¿Qué os ha parecido?"],
   lead: [
-    "Tell us how the game went, what went wrong or what you would change.",
-    "Expliqueu-nos com ha anat la partida, què ha fallat o què canviaríeu.",
-    "Contadnos cómo ha ido la partida, qué ha fallado o qué cambiaríais.",
+    "How did the game go? Did anything go wrong? What would you change?",
+    "Com ha anat la partida? Ha fallat res? Què canviaríeu?",
+    "¿Cómo ha ido la partida? ¿Ha fallado algo? ¿Qué cambiaríais?",
   ],
   closed: [
     "This form is not open yet.",
     "Aquest formulari encara no està obert.",
     "Este formulario todavía no está abierto.",
   ],
-  type: ["What is it?", "Què és?", "¿Qué es?"],
+  type: ["Type of message", "Tipus de missatge", "Tipo de mensaje"],
   comment: ["Comment", "Comentari", "Comentario"],
   bug: ["Bug", "Error", "Error"],
   suggestion: ["Suggestion", "Suggeriment", "Sugerencia"],
@@ -35,7 +35,7 @@ const TEXT = {
   sending: ["Sending…", "S’està enviant…", "Enviando…"],
   sent: ["Sent. Thank you!", "Enviat. Moltes gràcies!", "Enviado. ¡Muchas gracias!"],
   again: ["Send another", "Envia’n un altre", "Enviar otro"],
-  empty: ["Write something first.", "Escriviu alguna cosa abans.", "Escribid algo antes."],
+  empty: ["Write your message before sending it.", "Escriviu el missatge abans d’enviar-lo.", "Escribid el mensaje antes de enviarlo."],
   email: ["Check the email address.", "Reviseu l’adreça de correu.", "Revisad la dirección de correo."],
   wrongCode: [
     "The game code has seven letters or numbers. You can also leave it empty.",
@@ -50,9 +50,9 @@ const TEXT = {
   privacy: sending.PRIVACY,
   saved: ["Send a saved game", "Envieu una partida desada", "Enviad una partida guardada"],
   savedText: [
-    "If the game could not be sent and you saved it as a file, choose the file here. It is sent at once.",
-    "Si la partida no es va poder enviar i la vau desar en un fitxer, trieu-lo aquí. S’envia de seguida.",
-    "Si la partida no se pudo enviar y la guardasteis en un archivo, elegidlo aquí. Se envía enseguida.",
+    "If the game could not be sent and you saved it as a file, choose the file here. It will be sent straight away.",
+    "Si la partida no es va poder enviar i la vau desar en un fitxer, trieu-lo aquí. S’enviarà de seguida.",
+    "Si la partida no se pudo enviar y la guardasteis en un archivo, elegidlo aquí. Se enviará enseguida.",
   ],
   wrongFile: [
     "This is not a saved game.",

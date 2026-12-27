@@ -4,9 +4,9 @@
 const sending = (() => {
   const TIMEOUT_MS = 30000;
   const PRIVACY = [
-    "Miquel Adell, who makes this game, receives what you send and uses it to review how games went and to improve the game. It is stored in a private Google spreadsheet. Email addresses are deleted after 12 months, and the rest is kept until you ask to have it deleted. To do that, write through almosthalf.earth/feedback and give the game code.",
-    "Miquel Adell, que fa aquest joc, rep el que envieu i ho fa servir per revisar com han anat les partides i millorar el joc. Es desa en un full de càlcul privat de Google. Les adreces de correu s’esborren al cap de 12 mesos, i la resta es conserva fins que demaneu que s’esborri. Per fer-ho, escriviu a almosthalf.earth/feedback i indiqueu el codi de la partida.",
-    "Miquel Adell, que hace este juego, recibe lo que enviáis y lo usa para revisar cómo han ido las partidas y mejorar el juego. Se guarda en una hoja de cálculo privada de Google. Las direcciones de correo se borran a los 12 meses, y el resto se conserva hasta que pidáis que se borre. Para hacerlo, escribid en almosthalf.earth/feedback e indicad el código de la partida.",
+    "What you send comes to me, Miquel Adell. I adapted this game, and I use what you send to see how games went and to improve it. I keep it in a private Google spreadsheet. I delete email addresses after 12 months and keep the rest until you ask me to delete it. To ask, write to me at almosthalf.earth/feedback and include the game code.",
+    "El que envieu m’arriba a mi, Miquel Adell, que he adaptat aquest joc. Em serveix per veure com han anat les partides i per millorar el joc. Ho guardo en un full de càlcul privat de Google. Esborro les adreces de correu al cap de 12 mesos i conservo la resta fins que em demaneu que l’esborri. Per demanar-m’ho, escriviu-me a almosthalf.earth/feedback i poseu-hi el codi de la partida.",
+    "Lo que enviáis me llega a mí, Miquel Adell, que he adaptado este juego. Me sirve para ver cómo han ido las partidas y para mejorar el juego. Lo guardo en una hoja de cálculo privada de Google. Borro las direcciones de correo a los 12 meses y conservo el resto hasta que me pidáis que lo borre. Para pedírmelo, escribidme en almosthalf.earth/feedback e incluid el código de la partida.",
   ];
 
   /**
