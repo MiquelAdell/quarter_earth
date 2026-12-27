@@ -452,15 +452,14 @@ class Guides(unittest.TestCase):
     def test_printing_pages_match_kit(self):
         for lang in LANGS:
             pages = re.findall(r"<section>.*?</section>", render(lang), re.S)
-            self.assertEqual(len(pages), 13)
+            self.assertEqual(len(pages), 12)
             marks = {
                 "1–7": 'class="project ',
                 "8": 'class="region"',
                 "9": 'class="square"',
                 "10": 'class="reference"',
                 "11": 'class="write"',
-                "12": 'class="marker"',
-                "13": 'class="marker"',
+                "12": 'class="tag ',
             }
             copies = dict((k, blocks) for k, _, blocks in PRINTING[lang]["sections"])
             rows = [row[0] for row in copies["copies"][0][1][1:]]

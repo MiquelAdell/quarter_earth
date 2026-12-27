@@ -21,11 +21,6 @@ COPY = {
         "roles": "Ministry cards",
         "objective": "Personal objective",
         "prompt": "What outcome would make this assembly a success? What are you unwilling to sacrifice? Keep this private until the debrief.",
-        "yes": "YES",
-        "no": "NO",
-        "agenda": "AGENDA",
-        "president": "PRESIDENT",
-        "representative": "REPRESENTATIVE",
         "region_names": [
             "Industrial Federation",
             "Equatorial Union",
@@ -65,11 +60,6 @@ COPY = {
         "roles": "Ministeris",
         "objective": "Objectiu personal",
         "prompt": "Quin resultat faria que aquesta assemblea fos un èxit? Què no sacrificaries? Guarda-ho en secret fins al debat final.",
-        "yes": "SÍ",
-        "no": "NO",
-        "agenda": "AGENDA",
-        "president": "PRESIDÈNCIA",
-        "representative": "REPRESENTANT",
         "region_names": [
             "Federació Industrial",
             "Unió Equatorial",
@@ -109,11 +99,6 @@ COPY = {
         "roles": "Ministerios",
         "objective": "Objetivo personal",
         "prompt": "¿Qué resultado haría que esta asamblea fuera un éxito? ¿Qué no sacrificarías? Guárdalo en secreto hasta el debate final.",
-        "yes": "SÍ",
-        "no": "NO",
-        "agenda": "AGENDA",
-        "president": "PRESIDENCIA",
-        "representative": "REPRESENTANTE",
         "region_names": [
             "Federación Industrial",
             "Unión Ecuatorial",
@@ -152,7 +137,6 @@ SUPPLEMENT = {
         "research_text": "What research will this future need? When will it produce results?",
         "industry": "Industry",
         "industry_text": "What production will this future need? What resources and workers does it require?",
-        "capital_token": "POLITICAL CAPITAL",
     },
     "ca": {
         "reference": "Referència de taula",
@@ -160,7 +144,6 @@ SUPPLEMENT = {
         "research_text": "Quina recerca necessita aquest futur? Quan donarà resultats?",
         "industry": "Indústria",
         "industry_text": "Quina producció necessita aquest futur? Quins recursos i quina mà d’obra calen?",
-        "capital_token": "CAPITAL POLÍTIC",
     },
     "es": {
         "reference": "Referencia de mesa",
@@ -168,7 +151,38 @@ SUPPLEMENT = {
         "research_text": "¿Qué investigación necesita este futuro? ¿Cuándo dará resultados?",
         "industry": "Industria",
         "industry_text": "¿Qué producción necesita este futuro? ¿Qué recursos y mano de obra hacen falta?",
-        "capital_token": "CAPITAL POLÍTICO",
+    },
+}
+
+# Name tags. The first line is printed, the second looks handwritten.
+# The regions follow the order of region_names.
+TAGS = {
+    "en": {
+        "title": "Name tags",
+        "hello": "HELLO",
+        "represent": "I represent",
+        "hold": "I hold",
+        "agenda": "the agenda",
+        "president": "the presidency",
+        "regions": ["the {}"] * 5,
+    },
+    "ca": {
+        "title": "Etiquetes",
+        "hello": "HOLA",
+        "represent": "represento",
+        "hold": "tinc",
+        "agenda": "l’agenda",
+        "president": "la presidència",
+        "regions": ["la {}", "la {}", "l’{}", "la {}", "les {}"],
+    },
+    "es": {
+        "title": "Etiquetas",
+        "hello": "HOLA",
+        "represent": "represento a",
+        "hold": "tengo",
+        "agenda": "la agenda",
+        "president": "la presidencia",
+        "regions": ["la {}", "la {}", "la {}", "la {}", "las {}"],
     },
 }
 
@@ -306,28 +320,27 @@ def render(lang, press=False, bw=False):
             c["objective"], grid([card(c["objective"], c["prompt"], kind="write")] * 6)
         )
     )
-    out.append(
-        page(
-            c["title"],
-            grid(
-                [
-                    card(c[k], "", kind="marker")
-                    for k in ("yes", "no", "agenda", "president", "representative")
-                    for _ in range(5)
-                ]
-            ),
+    tags = TAGS[lang]
+
+    def tag(kind, line, name):
+        return (
+            f'<article class="tag {kind}"><header><strong>{esc(tags["hello"])}</strong>'
+            f"<span>{esc(line)}</span></header><h3>{esc(name)}</h3></article>"
         )
-    )
+
     out.append(
         page(
-            extra["capital_token"],
-            grid(
+            tags["title"],
+            '<div class="grid tags">'
+            + "".join(
                 [
-                    card(str(v), "", kind="marker")
-                    for v in (5, 10, 20, 50)
-                    for _ in range(6)
+                    tag("representative", tags["represent"], article.format(name))
+                    for article, name in zip(tags["regions"], c["region_names"])
                 ]
-            ),
+                + [tag("president", tags["hold"], tags["president"])]
+                + [tag("agenda", tags["hold"], tags["agenda"])] * 2
+            )
+            + "</div>",
         )
     )
     style = (HERE / "poster.css").read_text() + (HERE / "print.css").read_text()

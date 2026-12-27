@@ -39,3 +39,10 @@
 .bw .poster::after {
   display: none;
 }
+.bw article.tag:not(.project):not(.write) {
+  background: #000;
+  border: 0.25mm solid #000;
+}
+.bw .tag header * {
+  color: #fff !important;
+}
