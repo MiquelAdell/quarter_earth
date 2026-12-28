@@ -19,6 +19,7 @@ COPY = {
         "requires": "Requires project",
         "regions": "Regional briefs",
         "roles": "Ministry cards",
+        "role": "Ministry",
         "objective": "Personal objective",
         "prompt": "What outcome would make this assembly a success? What are you unwilling to sacrifice? Keep this private until the debrief.",
         "region_names": [
@@ -58,6 +59,7 @@ COPY = {
         "requires": "Requereix el projecte",
         "regions": "Fitxes de les regions",
         "roles": "Targetes de ministeri",
+        "role": "Ministeri",
         "objective": "Objectiu personal",
         "prompt": "Quin resultat faria que aquesta assemblea fos un èxit? Què no sacrificaries? Guarda-ho en secret fins al debat final.",
         "region_names": [
@@ -97,6 +99,7 @@ COPY = {
         "requires": "Requiere el proyecto",
         "regions": "Fichas de las regiones",
         "roles": "Tarjetas de ministerio",
+        "role": "Ministerio",
         "objective": "Objetivo personal",
         "prompt": "¿Qué resultado haría que esta asamblea fuera un éxito? ¿Qué no sacrificarías? Guárdalo en secreto hasta el debate final.",
         "region_names": [
@@ -287,10 +290,10 @@ def render(lang, press=False, bw=False):
     for group, names, descs in [
         ("roles", "role_names", "role_text"),
     ]:
-        items = [card(name, desc, c[group]) for name, desc in zip(c[names], c[descs])]
+        items = [card(name, desc, c["role"]) for name, desc in zip(c[names], c[descs])]
         if group == "roles":
             items.extend(
-                card(extra[k], extra[k + "_text"], c[group])
+                card(extra[k], extra[k + "_text"], c["role"])
                 for k in ("industry", "research")
             )
             # The printing guide uses this square to check the scale.
