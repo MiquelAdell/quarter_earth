@@ -110,9 +110,12 @@
             Keep up to two unfunded projects for the next round
           </h3>
           <div id="keep"></div>
-          <button id="advance" class="primary" data-i="advance">
-            Confirm vote and advance
-          </button>
+          <div class="advance">
+            <button id="advance" class="primary" data-i="advance" aria-describedby="blocked">
+              Confirm vote and advance
+            </button>
+            <p id="blocked" role="status"></p>
+          </div>
         </section>
         <section id="mandateSection" hidden>
           <h2 data-i="mandates">Regional mandates</h2>

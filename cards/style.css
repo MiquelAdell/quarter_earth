@@ -403,6 +403,28 @@ main {
   gap: 0.35rem;
   align-items: center;
 }
+#rankings b {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+#rankings b span {
+  padding: 0.1em 0.5em;
+  border-radius: 1em;
+  background: var(--coral);
+}
+.advance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+}
+#blocked {
+  flex: 1 1 18rem;
+  margin: 0;
+  font-weight: bold;
+}
 #rankings button {
   padding-inline: 0.2rem;
 }

@@ -1,9 +1,9 @@
 // Keeps one complete version of the game in the browser, so that it works
 // without a connection. build.py fills in the version and the files.
-const VERSION = "31244954acb8";
+const VERSION = "cc73952104ba";
 const FILES = {
  "LICENSE": "sha256-hIahDEOTzuHCU5J2nd07LWwkLW7Hko4UFO//ffsvB+8=",
- "app.js": "sha256-PqcO5at/jXjvWRhRYHaePXxHdQ8tzzhmIWzMZ4KXAhY=",
+ "app.js": "sha256-P6ro0CH/tbRyf3QfBIBOIXne7oDIyhNHyOBFDYZvOR4=",
  "backend.js": "sha256-0otBWXxlL1hVPCL/+n2mqadGEDK26X2aUn+I8t0fsJ4=",
  "browser.js": "sha256-jMe/rle3ry3pIN/9V8ppHK90LNyuzT5ehuRhvGRobrk=",
  "cards.json": "sha256-ExFlMVBTUe6W4+XWf//5XJ/WSVjea8G4h/rBLimbaCM=",
@@ -17,7 +17,7 @@ const FILES = {
  "guide-en.html": "sha256-Y5ZecgyuHuvlj4WQ4frVAB5nF5kDemPhAfbrZvF0mZs=",
  "guide-es.html": "sha256-VTOEa+nwmoCi1T3ehcALLIOGFDF3g0OaUJ3UqLHZcyQ=",
  "hector.wasm": "sha256-wwFTKYV5OcTsj9kMz/Ff1en3snCm54AbgzqK3rbdfN0=",
- "index.html": "sha256-AfPi4jW3hadphEP0ZzvNryBcWJlFiHKM0bNKkfaH/lc=",
+ "index.html": "sha256-ie8Q8VyAt8s2JXVNS6l6U1NzGNcH5w1u3AN0iATKI28=",
  "intro.css": "sha256-x9NCGynEl8Up1HUFjQ5ipAyx2QDGqZiJrelwmGh0A2g=",
  "intro.js": "sha256-NCQOq9cFXdkhrPqJhZHzBm+ayrA+fCrhoujK4nQJuew=",
  "mandates.json": "sha256-ygstydEOrL5SpjB86j3ik9GEK2gqq/fBh9Y9nXTxvmQ=",
@@ -99,7 +99,7 @@ const FILES = {
  "send.js": "sha256-00eq5lcpK9t8Lmm18KbzEjpFpkR24ms69zhjLlAdj5U=",
  "share.css": "sha256-yjVd0HF8RTnqfcTgxTzhwCaN+CdPIj6aAT6hPd/YzUA=",
  "share.js": "sha256-OnsvZ3pBlht6/7a405X16WkDfVu5f8uz6MeGzKoMxgI=",
- "style.css": "sha256-Afgs77uMaGBKeG4S6aU5X7xSYoqiH/bwdtqPGxYCLh8=",
+ "style.css": "sha256-s63LYry2hj8NByfhtoQ7Zq8qVQXlP+5MsLo1LrUsLmU=",
  "worker.js": "sha256-JSV2K3xn4daU63NclsPsp3RuxVyvl3KjkkHBgMqbJdw=",
  "year.css": "sha256-/4Q+p/wtL7WaspXVPjevWryG2PqeiBGwQbi7o8vflhk=",
  "year.js": "sha256-AUBYIgXn9+2OMOQS5A41oK6dGJygNxU4ndF1gIKdGsE="
