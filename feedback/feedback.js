@@ -27,8 +27,8 @@ const TEXT = {
   promptSuggestion: ["What would you change?", "Què canviaríeu?", "¿Qué cambiaríais?"],
   contact: [
     "Email, if you want a reply (optional)",
-    "Correu, si voleu resposta (opcional)",
-    "Correo, si queréis respuesta (opcional)",
+    "Correu electrònic, si voleu resposta (opcional)",
+    "Correo electrónico, si queréis respuesta (opcional)",
   ],
   code: ["Game code (optional)", "Codi de la partida (opcional)", "Código de la partida (opcional)"],
   send: ["Send", "Envia", "Enviar"],
@@ -48,7 +48,7 @@ const TEXT = {
     "No se ha podido enviar. El texto sigue aquí. Revisad la conexión y volved a intentarlo.",
   ],
   privacy: sending.PRIVACY,
-  saved: ["Send a saved game", "Envieu una partida desada", "Enviad una partida guardada"],
+  saved: ["Send a saved game", "Envia una partida desada", "Enviar una partida guardada"],
   savedText: [
     "If the game could not be sent and you saved it as a file, choose the file here. It will be sent straight away.",
     "Si la partida no es va poder enviar i la vau desar en un fitxer, trieu-lo aquí. S’enviarà de seguida.",

@@ -41,13 +41,13 @@
     "delay": 5,
     "name": [
       "Ban Outdoor Cats",
-      "Prohibició dels gats a l’exterior",
-      "Prohibición de gatos en el exterior"
+      "Prohibir els gats a l’exterior",
+      "Prohibir los gatos en el exterior"
     ],
     "text": [
-      "Reduces biodiversity pressure. Raises animal welfare questions.",
-      "Redueix la pressió sobre la biodiversitat. Planteja qüestions de benestar animal.",
-      "Reduce la presión sobre la biodiversidad. Plantea cuestiones de bienestar animal."
+      "Reduces biodiversity pressure.",
+      "Redueix la pressió sobre la biodiversitat.",
+      "Reduce la presión sobre la biodiversidad."
     ],
     "source": "Ban Outdoor Cats",
     "effects": [
@@ -280,9 +280,9 @@
       "Blanqueamiento de nubes"
     ],
     "text": [
-      "Lowers temperature by 0.25 °C but not CO₂. Contentedness rises. The model omits changes in rainfall and the rebound if it stops.",
-      "Redueix la temperatura 0,25 °C, però no el CO₂. Puja la satisfacció. El model omet els canvis en les pluges i el rebot si s’atura.",
-      "Reduce la temperatura 0,25 °C, pero no el CO₂. Sube la satisfacción. El modelo omite los cambios en las lluvias y el rebote si se detiene."
+      "Lowers temperature by 0.25 °C, so contentedness rises. CO₂ does not fall. The model omits changes in rainfall and the rebound if it stops.",
+      "Redueix la temperatura 0,25 °C, i per això puja la satisfacció. El CO₂ no baixa. El model omet els canvis en les pluges i el rebot si s’atura.",
+      "Reduce la temperatura 0,25 °C, y por eso sube la satisfacción. El CO₂ no baja. El modelo omite los cambios en las lluvias y el rebote si se detiene."
     ],
     "source": "Cloud Brightening",
     "effects": [
@@ -315,8 +315,8 @@
     ],
     "text": [
       "25% of electricity moves from coal to solar. Panels are quick to install, so the change starts straight away.",
-      "El 25% de l’electricitat passa del carbó a la solar. Les plaques s’instal·len de pressa i el canvi comença de seguida.",
-      "El 25% de la electricidad pasa del carbón a la solar. Las placas se instalan deprisa y el cambio empieza enseguida."
+      "El 25% de l’electricitat passa del carbó a la solar. Les plaques s’instal·len ràpidament i el canvi comença de seguida.",
+      "El 25% de la electricidad pasa del carbón a la solar. Las placas se instalan rápidamente y el cambio empieza enseguida."
     ],
     "source": "Solar Push",
     "effects": [
@@ -392,9 +392,9 @@
       "Expansión nuclear"
     ],
     "text": [
-      "Up to 15% of electricity moves from coal and gas to nuclear. The model omits waste and accidents.",
-      "Fins a un 15% de l’electricitat passa del carbó i el gas a la nuclear. El model omet residus i accidents.",
-      "Hasta un 15% de la electricidad pasa del carbón y el gas a la nuclear. El modelo omite residuos y accidentes."
+      "Up to 15% of electricity moves from coal and gas to nuclear.",
+      "Fins a un 15% de l’electricitat passa del carbó i el gas a la nuclear.",
+      "Hasta un 15% de la electricidad pasa del carbón y el gas a la nuclear."
     ],
     "source": "Nuclear Expansion",
     "effects": [
@@ -445,8 +445,8 @@
     ],
     "text": [
       "Shift crop production to organic farming, which needs more land.",
-      "Passa conreus a agricultura ecològica, que necessita més terra.",
-      "Pasa cultivos a agricultura ecológica, que necesita más tierra."
+      "Passa conreus a l’agricultura ecològica, que necessita més terra.",
+      "Pasa cultivos a la agricultura ecológica, que necesita más tierra."
     ],
     "source": "Organic Transition",
     "effects": [
@@ -563,9 +563,9 @@
       "Electrificación general"
     ],
     "text": [
-      "Shift 80% of fuel demand to electricity. If that electricity still comes from coal and gas, emissions rise. Can the grid cope?",
-      "Passa el 80% de la demanda de combustible a electricitat. Si l’electricitat encara ve del carbó i el gas, les emissions pugen. Hi haurà prou potència?",
-      "Pasa el 80% de la demanda de combustible a electricidad. Si la electricidad aún viene del carbón y el gas, las emisiones suben. ¿Bastará la red?"
+      "Shift 80% of fuel demand to electricity. Can the grid cope?",
+      "Passa el 80% de la demanda de combustible a electricitat. Hi haurà prou potència?",
+      "Pasa el 80% de la demanda de combustible a electricidad. ¿Bastará la red?"
     ],
     "source": "Mass Electrification",
     "effects": [
@@ -625,9 +625,9 @@
       "Semana laboral de 30 horas"
     ],
     "text": [
-      "Full-time work falls to 30 hours a week with the same pay. Contentedness rises and energy demand falls. Who does the work that remains?",
-      "La jornada completa baixa a 30 hores setmanals amb el mateix sou. Puja la satisfacció i baixa la demanda d’energia. Qui farà la feina que queda?",
-      "La jornada completa baja a 30 horas semanales con el mismo sueldo. Sube la satisfacción y baja la demanda de energía. ¿Quién hará el trabajo que queda?"
+      "Full-time work falls to 30 hours a week with the same pay. Contentedness rises and energy demand falls.",
+      "La jornada completa baixa a 30 hores setmanals amb el mateix sou. Puja la satisfacció i baixa la demanda d’energia.",
+      "La jornada completa baja a 30 horas semanales con el mismo sueldo. Sube la satisfacción y baja la demanda de energía."
     ],
     "source": "Rien Faire Comme une Bête",
     "effects": [
@@ -671,7 +671,7 @@
     "name": [
       "Luxury for All",
       "Luxe per a tothom",
-      "Lujo para todas las personas"
+      "Lujo para todo el mundo"
     ],
     "text": [
       "Raise contentedness and double electricity and fuel demand. Emissions soar.",
@@ -720,9 +720,9 @@
       "Captura directa de CO₂ del aire"
     ],
     "text": [
-      "Remove 1.5 Gt CO₂ a year. Requires 4,700 TWh a year. With fossil electricity it emits more than it removes.",
-      "Retira 1,5 Gt de CO₂ anuals. Consumeix 4.700 TWh anuals. Amb electricitat fòssil, emet més del que retira.",
-      "Retira 1,5 Gt de CO₂ al año. Consume 4.700 TWh anuales. Con electricidad fósil, emite más de lo que retira."
+      "Remove 1.5 Gt CO₂ a year. Takes a huge amount of electricity: 16% of what the whole world uses today.",
+      "Retira 1,5 Gt de CO₂ anuals. Gasta moltíssima electricitat: un 16% de la que avui consumeix tot el món.",
+      "Retira 1,5 Gt de CO₂ al año. Gasta muchísima electricidad: un 16% de la que hoy consume todo el mundo."
     ],
     "source": "Direct Air Capture",
     "effects": [
@@ -760,9 +760,9 @@
       "Gestión de la radiación solar"
     ],
     "text": [
-      "Cool by 0.5 °C. Contentedness rises. Solar panels and crops yield 10% less. Other risks are outside the model.",
-      "Refreda 0,5 °C. Puja la satisfacció. Les plaques solars i els conreus rendeixen un 10% menys. El model omet altres riscos.",
-      "Enfría 0,5 °C. Sube la satisfacción. Las placas solares y los cultivos rinden un 10% menos. El modelo omite otros riesgos."
+      "Cools by 0.5 °C, so contentedness rises. Solar panels and crops yield 10% less. Other risks are outside the model.",
+      "Refreda 0,5 °C, i per això puja la satisfacció. Les plaques solars i els conreus rendeixen un 10% menys. El model omet altres riscos.",
+      "Enfría 0,5 °C, y por eso sube la satisfacción. Las placas solares y los cultivos rinden un 10% menos. El modelo omite otros riesgos."
     ],
     "source": "Solar Radiation Management (SRM)",
     "effects": [
@@ -801,8 +801,8 @@
     ],
     "text": [
       "Protect coastal land, reducing biodiversity pressure and emissions.",
-      "Protegeix terra costanera i redueix la pressió sobre la biodiversitat i les emissions.",
-      "Protege tierra costera y reduce la presión sobre la biodiversidad y las emisiones."
+      "Protegeix zones costaneres i redueix la pressió sobre la biodiversitat i les emissions.",
+      "Protege zonas costeras y reduce la presión sobre la biodiversidad y las emisiones."
     ],
     "source": "Coastal Wetland Protection and Restoration",
     "effects": [
@@ -1159,9 +1159,9 @@
       "Robótica agrícola"
     ],
     "text": [
-      "Increase crop output and public contentedness through automation. What happens to jobs?",
-      "Augmenta la producció vegetal i la satisfacció mitjançant l’automatització. Què passarà amb les feines?",
-      "Aumenta la producción vegetal y la satisfacción mediante la automatización. ¿Qué pasará con los empleos?"
+      "Increase crop output and public contentedness through automation.",
+      "Augmenta la producció vegetal i la satisfacció mitjançant l’automatització.",
+      "Aumenta la producción vegetal y la satisfacción mediante la automatización."
     ],
     "source": "Agricultural Robotics",
     "effects": [
@@ -1324,8 +1324,8 @@
     ],
     "text": [
       "Reduce demand for animal products.",
-      "Redueix la demanda de productes animals.",
-      "Reduce la demanda de productos animales."
+      "Redueix la demanda de productes d’origen animal.",
+      "Reduce la demanda de productos de origen animal."
     ],
     "source": "Flexitarian",
     "effects": [
@@ -1648,8 +1648,8 @@
     ],
     "text": [
       "Build walkable and cycle-friendly cities to reduce emissions.",
-      "Construeix ciutats caminables i ciclables per reduir emissions.",
-      "Construye ciudades caminables y ciclables para reducir emisiones."
+      "Fa ciutats on és fàcil anar a peu i en bici, i així redueix les emissions.",
+      "Crea ciudades donde es fácil ir a pie y en bici, y así reduce las emisiones."
     ],
     "source": "Pedestrian and Bike-Friendly Cities",
     "effects": [
@@ -1766,14 +1766,14 @@
     "requires": [],
     "delay": 5,
     "name": [
-      "Global Demilitarization",
+      "Global Demilitarisation",
       "Desmilitarització global",
       "Desmilitarización global"
     ],
     "text": [
-      "Demilitarise globally. The model assumes contentedness improves.",
-      "Desmilitaritza el món. El model suposa que millora la satisfacció.",
-      "Desmilitariza el mundo. El modelo supone que mejora la satisfacción."
+      "Demilitarise globally. Contentedness rises.",
+      "Desmilitaritza el món. Puja la satisfacció.",
+      "Desmilitariza el mundo. Sube la satisfacción."
     ],
     "source": "Global Demilitarization",
     "effects": [
@@ -1805,9 +1805,9 @@
       "Abolir las prisiones"
     ],
     "text": [
-      "Abolish prisons. The model assumes contentedness improves.",
-      "Aboleix les presons. El model suposa que millora la satisfacció.",
-      "Suprime las prisiones. El modelo supone que mejora la satisfacción."
+      "Abolish prisons. Contentedness rises.",
+      "Aboleix les presons. Puja la satisfacció.",
+      "Suprime las prisiones. Sube la satisfacción."
     ],
     "source": "Abolish Prisons",
     "effects": [
@@ -1950,7 +1950,7 @@
     ],
     "delay": 5,
     "name": [
-      "Solar cell research",
+      "Solar Cell Research",
       "Recerca en cèl·lules solars",
       "Investigación en células solares"
     ],
@@ -2065,9 +2065,9 @@
       "Completar la red limpia"
     ],
     "text": [
-      "The last 5% of coal power and 10% of hydropower move to wind. With new batteries, solar and wind deliver 10% more.",
-      "L’últim 5% de carbó i un 10% de la hidràulica passen a l’eòlica. Amb bateries noves, la solar i l’eòlica rendeixen un 10% més.",
-      "El último 5% de carbón y un 10% de la hidráulica pasan a la eólica. Con baterías nuevas, la solar y la eólica rinden un 10% más."
+      "The last 5% of electricity from coal and 10% from hydropower move to wind. With new batteries, solar and wind deliver 10% more.",
+      "L’últim 5% de l’electricitat que ve del carbó i un 10% que ve de la hidràulica passen a l’eòlica. Amb bateries noves, la solar i l’eòlica rendeixen un 10% més.",
+      "El último 5% de la electricidad que viene del carbón y un 10% que viene de la hidráulica pasan a la eólica. Con baterías nuevas, la solar y la eólica rinden un 10% más."
     ],
     "source": "Finish the Clean Grid",
     "effects": [
@@ -2114,9 +2114,9 @@
       "Hidrógeno verde"
     ],
     "text": [
-      "25% of fuel moves from oil to hydrogen, which takes a lot of electricity to make. If that electricity still comes from coal and gas, emissions rise.",
-      "El 25% del combustible passa del petroli a l’hidrogen, que demana molta electricitat. Si l’electricitat encara ve del carbó i el gas, les emissions pugen.",
-      "El 25% del combustible pasa del petróleo al hidrógeno, que exige mucha electricidad. Si la electricidad aún viene del carbón y el gas, las emisiones suben."
+      "25% of fuel moves from oil to hydrogen, which takes a lot of electricity to make.",
+      "El 25% del combustible passa del petroli a l’hidrogen, que demana molta electricitat.",
+      "El 25% del combustible pasa del petróleo al hidrógeno, que exige mucha electricidad."
     ],
     "source": "Green Hydrogen",
     "effects": [
@@ -2150,9 +2150,9 @@
       "Carne cultivada"
     ],
     "text": [
-      "25% of animal foods are grown from cells. Frees a lot of land but uses much more electricity. With fossil electricity, emissions rise.",
-      "El 25% dels aliments animals es cultiven a partir de cèl·lules. Allibera molta terra, però gasta molta més electricitat. Amb electricitat fòssil, les emissions pugen.",
-      "El 25% de los alimentos animales se cultivan a partir de células. Libera mucha tierra, pero gasta mucha más electricidad. Con electricidad fósil, las emisiones suben."
+      "25% of animal foods are grown from cells. Frees a lot of land but uses much more electricity.",
+      "El 25% dels aliments d’origen animal es cultiven a partir de cèl·lules. Allibera molta terra, però gasta molta més electricitat.",
+      "El 25% de los alimentos de origen animal se cultivan a partir de células. Libera mucha tierra, pero gasta mucha más electricidad."
     ],
     "source": "Cultivated Meat",
     "effects": [
@@ -2232,9 +2232,9 @@
       "Ética animal en la escuela"
     ],
     "text": [
-      "Pupils discuss how we treat animals. People eat 10% less meat, dairy and eggs.",
-      "A l’escola es debat com tractem els animals. Es consumeix un 10% menys de carn, lactis i ous.",
-      "En la escuela se debate cómo tratamos a los animales. Se consume un 10% menos de carne, lácteos y huevos."
+      "Pupils discuss how we treat animals. People eat 10% less meat, dairy and eggs. Contentedness rises.",
+      "A l’escola es debat com tractem els animals. Es consumeix un 10% menys de carn, lactis i ous. Puja la satisfacció.",
+      "En la escuela se debate cómo tratamos a los animales. Se consume un 10% menos de carne, lácteos y huevos. Sube la satisfacción."
     ],
     "source": "Animal Liberationist Curriculum",
     "effects": [
