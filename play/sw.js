@@ -1,6 +1,6 @@
 // Keeps one complete version of the game in the browser, so that it works
 // without a connection. build.py fills in the version and the files.
-const VERSION = "5f8c97e64328";
+const VERSION = "31244954acb8";
 const FILES = {
  "LICENSE": "sha256-hIahDEOTzuHCU5J2nd07LWwkLW7Hko4UFO//ffsvB+8=",
  "app.js": "sha256-PqcO5at/jXjvWRhRYHaePXxHdQ8tzzhmIWzMZ4KXAhY=",
@@ -78,15 +78,15 @@ const FILES = {
  "photos/9.jpg": "sha256-KTJ74uZ5aCAMkzEHosnz8zcbTug70OPjZKvDNWQSDDg=",
  "photos/credits.html": "sha256-kUf9hz6UC/ZizJh+DJTVu6jh2ESG74q0Tu+OTk13Eco=",
  "poster.css": "sha256-03WUp+uqS6/x4ZwSGnt8Tfcq0bhH52O4YjvUSFSryBA=",
- "print/kit-ca-bw.html": "sha256-dCL+vSpNA78CjliyOx7kF/IFmZTgWmHNQB39ZTJYQiA=",
- "print/kit-ca-press.html": "sha256-tWNMgWaiPWNGIr5DmURT6hRj2PIkprhVVMjVvKTV/MA=",
- "print/kit-ca.html": "sha256-xTAJQsn3j6wxJEO5dieO0h6Y6qB95BDN8rjhRwYyu4c=",
- "print/kit-en-bw.html": "sha256-DMy5GVJ4FWAManLtIks5E+2gRrHRnLurWNUmtlyLTZg=",
- "print/kit-en-press.html": "sha256-UbIRc3EviT6MJKnYhHP9QMvLQNFmQz2UcCH3PShYm6s=",
- "print/kit-en.html": "sha256-A0xyy7tkVaOzcTPWlnb+u/mX8LheJfLeVlEXa9yhhoQ=",
- "print/kit-es-bw.html": "sha256-oRJRMWuNEq0E/bfhKl/QzxGmEjZWmNX8NTcvBHOcdTk=",
- "print/kit-es-press.html": "sha256-WSAlEioK4u/Bm6Oe7e6S2qNitO6vsSp9X5EgOoUlOmE=",
- "print/kit-es.html": "sha256-PRshqiqMLxQW7OAZXACupXU66A/0jBonQnwBHISHyB4=",
+ "print/kit-ca-bw.html": "sha256-QZzD4VMAHs9hNOFEEJ5vqJqjUfeuM1tKn52iC7EU7M8=",
+ "print/kit-ca-press.html": "sha256-ccE0cE2vdkk7PiFJN+hyOFvKPmJzkMgdW5c53LKdlus=",
+ "print/kit-ca.html": "sha256-NKSQToIBQ7TA5OsarQGGLAfzSLbXMY+H35VwI5mWa04=",
+ "print/kit-en-bw.html": "sha256-NkIKPPOrbeNLKUSqMOyEKFn+Gu3bWywNN7iwS9pRTSQ=",
+ "print/kit-en-press.html": "sha256-3618PVMtzn/vAcQisDXZ/qWM1PK7nOa0fiMEJTNPwUk=",
+ "print/kit-en.html": "sha256-nPWiqig+MeppPatYW9h1lYaf3VKDf/Ob6zMPE0LuuII=",
+ "print/kit-es-bw.html": "sha256-Yo8h1+c5eOQw5Du+45XvFYtrUABUqM2N+H930fUp5Nc=",
+ "print/kit-es-press.html": "sha256-egvbiLtHhgSEkUsTl0sMlLrjaAmtVpj7xFRs/dt/lug=",
+ "print/kit-es.html": "sha256-kNYPe0Cb9IUFmLVNnaLXstnQgd+9CZN4iWoAMmdR4Ow=",
  "print/printing-ca.html": "sha256-SJfQ7H2OAlsqKiZgsZmswrCsk7+TmWd8T36pJAcWa64=",
  "print/printing-en.html": "sha256-+Ir+nIBOBxKNmbja+my9oHMfpL7yYzeKQj8v3t2sMOA=",
  "print/printing-es.html": "sha256-HwGVy2nSn8GmzEZnLVTRZOZ2i/fcBaB2vMxA9fWxRgE=",
