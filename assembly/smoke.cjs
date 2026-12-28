@@ -525,11 +525,17 @@ const assert = require("node:assert/strict");
       /#9 .*50 PC · Industrial Federation \+ .*Emerging Republics/,
     );
     // Reordering one region changes the preview. Funded projects cannot be kept.
+    // The incomplete row and the button both say what is missing.
+    const blocked = () => p.locator("#blocked").innerText();
+    const counts = () => p.locator("#rankings b span").allInnerTexts();
+    assert.equal(await blocked(), "");
+    assert.deepEqual(await counts(), []);
     await rank(4, 0).click();
-    assert.match(
-      await p.locator("#contingency").innerText(),
-      /needed from: Emerging Republics$/,
+    assert.equal(
+      await blocked(),
+      "Projects still to choose: Emerging Republics (1)",
     );
+    assert.deepEqual(await counts(), ["2/3"]);
     await rank(4, 0).click();
     assert.equal(await rank(4, 0).locator("i").innerText(), "3");
     await p.waitForSelector("#contingency li");

@@ -697,8 +697,11 @@ function planPasses() {
 }
 const rankings = () =>
   Array.from({ length: session.tables }, (_, i) => draft.rankings[i] || []);
+// Regions that still owe projects, with how many.
 const unranked = () =>
-  regions.filter((_, i) => rankings()[i]?.length < RANKED).map(tr);
+  rankings()
+    .map((list, i) => ({ region: tr(regions[i]), missing: RANKED - list.length }))
+    .filter(({ missing }) => missing > 0);
 // The backend owns the funding rule. Null until the rankings are complete.
 function contingency() {
   if (planPasses() || unranked().length || session.history.length >= 5)
@@ -748,6 +751,12 @@ function renderRankings() {
       const line = document.createElement("div");
       const name = document.createElement("b");
       name.textContent = tr(regions[i]);
+      // Reserves can do without a full list, but a rejected plan cannot.
+      if (!planPasses() && list.length < RANKED) {
+        const count = document.createElement("span");
+        count.textContent = `${list.length}/${RANKED}`;
+        name.append(" ", count);
+      }
       line.append(
         name,
         ...state.deck.map((id) => {
@@ -774,11 +783,22 @@ function renderRankings() {
     }),
   );
 }
+// Why the round cannot be confirmed yet, shown beside the button.
+function blockedBy(invalid) {
+  if (invalid)
+    return tr([
+      "Check cost and reserves",
+      "Reviseu cost i reserves",
+      "Revisad coste y reservas",
+    ]);
+  const owed = planPasses() ? [] : unranked();
+  return owed.length
+    ? `${tr(["Projects still to choose", "Falten projectes per triar", "Faltan proyectos por elegir"])}: ${owed.map(({ region, missing }) => `${region} (${missing})`).join(", ")}`
+    : "";
+}
 function renderContingency(plan) {
-  const missing = unranked();
-  if (missing.length) {
-    $("contingency").textContent =
-      `${tr(["Three projects needed from", "Falten els tres projectes de", "Faltan los tres proyectos de"])}: ${missing.join(", ")}`;
+  if (unranked().length) {
+    $("contingency").textContent = "";
     return;
   }
   if (!plan?.result) {
@@ -823,22 +843,11 @@ function report(row) {
       ? tr(["Passed", "Aprovat", "Aprobado"])
       : tr(["Rejected", "Rebutjat", "Rechazado"]));
   const invalid = sum(draft.proposal) > state.budget || kept().length > 2;
-  if (invalid)
-    $("proposal").textContent +=
-      " · " +
-      tr([
-        "Check cost and reserves",
-        "Reviseu cost i reserves",
-        "Revisad coste y reservas",
-      ]);
+  const blocked = blockedBy(invalid);
+  if (invalid) $("proposal").textContent += " · " + blocked;
   $("proposal").classList.toggle("warn", invalid);
-  $("advance").title = invalid
-    ? tr([
-        "Check cost and reserves",
-        "Reviseu cost i reserves",
-        "Revisad coste y reservas",
-      ])
-    : "";
+  // Unchanged text is left alone, so that screen readers do not repeat it.
+  if ($("blocked").textContent !== blocked) $("blocked").textContent = blocked;
   $("advance").dataset.invalid = String(
     invalid || (!passes && !plan?.result),
   );
