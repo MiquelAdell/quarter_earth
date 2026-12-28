@@ -138,9 +138,9 @@ const intro = (() => {
       art: ["ene", 48],
       name: ["5 rounds", "5 rondes", "5 rondas"],
       text: [
-        "Each round covers five years. Choose from eight to ten projects that change the world.",
-        "Cada ronda són cinc anys. Trieu entre vuit i deu projectes que canvien el món.",
-        "Cada ronda son cinco años. Elegid entre ocho y diez proyectos que cambian el mundo.",
+        "Each round covers five years. The app offers eight to ten projects that change the world.",
+        "Cada ronda són cinc anys. L’aplicació ofereix de vuit a deu projectes que canvien el món.",
+        "Cada ronda son cinco años. La aplicación ofrece de ocho a diez proyectos que cambian el mundo.",
       ],
     },
     {
@@ -167,9 +167,9 @@ const intro = (() => {
       2,
       ["Reveal", "Presentació", "Presentación"],
       [
-        "Eight available projects.",
-        "Vuit projectes disponibles.",
-        "Ocho proyectos disponibles.",
+        "Eight to ten available projects.",
+        "De vuit a deu projectes disponibles.",
+        "De ocho a diez proyectos disponibles.",
       ],
     ],
     [
@@ -295,9 +295,9 @@ const intro = (() => {
   const story = () =>
     `<div class="intro-split">${photo(["ene", 16])}<div><strong class="intro-year">2027</strong><h2>${tr(
       [
-        "The world assembly has voted to move beyond capitalism.",
-        "L’assemblea mundial ha decidit superar el capitalisme.",
-        "La asamblea mundial ha decidido superar el capitalismo.",
+        "The world is starting to move beyond capitalism.",
+        "El món comença a superar el capitalisme.",
+        "El mundo empieza a superar el capitalismo.",
       ],
     )}</h2><p>${tr([
       "The world has already warmed by 1.5 °C. We still depend on fossil fuels, industrial farming and unequal supply chains. You can change them.",
@@ -421,7 +421,7 @@ const intro = (() => {
       "S’aprova el pla",
       "Se aprueba el plan",
     ])}</b>${tr([
-      "More than half of the regions say yes. In a 2–2 tie, the presiding region’s vote decides. If the facilitator chairs, the plan fails.",
+      "More than half of the regions say yes. In a 2–2 tie, the presiding region’s vote decides. If the facilitator presides, the plan fails.",
       "Més de la meitat de les regions voten que sí. Si hi ha empat a dos, decideix el vot de la regió que presideix. Si presideix la facilitació, el pla es rebutja.",
       "Más de la mitad de las regiones votan que sí. Si hay empate a dos, decide el voto de la región que preside. Si preside la facilitación, el plan se rechaza.",
     ])}</p><p><b>✗ ${tr([

@@ -56,8 +56,8 @@ COPY = {
         "capital": "capital polític",
         "years": "anys",
         "requires": "Requereix el projecte",
-        "regions": "Regions",
-        "roles": "Ministeris",
+        "regions": "Fitxes de les regions",
+        "roles": "Targetes de ministeri",
         "objective": "Objectiu personal",
         "prompt": "Quin resultat faria que aquesta assemblea fos un èxit? Què no sacrificaries? Guarda-ho en secret fins al debat final.",
         "region_names": [
@@ -95,8 +95,8 @@ COPY = {
         "capital": "capital político",
         "years": "años",
         "requires": "Requiere el proyecto",
-        "regions": "Regiones",
-        "roles": "Ministerios",
+        "regions": "Fichas de las regiones",
+        "roles": "Tarjetas de ministerio",
         "objective": "Objetivo personal",
         "prompt": "¿Qué resultado haría que esta asamblea fuera un éxito? ¿Qué no sacrificarías? Guárdalo en secreto hasta el debate final.",
         "region_names": [
@@ -178,17 +178,17 @@ MANDATE = {
     "en": {
         "by": "IN 2052",
         "never": "RED LINE · NEVER FUND",
-        "rules": "Mandates are public. A region fulfils its mandate if the world meets every condition in 2052 and no red-line project was ever funded, including by contingency. Red lines do not forbid a project. They show what a region would be giving up. Ask for something in return. All five mandates can be fulfilled together, but it is difficult. At four tables everyone shares the Emerging Republics’ mandate. The app tracks all five. Discuss which promises were broken and why. Nobody wins alone.",
+        "rules": "Mandates are public. A region fulfils its mandate if the world meets every condition in 2052 and no red-line project was ever funded, not even after a rejected plan. Red lines do not forbid a project. They show what a region would be giving up. Ask for something in return. All five mandates can be fulfilled together, but it is difficult. At four tables everyone shares the Emerging Republics’ mandate. The app tracks all five. Discuss which promises were broken and why. Nobody wins alone.",
     },
     "ca": {
         "by": "EL 2052",
         "never": "LÍNIA VERMELLA · NO FINANCEU",
-        "rules": "Els mandats són públics. Una regió compleix el mandat si el 2052 el món assoleix totes les condicions i mai no s’ha finançat cap projecte de la seva línia vermella, tampoc per contingència. Les línies vermelles no prohibeixen cap projecte. Mostren a què renunciaria la regió. Demaneu alguna cosa a canvi. Es poden complir tots cinc mandats alhora, però és difícil. Amb quatre taules, tothom comparteix el mandat de les Repúbliques Emergents. L’aplicació els segueix tots cinc. Debateu quines promeses s’han trencat i per què. Ningú no guanya sol.",
+        "rules": "Els mandats són públics. Una regió compleix el mandat si el 2052 el món assoleix totes les condicions i mai no s’ha finançat cap projecte de la seva línia vermella, tampoc després d’un pla rebutjat. Les línies vermelles no prohibeixen cap projecte. Mostren a què renunciaria la regió. Demaneu alguna cosa a canvi. Es poden complir tots cinc mandats alhora, però és difícil. Amb quatre taules, tothom comparteix el mandat de les Repúbliques Emergents. L’aplicació els segueix tots cinc. Debateu quines promeses s’han trencat i per què. Ningú no guanya sol.",
     },
     "es": {
         "by": "EN 2052",
         "never": "LÍNEA ROJA · NO FINANCIÉIS",
-        "rules": "Los mandatos son públicos. Una región cumple su mandato si en 2052 el mundo alcanza todas las condiciones y nunca se ha financiado ningún proyecto de su línea roja, tampoco por contingencia. Las líneas rojas no prohíben ningún proyecto. Muestran a qué renunciaría la región. Pedid algo a cambio. Se pueden cumplir los cinco mandatos a la vez, pero es difícil. Con cuatro mesas, todas comparten el mandato de las Repúblicas Emergentes. La aplicación sigue los cinco. Debatid qué promesas se han roto y por qué. Nadie gana en solitario.",
+        "rules": "Los mandatos son públicos. Una región cumple su mandato si en 2052 el mundo alcanza todas las condiciones y nunca se ha financiado ningún proyecto de su línea roja, tampoco tras un plan rechazado. Las líneas rojas no prohíben ningún proyecto. Muestran a qué renunciaría la región. Pedid algo a cambio. Se pueden cumplir los cinco mandatos a la vez, pero es difícil. Con cuatro mesas, todas comparten el mandato de las Repúblicas Emergentes. La aplicación sigue los cinco. Debatid qué promesas se han roto y por qué. Nadie gana en solitario.",
     },
 }
 

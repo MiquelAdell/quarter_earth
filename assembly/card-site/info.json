@@ -41,13 +41,8 @@
     ],
     "against": [
       "The harm varies by place. The British bird charity RSPB sees no scientific evidence that cats reduce bird numbers across the UK. Many owners also feel that a cat needs to go out.",
-      "El dany varia segons el lloc. L’entitat ornitològica britànica RSPB no veu proves científiques que els gats redueixin el nombre d’ocells al conjunt del Regne Unit. Molts propietaris també creuen que un gat necessita sortir.",
-      "El daño varía según el lugar. La organización ornitológica británica RSPB no ve pruebas científicas de que los gatos reduzcan el número de aves en el conjunto del Reino Unido. Muchos dueños también creen que un gato necesita salir."
-    ],
-    "game": [
-      "The game counts only the effect on biodiversity. The welfare of the cats is left for you to discuss.",
-      "El joc només compta l’efecte sobre la biodiversitat. El benestar dels gats queda per al vostre debat.",
-      "El juego solo cuenta el efecto sobre la biodiversidad. El bienestar de los gatos queda para vuestro debate."
+      "El dany varia segons el lloc. L’entitat ornitològica britànica RSPB no veu proves científiques que els gats redueixin el nombre d’ocells al conjunt del Regne Unit. Molta gent que té gat també creu que un gat necessita sortir.",
+      "El daño varía según el lugar. La organización ornitológica británica RSPB no ve pruebas científicas de que los gatos reduzcan el número de aves en el conjunto del Reino Unido. Mucha gente que tiene gato también cree que un gato necesita salir."
     ],
     "wikipedia": {
       "en": {
@@ -69,9 +64,9 @@
       "Aproximadamente una cuarta parte de las calorías que produce el mundo se tiran. La comida desperdiciada causa alrededor del 6% de las emisiones mundiales de gases de efecto invernadero."
     ],
     "against": [
-      "A campaign aimed at shoppers is not enough. More of these emissions come from losses in the supply chain, which need better storage, cooling and transport.",
-      "Amb una campanya adreçada als consumidors no n’hi ha prou. La major part d’aquestes emissions ve de pèrdues a la cadena de subministrament, que demanen millor emmagatzematge, refrigeració i transport.",
-      "No basta con una campaña dirigida a los consumidores. La mayor parte de estas emisiones viene de pérdidas en la cadena de suministro, que exigen mejor almacenamiento, refrigeración y transporte."
+      "A campaign aimed at shoppers is not enough. Most of these emissions come from losses in the supply chain, which need better storage, cooling and transport.",
+      "Amb una campanya adreçada a qui compra no n’hi ha prou. La major part d’aquestes emissions ve de pèrdues a la cadena de subministrament, que demanen millor emmagatzematge, refrigeració i transport.",
+      "No basta con una campaña dirigida a quien compra. La mayor parte de estas emisiones viene de pérdidas en la cadena de suministro, que exigen mejor almacenamiento, refrigeración y transporte."
     ],
     "wikipedia": {
       "en": {
@@ -98,8 +93,8 @@
   "4": {
     "what": [
       "Everyone gets a limited share of electricity. The share should cover a good life, but heavy users would have to cut back.",
-      "Tothom rep una quota limitada d’electricitat. Hauria de cobrir una bona vida, però qui en gasta molta hauria de reduir.",
-      "Todo el mundo recibe una cuota limitada de electricidad. Debería cubrir una buena vida, pero quien gasta mucha tendría que reducir."
+      "Tothom rep una quota limitada d’electricitat. Hauria de ser suficient per viure bé, però qui en gasta molta hauria de reduir.",
+      "Todo el mundo recibe una cuota limitada de electricidad. Debería bastar para vivir bien, pero quien gasta mucha tendría que reducir."
     ],
     "for": [
       "A quota guarantees a result, unlike a campaign. Rich households use more energy than poor ones, so they would have to change most.",
@@ -127,8 +122,8 @@
     ],
     "for": [
       "Loss of habitat drives species towards extinction. In 2026 only about 17% of the world’s land was protected. Countries have agreed on a target of 30% by 2030.",
-      "La pèrdua d’hàbitat empeny les espècies cap a l’extinció. El 2026 només estava protegit al voltant del 17% de la terra. Els països han acordat arribar al 30% el 2030.",
-      "La pérdida de hábitat empuja a las especies hacia la extinción. En 2026 solo estaba protegido alrededor del 17% de la tierra. Los países han acordado llegar al 30% en 2030."
+      "La pèrdua d’hàbitat empeny les espècies cap a l’extinció. El 2026 només estava protegit al voltant del 17% de la terra ferma. Els països han acordat arribar al 30% el 2030.",
+      "La pérdida de hábitat empuja a las especies hacia la extinción. En 2026 solo estaba protegido alrededor del 17% de la tierra firme. Los países han acordado llegar al 30% en 2030."
     ],
     "against": [
       "Farming already uses half of all habitable land, so new reserves can squeeze food production. Indigenous peoples have also objected to reserves that ignore their rights.",
@@ -158,12 +153,12 @@
     "for": [
       "Taking a train instead of a car on a medium-length trip cuts emissions by about 80%. It also serves people who cannot drive, such as children and many older people.",
       "Agafar el tren en lloc del cotxe en un trajecte de distància mitjana redueix les emissions al voltant d’un 80%. També serveix a qui no pot conduir, com els infants i molta gent gran.",
-      "Tomar el tren en lugar del coche en un trayecto de distancia media reduce las emisiones alrededor de un 80%. También sirve a quien no puede conducir, como los niños y muchas personas mayores."
+      "Tomar el tren en lugar del coche en un trayecto de distancia media reduce las emisiones alrededor de un 80%. También sirve a quien no puede conducir, como la infancia y muchas personas mayores."
     ],
     "against": [
       "It works best where many people live close together. Fares often do not cover the cost, so it needs public money.",
-      "Funciona millor on hi viu molta gent a prop. Sovint els bitllets no cobreixen el cost i calen diners públics.",
-      "Funciona mejor donde vive mucha gente cerca. A menudo los billetes no cubren el coste y hace falta dinero público."
+      "Funciona millor a les zones amb molta població. Sovint els bitllets no cobreixen el cost i calen diners públics.",
+      "Funciona mejor en las zonas con mucha población. A menudo los billetes no cubren el coste y hace falta dinero público."
     ],
     "wikipedia": {
       "en": {
@@ -200,8 +195,8 @@
     ],
     "against": [
       "Farms release waste and medicines into the sea. Fish that escape can spread disease to wild ones. Nobody knows yet how much waste the open ocean can absorb.",
-      "Les granges aboquen residus i medicaments al mar. Els peixos que s’escapen poden encomanar malalties als salvatges. Encara no se sap quants residus pot absorbir l’oceà obert.",
-      "Las granjas vierten residuos y medicamentos al mar. Los peces que escapan pueden contagiar enfermedades a los salvajes. Aún no se sabe cuántos residuos puede absorber el océano abierto."
+      "Les piscifactories aboquen residus i medicaments al mar. Els peixos que s’escapen poden encomanar malalties als salvatges. Encara no se sap quants residus pot absorbir l’oceà obert.",
+      "Las piscifactorías vierten residuos y medicamentos al mar. Los peces que escapan pueden contagiar enfermedades a los salvajes. Aún no se sabe cuántos residuos puede absorber el océano abierto."
     ],
     "wikipedia": {
       "en": {
@@ -297,12 +292,12 @@
     "for": [
       "Wind is one of the cleanest and safest sources. It made over 8% of the world’s electricity in 2025. It also brings steady income to farmers who rent out land.",
       "L’eòlica és una de les fonts més netes i segures. El 2025 va generar més del 8% de l’electricitat mundial. També dona ingressos estables als pagesos que lloguen terres.",
-      "La eólica es una de las fuentes más limpias y seguras. En 2025 generó más del 8% de la electricidad mundial. También da ingresos estables a los agricultores que alquilan tierras."
+      "La eólica es una de las fuentes más limpias y seguras. En 2025 generó más del 8% de la electricidad mundial. También da ingresos estables a las explotaciones agrícolas que ceden terrenos."
     ],
     "against": [
       "The wind does not always blow, so other sources or storage must cover the gaps. Turbines change the landscape, and neighbours often object.",
-      "El vent no sempre bufa i cal cobrir les pauses amb altres fonts o emmagatzematge. Els aerogeneradors canvien el paisatge i sovint els veïns s’hi oposen.",
-      "El viento no siempre sopla y hay que cubrir las pausas con otras fuentes o almacenamiento. Los aerogeneradores cambian el paisaje y a menudo los vecinos se oponen."
+      "El vent no sempre bufa i cal cobrir les pauses amb altres fonts o emmagatzematge. Els aerogeneradors canvien el paisatge i sovint el veïnat s’hi oposa.",
+      "El viento no siempre sopla y hay que cubrir las pausas con otras fuentes o almacenamiento. Los aerogeneradores cambian el paisaje y a menudo el vecindario se opone."
     ],
     "wikipedia": {
       "en": {
@@ -339,8 +334,8 @@
     ],
     "against": [
       "Most of the cost comes before a plant produces anything, so loans decide the price. The most radioactive waste must be kept isolated from all living things.",
-      "La major part del cost arriba abans que la central produeixi res, i per això els préstecs en decideixen el preu. Els residus més radioactius s’han de mantenir aïllats de tots els éssers vius.",
-      "La mayor parte del coste llega antes de que la central produzca nada, y por eso los préstamos deciden el precio. Los residuos más radiactivos deben mantenerse aislados de todos los seres vivos."
+      "La major part del cost arriba abans que la central produeixi res, i per això el preu depèn dels préstecs. Els residus més radioactius s’han de mantenir aïllats de tots els éssers vius.",
+      "La mayor parte del coste llega antes de que la central produzca nada, y por eso el precio depende de los préstamos. Los residuos más radiactivos deben mantenerse aislados de todos los seres vivos."
     ],
     "wikipedia": {
       "en": {
@@ -410,18 +405,18 @@
   "13": {
     "what": [
       "A law ends most meat eating. People move to a vegetarian diet, which can still include eggs and dairy.",
-      "Una llei posa fi a la major part del consum de carn. La població passa a una dieta vegetariana, que encara pot incloure ous i làctics.",
+      "Una llei posa fi a la major part del consum de carn. La població passa a una dieta vegetariana, que encara pot incloure ous i lactis.",
       "Una ley pone fin a la mayor parte del consumo de carne. La población pasa a una dieta vegetariana, que aún puede incluir huevos y lácteos."
     ],
     "for": [
       "Meat and dairy take up around 80% of all farmland, counting pasture and feed crops. Eating less meat frees land for nature and cuts emissions.",
-      "La carn i els làctics ocupen al voltant del 80% de tota la terra agrícola, comptant-hi pastures i pinsos. Menjar menys carn allibera terra per a la natura i redueix emissions.",
+      "La carn i els lactis ocupen al voltant del 80% de tota la terra agrícola, comptant-hi pastures i pinsos. Menjar menys carn allibera terra per a la natura i redueix emissions.",
       "La carne y los lácteos ocupan alrededor del 80% de toda la tierra agrícola, contando pastos y piensos. Comer menos carne libera tierra para la naturaleza y reduce emisiones."
     ],
     "against": [
       "It is a ban on something many people enjoy and many cultures value. Farmers who raise animals would lose their living. Some pasture cannot grow crops instead.",
-      "Prohibeix una cosa que agrada a molta gent i que moltes cultures valoren. Els ramaders perdrien la feina. Hi ha pastures on no es pot conrear res més.",
-      "Prohíbe algo que gusta a mucha gente y que muchas culturas valoran. Los ganaderos perderían su trabajo. Hay pastos donde no se puede cultivar otra cosa."
+      "Prohibeix una cosa que agrada a molta gent i que moltes cultures valoren. Qui viu de la ramaderia perdria la feina. Hi ha pastures on no es pot conrear res més.",
+      "Prohíbe algo que gusta a mucha gente y que muchas culturas valoran. Quien vive de la ganadería perdería su trabajo. Hay pastos donde no se puede cultivar otra cosa."
     ],
     "wikipedia": {
       "en": {
@@ -448,7 +443,7 @@
   "14": {
     "what": [
       "A law ends almost all animal products: meat, fish, eggs and dairy.",
-      "Una llei posa fi a gairebé tots els productes d’origen animal: carn, peix, ous i làctics.",
+      "Una llei posa fi a gairebé tots els productes d’origen animal: carn, peix, ous i lactis.",
       "Una ley pone fin a casi todos los productos de origen animal: carne, pescado, huevos y lácteos."
     ],
     "for": [
@@ -458,8 +453,8 @@
     ],
     "against": [
       "It goes much further than most people choose today, so support may be hard to keep. Herding communities would lose both income and a way of life.",
-      "Va molt més enllà del que tria avui la majoria de la gent i costaria mantenir-ne el suport. Les comunitats de pastors perdrien ingressos i una manera de viure.",
-      "Va mucho más allá de lo que elige hoy la mayoría de la gente y costaría mantener el apoyo. Las comunidades de pastores perderían ingresos y una forma de vida."
+      "Va molt més enllà del que tria avui la majoria de la gent i costaria mantenir-ne el suport. Les comunitats que viuen del pasturatge perdrien ingressos i una manera de viure.",
+      "Va mucho más allá de lo que elige hoy la mayoría de la gente y costaría mantener el apoyo. Las comunidades que viven del pastoreo perderían ingresos y una forma de vida."
     ],
     "wikipedia": {
       "en": {
@@ -491,8 +486,8 @@
     ],
     "for": [
       "Once machines run on electricity, cleaner power stations make all of them cleaner. Heat pumps also use less energy than ordinary electric heaters.",
-      "Quan les màquines van amb electricitat, unes centrals més netes les fan més netes totes. Les bombes de calor també gasten menys que els radiadors elèctrics normals.",
-      "Cuando las máquinas van con electricidad, unas centrales más limpias las hacen más limpias a todas. Las bombas de calor también gastan menos que los radiadores eléctricos normales."
+      "Quan les màquines van amb electricitat, si les centrals són més netes, totes contaminen menys. Les bombes de calor també gasten menys que els radiadors elèctrics normals.",
+      "Cuando las máquinas van con electricidad, si las centrales son más limpias, todas contaminan menos. Las bombas de calor también gastan menos que los radiadores eléctricos normales."
     ],
     "against": [
       "Electricity demand jumps. If coal and gas supply the extra power, much of the benefit is lost. If supply cannot keep up, there are shortages.",
@@ -519,14 +514,14 @@
       "Las regiones más ricas planifican producir y consumir menos, y reparten más lo que tienen."
     ],
     "for": [
-      "Supporters say economic growth is a poor measure of a good life. Less production in rich regions leaves more room for others and for nature.",
-      "Els partidaris diuen que el creixement econòmic mesura malament la bona vida. Produir menys a les regions riques deixa més espai per a les altres i per a la natura.",
-      "Sus partidarios dicen que el crecimiento económico mide mal la buena vida. Producir menos en las regiones ricas deja más espacio para las demás y para la naturaleza."
+      "Economic growth is a poor measure of a good life. Less production in rich regions leaves more room for others and for nature.",
+      "El creixement econòmic mesura malament la bona vida. Produir menys a les regions riques deixa més espai per a les altres i per a la natura.",
+      "El crecimiento económico mide mal la buena vida. Producir menos en las regiones ricas deja más espacio para las demás y para la naturaleza."
     ],
     "against": [
       "Critics warn of unemployment and poverty. They also doubt that most people would vote for it, and prefer green taxes.",
-      "Els crítics avisen que pot portar atur i pobresa. També dubten que la majoria hi votés a favor, i prefereixen impostos verds.",
-      "Los críticos avisan de que puede traer paro y pobreza. También dudan de que la mayoría votara a favor, y prefieren impuestos verdes."
+      "Les veus crítiques avisen que pot portar atur i pobresa. També dubten que la majoria hi votés a favor, i prefereixen impostos verds.",
+      "Las voces críticas avisan de que puede traer paro y pobreza. También dudan de que la mayoría votara a favor, y prefieren impuestos verdes."
     ],
     "wikipedia": {
       "en": {
@@ -591,13 +586,13 @@
   "18": {
     "what": [
       "Automation and abundant production give everyone comforts that only the rich have now.",
-      "L’automatització i una producció abundant donen a tothom comoditats que ara només tenen els rics.",
-      "La automatización y una producción abundante dan a todo el mundo comodidades que ahora solo tienen los ricos."
+      "L’automatització i una producció abundant donen a tothom comoditats que ara només té la gent rica.",
+      "La automatización y una producción abundante dan a todo el mundo comodidades que ahora solo tiene la gente rica."
     ],
     "for": [
-      "The writer Aaron Bastani argues that machines could end scarcity and shorten working hours. Nobody would have to choose between justice and comfort.",
-      "L’escriptor Aaron Bastani defensa que les màquines podrien acabar amb l’escassetat i escurçar la jornada. Ningú no hauria de triar entre justícia i comoditat.",
-      "El escritor Aaron Bastani defiende que las máquinas podrían acabar con la escasez y acortar la jornada. Nadie tendría que elegir entre justicia y comodidad."
+      "Machines could end scarcity and shorten working hours. Nobody would have to choose between justice and comfort.",
+      "Les màquines podrien acabar amb l’escassetat i escurçar la jornada. Ningú no hauria de triar entre justícia i comoditat.",
+      "Las máquinas podrían acabar con la escasez y acortar la jornada. Nadie tendría que elegir entre justicia y comodidad."
     ],
     "against": [
       "Luxury for everyone takes far more energy. Unless that energy is clean, emissions rise steeply.",
@@ -628,9 +623,9 @@
       "Retira CO₂ que ya está en el aire, lo haya emitido quien lo haya emitido. Podría ayudar con las emisiones más difíciles de evitar."
     ],
     "against": [
-      "It needs a lot of clean energy: around 2,000 kWh per tonne, even at large scale. In 2025 the largest plant could capture only 36,000 tonnes a year.",
-      "Necessita molta energia neta: uns 2.000 kWh per tona, fins i tot a gran escala. El 2025 la planta més gran només podia capturar 36.000 tones l’any.",
-      "Necesita mucha energía limpia: unos 2.000 kWh por tonelada, incluso a gran escala. En 2025 la planta más grande solo podía capturar 36.000 toneladas al año."
+      "It needs a lot of energy: around 2,000 kWh per tonne, even at large scale. If the electricity comes from coal, it can emit more CO₂ than it captures. In 2025 the largest plant could capture only 36,000 tonnes a year.",
+      "Necessita molta energia: uns 2.000 kWh per tona, fins i tot a gran escala. Si l’electricitat ve del carbó, pot emetre més CO₂ del que captura. El 2025 la planta més gran només podia capturar 36.000 tones l’any.",
+      "Necesita mucha energía: unos 2.000 kWh por tonelada, incluso a gran escala. Si la electricidad viene del carbón, puede emitir más CO₂ del que captura. En 2025 la planta más grande solo podía capturar 36.000 toneladas al año."
     ],
     "game": [
       "The amount removed in the game is tens of thousands of times what the largest plant could capture in 2025.",
@@ -651,6 +646,10 @@
       {
         "title": "World Resources Institute: Direct air capture",
         "url": "https://www.wri.org/insights/direct-air-capture-resource-considerations-and-costs-carbon-removal"
+      },
+      {
+        "title": "Terlouw and others: Life cycle assessment of direct air capture",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34351133/"
       }
     ],
     "daybreak": 1122
@@ -663,8 +662,8 @@
     ],
     "for": [
       "It could cool the planet quickly, and the direct cost would be low. It might buy time while emissions fall.",
-      "Podria refredar el planeta de pressa i el cost directe seria baix. Podria donar temps mentre baixen les emissions.",
-      "Podría enfriar el planeta deprisa y el coste directo sería bajo. Podría dar tiempo mientras bajan las emisiones."
+      "Podria refredar el planeta ràpidament i el cost directe seria baix. Podria donar temps mentre baixen les emissions.",
+      "Podría enfriar el planeta rápidamente y el coste directo sería bajo. Podría dar tiempo mientras bajan las emisiones."
     ],
     "against": [
       "The CO₂ stays in the air. The particles could damage the ozone layer, cause acid rain and weaken the monsoons that feed millions of people.",
@@ -700,11 +699,6 @@
       "Coastal land is in demand for homes, ports and farms, so protecting it means giving some of that up. The climate benefit is small next to world emissions.",
       "La terra costanera és molt buscada per a habitatges, ports i conreus, i protegir-la vol dir renunciar-hi en part. El benefici climàtic és petit al costat de les emissions mundials.",
       "La tierra costera es muy buscada para viviendas, puertos y cultivos, y protegerla significa renunciar a parte de ella. El beneficio climático es pequeño al lado de las emisiones mundiales."
-    ],
-    "game": [
-      "The protection these places give against storms is not in the game.",
-      "La protecció que donen aquests espais contra els temporals no surt al joc.",
-      "La protección que dan estos espacios contra los temporales no aparece en el juego."
     ],
     "wikipedia": {
       "en": {
@@ -760,7 +754,7 @@
     ],
     "against": [
       "Many existing areas have too few staff and too little money, and most still allow some fishing. Fishing communities lose access to waters they depend on.",
-      "Moltes de les zones actuals tenen massa poc personal i pocs diners, i la majoria encara permet algun tipus de pesca. Les comunitats de pescadors perden accés a aigües de què depenen.",
+      "Moltes de les zones actuals tenen massa poc personal i pocs diners, i la majoria encara permet algun tipus de pesca. Les comunitats pesqueres perden accés a aigües de què depenen.",
       "Muchas de las zonas actuales tienen muy poco personal y poco dinero, y la mayoría aún permite algún tipo de pesca. Las comunidades pesqueras pierden acceso a aguas de las que dependen."
     ],
     "wikipedia": {
@@ -783,8 +777,8 @@
   "24": {
     "what": [
       "Governments end subsidies for industrial fishing and close it down step by step, with help for workers.",
-      "Els governs retiren les subvencions a la pesca industrial i la tanquen a poc a poc, amb ajudes per als treballadors.",
-      "Los gobiernos retiran las subvenciones a la pesca industrial y la cierran poco a poco, con ayudas para los trabajadores."
+      "Els governs retiren les subvencions a la pesca industrial i la tanquen a poc a poc, amb ajudes per a qui hi treballa.",
+      "Los gobiernos retiran las subvenciones a la pesca industrial y la cierran poco a poco, con ayudas para quien trabaja en ella."
     ],
     "for": [
       "In 1974, 90% of fish stocks were fished at a sustainable level. By 2015 it was 67%. Oceanic sharks and rays have fallen by 71% since 1970.",
@@ -836,8 +830,8 @@
     ],
     "game": [
       "The emissions cut in the game is one of its more optimistic assumptions. The original designers noted that they lacked a global study.",
-      "La reducció d’emissions és una de les hipòtesis més optimistes del joc. Els dissenyadors originals van anotar que els faltava un estudi global.",
-      "La reducción de emisiones es una de las hipótesis más optimistas del juego. Los diseñadores originales anotaron que les faltaba un estudio global."
+      "La reducció d’emissions és una de les hipòtesis més optimistes del joc. L’equip que va dissenyar el joc original va anotar que li faltava un estudi global.",
+      "La reducción de emisiones es una de las hipótesis más optimistas del juego. El equipo que diseñó el juego original anotó que le faltaba un estudio global."
     ],
     "wikipedia": {
       "en": {
@@ -874,8 +868,8 @@
     ],
     "against": [
       "Current owners and companies will resist, and overlapping claims take years to settle. The communities decide how to use the land, and may not choose conservation.",
-      "Els propietaris actuals i les empreses s’hi resistiran, i les reclamacions que se superposen tarden anys a resoldre’s. Les comunitats decideixen com fer servir la terra i poden no triar la conservació.",
-      "Los propietarios actuales y las empresas se resistirán, y las reclamaciones que se superponen tardan años en resolverse. Las comunidades deciden cómo usar la tierra y pueden no elegir la conservación."
+      "Qui ara té la propietat i les empreses s’hi resistiran, i les reclamacions que se superposen triguen anys a resoldre’s. Les comunitats decideixen com fer servir la terra i poden no triar la conservació.",
+      "Quien ahora tiene la propiedad y las empresas se resistirán, y las reclamaciones que se superponen tardan años en resolverse. Las comunidades deciden cómo usar la tierra y pueden no elegir la conservación."
     ],
     "game": [
       "The game counts only the effect on biodiversity. Justice and self-government matter too, even though no indicator shows them.",
@@ -912,8 +906,8 @@
     ],
     "for": [
       "Deserts cover nearly a fifth of the Earth’s land and are home to many specialised species. Restored soil holds water better and blows away less.",
-      "Els deserts ocupen gairebé una cinquena part de la terra i hi viuen moltes espècies especialitzades. El sòl restaurat reté millor l’aigua i el vent se l’emporta menys.",
-      "Los desiertos ocupan casi una quinta parte de la tierra y en ellos viven muchas especies especializadas. El suelo restaurado retiene mejor el agua y el viento se lo lleva menos."
+      "Els deserts ocupen gairebé una cinquena part de la terra ferma i hi viuen moltes espècies especialitzades. El sòl restaurat reté millor l’aigua i el vent se l’emporta menys.",
+      "Los desiertos ocupan casi una quinta parte de la tierra firme y en ellos viven muchas especies especializadas. El suelo restaurado retiene mejor el agua y el viento se lo lleva menos."
     ],
     "against": [
       "Water is the limit. In north-west China, some greening projects used up the groundwater. Planting trees in a natural desert can harm the life already there.",
@@ -936,8 +930,8 @@
   "28": {
     "what": [
       "Farmers grow several layers of trees and crops together, for example coffee under fruit trees under tall shade trees.",
-      "Els pagesos conreen junts diversos nivells d’arbres i cultius, per exemple cafè sota arbres fruiters sota arbres alts d’ombra.",
-      "Los agricultores cultivan juntos varios niveles de árboles y cultivos, por ejemplo café bajo frutales bajo árboles altos de sombra."
+      "Es conreen junts diversos nivells d’arbres i cultius, per exemple cafè sota arbres fruiters sota arbres alts d’ombra.",
+      "Se cultivan juntos varios niveles de árboles y cultivos, por ejemplo café abajo, frutales en medio y árboles de sombra arriba."
     ],
     "for": [
       "The trees store carbon, protect the soil and give wildlife a home. The farm sells several products, so one bad harvest hurts less.",
@@ -946,7 +940,7 @@
     ],
     "against": [
       "Trees take years to grow before they pay back. Mixed plots are also harder to harvest with machines.",
-      "Els arbres tarden anys a créixer abans de donar guanys. Les parcel·les mixtes també són més difícils de collir amb màquines.",
+      "Els arbres triguen anys a créixer abans de donar guanys. Les parcel·les mixtes també són més difícils de collir amb màquines.",
       "Los árboles tardan años en crecer antes de dar ganancias. Las parcelas mixtas también son más difíciles de cosechar con máquinas."
     ],
     "wikipedia": {
@@ -981,11 +975,6 @@
       "Algunes famílies rurals viuen del comerç legal. Una prohibició també pot empènyer el comerç a la clandestinitat, on costa més de controlar.",
       "Algunas familias rurales viven del comercio legal. Una prohibición también puede empujar el comercio a la clandestinidad, donde cuesta más controlarlo."
     ],
-    "game": [
-      "The risk of new diseases is not in the game.",
-      "El risc de malalties noves no surt al joc.",
-      "El riesgo de enfermedades nuevas no aparece en el juego."
-    ],
     "wikipedia": {
       "en": {
         "title": "Wildlife trade",
@@ -1010,13 +999,13 @@
     ],
     "for": [
       "They can take over hard, repetitive work. They also help in places such as Japan, where farmers are ageing and there are too few workers.",
-      "Poden fer feines dures i repetitives. També ajuden en llocs com el Japó, on la pagesia envelleix i falten treballadors.",
-      "Pueden hacer trabajos duros y repetitivos. También ayudan en lugares como Japón, donde los agricultores envejecen y faltan trabajadores."
+      "Poden fer feines dures i repetitives. També ajuden en llocs com el Japó, on la pagesia envelleix i falta mà d’obra.",
+      "Pueden hacer trabajos duros y repetitivos. También ayudan en lugares como Japón, donde la población agrícola envejece y falta mano de obra."
     ],
     "against": [
       "Several designs work in tests but are not yet sold. The machines cost money that small farms may not have, and farm workers may lose their jobs.",
-      "Diversos models funcionen en proves però encara no es venen. Les màquines costen diners que les petites explotacions potser no tenen, i els treballadors del camp poden perdre la feina.",
-      "Varios modelos funcionan en pruebas pero aún no se venden. Las máquinas cuestan dinero que las pequeñas explotaciones quizá no tienen, y los trabajadores del campo pueden perder el empleo."
+      "Diversos models funcionen en proves però encara no es venen. Les màquines costen diners que les petites explotacions potser no tenen, i la gent que treballa al camp pot perdre la feina.",
+      "Varios modelos funcionan en pruebas pero aún no se venden. Las máquinas cuestan dinero que las pequeñas explotaciones quizá no tienen, y la gente que trabaja en el campo puede perder el empleo."
     ],
     "game": [
       "In the game contentedness goes up because the work gets easier. Job losses are not counted.",
@@ -1034,8 +1023,8 @@
   "31": {
     "what": [
       "Plant waste is heated with very little oxygen until it becomes a kind of charcoal, which farmers mix into the soil.",
-      "Les restes vegetals s’escalfen amb molt poc oxigen fins que es converteixen en una mena de carbó, que els pagesos barregen amb la terra.",
-      "Los restos vegetales se calientan con muy poco oxígeno hasta que se convierten en una especie de carbón, que los agricultores mezclan con la tierra."
+      "Les restes vegetals s’escalfen amb molt poc oxigen fins que es converteixen en una mena de carbó, que es barreja amb la terra.",
+      "Los restos vegetales se calientan con muy poco oxígeno hasta que se convierten en una especie de carbón, que se mezcla con la tierra."
     ],
     "for": [
       "Biochar can keep carbon in the soil for hundreds or even thousands of years. It can also make soil more fertile.",
@@ -1128,7 +1117,7 @@
   "34": {
     "what": [
       "People eat mostly plants, with a little meat, fish, eggs or dairy now and then.",
-      "La gent menja sobretot plantes, amb una mica de carn, peix, ous o làctics de tant en tant.",
+      "La gent menja sobretot plantes, amb una mica de carn, peix, ous o lactis de tant en tant.",
       "La gente come sobre todo plantas, con un poco de carne, pescado, huevos o lácteos de vez en cuando."
     ],
     "for": [
@@ -1171,7 +1160,7 @@
     ],
     "for": [
       "Animals suffer less. Bans on some uses of antibiotics have also reduced resistant bacteria in meat and in people.",
-      "Els animals pateixen menys. Prohibir alguns usos dels antibiòtics també ha reduït els bacteris resistents a la carn i a les persones.",
+      "Els animals pateixen menys. Prohibir alguns usos dels antibiòtics també ha reduït els bacteris resistents, tant en la carn com en les persones.",
       "Los animales sufren menos. Prohibir algunos usos de los antibióticos también ha reducido las bacterias resistentes en la carne y en las personas."
     ],
     "against": [
@@ -1240,18 +1229,18 @@
   "37": {
     "what": [
       "Sensors, satellites and AI measure water, acidity and nutrients in the soil and tell farmers what each part of a field needs.",
-      "Sensors, satèl·lits i IA mesuren l’aigua, l’acidesa i els nutrients del sòl i diuen als pagesos què necessita cada part del camp.",
-      "Sensores, satélites e IA miden el agua, la acidez y los nutrientes del suelo y dicen a los agricultores qué necesita cada parte del campo."
+      "Sensors, satèl·lits i IA mesuren l’aigua, l’acidesa i els nutrients del sòl i indiquen què necessita cada part del camp.",
+      "Sensores, satélites e IA miden el agua, la acidez y los nutrientes del suelo y indican qué necesita cada parte del campo."
     ],
     "for": [
       "Fertiliser goes only where it is needed. That saves money and keeps some of it out of rivers.",
-      "L’adob es posa només on cal. Això estalvia diners i n’evita una part als rius.",
+      "L’adob es posa només on cal. Això estalvia diners i evita que una part arribi als rius.",
       "El abono se pone solo donde hace falta. Eso ahorra dinero y evita que una parte llegue a los ríos."
     ],
     "against": [
       "Farmers need equipment, a connection and training. They may also come to depend on the companies that own the data.",
-      "Els pagesos necessiten aparells, connexió i formació. També poden acabar depenent de les empreses que tenen les dades.",
-      "Los agricultores necesitan aparatos, conexión y formación. También pueden acabar dependiendo de las empresas que tienen los datos."
+      "Les explotacions necessiten aparells, connexió i formació. També poden acabar depenent de les empreses que tenen les dades.",
+      "Las explotaciones necesitan aparatos, conexión y formación. También pueden acabar dependiendo de las empresas que tienen los datos."
     ],
     "wikipedia": {
       "en": {
@@ -1378,13 +1367,13 @@
     ],
     "for": [
       "For short trips, walking or cycling almost always has the lowest emissions. It also means cleaner air and better health. The more bike lanes there are, the more people cycle.",
-      "En trajectes curts, caminar o anar amb bici gairebé sempre és el que emet menys. També vol dir aire més net i més salut. Com més carrils bici hi ha, més gent pedala.",
+      "En trajectes curts, caminar o anar en bici gairebé sempre és el que emet menys. També vol dir aire més net i més salut. Com més carrils bici hi ha, més gent pedala.",
       "En trayectos cortos, caminar o ir en bici casi siempre es lo que menos emite. También significa aire más limpio y más salud. Cuantos más carriles bici hay, más gente pedalea."
     ],
     "against": [
       "Drivers and some shops object to losing road space. Badly designed junctions are still dangerous for cyclists.",
-      "Els conductors i algunes botigues es queixen de perdre espai. Els encreuaments mal dissenyats continuen sent perillosos per als ciclistes.",
-      "Los conductores y algunas tiendas se quejan de perder espacio. Los cruces mal diseñados siguen siendo peligrosos para los ciclistas."
+      "Qui condueix i algunes botigues es queixen de perdre espai. Els encreuaments mal dissenyats continuen sent perillosos per a qui va en bici.",
+      "Quien conduce y algunas tiendas se quejan de perder espacio. Los cruces mal diseñados siguen siendo peligrosos para quien va en bici."
     ],
     "wikipedia": {
       "en": {
@@ -1421,8 +1410,8 @@
     ],
     "against": [
       "With coal power, much of the benefit disappears. Batteries need mined metals. An electric car also takes up as much street space as any other.",
-      "Amb electricitat de carbó, bona part del benefici desapareix. Les bateries necessiten metalls de les mines. A més, un cotxe elèctric ocupa el mateix espai al carrer que qualsevol altre.",
-      "Con electricidad de carbón, buena parte del beneficio desaparece. Las baterías necesitan metales de las minas. Además, un coche eléctrico ocupa el mismo espacio en la calle que cualquier otro."
+      "Amb electricitat de carbó, bona part del benefici desapareix. Les bateries necessiten metalls que s’extreuen de mines. A més, un cotxe elèctric ocupa el mateix espai al carrer que qualsevol altre.",
+      "Con electricidad de carbón, buena parte del beneficio desaparece. Las baterías necesitan metales que se extraen de minas. Además, un coche eléctrico ocupa el mismo espacio en la calle que cualquier otro."
     ],
     "wikipedia": {
       "en": {
@@ -1459,8 +1448,8 @@
     ],
     "against": [
       "Building this way costs around 5% to 10% more. Renovating old buildings is slow and disruptive, and tenants depend on the owner to do it.",
-      "Construir així costa entre un 5% i un 10% més. Rehabilitar edificis antics és lent i molest, i els llogaters depenen que ho faci el propietari.",
-      "Construir así cuesta entre un 5% y un 10% más. Rehabilitar edificios antiguos es lento y molesto, y los inquilinos dependen de que lo haga el propietario."
+      "Construir així costa entre un 5% i un 10% més. Rehabilitar edificis antics és lent i molest, i qui viu de lloguer depèn que ho faci la propietat.",
+      "Construir así cuesta entre un 5% y un 10% más. Rehabilitar edificios antiguos es lento y molesto, y quien vive de alquiler depende de que lo haga la propiedad."
     ],
     "wikipedia": {
       "en": {
@@ -1491,11 +1480,6 @@
       "Cada país ha de confiar en els altres i acceptar controls. Les regions on la feina depèn de l’exèrcit necessiten alternatives.",
       "Cada país tiene que confiar en los demás y aceptar controles. Las regiones cuyo empleo depende del ejército necesitan alternativas."
     ],
-    "game": [
-      "The game counts only the gain in contentedness. Lower military emissions are not included.",
-      "El joc només compta la millora de la satisfacció. No inclou la reducció de les emissions militars.",
-      "El juego solo cuenta la mejora de la satisfacción. No incluye la reducción de las emisiones militares."
-    ],
     "wikipedia": {
       "en": {
         "title": "Disarmament",
@@ -1524,19 +1508,19 @@
       "Se cierran las prisiones. La sociedad responde al delito con apoyo, reparación para las víctimas y un regreso acompañado a la comunidad."
     ],
     "for": [
-      "Supporters say prison causes harm and does little to prevent crime. They would rather tackle causes such as poverty and racism.",
-      "Els partidaris diuen que la presó fa mal i evita pocs delictes. Prefereixen actuar sobre causes com la pobresa i el racisme.",
-      "Sus partidarios dicen que la prisión hace daño y evita pocos delitos. Prefieren actuar sobre causas como la pobreza y el racismo."
+      "Prison also punishes families, and people sent there do not reoffend less than those given other sentences. It is better to tackle causes such as poverty and racism.",
+      "La presó també castiga les famílies, i qui hi passa no reincideix menys que qui rep una altra pena. És millor actuar sobre causes com la pobresa i el racisme.",
+      "La prisión también castiga a las familias, y quien pasa por ella no reincide menos que quien recibe otra pena. Es mejor actuar sobre causas como la pobreza y el racismo."
     ],
     "against": [
       "Many people ask how victims would be protected from violent offenders. Some would rather reform prisons than close them.",
-      "Molta gent es pregunta com es protegiria les víctimes de persones violentes. N’hi ha que prefereixen reformar les presons abans que tancar-les.",
+      "Molta gent es pregunta com quedarien protegides les víctimes davant de persones violentes. N’hi ha que prefereixen reformar les presons abans que tancar-les.",
       "Mucha gente se pregunta cómo se protegería a las víctimas de personas violentas. Hay quien prefiere reformar las prisiones antes que cerrarlas."
     ],
     "game": [
       "The rise in contentedness is an assumption by the game’s designers. Would your group expect the same?",
-      "La millora de la satisfacció és una suposició dels dissenyadors del joc. El vostre grup esperaria el mateix?",
-      "La mejora de la satisfacción es una suposición de los diseñadores del juego. ¿Vuestro grupo esperaría lo mismo?"
+      "La millora de la satisfacció és una suposició de l’equip que va dissenyar el joc. El vostre grup esperaria el mateix?",
+      "La mejora de la satisfacción es una suposición del equipo que diseñó el juego. ¿Vuestro grupo esperaría lo mismo?"
     ],
     "wikipedia": {
       "en": {
@@ -1548,13 +1532,22 @@
         "url": "https://es.wikipedia.org/wiki/Movimiento_abolicionista_de_la_prisi%C3%B3n"
       }
     },
-    "sources": []
+    "sources": [
+      {
+        "title": "Petrich and others: Custodial sanctions and reoffending",
+        "url": "https://doi.org/10.31235/osf.io/f6uwm"
+      },
+      {
+        "title": "US National Academies: Growth of incarceration",
+        "url": "https://www.nationalacademies.org/news/2014/04/us-should-significantly-reduce-rate-of-incarceration-unprecedented-rise-in-prison-population-not-serving-the-country-well-says-new-report"
+      }
+    ]
   },
   "46": {
     "what": [
       "Plants turn seawater into fresh water for homes and farming.",
-      "Unes plantes converteixen l’aigua de mar en aigua dolça per a les cases i l’agricultura.",
-      "Unas plantas convierten el agua de mar en agua dulce para las casas y la agricultura."
+      "Unes instal·lacions converteixen l’aigua de mar en aigua dolça per a les cases i l’agricultura.",
+      "Unas instalaciones convierten el agua de mar en agua dulce para las casas y la agricultura."
     ],
     "for": [
       "It is one of the few water sources that does not depend on rain, so it works even in a long drought.",
@@ -1610,12 +1603,7 @@
       }
     },
     "sources": [],
-    "daybreak": 1066,
-    "game": [
-      "This card joins four projects of the original game: concrete, steel, ships and wooden buildings.",
-      "Aquesta carta ajunta quatre projectes del joc original: formigó, acer, vaixells i edificis de fusta.",
-      "Esta carta une cuatro proyectos del juego original: hormigón, acero, barcos y edificios de madera."
-    ]
+    "daybreak": 1066
   },
   "48": {
     "what": [
@@ -1625,12 +1613,12 @@
     ],
     "for": [
       "Better panels need less land for the same power. In the lab, perovskite cells went from 3.8% efficiency in 2009 to 27% in 2025.",
-      "Unes plaques millors necessiten menys terra per a la mateixa electricitat. Al laboratori, les cel·les de perovskita han passat d’una eficiència del 3,8% el 2009 al 27% el 2025.",
+      "Unes plaques millors necessiten menys terra per a la mateixa electricitat. Al laboratori, les cèl·lules de perovskita han passat d’una eficiència del 3,8% el 2009 al 27% el 2025.",
       "Unas placas mejores necesitan menos tierra para la misma electricidad. En el laboratorio, las células de perovskita han pasado de una eficiencia del 3,8% en 2009 al 27% en 2025."
     ],
     "against": [
       "Many of the new cells contain lead and break down in air. Research takes years, and success is not guaranteed.",
-      "Moltes de les cel·les noves contenen plom i es degraden amb l’aire. La recerca demana anys i l’èxit no està garantit.",
+      "Moltes de les cèl·lules noves contenen plom i es degraden amb l’aire. La recerca demana anys i l’èxit no està garantit.",
       "Muchas de las células nuevas contienen plomo y se degradan con el aire. La investigación exige años y el éxito no está garantizado."
     ],
     "game": [
@@ -1669,13 +1657,8 @@
     ],
     "against": [
       "Some alternatives are flammable or toxic, so equipment and technicians have to be ready for them. Old appliances also need careful disposal.",
-      "Algunes alternatives són inflamables o tòxiques, i cal que els aparells i els tècnics hi estiguin preparats. Els aparells vells també s’han de desmuntar amb cura.",
-      "Algunas alternativas son inflamables o tóxicas, y los aparatos y los técnicos tienen que estar preparados. Los aparatos viejos también deben desmontarse con cuidado."
-    ],
-    "game": [
-      "The game counts only the electricity saved. The main real benefit, fewer leaks of greenhouse gases, is not included.",
-      "El joc només compta l’electricitat estalviada. No inclou el benefici real principal: menys fuites de gasos d’efecte hivernacle.",
-      "El juego solo cuenta la electricidad ahorrada. No incluye el principal beneficio real: menos fugas de gases de efecto invernadero."
+      "Algunes alternatives són inflamables o tòxiques, i cal adaptar els aparells i formar el personal tècnic. Els aparells vells també s’han de desmuntar amb cura.",
+      "Algunas alternativas son inflamables o tóxicas, y hay que adaptar los aparatos y formar al personal técnico. Los aparatos viejos también deben desmontarse con cuidado."
     ],
     "wikipedia": {
       "en": {
@@ -1789,9 +1772,9 @@
       "No emite CO₂ cuando se usa. Puede llegar donde es difícil enchufarse, como la siderurgia y las rutas marítimas largas."
     ],
     "against": [
-      "Making it wastes part of the electricity, so using that electricity directly is usually better. Under 1% of the hydrogen produced in 2024 was low-emission.",
-      "En produir-lo es perd una part de l’electricitat, i per això sol ser millor fer-la servir directament. El 2024 menys de l’1% de l’hidrogen produït era de baixes emissions.",
-      "Al producirlo se pierde una parte de la electricidad, y por eso suele ser mejor usarla directamente. En 2024 menos del 1% del hidrógeno producido era de bajas emisiones."
+      "Making it wastes part of the electricity, so using that electricity directly is usually better. If the electricity comes from coal or gas, hydrogen can emit more than the oil it replaces. Under 1% of the hydrogen produced in 2024 was low-emission.",
+      "En produir-lo es perd una part de l’electricitat, i per això sol ser millor fer-la servir directament. Si l’electricitat ve del carbó o el gas, l’hidrogen pot emetre més que el petroli que substitueix. El 2024 menys de l’1% de l’hidrogen produït era de baixes emissions.",
+      "Al producirlo se pierde una parte de la electricidad, y por eso suele ser mejor usarla directamente. Si la electricidad viene del carbón o el gas, el hidrógeno puede emitir más que el petróleo al que sustituye. En 2024 menos del 1% del hidrógeno producido era de bajas emisiones."
     ],
     "game": [
       "The model leaves out leaks, tanks and pipelines. Replacing a quarter of the world’s fuel in five years is very optimistic.",
@@ -1816,14 +1799,18 @@
       {
         "title": "IEA: Global Hydrogen Review 2025",
         "url": "https://www.iea.org/reports/global-hydrogen-review-2025/executive-summary"
+      },
+      {
+        "title": "IEA: Towards hydrogen definitions",
+        "url": "https://www.iea.org/reports/towards-hydrogen-definitions-based-on-their-emissions-intensity"
       }
     ]
   },
   "53": {
     "what": [
       "Factories grow meat from animal cells, without raising and killing whole animals. It replaces a quarter of animal foods.",
-      "Unes fàbriques cultiven carn a partir de cèl·lules animals, sense criar ni matar animals sencers. Substitueix una quarta part dels aliments animals.",
-      "Unas fábricas cultivan carne a partir de células animales, sin criar ni matar animales enteros. Sustituye una cuarta parte de los alimentos animales."
+      "Unes fàbriques cultiven carn a partir de cèl·lules animals, sense criar ni matar animals sencers. Substitueix una quarta part dels aliments d’origen animal.",
+      "Unas fábricas cultivan carne a partir de células animales, sin criar ni matar animales enteros. Sustituye una cuarta parte de los alimentos de origen animal."
     ],
     "for": [
       "People can keep eating meat while pasture and feed crops shrink. Studies expect it to need far less farmland than ordinary meat.",
@@ -1832,8 +1819,8 @@
     ],
     "against": [
       "It uses more energy than ordinary meat, so its climate benefit depends on clean electricity. It could leave food in the hands of a few companies, and farmers would lose work.",
-      "Gasta més energia que la carn habitual, i per això el benefici climàtic depèn de l’electricitat neta. Podria deixar l’alimentació en mans de poques empreses, i els ramaders perdrien feina.",
-      "Gasta más energía que la carne habitual, y por eso el beneficio climático depende de la electricidad limpia. Podría dejar la alimentación en manos de pocas empresas, y los ganaderos perderían trabajo."
+      "Gasta més energia que la carn habitual, i per això el benefici climàtic depèn de l’electricitat neta. Podria deixar l’alimentació en mans de poques empreses, i la ramaderia perdria feina.",
+      "Gasta más energía que la carne habitual, y por eso el beneficio climático depende de la electricidad limpia. Podría dejar la alimentación en manos de pocas empresas, y la ganadería perdería trabajo."
     ],
     "game": [
       "The game assumes that it works at a huge scale and that everyone accepts it. Neither has been shown yet.",
@@ -1877,11 +1864,6 @@
       "Necessita terra que avui sobretot alimenta persones i bestiar. La recuperació demana dècades, i plantar arbres inadequats pot perjudicar el lloc que es volia ajudar.",
       "Necesita tierra que hoy sobre todo alimenta a personas y ganado. La recuperación exige décadas, y plantar árboles inadecuados puede perjudicar el lugar que se quería ayudar."
     ],
-    "game": [
-      "In the original game this project has four steps. The card gives the effect of the last one.",
-      "Al joc original aquest projecte té quatre passos. La carta dona l’efecte de l’últim.",
-      "En el juego original este proyecto tiene cuatro pasos. La carta da el efecto del último."
-    ],
     "wikipedia": {
       "en": {
         "title": "Restoration ecology",
@@ -1906,8 +1888,8 @@
   "55": {
     "what": [
       "Schools teach pupils to think about how we treat animals, on farms, in laboratories and in the wild.",
-      "L’escola ensenya a pensar com tractem els animals, a les granges, als laboratoris i a la natura.",
-      "La escuela enseña a pensar cómo tratamos a los animales, en las granjas, en los laboratorios y en la naturaleza."
+      "L’escola ensenya a reflexionar sobre com tractem els animals, a les granges, als laboratoris i a la natura.",
+      "La escuela enseña a reflexionar sobre cómo tratamos a los animales, en las granjas, en los laboratorios y en la naturaleza."
     ],
     "for": [
       "In a study at a Californian university, students bought less meat after a class on the ethics of eating it. Less livestock also means less land and less methane.",

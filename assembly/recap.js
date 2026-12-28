@@ -29,8 +29,8 @@ const recap = (() => {
     worsened: ["Worsened it most", "Els que més han perjudicat", "Los que más han perjudicado"],
     method: [
       "Each figure compares our 2052 with the same world without that project. Projects affect each other, so the figures do not add up.",
-      "Cada xifra compara el nostre 2052 amb el mateix món sense aquell projecte. Els projectes s’influeixen, així que les xifres no se sumen.",
-      "Cada cifra compara nuestro 2052 con el mismo mundo sin ese proyecto. Los proyectos se influyen, así que las cifras no se suman.",
+      "Cada xifra compara el nostre 2052 amb el mateix món sense aquell projecte. Els projectes s’influeixen, així que les xifres no es poden sumar.",
+      "Cada cifra compara nuestro 2052 con el mismo mundo sin ese proyecto. Los proyectos se influyen, así que las cifras no se pueden sumar.",
     ],
     alone: [
       "No single project made a visible difference in 2052.",
