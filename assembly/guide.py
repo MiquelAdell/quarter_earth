@@ -26,7 +26,7 @@ GUIDE = {
                     "story",
                     "The situation",
                     [
-                        "2027. The world assembly has voted to move beyond capitalism. The world has already warmed by 1.5 °C. We still depend on fossil fuels, industrial farming and unequal supply chains. You can change them. Who should carry the cost?",
+                        "2027. The world is starting to move beyond capitalism. A world assembly has formed, and its main goal is to fight climate change, but the world has already warmed by 1.5 °C. We still depend on fossil fuels, industrial farming and unequal supply chains. You can change them. Who should carry the cost?",
                     ],
                 ),
                 (
@@ -62,10 +62,10 @@ GUIDE = {
                         (
                             "steps",
                             [
-                                "Show the introduction in the app. It covers the situation, regions, ministries, rounds and indicators. The vote to move beyond capitalism is where the story starts. Tell the group that nobody has to agree with it.",
+                                "Show the introduction in the app. It covers the situation, regions, ministries, rounds and indicators. The story starts as the world begins to move beyond capitalism. Tell the group that nobody has to agree with it.",
                                 "Assign regions and ministries.",
                                 "Show one card and explain its cost, time and effects.",
-                                "Start the session, then choose “Practice a copy” in the app. Tables discuss, name a representative and vote on a small proposal. Enter one rejected plan too, so everyone sees what gets funded.",
+                                "Start the session, then choose “Practise on a copy” in the app. Tables discuss, name a representative and vote on a small proposal. Enter one rejected plan too, so everyone sees what gets funded.",
                                 "Restore the original session.",
                                 "Give each person an objective card to fill in privately.",
                             ],
@@ -86,7 +86,7 @@ GUIDE = {
                                 ["Negotiation", "5 min", "Representatives negotiate one shared plan. They may consult their tables."],
                                 ["Vote", "2 min", "Each table writes yes or no and its top three projects on paper, in order. Reveal all votes together."],
                                 ["Resolution", "2 min", "Enter the votes, then the top three of the two agenda regions. If the plan fails, enter every region’s top three. Check the reserves."],
-                                ["Results", "2 min", "Read the new world. Ask the three questions in “Reading the results”."],
+                                ["Results", "2 min", "See how the world has changed. Ask the three questions in “Reading the results”."],
                             ],
                         ),
                         "Change representatives each round so everyone serves before anyone repeats.",
@@ -97,13 +97,13 @@ GUIDE = {
                     "Proposal and vote",
                     [
                         [
-                            "The plan: the assembly controls production. The chair drafts one plan.",
+                            "The plan: the assembly controls production. The presidency drafts one plan.",
                             "Inside each table: simple majority. The representative breaks ties.",
                             "In the assembly: each region has one vote. More than half must say yes.",
-                            "A 2–2 tie with four regions: the chairing region’s vote decides. If the facilitator chairs, the plan fails.",
+                            "A 2–2 tie with four regions: the presiding region’s vote decides. If the facilitator presides, the plan fails.",
                             "Promises: non-binding.",
                         ],
-                        "The app draws the order of the chair. With five tables each region chairs once. With four the facilitator chairs round one, then each region chairs once.",
+                        "The app draws the order of the presidency. With five tables each region presides once. With four the facilitator presides in round one, then each region presides once.",
                     ],
                 ),
                 (
@@ -114,7 +114,7 @@ GUIDE = {
                             "steps",
                             [
                                 "Each representative names one condition for voting yes.",
-                                "The chair makes one change to the plan, or explains why not.",
+                                "The presidency makes one change to the plan, or explains why not.",
                                 "Read aloud: “If this plan fails, we lose a quarter of the budget. The rest pays only for projects on your top-three lists that the regions choosing them can afford together.”",
                             ],
                         ),
@@ -138,7 +138,7 @@ GUIDE = {
                 ),
                 (
                     "fail",
-                    "If the vote fails",
+                    "If the plan is rejected",
                     [
                         "75% of the budget remains, split equally between regions. It goes towards projects on the regions’ priority lists.",
                         "First choices count first, then second and third. A project is funded once the regions that chose it can pay for it together. Most projects need two or more regions.",
@@ -184,7 +184,7 @@ GUIDE = {
                             "Confirm: only after checking the reserves.",
                             "Results: after each vote the app shows the funded projects, how the world changed and what is still to come. To see a round again, open the decision history at the bottom of the page and use its Results button.",
                             "Timer: reset it each round.",
-                            "Cards: the button at the top shows a QR code. It opens almosthalf.earth/cards, where players can look up every project on their phones. The table reference has the same code. Phones need an internet connection. The app does not.",
+                            "Cards: the button at the top shows a QR code. It opens almosthalf.earth/cards, where players can look up every project on their phones. The table reference has the same code. Phones need an internet connection. To use the app without one, open it beforehand on the same computer and browser, wait a minute and reload it.",
                             *(["Share your game: after the last slide, you can send the decisions, results and comments to help improve the game. The QR code there lets players comment from their phones. Sending needs an internet connection."] if CONFIG["feedbackUrl"] else []),
                             "Practice or replay: restore the original session afterwards.",
                         ],
@@ -243,7 +243,7 @@ GUIDE = {
                             "Votes: how each region voted, with one sentence on why.",
                             "First choices: whether each region’s first choice was in the plan.",
                             "Each region that voted no: ask “Did you expect to get your project anyway?”",
-                            "Negotiation: whether time ran out, and whether the chair’s change altered any vote.",
+                            "Negotiation: whether time ran out, and whether the presidency’s change altered any vote.",
                         ],
                         "Keep the 75% rule for the rehearsal. If two or more plans fail and the regions that voted no expected to get their project anyway, try a lower share next time, for example 50%.",
                     ],
@@ -262,7 +262,7 @@ GUIDE = {
                     "story",
                     "La situació",
                     [
-                        "2027. L’assemblea mundial ha decidit superar el capitalisme. El món ja s’ha escalfat 1,5 °C. Encara depenem dels combustibles fòssils, de l’agricultura industrial i de cadenes de subministrament desiguals. Podeu canviar-ho. Qui n’hauria d’assumir el cost?",
+                        "2027. El món comença a superar el capitalisme. S’ha format una assemblea mundial i el seu principal objectiu és combatre el canvi climàtic, però el món ja s’ha escalfat 1,5 °C. Encara depenem dels combustibles fòssils, de l’agricultura industrial i de cadenes de subministrament desiguals. Podeu canviar-ho. Qui n’hauria d’assumir el cost?",
                     ],
                 ),
                 (
@@ -273,7 +273,7 @@ GUIDE = {
                             "Persones: de 12 a 30, en quatre o cinc taules regionals.",
                             "Temps: 150 minuts. Obertura de 30, cinc rondes de 18 i debat final de 30.",
                             "Història: del 2027 al 2052. Cada ronda són cinc anys.",
-                            "Necessiteu: un ordinador, un projector i els materials impresos.",
+                            "Necessiteu: un ordinador portàtil, un projector i els materials impresos.",
                         ]
                     ],
                 ),
@@ -298,7 +298,7 @@ GUIDE = {
                         (
                             "steps",
                             [
-                                "Mostreu la introducció de l’aplicació. Presenta la situació, les regions, els ministeris, les rondes i els indicadors. La decisió de superar el capitalisme és el punt de partida de la història. Expliqueu al grup que ningú no hi ha d’estar d’acord.",
+                                "Mostreu la introducció de l’aplicació. Presenta la situació, les regions, els ministeris, les rondes i els indicadors. La història arrenca quan el món comença a superar el capitalisme. Expliqueu al grup que no cal estar-hi d’acord.",
                                 "Assigneu les regions i els ministeris.",
                                 "Mostreu una carta i expliqueu-ne el cost, el temps i els efectes.",
                                 "Comenceu la sessió i trieu «Practica amb una còpia» a l’aplicació. Les taules debaten, trien representant i voten una proposta petita. Introduïu també un pla rebutjat, perquè tothom vegi què es finança.",
@@ -420,7 +420,7 @@ GUIDE = {
                             "Confirmar: només després de revisar les reserves.",
                             "Resultats: després de cada votació, l’aplicació mostra els projectes finançats, com ha canviat el món i què encara ha d’arribar. Per tornar a veure una ronda, obriu l’historial, al peu de la pàgina, i feu servir el botó Resultats.",
                             "Temps: reinicieu-lo a cada ronda.",
-                            "Cartes: el botó de dalt mostra un codi QR. Obre almosthalf.earth/cards, on es pot consultar cada projecte des del mòbil. La referència de taula porta el mateix codi. Els mòbils necessiten connexió a internet. L’aplicació, no.",
+                            "Cartes: el botó de dalt mostra un codi QR. Obre almosthalf.earth/cards, on es pot consultar cada projecte des del mòbil. La referència de taula porta el mateix codi. Els mòbils necessiten connexió a internet. Per fer servir l’aplicació sense connexió, obriu-la abans al mateix ordinador i navegador, espereu un minut i torneu-la a carregar.",
                             *(["Compartiu la partida: després de l’última pantalla, podeu enviar les decisions, els resultats i els comentaris per ajudar a millorar el joc. Amb el codi QR que hi surt, tothom pot comentar des del mòbil. Per enviar-ho cal connexió a internet."] if CONFIG["feedbackUrl"] else []),
                             "Pràctica o repetició: en acabar, recupereu la sessió original.",
                         ],
@@ -437,7 +437,7 @@ GUIDE = {
                             "Escalfament: augment de la temperatura des de l’època preindustrial. Com més baix, millor.",
                             "Emissions: gasos d’efecte hivernacle per any, en Gt de CO₂ equivalent. Com més baixes, millor.",
                             "Pressió sobre la biodiversitat: índex del model sobre el dany a la natura. Com més baixa, millor.",
-                            "Satisfacció: índex del model sobre com de satisfeta està la gent. Com més alt, millor.",
+                            "Satisfacció: índex del model sobre com de satisfeta està la gent. Com més alta, millor.",
                         ],
                         "Apareixen avisos quan falten aliments, electricitat o combustible, i quan l’ús del sòl o de l’aigua supera el 90%.",
                     ],
@@ -498,7 +498,7 @@ GUIDE = {
                     "story",
                     "La situación",
                     [
-                        "2027. La asamblea mundial ha decidido superar el capitalismo. El mundo ya se ha calentado 1,5 °C. Aún dependemos de los combustibles fósiles, de la agricultura industrial y de cadenas de suministro desiguales. Podéis cambiarlo. ¿Quién debería asumir el coste?",
+                        "2027. El mundo empieza a superar el capitalismo. Se ha formado una asamblea mundial y su principal objetivo es combatir el cambio climático, pero el mundo ya se ha calentado 1,5 °C. Aún dependemos de los combustibles fósiles, de la agricultura industrial y de cadenas de suministro desiguales. Podéis cambiarlo. ¿Quién debería asumir el coste?",
                     ],
                 ),
                 (
@@ -509,7 +509,7 @@ GUIDE = {
                             "Personas: de 12 a 30, en cuatro o cinco mesas regionales.",
                             "Tiempo: 150 minutos. Apertura de 30, cinco rondas de 18 y debate final de 30.",
                             "Historia: de 2027 a 2052. Cada ronda son cinco años.",
-                            "Necesitáis: un ordenador, un proyector y los materiales impresos.",
+                            "Necesitáis: un ordenador portátil, un proyector y los materiales impresos.",
                         ]
                     ],
                 ),
@@ -534,7 +534,7 @@ GUIDE = {
                         (
                             "steps",
                             [
-                                "Mostrad la introducción de la aplicación. Presenta la situación, las regiones, los ministerios, las rondas y los indicadores. La decisión de superar el capitalismo es el punto de partida de la historia. Explicad al grupo que nadie tiene que estar de acuerdo.",
+                                "Mostrad la introducción de la aplicación. Presenta la situación, las regiones, los ministerios, las rondas y los indicadores. La historia arranca cuando el mundo empieza a superar el capitalismo. Explicad al grupo que no hace falta estar de acuerdo.",
                                 "Asignad las regiones y los ministerios.",
                                 "Mostrad una carta y explicad su coste, tiempo y efectos.",
                                 "Empezad la sesión y elegid «Practicar con una copia» en la aplicación. Las mesas debaten, eligen representante y votan una propuesta pequeña. Introducid también un plan rechazado, para que todo el mundo vea qué se financia.",
@@ -656,7 +656,7 @@ GUIDE = {
                             "Confirmar: solo después de revisar las reservas.",
                             "Resultados: después de cada votación, la aplicación muestra los proyectos financiados, cómo ha cambiado el mundo y qué está todavía por llegar. Para volver a ver una ronda, abrid el historial, al pie de la página, y usad su botón Resultados.",
                             "Tiempo: reiniciadlo en cada ronda.",
-                            "Cartas: el botón de arriba muestra un código QR. Abre almosthalf.earth/cards, donde se puede consultar cada proyecto desde el móvil. La referencia de mesa lleva el mismo código. Los móviles necesitan conexión a internet. La aplicación, no.",
+                            "Cartas: el botón de arriba muestra un código QR. Abre almosthalf.earth/cards, donde se puede consultar cada proyecto desde el móvil. La referencia de mesa lleva el mismo código. Los móviles necesitan conexión a internet. Para usar la aplicación sin conexión, abridla antes en el mismo ordenador y navegador, esperad un minuto y volved a cargarla.",
                             *(["Compartid la partida: después de la última pantalla, podéis enviar las decisiones, los resultados y los comentarios para ayudar a mejorar el juego. Con el código QR que aparece ahí, cualquiera puede comentar desde el móvil. Para enviarlo hace falta conexión a internet."] if CONFIG["feedbackUrl"] else []),
                             "Práctica o repetición: al terminar, recuperad la sesión original.",
                         ],
@@ -673,7 +673,7 @@ GUIDE = {
                             "Calentamiento: aumento de la temperatura desde la época preindustrial. Cuanto más bajo, mejor.",
                             "Emisiones: gases de efecto invernadero al año, en Gt de CO₂ equivalente. Cuanto más bajas, mejor.",
                             "Presión sobre la biodiversidad: índice del modelo sobre el daño a la naturaleza. Cuanto más baja, mejor.",
-                            "Satisfacción: índice del modelo sobre lo satisfecha que está la gente. Cuanto más alto, mejor.",
+                            "Satisfacción: índice del modelo sobre lo satisfecha que está la gente. Cuanto más alta, mejor.",
                         ],
                         "Aparecen avisos cuando faltan alimentos, electricidad o combustible, y cuando el uso del suelo o del agua supera el 90%.",
                     ],

@@ -17,8 +17,8 @@ const epilogue = (() => {
   const TEXT = {
     open: [
       "Compare with Half-Earth Socialism",
-      "Compareu-ho amb Half-Earth Socialism",
-      "Comparadlo con Half-Earth Socialism",
+      "Compara-ho amb Half-Earth Socialism",
+      "Comparar con Half-Earth Socialism",
     ],
     title: [
       "How far would the original game have got?",
@@ -55,7 +55,7 @@ const epilogue = (() => {
     ],
     facts: [
       {
-        title: ["We started five years later", "Hem començat més tard", "Hemos empezado más tarde"],
+        title: ["We started five years later", "Hem començat 5 anys més tard", "Empezamos 5 años más tarde"],
         text: [
           "Five years at today’s pace add about 220 Gt of CO₂ and 0.1 °C. That carbon stays in the air.",
           "Cinc anys al ritme actual afegeixen uns 220 Gt de CO₂ i 0,1 °C. Aquest carboni es queda a l’aire.",

@@ -241,7 +241,7 @@ function render() {
     number(row.mood),
   ];
   $("summary").innerHTML =
-    `<h2>${state.year} · ${state.budget} ${tr(words.unit)} ${state.reserve ? "· " + tr(["Carryover", "Romanent", "Remanente"]) + " " + state.reserve : ""}</h2><p>${tr(["Presidency", "Presidència", "Presidencia"])}: ${state.president < 0 ? tr(["Facilitator", "Facilitació", "Facilitación"]) : tr(regions[state.president])}${state.agenda?.length ? ` · ${tr(["Agenda", "Agenda", "Agenda"])}: ${state.agenda.map((i) => tr(regions[i])).join(", ")}` : ""}</p><div class="metrics">${names.map((n, i) => `<div class="metric"><label>${tr(n)}</label><strong>${vals[i]}</strong></div>`).join("")}</div>${[
+    `<h2>${state.year} · ${state.budget} ${tr(words.unit)} ${state.reserve ? "· " + tr(["Carryover", "Sobrant", "Sobrante"]) + " " + state.reserve : ""}</h2><p>${tr(["Presidency", "Presidència", "Presidencia"])}: ${state.president < 0 ? tr(["Facilitator", "Facilitació", "Facilitación"]) : tr(regions[state.president])}${state.agenda?.length ? ` · ${tr(["Agenda", "Agenda", "Agenda"])}: ${state.agenda.map((i) => tr(regions[i])).join(", ")}` : ""}</p><div class="metrics">${names.map((n, i) => `<div class="metric"><label>${tr(n)}</label><strong>${vals[i]}</strong></div>`).join("")}</div>${[
       "food",
       "power",
       "fuel",
@@ -639,7 +639,7 @@ function renderControls() {
   } else if (session) {
     const practice = document.createElement("button");
     practice.textContent = tr([
-      "Practice a copy",
+      "Practise on a copy",
       "Practica amb una còpia",
       "Practicar con una copia",
     ]);
@@ -827,14 +827,14 @@ function report(row) {
     $("proposal").textContent +=
       " · " +
       tr([
-        "Check cost and retained cards",
+        "Check cost and reserves",
         "Reviseu cost i reserves",
         "Revisad coste y reservas",
       ]);
   $("proposal").classList.toggle("warn", invalid);
   $("advance").title = invalid
     ? tr([
-        "Check cost and retained cards",
+        "Check cost and reserves",
         "Reviseu cost i reserves",
         "Revisad coste y reservas",
       ])

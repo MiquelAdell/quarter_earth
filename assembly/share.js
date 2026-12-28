@@ -11,7 +11,7 @@ const share = (() => {
   const STORE = "qe-share";
   const FIELDS = ["comments", "group", "place", "players", "contact"];
   const TEXT = {
-    open: ["Share your game", "Compartiu la partida", "Compartid la partida"],
+    open: ["Share your game", "Comparteix la partida", "Compartir la partida"],
     lead: [
       "Send your decisions and results to help improve the game. You can add comments too.",
       "Envieu les vostres decisions i els resultats per ajudar a millorar el joc. També hi podeu afegir comentaris.",
@@ -30,13 +30,13 @@ const share = (() => {
     group: ["Group", "Grup", "Grupo"],
     place: ["Town or city", "Població", "Población"],
     players: ["Number of players", "Nombre de participants", "Número de participantes"],
-    contact: ["Email, if you want a reply", "Correu, si voleu resposta", "Correo, si queréis respuesta"],
+    contact: ["Email, if you want a reply", "Correu electrònic, si voleu resposta", "Correo electrónico, si queréis respuesta"],
     optional: [
       "Every field is optional. Remember that the whole room can see this screen.",
       "Tots els camps són opcionals. Recordeu que tota la sala veu aquesta pantalla.",
       "Todos los campos son opcionales. Recordad que toda la sala ve esta pantalla.",
     ],
-    included: ["See what will be sent", "Vegeu què s’enviarà", "Ver qué se enviará"],
+    included: ["See what will be sent", "Mira què s’enviarà", "Ver qué se enviará"],
     send: ["Send", "Envia", "Enviar"],
     save: ["Save as a file", "Desa en un fitxer", "Guardar en un archivo"],
     close: ["Close", "Tanca", "Cerrar"],
