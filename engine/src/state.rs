@@ -6,7 +6,7 @@ use crate::{
     kinds::*,
     npcs::NPC,
     outputs,
-    production::{ProcessChanges, calculate_required, produce},
+    production::{ProcessChanges, calculate_required, produce, share_shortages},
     projects::{Group, Outcome, Project, ProjectChanges, Status, Type as ProjectType},
     resources,
     world::World,
@@ -315,6 +315,12 @@ impl State {
         // Apply land protection
         self.resources.available.land =
             self.world.starting_resources.land * (1. - self.protected_land);
+
+        let orders = if self.flags.contains(&Flag::SharedShortages) {
+            share_shortages(orders, &self.resources.available)
+        } else {
+            orders
+        };
 
         // Run production function
         let (
@@ -804,6 +810,36 @@ mod tests {
         let world: World = serde_json::from_str(include_str!("../assets/WORKSHOP.world"))
             .expect("WORKSHOP.world must deserialize");
         State::new(world)
+    }
+
+    /// Shares of electricity and calories met with too much protected land.
+    fn supplied_on_little_land(flags: Vec<Flag>) -> [f32; 3] {
+        let mut state = workshop_state();
+        state.flags = flags;
+        state.protected_land = 0.6;
+        state.update_demand();
+        let met = state.produced.total() / state.output_demand.total();
+        [met.electricity, met.plant_calories, met.animal_calories]
+    }
+
+    #[test]
+    fn test_shared_shortages_flag_cuts_all_supplies_by_the_same_share() {
+        let [electricity, plants, animals] = supplied_on_little_land(vec![Flag::SharedShortages]);
+        assert!(electricity < 0.95, "{electricity}");
+        assert!(
+            (electricity - plants).abs() < 1e-4,
+            "{electricity} {plants}"
+        );
+        assert!(
+            (electricity - animals).abs() < 1e-4,
+            "{electricity} {animals}"
+        );
+    }
+
+    #[test]
+    fn test_shortages_stay_unequal_without_the_flag() {
+        let [electricity, _, animals] = supplied_on_little_land(vec![]);
+        assert!(electricity < animals - 0.1, "{electricity} {animals}");
     }
 
     #[test]

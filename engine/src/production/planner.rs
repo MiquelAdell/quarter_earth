@@ -269,6 +269,36 @@ pub fn calculate_production(
     )
 }
 
+/// Share a shortage of land or water equally. Each order keeps the smallest
+/// fraction that is available of the scarce resources it uses, so that no
+/// output loses everything because its processes come last.
+/// Orders stay as they are when there is enough.
+pub fn share_shortages<'a>(
+    orders: Vec<ProductionOrder<'a>>,
+    available: &ResourceMap,
+) -> Vec<ProductionOrder<'a>> {
+    let (required, _) = calculate_required(&orders);
+    let shares: Vec<(Resource, f32)> = [Resource::Land, Resource::Water]
+        .into_iter()
+        .filter(|k| required[*k] > available[*k])
+        .map(|k| (k, available[k].max(0.) / required[k]))
+        .collect();
+    orders
+        .into_iter()
+        .map(|order| {
+            let used = order.process.adj_resources();
+            let share = shares
+                .iter()
+                .filter(|(k, _)| used[*k] > 0.)
+                .fold(1., |least: f32, (_, share)| least.min(*share));
+            ProductionOrder {
+                amount: order.amount * share,
+                ..order
+            }
+        })
+        .collect()
+}
+
 /// Calculate the total required resources to completely
 /// meet the demand of the provided production orders.
 pub fn calculate_required(orders: &[ProductionOrder]) -> (ResourceMap, FeedstockMap) {
@@ -431,6 +461,71 @@ mod test {
         assert_eq!(produced, vec![0., 10., 100.]);
         assert_eq!(consumed_r, resources!(land: 110.));
         assert_eq!(byproducts, byproducts!(co2: 320.));
+    }
+
+    /// Two outputs on land, one of them last in line, and one that uses none.
+    fn gen_shared_land() -> (Vec<Process>, OutputMap) {
+        let process = |name: &str, output, land, water| Process {
+            id: Id::new_v4(),
+            name: name.into(),
+            mix_share: 20,
+            output,
+            resources: resources!(land: land, water: water),
+            feedstock: (Feedstock::Other, 0.),
+            ..Default::default()
+        };
+        let processes = vec![
+            process("Landless Power", Output::Electricity, 0., 1.),
+            process("Crops", Output::PlantCalories, 1., 1.),
+            process("Livestock", Output::AnimalCalories, 3., 0.),
+        ];
+        let demand = outputs!(electricity: 100., plant_calories: 100., animal_calories: 100.);
+        (processes, demand)
+    }
+
+    fn shared_amounts(available: ResourceMap) -> Vec<f32> {
+        let (processes, demand) = gen_shared_land();
+        let orders = processes
+            .iter()
+            .map(|p| p.production_order(&demand))
+            .collect();
+        share_shortages(orders, &available)
+            .iter()
+            .map(|o| o.amount)
+            .collect()
+    }
+
+    #[test]
+    fn test_shared_shortages_leave_orders_alone_when_there_is_enough() {
+        // Needs exactly 400 land and 200 water.
+        assert_eq!(
+            shared_amounts(resources!(land: 400., water: 200.)),
+            vec![100., 100., 100.]
+        );
+    }
+
+    #[test]
+    fn test_shared_shortages_cut_every_user_of_land_equally() {
+        assert_eq!(
+            shared_amounts(resources!(land: 300., water: 200.)),
+            vec![100., 75., 75.]
+        );
+    }
+
+    #[test]
+    fn test_shared_shortages_apply_the_scarcest_resource_of_each_process() {
+        assert_eq!(
+            shared_amounts(resources!(land: 300., water: 100.)),
+            vec![50., 50., 75.]
+        );
+    }
+
+    #[test]
+    fn test_shared_shortages_stop_production_without_land() {
+        assert_eq!(
+            shared_amounts(resources!(land: 0., water: 200.)),
+            vec![100., 0., 0.]
+        );
     }
 
     #[test]

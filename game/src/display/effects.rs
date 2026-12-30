@@ -271,6 +271,10 @@ pub fn flag_tip(flag: Flag, demand: &OutputMap) -> Tip {
         Flag::RepeatTutorial => tip(icons::ALERT, t!("Repeat the tutorial.")),
         Flag::SkipTutorial => tip(icons::ALERT, t!("Skip the tutorial.")),
         Flag::LifeGoesOn => tip(icons::ALERT, t!("The game never ends.")),
+        Flag::SharedShortages => tip(
+            icons::ALERT,
+            t!("Shortages of land and water are shared equally."),
+        ),
     }
 }
 

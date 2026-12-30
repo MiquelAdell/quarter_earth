@@ -5,7 +5,7 @@ mod processes;
 use std::collections::BTreeMap;
 
 pub use self::{
-    planner::{calculate_required, ProductionOrder},
+    planner::{calculate_required, share_shortages, ProductionOrder},
     processes::{Process, ProcessChanges, ProcessFeature},
 };
 use crate::{

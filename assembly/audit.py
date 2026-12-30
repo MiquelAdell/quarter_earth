@@ -18,6 +18,13 @@ KEPT = 0.4
 SUPPLIED = 95
 
 
+def short(row):
+    """Whether shortages decide this result. A shortage of land lowers all three
+    supplies together, and the emissions it saves are no benefit of the card."""
+    supplies = [row[k] for k in ("food", "power", "fuel")]
+    return min(supplies) < SUPPLIED or max(supplies) < 99.9
+
+
 def overlaps(model):
     """Find earlier projects that leave a card little to do, unless cards.json says so."""
 
@@ -35,7 +42,7 @@ def overlaps(model):
         )
         return {
             b["year"]: {k: (a[k] - b[k]) / size for k, size in BENEFITS.items()}
-            if min(r[k] for r in (a, b) for k in ("food", "power", "fuel")) >= SUPPLIED
+            if not (short(a) or short(b))
             else None
             for b, a in zip(before, after)
             if b["year"] >= year(i) + CARDS[i]["delay"]

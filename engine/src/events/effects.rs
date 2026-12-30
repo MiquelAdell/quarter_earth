@@ -45,6 +45,9 @@ pub enum Flag {
     AlienEncounter,
     BailedOut,
     LifeGoesOn,
+    /// Every process that uses scarce land or water gives up the same share.
+    /// AlmostHalfEarth only; no event or project sets it.
+    SharedShortages,
 }
 impl std::fmt::Display for Flag {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -73,6 +76,7 @@ impl std::fmt::Display for Flag {
             Self::RepeatTutorial => "Repeat the tutorial.",
             Self::SkipTutorial => "Skip the tutorial.",
             Self::LifeGoesOn => "The game never ends.",
+            Self::SharedShortages => "Shortages of land and water are shared equally.",
         };
         write!(f, "{}", desc)
     }

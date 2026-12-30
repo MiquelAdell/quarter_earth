@@ -33,6 +33,7 @@ impl Assembly {
         }
         let mut state = State::new(World::workshop());
         state.flags.push(Flag::ParliamentSuspended);
+        state.flags.push(Flag::SharedShortages);
         Self {
             state,
             schedule,

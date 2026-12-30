@@ -217,6 +217,14 @@ class Workshop(unittest.TestCase):
         freed = simulate(((2032, 13), (2042, 54)))[-1]
         self.assertGreaterEqual(min(freed["food"], freed["power"]), 98)
 
+    def test_land_shortages_are_shared(self):
+        # Protecting 30% of land leaves production a little short in 2037.
+        row = simulate(((2032, 5),))[2]
+        self.assertAlmostEqual(row["land"], 103.21, delta=0.01)
+        for key in ("food", "power", "fuel"):
+            with self.subTest(key=key):
+                self.assertAlmostEqual(row[key], 94.80, delta=0.01)
+
     def test_gradual_shifts_arrive_without_a_shortage(self):
         before = tuple((2027, i) for i in (9, 10)) + ((2032, 51),)
         for enacted, year in (((2032, 52),), 2037), (((2037, 53),), 2042):
