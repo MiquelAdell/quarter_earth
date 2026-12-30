@@ -1,6 +1,6 @@
 // Keeps one complete version of the game in the browser, so that it works
 // without a connection. build.py fills in the version and the files.
-const VERSION = "cc73952104ba";
+const VERSION = "0873fb9aed11";
 const FILES = {
  "LICENSE": "sha256-hIahDEOTzuHCU5J2nd07LWwkLW7Hko4UFO//ffsvB+8=",
  "app.js": "sha256-P6ro0CH/tbRyf3QfBIBOIXne7oDIyhNHyOBFDYZvOR4=",
@@ -10,14 +10,14 @@ const FILES = {
  "config.json": "sha256-r15UR8z/0KVkccHTVbiAn59nU5teeNxUU3JLlobh90Y=",
  "dialog.css": "sha256-TmNDHCQw5oeKLs1Cs/sbSiOA6nyTWDNNH/f42581VzE=",
  "dialog.js": "sha256-vuxKGY8E95I/lUf+WceqMrxCvCWAi/27Sm7bHgBKSBs=",
- "engine.wasm": "sha256-FWoC6TlhsJdxQAQSB/EaKULPySuT6PWJazUnmCT3M18=",
+ "engine.wasm": "sha256-lfvSmoXi/wf2jgkvsw3ry4NXJ/WBrxA5UT/xlZa25Zk=",
  "epilogue.css": "sha256-6NfrHH27D92aNRZRxHqBmxdC5E2rMuhELH2s+EvXuJk=",
  "epilogue.js": "sha256-eWeJ6J8HJGH0/UMAP45fInlzBUBWgbbHSioygJNYlWQ=",
  "guide-ca.html": "sha256-MT3hdzCOGfhS1MJ9w5SXcTXUVoabCKXIYvTrVjYEpDs=",
  "guide-en.html": "sha256-Y5ZecgyuHuvlj4WQ4frVAB5nF5kDemPhAfbrZvF0mZs=",
  "guide-es.html": "sha256-VTOEa+nwmoCi1T3ehcALLIOGFDF3g0OaUJ3UqLHZcyQ=",
  "hector.wasm": "sha256-wwFTKYV5OcTsj9kMz/Ff1en3snCm54AbgzqK3rbdfN0=",
- "index.html": "sha256-ie8Q8VyAt8s2JXVNS6l6U1NzGNcH5w1u3AN0iATKI28=",
+ "index.html": "sha256-p9vMIqNWutTnNdFERN1Khya6lFUvRcGa6Z1lwZ/slvY=",
  "intro.css": "sha256-x9NCGynEl8Up1HUFjQ5ipAyx2QDGqZiJrelwmGh0A2g=",
  "intro.js": "sha256-NCQOq9cFXdkhrPqJhZHzBm+ayrA+fCrhoujK4nQJuew=",
  "mandates.json": "sha256-ygstydEOrL5SpjB86j3ik9GEK2gqq/fBh9Y9nXTxvmQ=",
